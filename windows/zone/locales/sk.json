@@ -1,0 +1,588 @@
+{
+  "language": "sk",
+  "plural_rule": "czech",
+  "direction": "ltr",
+  "messages": {
+    "Language": {
+      "text": "Jazyk",
+      "context": "Settings: label and accessible name of the native UI-language picker. Choices are language autonyms, independent of catalog release approval."
+    },
+    "System default": {
+      "text": "Predvolené systémové",
+      "context": "Language picker: follow the Windows user's language on each startup; use English if no approved complete matching catalog exists."
+    },
+    "Restart Zone to apply the language.": {
+      "text": "Reštartujte Zone, aby sa použil jazyk.",
+      "context": "Settings notice after persisting a changed language preference. Zone does not restart automatically; the change takes effect at the next start."
+    },
+    " · Windows preview": {
+      "text": " · Náhľad pre Windows",
+      "context": "ui.py:313. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "0×": {
+      "text": "0×",
+      "context": "ui.py:467. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "1 second": {
+      "text": "1 sekunda",
+      "context": "ui.py:466. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "10×": {
+      "text": "10×",
+      "context": "ui.py:467. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "5 seconds": {
+      "text": "5 sekúnd",
+      "context": "ui.py:466. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "<1s": {
+      "text": "<1 s",
+      "context": "zone/progress_view.py:19. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera": {
+      "text": "Kamera",
+      "context": "ui.py:440. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera access for this target is Windows-only.": {
+      "text": "Prístup ku kamere pre tento cieľ je dostupný len vo Windows.",
+      "context": "sensor.py:64. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera devices changed while opening. Camera off; select your camera again.": {
+      "text": "Zariadenia kamier sa pri otváraní zmenili. Kamera je vypnutá; vyberte ju znova.",
+      "context": "sensor.py:99. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera disconnected. Turn Camera on to retry.": {
+      "text": "Kamera bola odpojená. Zapnite ju a skúste to znova.",
+      "context": "sensor.py:111. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera interrupted": {
+      "text": "Kamera prerušená",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera off": {
+      "text": "Kamera vypnutá",
+      "context": "ui.py:344. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera on": {
+      "text": "Kamera zapnutá",
+      "context": "ui.py:734. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera on or off": {
+      "text": "Kamera zapnutá alebo vypnutá",
+      "context": "ui.py:345. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Choose a camera.": {
+      "text": "Vyberte kameru.",
+      "context": "ui.py:591. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Choose camera": {
+      "text": "Vybrať kameru",
+      "context": "ui.py:441. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Choose your camera, then turn Camera on.": {
+      "text": "Vyberte kameru a potom ju zapnite.",
+      "context": "ui.py:621. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Chosen height": {
+      "text": "Zvolená výška",
+      "context": "ui.py:178. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Chosen height and yellow and red levels": {
+      "text": "Zvolená výška a žltá a červená úroveň",
+      "context": "ui.py:145. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Colored readings are measured. Neutral dotted links span untracked time between readings.": {
+      "text": "Farebné hodnoty sú merané. Neutrálne bodkované spojnice preklenujú nesledovaný čas medzi meraniami.",
+      "context": "ui.py:48. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Come back to your zone.": {
+      "text": "Vráťte sa do svojej zóny.",
+      "context": "ui.py:246. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Could not observe Windows session changes": {
+      "text": "Nepodarilo sa sledovať zmeny relácie Windows",
+      "context": "lifecycle.py:231. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Could not save daily progress: {error}": {
+      "text": "Denný pokrok sa nepodarilo uložiť: {error}",
+      "context": "zone/progress.py:191. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Couldn’t open this camera. Check Windows camera privacy settings and try again.": {
+      "text": "Túto kameru sa nepodarilo otvoriť. Skontrolujte nastavenia súkromia kamery vo Windows a skúste to znova.",
+      "context": "sensor.py:96. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Couldn’t save height. Try again.": {
+      "text": "Výšku sa nepodarilo uložiť. Skúste to znova.",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Couldn’t save progress": {
+      "text": "Pokrok sa nepodarilo uložiť",
+      "context": "ui.py:797. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Couldn’t save settings: {error}": {
+      "text": "Nastavenia sa nepodarilo uložiť: {error}",
+      "context": "zone/ui.py:577. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Couldn’t switch camera: {error}": {
+      "text": "Kameru sa nepodarilo prepnúť: {error}",
+      "context": "zone/ui.py:603. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Current score {value} out of 100. ": {
+      "text": "Aktuálne skóre {value} zo 100. ",
+      "context": "zone/ui.py:729. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Custom": {
+      "text": "Vlastné",
+      "context": "ui.py:529. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Daily progress could not be read and will not be overwritten: {error}": {
+      "text": "Denný pokrok sa nepodarilo prečítať a nebude prepísaný: {error}",
+      "context": "zone/progress.py:223. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Daily score": {
+      "text": "Denné skóre",
+      "context": "progress_view.py:85. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Daily score {score}": {
+      "text": "Denné skóre {score}",
+      "context": "zone/progress_view.py:159. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Default": {
+      "text": "Predvolené",
+      "context": "ui.py:529. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Default · 2 seconds": {
+      "text": "Predvolené · 2 sekundy",
+      "context": "ui.py:466. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Default · 8×": {
+      "text": "Predvolené · 8×",
+      "context": "ui.py:467. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Effect strength": {
+      "text": "Sila efektu",
+      "context": "ui.py:467. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Face model is missing or changed. Run bootstrap again.": {
+      "text": "Model tváre chýba alebo sa zmenil. Znova spustite bootstrap.",
+      "context": "sensor.py:19. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Find cameras": {
+      "text": "Nájsť kamery",
+      "context": "ui.py:444. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Finding you": {
+      "text": "Hľadáme vás",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Forgiveness": {
+      "text": "Tolerancia",
+      "context": "ui.py:465. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Forgiving": {
+      "text": "Tolerantné",
+      "context": "ui.py:465. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Go back": {
+      "text": "Späť",
+      "context": "ui.py:730. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Green": {
+      "text": "Zelená",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Height saved": {
+      "text": "Výška uložená",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Hold still · {percent}%": {
+      "text": "Zostaňte nehybne · {percent}%",
+      "context": "zone/ui.py:727. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Hold your comfortable height": {
+      "text": "Udržte pohodlnú výšku",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid camera height": {
+      "text": "Neplatná výška kamery",
+      "context": "core.py:128. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid camera heights": {
+      "text": "Neplatné výšky kamery",
+      "context": "core.py:125. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid camera or alert preference": {
+      "text": "Neplatná predvoľba kamery alebo upozornenia",
+      "context": "core.py:114. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid daily totals": {
+      "text": "Neplatné denné súčty",
+      "context": "progress.py:209. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid history date": {
+      "text": "Neplatný dátum histórie",
+      "context": "progress.py:120. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid preference range": {
+      "text": "Neplatný rozsah predvoľby",
+      "context": "core.py:118. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid saved height": {
+      "text": "Neplatná uložená výška",
+      "context": "core.py:120. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid update state": {
+      "text": "Neplatný stav aktualizácie",
+      "context": "update.py:35. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid update target": {
+      "text": "Neplatný cieľ aktualizácie",
+      "context": "update.py:33. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid yellow or red boundary": {
+      "text": "Neplatná žltá alebo červená hranica",
+      "context": "core.py:123. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Last 5 minutes": {
+      "text": "Posledných 5 minút",
+      "context": "ui.py:91. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Level {value} on a scale from 0 to 3": {
+      "text": "Úroveň {value} na stupnici od 0 do 3",
+      "context": "zone/ui.py:159. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Lift back to your chosen height.": {
+      "text": "Vráťte sa nahor k zvolenej výške.",
+      "context": "ui.py:250. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Live score": {
+      "text": "Aktuálne skóre",
+      "context": "ui.py:407. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Live score over the last five minutes": {
+      "text": "Aktuálne skóre za posledných päť minút",
+      "context": "ui.py:47. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "MMM dd": {
+      "text": "MMM dd",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "MMM dd, yyyy": {
+      "text": "MMM dd, yyyy",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Next week": {
+      "text": "Budúci týždeň",
+      "context": "progress_view.py:124. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "No camera found. Check Windows camera permissions.": {
+      "text": "Nenašla sa kamera. Skontrolujte povolenia kamery vo Windows.",
+      "context": "ui.py:591. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "No current measured score. ": {
+      "text": "Žiadne aktuálne namerané skóre. ",
+      "context": "zone/ui.py:729. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "No tracked time": {
+      "text": "Žiadny sledovaný čas",
+      "context": "progress_view.py:177. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "No tracked time yet": {
+      "text": "Zatiaľ žiadny sledovaný čas",
+      "context": "progress_view.py:161. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Now": {
+      "text": "Teraz",
+      "context": "zone/ui.py:92. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "On": {
+      "text": "Zapnuté",
+      "context": "ui.py:475. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "On this PC. Always private.": {
+      "text": "Na tomto PC. Vždy súkromne.",
+      "context": "ui.py:363. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "One person at a time": {
+      "text": "Vždy len jedna osoba",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Open Zone": {
+      "text": "Otvoriť Zone",
+      "context": "ui.py:377. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Pause": {
+      "text": "Pozastaviť",
+      "context": "ui.py:432. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Paused": {
+      "text": "Pozastavené",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Posture": {
+      "text": "Držanie tela",
+      "context": "ui.py:336. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Previous week": {
+      "text": "Predchádzajúci týždeň",
+      "context": "progress_view.py:119. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Progress": {
+      "text": "Pokrok",
+      "context": "ui.py:336. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Quit app": {
+      "text": "Ukončiť aplikáciu",
+      "context": "ui.py:502. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Red": {
+      "text": "Červená",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Red alert delay": {
+      "text": "Čakanie na červené upozornenie",
+      "context": "ui.py:466. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Red alert enabled": {
+      "text": "Červené upozornenie zapnuté",
+      "context": "ui.py:476. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Red starts here": {
+      "text": "Tu začína červená",
+      "context": "ui.py:147. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Reset height": {
+      "text": "Znova nastaviť výšku",
+      "context": "ui.py:730. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Resume": {
+      "text": "Pokračovať",
+      "context": "ui.py:732. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Saved settings couldn’t be read. Camera remains off.": {
+      "text": "Uložené nastavenia sa nepodarilo prečítať. Kamera zostáva vypnutá.",
+      "context": "ui.py:323. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Saved settings must contain an object": {
+      "text": "Uložené nastavenia musia obsahovať objekt",
+      "context": "core.py:153. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Score uses tracked time only. Pauses and time away are excluded.": {
+      "text": "Skóre používa len sledovaný čas. Prestávky a čas mimo záberu sú vylúčené.",
+      "context": "progress_view.py:147. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Session locked": {
+      "text": "Relácia uzamknutá",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Set my height": {
+      "text": "Nastaviť výšku",
+      "context": "ui.py:435. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Set your height": {
+      "text": "Nastavte výšku tváre",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Settings": {
+      "text": "Nastavenia",
+      "context": "ui.py:454. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Signing out": {
+      "text": "Odhlasovanie",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Sleep": {
+      "text": "Spánok",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Strict": {
+      "text": "Prísne",
+      "context": "ui.py:465. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "The running Zone session could not be reached for updating.": {
+      "text": "Spustenú reláciu Zone sa nepodarilo kontaktovať na aktualizáciu.",
+      "context": "lifecycle.py:106. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "This camera target runs on Windows only.": {
+      "text": "Tento cieľ kamery funguje len vo Windows.",
+      "context": "sensor.py:84. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Today": {
+      "text": "Dnes",
+      "context": "progress_view.py:76. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Try again": {
+      "text": "Skúsiť znova",
+      "context": "ui.py:730. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Unreadable daily progress was preserved as {file}. Starting a new history.": {
+      "text": "Nečitateľný denný pokrok bol zachovaný ako {file}. Začína sa nová história.",
+      "context": "zone/progress.py:220. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Unreadable settings were preserved and cannot be overwritten": {
+      "text": "Nečitateľné nastavenia boli zachované a nemožno ich prepísať",
+      "context": "core.py:164. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Unsupported or unreadable history": {
+      "text": "Nepodporovaná alebo nečitateľná história",
+      "context": "progress.py:202. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Unsupported settings version": {
+      "text": "Nepodporovaná verzia nastavení",
+      "context": "core.py:155. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Update handoff is too large": {
+      "text": "Odovzdanie aktualizácie je príliš veľké",
+      "context": "update.py:92. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Update intent could not be verified. Camera remains off.": {
+      "text": "Zámer aktualizácie sa nepodarilo overiť. Kamera zostáva vypnutá.",
+      "context": "update.py:105. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Update stopped: {error}": {
+      "text": "Aktualizácia sa zastavila: {error}",
+      "context": "zone/ui.py:801. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Update target must be a lowercase SHA-256 digest": {
+      "text": "Cieľ aktualizácie musí byť odtlačok SHA-256 s malými písmenami",
+      "context": "lifecycle.py:97. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Yellow": {
+      "text": "Žltá",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Yellow starts here": {
+      "text": "Tu začína žltá",
+      "context": "ui.py:147. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Your selected camera is unavailable. Choose it again; no other camera was opened.": {
+      "text": "Vybraná kamera nie je dostupná. Vyberte ju znova; žiadna iná kamera sa neotvorila.",
+      "context": "sensor.py:92. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone": {
+      "text": "Zone",
+      "context": "ui.py:313. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone Windows runs on Windows. Use tests/render_ui.py for a camera-free UI preview.": {
+      "text": "Zone pre Windows funguje vo Windows. Na náhľad rozhrania bez kamery použite tests/render_ui.py.",
+      "context": "Platform restriction shown on unsupported engineering host. Preserve code filename."
+    },
+    "Zone could not acquire its session. Close the existing Zone process and try again.": {
+      "text": "Zone nemohol získať svoju reláciu. Zatvorte existujúci proces Zone a skúste to znova.",
+      "context": "lifecycle.py:86. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone could not receive the update request.": {
+      "text": "Zone nemohol prijať žiadosť o aktualizáciu.",
+      "context": "lifecycle.py:109. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone did not confirm update cleanup. Its files were not safe to replace.": {
+      "text": "Zone nepotvrdil vyčistenie po aktualizácii. Jeho súbory nebolo bezpečné nahradiť.",
+      "context": "lifecycle.py:115. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone is already running but could not receive the open request.": {
+      "text": "Zone už beží, ale nemohol prijať žiadosť o otvorenie.",
+      "context": "lifecycle.py:50. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone is already running but did not confirm opening its controls.": {
+      "text": "Zone už beží, ale nepotvrdil otvorenie ovládania.",
+      "context": "lifecycle.py:54. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone · {state}": {
+      "text": "Zone · {state}",
+      "context": "zone/ui.py:723. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "ddd": {
+      "text": "ddd",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "dddd, MMM dd": {
+      "text": "dddd, MMM dd",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "tracked": {
+      "text": "sledované",
+      "context": "progress_view.py:59. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{count} seconds": {
+      "forms": {
+        "one": "{count} sekunda",
+        "few": "{count} sekundy",
+        "many": "{count} sekundy",
+        "other": "{count} sekúnd"
+      },
+      "context": "Full spoken/accessibility duration; named count is numeric. Add tested plural families before approving languages."
+    },
+    "{date}, score {score}": {
+      "text": "{date}, skóre {score}",
+      "context": "zone/progress_view.py:176. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{duration} total tracked time": {
+      "text": "{duration} celkového sledovaného času",
+      "context": "zone/progress_view.py:161. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{duration} tracked": {
+      "text": "{duration} sledované",
+      "context": "zone/progress_view.py:177. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{first} – {last}": {
+      "text": "{first} – {last}",
+      "context": "zone/progress_view.py:168. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{hours}h {minutes}m": {
+      "text": "{hours} h {minutes} min",
+      "context": "Complete compact tracked-duration display. Units and field order may change; preserve named fields and translate the whole format."
+    },
+    "{level} level. Use arrow keys or drag.": {
+      "text": "Úroveň {level}. Použite šípky alebo potiahnite.",
+      "context": "zone/ui.py:102. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{minutes}m {seconds}s": {
+      "text": "{minutes} min {seconds} s",
+      "context": "Complete compact tracked-duration display. Units and field order may change; preserve named fields and translate the whole format."
+    },
+    "{reason}. Camera off; turn Camera on when you’re ready.": {
+      "text": "{reason}. Kamera je vypnutá; zapnite ju, keď budete pripravení.",
+      "context": "zone/ui.py:776. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{score} / 100": {
+      "text": "{score} / 100",
+      "context": "zone/progress_view.py:158. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{state}. {score}Neutral dotted links span untracked time between readings.": {
+      "text": "{state}. {score}Neutrálne bodkované spojnice preklenujú nesledovaný čas medzi meraniami.",
+      "context": "zone/ui.py:729. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{value} seconds": {
+      "text": "{value} sekúnd",
+      "context": "zone/ui.py:530. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{value}%": {
+      "text": "{value}%",
+      "context": "zone/progress_view.py:165. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{value}h": {
+      "text": "{value} h",
+      "context": "zone/progress_view.py:27. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{value}m": {
+      "text": "{value} min",
+      "context": "zone/progress_view.py:25. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{value}s": {
+      "text": "{value} s",
+      "context": "zone/progress_view.py:22. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{value}×": {
+      "text": "{value}×",
+      "context": "zone/ui.py:531. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "© 2026 Gramercy Systems Inc": {
+      "text": "© 2026 Gramercy Systems Inc",
+      "context": "ui.py:359. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "— / 100": {
+      "text": "— / 100",
+      "context": "progress_view.py:81. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    }
+  }
+}

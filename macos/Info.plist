@@ -4,6 +4,8 @@
 <dict>
 	<key>CFBundleDisplayName</key>
 	<string>Zone</string>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
 	<key>CFBundleExecutable</key>
 	<string>PostureZone</string>
 	<key>CFBundleIconFile</key>
@@ -17,7 +19,7 @@
 	<key>CFBundleShortVersionString</key>
 	<string>1.0</string>
 	<key>CFBundleVersion</key>
-	<string>83</string>
+	<string>88</string>
 	<key>ZoneUpdateResumeVersion</key>
 	<integer>1</integer>
 	<key>LSMinimumSystemVersion</key>

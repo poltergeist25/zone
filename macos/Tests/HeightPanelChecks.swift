@@ -52,6 +52,10 @@ import SwiftUI
         try render("height-panel-paused")
         model.paused=false;model.state="lost";model.message="Tracking paused. Bring your face back into view."
         try render("height-panel-lost")
+        model.controlsPage = .settings
+        try render("localization-settings-english")
+        model.controlsPage = .progress
+        try render("localization-progress-english")
         model.stop()
         let after=try Data(contentsOf:store.url)
         precondition(after==original,"Layout changes must not rewrite saved height/levels")

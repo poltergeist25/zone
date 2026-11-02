@@ -1,0 +1,586 @@
+{
+  "language": "fi",
+  "plural_rule": "one-other",
+  "direction": "ltr",
+  "messages": {
+    "Language": {
+      "text": "Kieli",
+      "context": "Settings: label and accessible name of the native UI-language picker. Choices are language autonyms, independent of catalog release approval."
+    },
+    "System default": {
+      "text": "Järjestelmän oletus",
+      "context": "Language picker: follow the Windows user's language on each startup; use English if no approved complete matching catalog exists."
+    },
+    "Restart Zone to apply the language.": {
+      "text": "Ota kieli käyttöön käynnistämällä Zone uudelleen.",
+      "context": "Settings notice after persisting a changed language preference. Zone does not restart automatically; the change takes effect at the next start."
+    },
+    " · Windows preview": {
+      "text": " · Windows-esikatselu",
+      "context": "ui.py:313. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "0×": {
+      "text": "0×",
+      "context": "ui.py:467. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "1 second": {
+      "text": "1 sekunti",
+      "context": "ui.py:466. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "10×": {
+      "text": "10×",
+      "context": "ui.py:467. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "5 seconds": {
+      "text": "5 sekuntia",
+      "context": "ui.py:466. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "<1s": {
+      "text": "<1 s",
+      "context": "zone/progress_view.py:19. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera": {
+      "text": "Kamera",
+      "context": "ui.py:440. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera access for this target is Windows-only.": {
+      "text": "Tämän kohteen kamerakäyttö toimii vain Windowsissa.",
+      "context": "sensor.py:64. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera devices changed while opening. Camera off; select your camera again.": {
+      "text": "Kameralaitteet muuttuivat avattaessa. Kamera on pois päältä. Valitse kamera uudelleen.",
+      "context": "sensor.py:99. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera disconnected. Turn Camera on to retry.": {
+      "text": "Kameran yhteys katkesi. Yritä uudelleen käynnistämällä kamera.",
+      "context": "sensor.py:111. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera interrupted": {
+      "text": "Kameran yhteys katkesi",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera off": {
+      "text": "Kamera pois",
+      "context": "ui.py:344. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera on": {
+      "text": "Kamera päällä",
+      "context": "ui.py:734. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera on or off": {
+      "text": "Kamera päälle tai pois",
+      "context": "ui.py:345. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Choose a camera.": {
+      "text": "Valitse kamera.",
+      "context": "ui.py:591. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Choose camera": {
+      "text": "Valitse kamera",
+      "context": "ui.py:441. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Choose your camera, then turn Camera on.": {
+      "text": "Valitse kamera ja käynnistä se.",
+      "context": "ui.py:621. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Chosen height": {
+      "text": "Valittu korkeus",
+      "context": "ui.py:178. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Chosen height and yellow and red levels": {
+      "text": "Valittu korkeus sekä keltainen ja punainen raja",
+      "context": "ui.py:145. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Colored readings are measured. Neutral dotted links span untracked time between readings.": {
+      "text": "Värilliset lukemat ovat mitattuja. Neutraalit pisteviivat kattavat lukemien välisen seuraamattoman ajan.",
+      "context": "ui.py:48. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Come back to your zone.": {
+      "text": "Palaa alueellesi.",
+      "context": "ui.py:246. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Could not observe Windows session changes": {
+      "text": "Windows-istunnon muutoksia ei voitu havaita",
+      "context": "lifecycle.py:231. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Could not save daily progress: {error}": {
+      "text": "Päivän edistymistä ei voitu tallentaa: {error}",
+      "context": "zone/progress.py:191. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Couldn’t open this camera. Check Windows camera privacy settings and try again.": {
+      "text": "Kameraa ei voitu avata. Tarkista Windowsin kameran tietosuoja-asetukset ja yritä uudelleen.",
+      "context": "sensor.py:96. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Couldn’t save height. Try again.": {
+      "text": "Korkeutta ei voitu tallentaa. Yritä uudelleen.",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Couldn’t save progress": {
+      "text": "Edistymistä ei voitu tallentaa",
+      "context": "ui.py:797. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Couldn’t save settings: {error}": {
+      "text": "Asetuksia ei voitu tallentaa: {error}",
+      "context": "zone/ui.py:577. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Couldn’t switch camera: {error}": {
+      "text": "Kameraa ei voitu vaihtaa: {error}",
+      "context": "zone/ui.py:603. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Current score {value} out of 100. ": {
+      "text": "Nykyinen pistemäärä {value}/100. ",
+      "context": "zone/ui.py:729. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Custom": {
+      "text": "Mukautettu",
+      "context": "ui.py:529. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Daily progress could not be read and will not be overwritten: {error}": {
+      "text": "Päivän edistymistä ei voitu lukea, eikä sitä korvata: {error}",
+      "context": "zone/progress.py:223. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Daily score": {
+      "text": "Päivän pistemäärä",
+      "context": "progress_view.py:85. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Daily score {score}": {
+      "text": "Päivän pistemäärä {score}",
+      "context": "zone/progress_view.py:159. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Default": {
+      "text": "Oletus",
+      "context": "ui.py:529. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Default · 2 seconds": {
+      "text": "Oletus · 2 sekuntia",
+      "context": "ui.py:466. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Default · 8×": {
+      "text": "Oletus · 8×",
+      "context": "ui.py:467. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Effect strength": {
+      "text": "Tehosteen voimakkuus",
+      "context": "ui.py:467. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Face model is missing or changed. Run bootstrap again.": {
+      "text": "Kasvomalli puuttuu tai on muuttunut. Suorita bootstrap uudelleen.",
+      "context": "sensor.py:19. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Find cameras": {
+      "text": "Etsi kamerat",
+      "context": "ui.py:444. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Finding you": {
+      "text": "Etsitään sinua",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Forgiveness": {
+      "text": "Toleranssi",
+      "context": "ui.py:465. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Forgiving": {
+      "text": "Salliva",
+      "context": "ui.py:465. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Go back": {
+      "text": "Takaisin",
+      "context": "ui.py:730. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Green": {
+      "text": "Vihreä",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Height saved": {
+      "text": "Korkeus tallennettu",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Hold still · {percent}%": {
+      "text": "Pysy paikallasi · {percent}%",
+      "context": "zone/ui.py:727. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Hold your comfortable height": {
+      "text": "Pidä mukava korkeutesi",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid camera height": {
+      "text": "Virheellinen kamerakorkeus",
+      "context": "core.py:128. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid camera heights": {
+      "text": "Virheelliset kamerakorkeudet",
+      "context": "core.py:125. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid camera or alert preference": {
+      "text": "Virheellinen kamera- tai hälytysasetus",
+      "context": "core.py:114. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid daily totals": {
+      "text": "Virheelliset päivän summat",
+      "context": "progress.py:209. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid history date": {
+      "text": "Virheellinen historiapäivä",
+      "context": "progress.py:120. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid preference range": {
+      "text": "Virheellinen asetusalue",
+      "context": "core.py:118. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid saved height": {
+      "text": "Virheellinen tallennettu korkeus",
+      "context": "core.py:120. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid update state": {
+      "text": "Virheellinen päivitystila",
+      "context": "update.py:35. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid update target": {
+      "text": "Virheellinen päivityskohde",
+      "context": "update.py:33. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid yellow or red boundary": {
+      "text": "Virheellinen keltainen tai punainen raja",
+      "context": "core.py:123. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Last 5 minutes": {
+      "text": "Viimeiset 5 minuuttia",
+      "context": "ui.py:91. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Level {value} on a scale from 0 to 3": {
+      "text": "Taso {value} asteikolla 0–3",
+      "context": "zone/ui.py:159. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Lift back to your chosen height.": {
+      "text": "Nouse takaisin valitsemallesi korkeudelle.",
+      "context": "ui.py:250. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Live score": {
+      "text": "Reaaliaikainen pistemäärä",
+      "context": "ui.py:407. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Live score over the last five minutes": {
+      "text": "Reaaliaikainen pistemäärä viimeisten viiden minuutin ajalta",
+      "context": "ui.py:47. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "MMM dd": {
+      "text": "MMM dd",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "MMM dd, yyyy": {
+      "text": "MMM dd, yyyy",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Next week": {
+      "text": "Seuraava viikko",
+      "context": "progress_view.py:124. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "No camera found. Check Windows camera permissions.": {
+      "text": "Kameraa ei löytynyt. Tarkista Windowsin kameran käyttöoikeudet.",
+      "context": "ui.py:591. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "No current measured score. ": {
+      "text": "Ei nykyistä mitattua pistemäärää. ",
+      "context": "zone/ui.py:729. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "No tracked time": {
+      "text": "Ei seurattua aikaa",
+      "context": "progress_view.py:177. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "No tracked time yet": {
+      "text": "Ei vielä seurattua aikaa",
+      "context": "progress_view.py:161. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Now": {
+      "text": "Nyt",
+      "context": "zone/ui.py:92. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "On": {
+      "text": "Päällä",
+      "context": "ui.py:475. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "On this PC. Always private.": {
+      "text": "Tällä tietokoneella. Aina yksityinen.",
+      "context": "ui.py:363. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "One person at a time": {
+      "text": "Yksi henkilö kerrallaan",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Open Zone": {
+      "text": "Avaa Zone",
+      "context": "ui.py:377. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Pause": {
+      "text": "Keskeytä",
+      "context": "ui.py:432. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Paused": {
+      "text": "Keskeytetty",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Posture": {
+      "text": "Asento",
+      "context": "ui.py:336. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Previous week": {
+      "text": "Edellinen viikko",
+      "context": "progress_view.py:119. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Progress": {
+      "text": "Edistyminen",
+      "context": "ui.py:336. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Quit app": {
+      "text": "Lopeta sovellus",
+      "context": "ui.py:502. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Red": {
+      "text": "Punainen",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Red alert delay": {
+      "text": "Punaisen hälytyksen viive",
+      "context": "ui.py:466. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Red alert enabled": {
+      "text": "Punainen hälytys käytössä",
+      "context": "ui.py:476. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Red starts here": {
+      "text": "Punainen alkaa tästä",
+      "context": "ui.py:147. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Reset height": {
+      "text": "Aseta korkeus uudelleen",
+      "context": "ui.py:730. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Resume": {
+      "text": "Jatka",
+      "context": "ui.py:732. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Saved settings couldn’t be read. Camera remains off.": {
+      "text": "Tallennettuja asetuksia ei voitu lukea. Kamera pysyy pois päältä.",
+      "context": "ui.py:323. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Saved settings must contain an object": {
+      "text": "Tallennettujen asetusten on sisällettävä objekti",
+      "context": "core.py:153. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Score uses tracked time only. Pauses and time away are excluded.": {
+      "text": "Pistemäärässä huomioidaan vain seurattu aika. Tauot ja poissaolo jätetään pois.",
+      "context": "progress_view.py:147. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Session locked": {
+      "text": "Istunto lukittu",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Set my height": {
+      "text": "Aseta korkeusviitteeni",
+      "context": "ui.py:435. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Set your height": {
+      "text": "Aseta korkeutesi",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Settings": {
+      "text": "Asetukset",
+      "context": "ui.py:454. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Signing out": {
+      "text": "Kirjaudutaan ulos",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Sleep": {
+      "text": "Lepotila",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Strict": {
+      "text": "Tiukka",
+      "context": "ui.py:465. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "The running Zone session could not be reached for updating.": {
+      "text": "Käynnissä olevaan Zone-istuntoon ei saatu yhteyttä päivitystä varten.",
+      "context": "lifecycle.py:106. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "This camera target runs on Windows only.": {
+      "text": "Tämä kamerakohde toimii vain Windowsissa.",
+      "context": "sensor.py:84. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Today": {
+      "text": "Tänään",
+      "context": "progress_view.py:76. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Try again": {
+      "text": "Yritä uudelleen",
+      "context": "ui.py:730. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Unreadable daily progress was preserved as {file}. Starting a new history.": {
+      "text": "Lukukelvoton päivän edistyminen säilytettiin tiedostossa {file}. Aloitetaan uusi historia.",
+      "context": "zone/progress.py:220. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Unreadable settings were preserved and cannot be overwritten": {
+      "text": "Lukukelvottomat asetukset säilytettiin, eikä niitä voi korvata",
+      "context": "core.py:164. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Unsupported or unreadable history": {
+      "text": "Historia ei ole tuettu tai sitä ei voi lukea",
+      "context": "progress.py:202. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Unsupported settings version": {
+      "text": "Asetusversiota ei tueta",
+      "context": "core.py:155. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Update handoff is too large": {
+      "text": "Päivityksen siirtotiedot ovat liian suuret",
+      "context": "update.py:92. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Update intent could not be verified. Camera remains off.": {
+      "text": "Päivitysaikomusta ei voitu varmentaa. Kamera pysyy pois päältä.",
+      "context": "update.py:105. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Update stopped: {error}": {
+      "text": "Päivitys pysäytetty: {error}",
+      "context": "zone/ui.py:801. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Update target must be a lowercase SHA-256 digest": {
+      "text": "Päivityskohteen on oltava pienaakkosinen SHA-256-tiiviste",
+      "context": "lifecycle.py:97. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Yellow": {
+      "text": "Keltainen",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Yellow starts here": {
+      "text": "Keltainen alkaa tästä",
+      "context": "ui.py:147. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Your selected camera is unavailable. Choose it again; no other camera was opened.": {
+      "text": "Valittu kamera ei ole käytettävissä. Valitse se uudelleen. Mitään muuta kameraa ei avattu.",
+      "context": "sensor.py:92. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone": {
+      "text": "Zone",
+      "context": "ui.py:313. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone Windows runs on Windows. Use tests/render_ui.py for a camera-free UI preview.": {
+      "text": "Zone Windows toimii Windowsissa. Käytä tests/render_ui.py-tiedostoa käyttöliittymän esikatseluun ilman kameraa.",
+      "context": "Platform restriction shown on unsupported engineering host. Preserve code filename."
+    },
+    "Zone could not acquire its session. Close the existing Zone process and try again.": {
+      "text": "Zone ei voinut varata istuntoaan. Sulje nykyinen Zone-prosessi ja yritä uudelleen.",
+      "context": "lifecycle.py:86. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone could not receive the update request.": {
+      "text": "Zone ei voinut vastaanottaa päivityspyyntöä.",
+      "context": "lifecycle.py:109. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone did not confirm update cleanup. Its files were not safe to replace.": {
+      "text": "Zone ei vahvistanut päivityksen siivousta. Sen tiedostoja ei voitu korvata turvallisesti.",
+      "context": "lifecycle.py:115. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone is already running but could not receive the open request.": {
+      "text": "Zone on jo käynnissä, mutta ei voinut vastaanottaa avaamispyyntöä.",
+      "context": "lifecycle.py:50. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone is already running but did not confirm opening its controls.": {
+      "text": "Zone on jo käynnissä, mutta ei vahvistanut säätimien avaamista.",
+      "context": "lifecycle.py:54. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone · {state}": {
+      "text": "Zone · {state}",
+      "context": "zone/ui.py:723. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "ddd": {
+      "text": "ddd",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "dddd, MMM dd": {
+      "text": "dddd, MMM dd",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "tracked": {
+      "text": "seurattu",
+      "context": "progress_view.py:59. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{count} seconds": {
+      "forms": {
+        "one": "{count} sekunti",
+        "other": "{count} sekuntia"
+      },
+      "context": "Full spoken/accessibility duration; named count is numeric. Add tested plural families before approving languages."
+    },
+    "{date}, score {score}": {
+      "text": "{date}, pistemäärä {score}",
+      "context": "zone/progress_view.py:176. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{duration} total tracked time": {
+      "text": "Seurattu aika yhteensä {duration}",
+      "context": "zone/progress_view.py:161. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{duration} tracked": {
+      "text": "{duration} seurattu",
+      "context": "zone/progress_view.py:177. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{first} – {last}": {
+      "text": "{first} – {last}",
+      "context": "zone/progress_view.py:168. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{hours}h {minutes}m": {
+      "text": "{hours} t {minutes} min",
+      "context": "Complete compact tracked-duration display. Units and field order may change; preserve named fields and translate the whole format."
+    },
+    "{level} level. Use arrow keys or drag.": {
+      "text": "{level} raja. Käytä nuolinäppäimiä tai vedä.",
+      "context": "zone/ui.py:102. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{minutes}m {seconds}s": {
+      "text": "{minutes} min {seconds} s",
+      "context": "Complete compact tracked-duration display. Units and field order may change; preserve named fields and translate the whole format."
+    },
+    "{reason}. Camera off; turn Camera on when you’re ready.": {
+      "text": "{reason}. Kamera on pois päältä. Käynnistä kamera, kun olet valmis.",
+      "context": "zone/ui.py:776. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{score} / 100": {
+      "text": "{score} / 100",
+      "context": "zone/progress_view.py:158. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{state}. {score}Neutral dotted links span untracked time between readings.": {
+      "text": "{state}. {score}Neutraalit pisteviivat kattavat lukemien välisen seuraamattoman ajan.",
+      "context": "zone/ui.py:729. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{value} seconds": {
+      "text": "{value} sekuntia",
+      "context": "zone/ui.py:530. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{value}%": {
+      "text": "{value}%",
+      "context": "zone/progress_view.py:165. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{value}h": {
+      "text": "{value} t",
+      "context": "zone/progress_view.py:27. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{value}m": {
+      "text": "{value} min",
+      "context": "zone/progress_view.py:25. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{value}s": {
+      "text": "{value} s",
+      "context": "zone/progress_view.py:22. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{value}×": {
+      "text": "{value}×",
+      "context": "zone/ui.py:531. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "© 2026 Gramercy Systems Inc": {
+      "text": "© 2026 Gramercy Systems Inc",
+      "context": "ui.py:359. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "— / 100": {
+      "text": "— / 100",
+      "context": "progress_view.py:81. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    }
+  }
+}

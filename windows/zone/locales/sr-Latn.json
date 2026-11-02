@@ -1,0 +1,587 @@
+{
+  "language": "sr-Latn",
+  "plural_rule": "serbo-croatian",
+  "direction": "ltr",
+  "messages": {
+    "Language": {
+      "text": "Jezik",
+      "context": "Settings: label and accessible name of the native UI-language picker. Choices are language autonyms, independent of catalog release approval."
+    },
+    "System default": {
+      "text": "Sistemski podrazumevano",
+      "context": "Language picker: follow the Windows user's language on each startup; use English if no approved complete matching catalog exists."
+    },
+    "Restart Zone to apply the language.": {
+      "text": "Ponovo pokrenite Zone da primenite jezik.",
+      "context": "Settings notice after persisting a changed language preference. Zone does not restart automatically; the change takes effect at the next start."
+    },
+    " · Windows preview": {
+      "text": " · Windows pregled",
+      "context": "ui.py:313. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "0×": {
+      "text": "0×",
+      "context": "ui.py:467. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "1 second": {
+      "text": "1 sekunda",
+      "context": "ui.py:466. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "10×": {
+      "text": "10×",
+      "context": "ui.py:467. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "5 seconds": {
+      "text": "5 sekundi",
+      "context": "ui.py:466. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "<1s": {
+      "text": "<1s",
+      "context": "zone/progress_view.py:19. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera": {
+      "text": "Kamera",
+      "context": "ui.py:440. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera access for this target is Windows-only.": {
+      "text": "Pristup kameri za ovaj cilj dostupan je samo na sistemu Windows.",
+      "context": "sensor.py:64. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera devices changed while opening. Camera off; select your camera again.": {
+      "text": "Uređaji kamera su se promenili tokom otvaranja. Kamera je isključena; izaberite je ponovo.",
+      "context": "sensor.py:99. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera disconnected. Turn Camera on to retry.": {
+      "text": "Veza sa kamerom je prekinuta. Uključite kameru da pokušate ponovo.",
+      "context": "sensor.py:111. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera interrupted": {
+      "text": "Rad kamere je prekinut",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera off": {
+      "text": "Kamera je isključena",
+      "context": "ui.py:344. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera on": {
+      "text": "Kamera je uključena",
+      "context": "ui.py:734. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera on or off": {
+      "text": "Kamera uključena ili isključena",
+      "context": "ui.py:345. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Choose a camera.": {
+      "text": "Izaberite kameru.",
+      "context": "ui.py:591. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Choose camera": {
+      "text": "Izaberi kameru",
+      "context": "ui.py:441. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Choose your camera, then turn Camera on.": {
+      "text": "Izaberite kameru, pa je uključite.",
+      "context": "ui.py:621. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Chosen height": {
+      "text": "Izabrana visina",
+      "context": "ui.py:178. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Chosen height and yellow and red levels": {
+      "text": "Izabrana visina i žuti i crveni nivoi",
+      "context": "ui.py:145. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Colored readings are measured. Neutral dotted links span untracked time between readings.": {
+      "text": "Obojena očitavanja su izmerena. Neutralne tačkaste veze premošćuju nepraćeno vreme između očitavanja.",
+      "context": "ui.py:48. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Come back to your zone.": {
+      "text": "Vratite se u svoju zonu.",
+      "context": "ui.py:246. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Could not observe Windows session changes": {
+      "text": "Promene Windows sesije nisu mogle da se prate",
+      "context": "lifecycle.py:231. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Could not save daily progress: {error}": {
+      "text": "Dnevni napredak nije mogao da se sačuva: {error}",
+      "context": "zone/progress.py:191. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Couldn’t open this camera. Check Windows camera privacy settings and try again.": {
+      "text": "Ova kamera nije mogla da se otvori. Proverite Windows podešavanja privatnosti kamere i pokušajte ponovo.",
+      "context": "sensor.py:96. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Couldn’t save height. Try again.": {
+      "text": "Visina nije mogla da se sačuva. Pokušajte ponovo.",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Couldn’t save progress": {
+      "text": "Napredak nije mogao da se sačuva",
+      "context": "ui.py:797. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Couldn’t save settings: {error}": {
+      "text": "Podešavanja nisu mogla da se sačuvaju: {error}",
+      "context": "zone/ui.py:577. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Couldn’t switch camera: {error}": {
+      "text": "Kamera nije mogla da se promeni: {error}",
+      "context": "zone/ui.py:603. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Current score {value} out of 100. ": {
+      "text": "Trenutni rezultat {value} od 100. ",
+      "context": "zone/ui.py:729. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Custom": {
+      "text": "Prilagođeno",
+      "context": "ui.py:529. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Daily progress could not be read and will not be overwritten: {error}": {
+      "text": "Dnevni napredak nije mogao da se pročita i neće biti prepisan: {error}",
+      "context": "zone/progress.py:223. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Daily score": {
+      "text": "Dnevni rezultat",
+      "context": "progress_view.py:85. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Daily score {score}": {
+      "text": "Dnevni rezultat {score}",
+      "context": "zone/progress_view.py:159. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Default": {
+      "text": "Podrazumevano",
+      "context": "ui.py:529. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Default · 2 seconds": {
+      "text": "Podrazumevano · 2 sekunde",
+      "context": "ui.py:466. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Default · 8×": {
+      "text": "Podrazumevano · 8×",
+      "context": "ui.py:467. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Effect strength": {
+      "text": "Jačina efekta",
+      "context": "ui.py:467. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Face model is missing or changed. Run bootstrap again.": {
+      "text": "Model lica nedostaje ili je promenjen. Ponovo pokrenite bootstrap.",
+      "context": "sensor.py:19. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Find cameras": {
+      "text": "Pronađi kamere",
+      "context": "ui.py:444. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Finding you": {
+      "text": "Pronalazimo vas",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Forgiveness": {
+      "text": "Tolerancija",
+      "context": "ui.py:465. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Forgiving": {
+      "text": "Popustljivo",
+      "context": "ui.py:465. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Go back": {
+      "text": "Nazad",
+      "context": "ui.py:730. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Green": {
+      "text": "Zeleno",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Height saved": {
+      "text": "Visina sačuvana",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Hold still · {percent}%": {
+      "text": "Ostanite mirni · {percent}%",
+      "context": "zone/ui.py:727. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Hold your comfortable height": {
+      "text": "Zadržite udobnu visinu",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid camera height": {
+      "text": "Nevažeća visina kamere",
+      "context": "core.py:128. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid camera heights": {
+      "text": "Nevažeće visine kamera",
+      "context": "core.py:125. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid camera or alert preference": {
+      "text": "Nevažeća postavka kamere ili upozorenja",
+      "context": "core.py:114. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid daily totals": {
+      "text": "Nevažeći dnevni zbirovi",
+      "context": "progress.py:209. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid history date": {
+      "text": "Nevažeći datum istorije",
+      "context": "progress.py:120. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid preference range": {
+      "text": "Nevažeći opseg postavke",
+      "context": "core.py:118. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid saved height": {
+      "text": "Nevažeća sačuvana visina",
+      "context": "core.py:120. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid update state": {
+      "text": "Nevažeće stanje ažuriranja",
+      "context": "update.py:35. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid update target": {
+      "text": "Nevažeći cilj ažuriranja",
+      "context": "update.py:33. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid yellow or red boundary": {
+      "text": "Nevažeća žuta ili crvena granica",
+      "context": "core.py:123. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Last 5 minutes": {
+      "text": "Poslednjih 5 minuta",
+      "context": "ui.py:91. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Level {value} on a scale from 0 to 3": {
+      "text": "Nivo {value} na skali od 0 do 3",
+      "context": "zone/ui.py:159. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Lift back to your chosen height.": {
+      "text": "Podignite se na izabranu visinu.",
+      "context": "ui.py:250. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Live score": {
+      "text": "Rezultat uživo",
+      "context": "ui.py:407. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Live score over the last five minutes": {
+      "text": "Rezultat uživo tokom poslednjih pet minuta",
+      "context": "ui.py:47. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "MMM dd": {
+      "text": "MMM dd",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "MMM dd, yyyy": {
+      "text": "MMM dd, yyyy",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Next week": {
+      "text": "Sledeća nedelja",
+      "context": "progress_view.py:124. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "No camera found. Check Windows camera permissions.": {
+      "text": "Nijedna kamera nije pronađena. Proverite Windows dozvole za kameru.",
+      "context": "ui.py:591. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "No current measured score. ": {
+      "text": "Nema trenutnog izmerenog rezultata. ",
+      "context": "zone/ui.py:729. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "No tracked time": {
+      "text": "Nema praćenog vremena",
+      "context": "progress_view.py:177. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "No tracked time yet": {
+      "text": "Još nema praćenog vremena",
+      "context": "progress_view.py:161. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Now": {
+      "text": "Sada",
+      "context": "zone/ui.py:92. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "On": {
+      "text": "Uključeno",
+      "context": "ui.py:475. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "On this PC. Always private.": {
+      "text": "Na ovom računaru. Uvek privatno.",
+      "context": "ui.py:363. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "One person at a time": {
+      "text": "Jedna osoba istovremeno",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Open Zone": {
+      "text": "Otvori Zone",
+      "context": "ui.py:377. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Pause": {
+      "text": "Pauziraj",
+      "context": "ui.py:432. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Paused": {
+      "text": "Pauzirano",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Posture": {
+      "text": "Držanje",
+      "context": "ui.py:336. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Previous week": {
+      "text": "Prethodna nedelja",
+      "context": "progress_view.py:119. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Progress": {
+      "text": "Napredak",
+      "context": "ui.py:336. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Quit app": {
+      "text": "Izađi iz aplikacije",
+      "context": "ui.py:502. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Red": {
+      "text": "Crveno",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Red alert delay": {
+      "text": "Odlaganje crvenog upozorenja",
+      "context": "ui.py:466. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Red alert enabled": {
+      "text": "Crveno upozorenje je uključeno",
+      "context": "ui.py:476. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Red starts here": {
+      "text": "Ovde počinje crveno",
+      "context": "ui.py:147. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Reset height": {
+      "text": "Ponovo podesi visinu",
+      "context": "ui.py:730. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Resume": {
+      "text": "Nastavi",
+      "context": "ui.py:732. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Saved settings couldn’t be read. Camera remains off.": {
+      "text": "Sačuvana podešavanja nisu mogla da se pročitaju. Kamera ostaje isključena.",
+      "context": "ui.py:323. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Saved settings must contain an object": {
+      "text": "Sačuvana podešavanja moraju da sadrže objekat",
+      "context": "core.py:153. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Score uses tracked time only. Pauses and time away are excluded.": {
+      "text": "Rezultat koristi samo praćeno vreme. Pauze i vreme odsustva su isključeni.",
+      "context": "progress_view.py:147. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Session locked": {
+      "text": "Sesija je zaključana",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Set my height": {
+      "text": "Podesi moju visinu",
+      "context": "ui.py:435. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Set your height": {
+      "text": "Podesite visinu",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Settings": {
+      "text": "Podešavanja",
+      "context": "ui.py:454. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Signing out": {
+      "text": "Odjavljivanje",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Sleep": {
+      "text": "Spavanje",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Strict": {
+      "text": "Strogo",
+      "context": "ui.py:465. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "The running Zone session could not be reached for updating.": {
+      "text": "Pokrenuta Zone sesija nije mogla da se dosegne radi ažuriranja.",
+      "context": "lifecycle.py:106. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "This camera target runs on Windows only.": {
+      "text": "Ovaj cilj kamere radi samo na sistemu Windows.",
+      "context": "sensor.py:84. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Today": {
+      "text": "Danas",
+      "context": "progress_view.py:76. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Try again": {
+      "text": "Pokušaj ponovo",
+      "context": "ui.py:730. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Unreadable daily progress was preserved as {file}. Starting a new history.": {
+      "text": "Nečitljiv dnevni napredak je sačuvan kao {file}. Počinje nova istorija.",
+      "context": "zone/progress.py:220. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Unreadable settings were preserved and cannot be overwritten": {
+      "text": "Nečitljiva podešavanja su sačuvana i ne mogu biti prepisana",
+      "context": "core.py:164. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Unsupported or unreadable history": {
+      "text": "Nepodržana ili nečitljiva istorija",
+      "context": "progress.py:202. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Unsupported settings version": {
+      "text": "Nepodržana verzija podešavanja",
+      "context": "core.py:155. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Update handoff is too large": {
+      "text": "Primopredaja ažuriranja je prevelika",
+      "context": "update.py:92. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Update intent could not be verified. Camera remains off.": {
+      "text": "Namera ažuriranja nije mogla da se proveri. Kamera ostaje isključena.",
+      "context": "update.py:105. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Update stopped: {error}": {
+      "text": "Ažuriranje je zaustavljeno: {error}",
+      "context": "zone/ui.py:801. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Update target must be a lowercase SHA-256 digest": {
+      "text": "Cilj ažuriranja mora biti SHA-256 sažetak malim slovima",
+      "context": "lifecycle.py:97. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Yellow": {
+      "text": "Žuto",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Yellow starts here": {
+      "text": "Ovde počinje žuto",
+      "context": "ui.py:147. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Your selected camera is unavailable. Choose it again; no other camera was opened.": {
+      "text": "Izabrana kamera nije dostupna. Izaberite je ponovo; nijedna druga kamera nije otvorena.",
+      "context": "sensor.py:92. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone": {
+      "text": "Zone",
+      "context": "ui.py:313. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone Windows runs on Windows. Use tests/render_ui.py for a camera-free UI preview.": {
+      "text": "Zone Windows radi na sistemu Windows. Koristite tests/render_ui.py za pregled interfejsa bez kamere.",
+      "context": "Platform restriction shown on unsupported engineering host. Preserve code filename."
+    },
+    "Zone could not acquire its session. Close the existing Zone process and try again.": {
+      "text": "Zone nije mogao da preuzme svoju sesiju. Zatvorite postojeći Zone proces i pokušajte ponovo.",
+      "context": "lifecycle.py:86. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone could not receive the update request.": {
+      "text": "Zone nije mogao da primi zahtev za ažuriranje.",
+      "context": "lifecycle.py:109. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone did not confirm update cleanup. Its files were not safe to replace.": {
+      "text": "Zone nije potvrdio čišćenje ažuriranja. Zamena njegovih datoteka nije bila bezbedna.",
+      "context": "lifecycle.py:115. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone is already running but could not receive the open request.": {
+      "text": "Zone je već pokrenut, ali nije mogao da primi zahtev za otvaranje.",
+      "context": "lifecycle.py:50. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone is already running but did not confirm opening its controls.": {
+      "text": "Zone je već pokrenut, ali nije potvrdio otvaranje svojih kontrola.",
+      "context": "lifecycle.py:54. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone · {state}": {
+      "text": "Zone · {state}",
+      "context": "zone/ui.py:723. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "ddd": {
+      "text": "ddd",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "dddd, MMM dd": {
+      "text": "dddd, MMM dd",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "tracked": {
+      "text": "praćeno",
+      "context": "progress_view.py:59. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{count} seconds": {
+      "forms": {
+        "one": "{count} sekunda",
+        "few": "{count} sekunde",
+        "other": "{count} sekundi"
+      },
+      "context": "Full spoken/accessibility duration; named count is numeric. Add tested plural families before approving languages."
+    },
+    "{date}, score {score}": {
+      "text": "{date}, rezultat {score}",
+      "context": "zone/progress_view.py:176. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{duration} total tracked time": {
+      "text": "{duration} ukupnog praćenog vremena",
+      "context": "zone/progress_view.py:161. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{duration} tracked": {
+      "text": "{duration} praćeno",
+      "context": "zone/progress_view.py:177. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{first} – {last}": {
+      "text": "{first} – {last}",
+      "context": "zone/progress_view.py:168. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{hours}h {minutes}m": {
+      "text": "{hours}h {minutes}m",
+      "context": "Complete compact tracked-duration display. Units and field order may change; preserve named fields and translate the whole format."
+    },
+    "{level} level. Use arrow keys or drag.": {
+      "text": "Nivo {level}. Koristite tastere sa strelicama ili prevucite.",
+      "context": "zone/ui.py:102. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{minutes}m {seconds}s": {
+      "text": "{minutes}m {seconds}s",
+      "context": "Complete compact tracked-duration display. Units and field order may change; preserve named fields and translate the whole format."
+    },
+    "{reason}. Camera off; turn Camera on when you’re ready.": {
+      "text": "{reason}. Kamera je isključena; uključite je kada budete spremni.",
+      "context": "zone/ui.py:776. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{score} / 100": {
+      "text": "{score} / 100",
+      "context": "zone/progress_view.py:158. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{state}. {score}Neutral dotted links span untracked time between readings.": {
+      "text": "{state}. {score}Neutralne tačkaste veze premošćuju nepraćeno vreme između očitavanja.",
+      "context": "zone/ui.py:729. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{value} seconds": {
+      "text": "{value} sekundi",
+      "context": "zone/ui.py:530. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{value}%": {
+      "text": "{value}%",
+      "context": "zone/progress_view.py:165. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{value}h": {
+      "text": "{value}h",
+      "context": "zone/progress_view.py:27. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{value}m": {
+      "text": "{value}m",
+      "context": "zone/progress_view.py:25. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{value}s": {
+      "text": "{value}s",
+      "context": "zone/progress_view.py:22. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{value}×": {
+      "text": "{value}×",
+      "context": "zone/ui.py:531. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "© 2026 Gramercy Systems Inc": {
+      "text": "© 2026 Gramercy Systems Inc",
+      "context": "ui.py:359. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "— / 100": {
+      "text": "— / 100",
+      "context": "progress_view.py:81. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    }
+  }
+}

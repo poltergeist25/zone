@@ -1,0 +1,1236 @@
+{
+  "mac": {
+    "Your height and levels are saved.": "Your height and levels are saved.",
+    "No tracked time yet": "No tracked time yet",
+    "Layered, softly moving mist around every edge.": "Layered, softly moving mist around every edge.",
+    "Current height": "Current height",
+    "Floating glass": "Floating glass",
+    "A small glass capsule above your work. Color, words and a little reassurance.": "A small glass capsule above your work. Color, words and a little reassurance.",
+    "Smooth": "Smooth",
+    "Soft color deepens from the sides, leaving the top and bottom clear.": "Soft color deepens from the sides, leaving the top and bottom clear.",
+    "Private on this Mac": "Private on this Mac",
+    "Could not load saved settings. {0}": "Could not load saved settings. {0}",
+    "Move a little closer and face the camera.": "Move a little closer and face the camera.",
+    "Bring your face back into view.": "Bring your face back into view.",
+    "Camera interrupted. Check the connection, then start again.": "Camera interrupted. Check the connection, then start again.",
+    "Now": "Now",
+    "Camera paused. Resume when you’re ready.": "Camera paused. Resume when you’re ready.",
+    "You’re nearing your edge. A small adjustment is enough.": "You’re nearing your edge. A small adjustment is enough.",
+    "Fluid mist along every edge. Color and depth follow your posture, retreating as you improve.": "Fluid mist along every edge. Color and depth follow your posture, retreating as you improve.",
+    "Quit app": "Quit app",
+    "A gentle reset.": "A gentle reset.",
+    "No tracked time": "No tracked time",
+    "Choose your camera. Your video stays on this Mac.": "Choose your camera. Your video stays on this Mac.",
+    "Keep your eyes, nose and chin visible to the camera. A little more light may help.": "Keep your eyes, nose and chin visible to the camera. A little more light may help.",
+    "Camera off": "Camera off",
+    "Color at the edge.\nYour work stays clear.": "Color at the edge.\nYour work stays clear.",
+    "{0}m": "{0}m",
+    "C · Edge glow": "C · Edge glow",
+    "Window": "Window",
+    "Your saved setup is kept. Turn Camera on to finish setting your height.": "Your saved setup is kept. Turn Camera on to finish setting your height.",
+    "Selected camera unavailable": "Selected camera unavailable",
+    "A feeling for every zone.": "A feeling for every zone.",
+    "IMPOSSIBLE TO MISS": "IMPOSSIBLE TO MISS",
+    "Default": "Default",
+    "Hold your comfortable position for three seconds.": "Hold your comfortable position for three seconds.",
+    "A · Smoke": "A · Smoke",
+    "Live score": "Live score",
+    "Your zones are saved. Start the camera to resume with this setup.": "Your zones are saved. Start the camera to resume with this setup.",
+    "Choose your atmosphere.": "Choose your atmosphere.",
+    "Set my height": "Set my height",
+    "Green: in your zone": "Green: in your zone",
+    "Camera off. Start whenever you’re ready.": "Camera off. Start whenever you’re ready.",
+    "PRIVATE · ON YOUR MAC": "PRIVATE · ON YOUR MAC",
+    "A fine perimeter with a soft spill of light.": "A fine perimeter with a soft spill of light.",
+    "Reminders paused": "Reminders paused",
+    "At your comfortable height. Keep doing your thing.": "At your comfortable height. Keep doing your thing.",
+    "Choose your atmosphere": "Choose your atmosphere",
+    "Liquid smoke": "Liquid smoke",
+    "Resuming your zones…": "Resuming your zones…",
+    "Resumes at {0}": "Resumes at {0}",
+    "CHOSEN HEIGHT": "CHOSEN HEIGHT",
+    "Progressive liquid smoke · Sustained red focus card": "Progressive liquid smoke · Sustained red focus card",
+    "TIME TO RESET": "TIME TO RESET",
+    "Your height could not be saved. Try saving again to start.": "Your height could not be saved. Try saving again to start.",
+    "A quiet band of color that lowers from the top edge.": "A quiet band of color that lowers from the top edge.",
+    "Darker layers gather at the edge and fade gently inward. Smoke retreats as soon as your posture improves.": "Darker layers gather at the edge and fade gently inward. Smoke retreats as soon as your posture improves.",
+    "A generous reminder for sustained red, while the quiet edge mist remains.": "A generous reminder for sustained red, while the quiet edge mist remains.",
+    "tracked": "tracked",
+    "Original": "Original",
+    "Finding your height": "Finding your height",
+    "Could not save daily progress: {0}": "Could not save daily progress: {0}",
+    "Update installed. Your selected camera is unavailable; reconnect it and turn Camera on.": "Update installed. Your selected camera is unavailable; reconnect it and turn Camera on.",
+    "Four warm brackets that lengthen as you sink.": "Four warm brackets that lengthen as you sink.",
+    "Show the focus card when you stay in red. Edge effects remain on.": "Show the focus card when you stay in red. Edge effects remain on.",
+    "Your zones are set. Monitoring continues while you use other apps.": "Your zones are set. Monitoring continues while you use other apps.",
+    "Your desktop": "Your desktop",
+    "Posture": "Posture",
+    "{0} No readings in the last five minutes.": "{0} No readings in the last five minutes.",
+    "Daily progress was unreadable and was set aside at {0}. Starting a new history.": "Daily progress was unreadable and was set aside at {0}. Starting a new history.",
+    "{0}s": "{0}s",
+    "Your previous height and levels are restored.": "Your previous height and levels are restored.",
+    "Resume": "Resume",
+    "{0}, {1}": "{0}, {1}",
+    "The update handoff was invalid or expired.": "The update handoff was invalid or expired.",
+    "Level {0} of 100": "Level {0} of 100",
+    "Looking for your face. Keep your eyes, nose and chin visible.": "Looking for your face. Keep your eyes, nose and chin visible.",
+    "Turn the selected camera on or off. Your saved height is kept.": "Turn the selected camera on or off. Your saved height is kept.",
+    "A little movement. Hold steady to restart the three seconds.": "A little movement. Hold steady to restart the three seconds.",
+    "Red: outside your zone": "Red: outside your zone",
+    "Layered smoke": "Layered smoke",
+    "Preview": "Preview",
+    "Yellow starts here": "Yellow starts here",
+    "Comfortably in your zone": "Comfortably in your zone",
+    "Update installed. {0} Turn Camera on when ready.": "Update installed. {0} Turn Camera on when ready.",
+    "Preview only. Each appearance lasts 5 seconds. This never starts the camera or changes monitoring or your current alert style.": "Preview only. Each appearance lasts 5 seconds. This never starts the camera or changes monitoring or your current alert style.",
+    "Keep the person setting their height centered. Waiting for a clear match.": "Keep the person setting their height centered. Waiting for a clear match.",
+    "Strict": "Strict",
+    "A QUIET COMPANION": "A QUIET COMPANION",
+    "Moves both yellow and red boundaries while keeping your chosen height. Left is stricter; right gives more room to move.": "Moves both yellow and red boundaries while keeping your chosen height. Left is stricter; right gives more room to move.",
+    "Could not save settings on this Mac. {0}": "Could not save settings on this Mac. {0}",
+    "A smooth, still wash that deepens as you sink.": "A smooth, still wash that deepens as you sink.",
+    "Red": "Red",
+    "Open Zone": "Open Zone",
+    "Paused": "Paused",
+    "Camera and reminders paused. Resume whenever you’re ready.": "Camera and reminders paused. Resume whenever you’re ready.",
+    "Camera did not start. Check the connection, then try again.": "Camera did not start. Check the connection, then try again.",
+    "AT THE EDGE OF YOUR ATTENTION": "AT THE EDGE OF YOUR ATTENTION",
+    "0s": "0s",
+    "Zone · {0}\nClick to open Zone. Right-click to quit.": "Zone · {0}\nClick to open Zone. Right-click to quit.",
+    "Next week": "Next week",
+    "Three ways to feel your green, yellow and red. Try them over your actual desktop.": "Three ways to feel your green, yellow and red. Try them over your actual desktop.",
+    "Tracking measures how far your face drops below your comfortable height.": "Tracking measures how far your face drops below your comfortable height.",
+    "Your video stays on this Mac.": "Your video stays on this Mac.",
+    "Update installed. Your saved camera setup could not be restored. Choose your camera and set your height.": "Update installed. Your saved camera setup could not be restored. Choose your camera and set your height.",
+    "Stop the camera and quit Zone (⌘Q)": "Stop the camera and quit Zone (⌘Q)",
+    "A little lower. Come back toward your line.": "A little lower. Come back toward your line.",
+    "Red starts here": "Red starts here",
+    "Move up for a closer boundary or down to allow more sinking.": "Move up for a closer boundary or down to allow more sinking.",
+    "Finishing height setup": "Finishing height setup",
+    "Camera analysis interrupted. Keep your face visible and try again.": "Camera analysis interrupted. Keep your face visible and try again.",
+    "Refresh cameras": "Refresh cameras",
+    "F · Horizon": "F · Horizon",
+    "Show {0}": "Show {0}",
+    "Clears as soon as you return below your red boundary.": "Clears as soon as you return below your red boundary.",
+    "Try on desktop": "Try on desktop",
+    "Setup: yellow boundary": "Setup: yellow boundary",
+    "Posture forgiveness": "Posture forgiveness",
+    "Settings": "Settings",
+    "Responsive": "Responsive",
+    "A small glass signal.\nAlways in view.": "A small glass signal.\nAlways in view.",
+    "B · Vignette": "B · Vignette",
+    "Default: {0}×": "Default: {0}×",
+    "You’re in red": "You’re in red",
+    "Sit comfortably, then set your height. That’s the only capture.": "Sit comfortably, then set your height. That’s the only capture.",
+    "Default: {0} seconds": "Default: {0} seconds",
+    "Controls page": "Controls page",
+    "Choose a camera": "Choose a camera",
+    "Camera could not resume after the pause. Check your selected camera and permission.": "Camera could not resume after the pause. Check your selected camera and permission.",
+    "The previous Zone instance is still closing. Turn Camera on when ready.": "The previous Zone instance is still closing. Turn Camera on when ready.",
+    "Today": "Today",
+    "Visual previews only. Try each appearance on your desktop from the app’s gallery.": "Visual previews only. Try each appearance on your desktop from the app’s gallery.",
+    "Could not open this camera. Close other camera apps and try again.": "Could not open this camera. Close other camera apps and try again.",
+    "{0} total tracked time": "{0} total tracked time",
+    "{0} tracked": "{0} tracked",
+    "Focus card": "Focus card",
+    "Opening your camera…": "Opening your camera…",
+    "Back to Zone": "Back to Zone",
+    "{0} · PREVIEW": "{0} · PREVIEW",
+    "RED ZONE · A LITTLE REMINDER TO RESET": "RED ZONE · A LITTLE REMINDER TO RESET",
+    "Waiting for camera permission…": "Waiting for camera permission…",
+    "Choose an available camera, then start again.": "Choose an available camera, then start again.",
+    "Drag this boundary up to be stricter or down to allow more sinking. When focused, use the arrow keys. Your chosen height stays fixed.": "Drag this boundary up to be stricter or down to allow more sinking. When focused, use the arrow keys. Your chosen height stays fixed.",
+    "Green": "Green",
+    "{0}m {1}s": "{0}m {1}s",
+    "Set your comfortable height again. Your saved height is kept until you finish.": "Set your comfortable height again. Your saved height is kept until you finish.",
+    "Ease back toward the comfortable position you chose.": "Ease back toward the comfortable position you chose.",
+    "Score uses tracked time only. Pauses and time away are excluded.": "Score uses tracked time only. Pauses and time away are excluded.",
+    "Camera and reminders paused for a little while.": "Camera and reminders paused for a little while.",
+    "Hide Controls": "Hide Controls",
+    "Effect strength": "Effect strength",
+    "Out of your zone.": "Out of your zone.",
+    "Preview zone": "Preview zone",
+    "Pause": "Pause",
+    "Turn Camera on to resume.": "Turn Camera on to resume.",
+    "PREVIEW · ": "PREVIEW · ",
+    "Pause reminders": "Pause reminders",
+    "POSTURE ZONE · NATIVE MAC VISUAL PREVIEWS": "POSTURE ZONE · NATIVE MAC VISUAL PREVIEWS",
+    "Last 5 minutes": "Last 5 minutes",
+    "Daily progress could not be read and will not be overwritten: {0}": "Daily progress could not be read and will not be overwritten: {0}",
+    "Tracking your height.": "Tracking your height.",
+    "{0} in {1} on an illustrated desktop": "{0} in {1} on an illustrated desktop",
+    "<1s": "<1s",
+    "Height saved.": "Height saved.",
+    "Stop preview": "Stop preview",
+    "Daily score": "Daily score",
+    "Your settings changed after the update was prepared.": "Your settings changed after the update was prepared.",
+    "Setup: comfortable height": "Setup: comfortable height",
+    "no tracked time": "no tracked time",
+    "Forgiving": "Forgiving",
+    "PREVIEW ONLY · CLOSES IN 5 SECONDS": "PREVIEW ONLY · CLOSES IN 5 SECONDS",
+    "A moment to notice.\nRoom to reset.": "A moment to notice.\nRoom to reset.",
+    "E · Side tide": "E · Side tide",
+    "Preview a zone": "Preview a zone",
+    "Daily score {0} out of 100": "Daily score {0} out of 100",
+    "Zone: {0}": "Zone: {0}",
+    "This week": "This week",
+    "Opening {0}…": "Opening {0}…",
+    "A little room to reset": "A little room to reset",
+    "Height not saved": "Height not saved",
+    "Update installed, but tracking could not be restored safely. Turn Camera on when ready.": "Update installed, but tracking could not be restored safely. Turn Camera on when ready.",
+    "Choose a camera, then turn Camera on to set your height.": "Choose a camera, then turn Camera on to set your height.",
+    "Tracking paused. Bring your face back into view.": "Tracking paused. Bring your face back into view.",
+    "Hold still…": "Hold still…",
+    "Dismiss preview": "Dismiss preview",
+    "Camera changed. Start again to use this camera’s zones.": "Camera changed. Start again to use this camera’s zones.",
+    "{0} Available readings in the last five minutes ranged from {1} to {2}.": "{0} Available readings in the last five minutes ranged from {1} to {2}.",
+    "D · Corners": "D · Corners",
+    "Update installed. Allow Camera access in System Settings, then turn Camera on.": "Update installed. Allow Camera access in System Settings, then turn Camera on.",
+    "No tracked daily score yet": "No tracked daily score yet",
+    "Current score {0} out of 100.": "Current score {0} out of 100.",
+    "Red alert delay": "Red alert delay",
+    "Camera stopped before sleep. Your saved zones are kept; start again when ready.": "Camera stopped before sleep. Your saved zones are kept; start again when ready.",
+    "Setup: red boundary": "Setup: red boundary",
+    "Tracking unavailable": "Tracking unavailable",
+    "Yellow": "Yellow",
+    "Starting camera": "Starting camera",
+    "Camera on": "Camera on",
+    "{0}h {1}m": "{0}h {1}m",
+    "Click to open Posture, Progress and Settings. Right-click for Quit app.": "Click to open Posture, Progress and Settings. Right-click for Quit app.",
+    "A quiet signal that you’re right where you want to be.": "A quiet signal that you’re right where you want to be.",
+    "Reset height": "Reset height",
+    "Camera off · height saved": "Camera off · height saved",
+    "Progress": "Progress",
+    "Camera": "Camera",
+    "Yellow: near your edge": "Yellow: near your edge",
+    "TIME IN ZONE": "TIME IN ZONE",
+    "The whole top menu bar shifts from green through yellow to red. The color grows stronger and pulses before the focus card appears.": "The whole top menu bar shifts from green through yellow to red. The color grows stronger and pulses before the focus card appears.",
+    "Camera paused": "Camera paused",
+    "Previous week": "Previous week",
+    "NEAR THE EDGE": "NEAR THE EDGE",
+    " Gaps are time without valid tracking; dotted links connect their measured endpoints.": " Gaps are time without valid tracking; dotted links connect their measured endpoints.",
+    "Go back": "Go back",
+    "You’ve sunk below your red level. Come back up when you’re ready.": "You’ve sunk below your red level. Come back up when you’re ready.",
+    "VISUAL\nPLAYGROUND": "VISUAL\nPLAYGROUND",
+    "Looking for you": "Looking for you",
+    "Setting up your zones": "Setting up your zones",
+    "Come back to your position": "Come back to your position",
+    "You’re in yellow": "You’re in yellow",
+    "Delay": "Delay",
+    "Automatic red alert": "Automatic red alert",
+    "Tracking paused": "Tracking paused",
+    "Red alert": "Red alert",
+    "Finding your position": "Finding your position",
+    "Refresh available cameras": "Refresh available cameras",
+    "Forgiveness": "Forgiveness",
+    "Menu bar glow": "Menu bar glow",
+    "PREVIEW · {0} HALO · 5 SECONDS": "PREVIEW · {0} HALO · 5 SECONDS",
+    "You moved below the camera. Come back up to your comfortable height.": "You moved below the camera. Come back up to your comfortable height.",
+    "Allow Zone in System Settings → Privacy & Security → Camera, then try again.": "Allow Zone in System Settings → Privacy & Security → Camera, then try again.",
+    "The update handoff could not be consumed safely.": "The update handoff could not be consumed safely.",
+    "Green earns full credit, yellow half credit. Only valid tracked time counts.": "Green earns full credit, yellow half credit. Only valid tracked time counts.",
+    "ZONE · NATIVE MAC POSSIBILITIES": "ZONE · NATIVE MAC POSSIBILITIES",
+    "Finishing your height setup…": "Finishing your height setup…",
+    "Live score: 100 at your chosen height, 85 at yellow and 50 at red. Dotted links span untracked time between measured readings; they do not count toward your score. Your daily score separately measures time in each zone.": "Live score: 100 at your chosen height, 85 at yellow and 50 at red. Dotted links span untracked time between measured readings; they do not count toward your score. Your daily score separately measures time in each zone.",
+    "Live score chart, last five minutes": "Live score chart, last five minutes",
+    "Drag the levels ↕": "Drag the levels ↕",
+    "A little moment to reset.": "A little moment to reset.",
+    "Looking for your face. Keep your eyes and nose visible.": "Looking for your face. Keep your eyes and nose visible.",
+    "Three ways your Mac can bring you back to yourself.": "Three ways your Mac can bring you back to yourself.",
+    "{0}h": "{0}h",
+    "%.1f seconds": "%.1f seconds",
+    "{0} · VISUAL PREVIEW": "{0} · VISUAL PREVIEW",
+    "Saved settings were invalid or from an incompatible tracking version. Set your zones again.": "Saved settings were invalid or from an incompatible tracking version. Set your zones again.",
+    "Try saving again": "Try saving again",
+    "score {0}": "score {0}",
+    "Could not prepare tracking to resume after update. {0}": "Could not prepare tracking to resume after update. {0}",
+    "Set my height again": "Set my height again",
+    "Selected camera disconnected. Choose a camera explicitly and start again.": "Selected camera disconnected. Choose a camera explicitly and start again.",
+    "The dotted line is your chosen height.": "The dotted line is your chosen height.",
+    "You’re in green": "You’re in green",
+    "Settings…": "Settings…",
+    "Color icon": "Color icon",
+    "{0}, no tracked time": "{0}, no tracked time",
+    "© {0} Gramercy Systems Inc": "© {0} Gramercy Systems Inc",
+    "Sit at a comfortable height. Set it once, then adjust the two levels on your meter.": "Sit at a comfortable height. Set it once, then adjust the two levels on your meter.",
+    "Resumed your saved zones. Keep your camera and seating setup in the same position.": "Resumed your saved zones. Keep your camera and seating setup in the same position.",
+    "In your zone.": "In your zone.",
+    "COMFORTABLE": "COMFORTABLE"
+  },
+  "windows": {
+    "language": "en",
+    "plural_rule": "one-other",
+    "direction": "ltr",
+    "messages": {
+      " · Windows preview": {
+        "text": " · Windows preview",
+        "context": "ui.py:313. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "0×": {
+        "text": "0×",
+        "context": "ui.py:467. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "1 second": {
+        "text": "1 second",
+        "context": "ui.py:466. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "10×": {
+        "text": "10×",
+        "context": "ui.py:467. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "5 seconds": {
+        "text": "5 seconds",
+        "context": "ui.py:466. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "<1s": {
+        "text": "<1s",
+        "context": "zone/progress_view.py:19. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Camera": {
+        "text": "Camera",
+        "context": "ui.py:440. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Camera access for this target is Windows-only.": {
+        "text": "Camera access for this target is Windows-only.",
+        "context": "sensor.py:64. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Camera devices changed while opening. Camera off; select your camera again.": {
+        "text": "Camera devices changed while opening. Camera off; select your camera again.",
+        "context": "sensor.py:99. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Camera disconnected. Turn Camera on to retry.": {
+        "text": "Camera disconnected. Turn Camera on to retry.",
+        "context": "sensor.py:111. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Camera interrupted": {
+        "text": "Camera interrupted",
+        "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Camera off": {
+        "text": "Camera off",
+        "context": "ui.py:344. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Camera on": {
+        "text": "Camera on",
+        "context": "ui.py:734. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Camera on or off": {
+        "text": "Camera on or off",
+        "context": "ui.py:345. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Choose a camera.": {
+        "text": "Choose a camera.",
+        "context": "ui.py:591. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Choose camera": {
+        "text": "Choose camera",
+        "context": "ui.py:441. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Choose your camera, then turn Camera on.": {
+        "text": "Choose your camera, then turn Camera on.",
+        "context": "ui.py:621. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Chosen height": {
+        "text": "Chosen height",
+        "context": "ui.py:178. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Chosen height and yellow and red levels": {
+        "text": "Chosen height and yellow and red levels",
+        "context": "ui.py:145. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Colored readings are measured. Neutral dotted links span untracked time between readings.": {
+        "text": "Colored readings are measured. Neutral dotted links span untracked time between readings.",
+        "context": "ui.py:48. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Come back to your zone.": {
+        "text": "Come back to your zone.",
+        "context": "ui.py:246. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Could not observe Windows session changes": {
+        "text": "Could not observe Windows session changes",
+        "context": "lifecycle.py:231. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Could not save daily progress: {error}": {
+        "text": "Could not save daily progress: {error}",
+        "context": "zone/progress.py:191. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Couldn’t open this camera. Check Windows camera privacy settings and try again.": {
+        "text": "Couldn’t open this camera. Check Windows camera privacy settings and try again.",
+        "context": "sensor.py:96. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Couldn’t save height. Try again.": {
+        "text": "Couldn’t save height. Try again.",
+        "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Couldn’t save progress": {
+        "text": "Couldn’t save progress",
+        "context": "ui.py:797. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Couldn’t save settings: {error}": {
+        "text": "Couldn’t save settings: {error}",
+        "context": "zone/ui.py:577. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Couldn’t switch camera: {error}": {
+        "text": "Couldn’t switch camera: {error}",
+        "context": "zone/ui.py:603. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Current score {value} out of 100. ": {
+        "text": "Current score {value} out of 100. ",
+        "context": "zone/ui.py:729. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Custom": {
+        "text": "Custom",
+        "context": "ui.py:529. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Daily progress could not be read and will not be overwritten: {error}": {
+        "text": "Daily progress could not be read and will not be overwritten: {error}",
+        "context": "zone/progress.py:223. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Daily score": {
+        "text": "Daily score",
+        "context": "progress_view.py:85. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Daily score {score}": {
+        "text": "Daily score {score}",
+        "context": "zone/progress_view.py:159. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Default": {
+        "text": "Default",
+        "context": "ui.py:529. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Default · 2 seconds": {
+        "text": "Default · 2 seconds",
+        "context": "ui.py:466. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Default · 8×": {
+        "text": "Default · 8×",
+        "context": "ui.py:467. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Effect strength": {
+        "text": "Effect strength",
+        "context": "ui.py:467. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Face model is missing or changed. Run bootstrap again.": {
+        "text": "Face model is missing or changed. Run bootstrap again.",
+        "context": "sensor.py:19. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Find cameras": {
+        "text": "Find cameras",
+        "context": "ui.py:444. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Finding you": {
+        "text": "Finding you",
+        "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Forgiveness": {
+        "text": "Forgiveness",
+        "context": "ui.py:465. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Forgiving": {
+        "text": "Forgiving",
+        "context": "ui.py:465. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Go back": {
+        "text": "Go back",
+        "context": "ui.py:730. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Green": {
+        "text": "Green",
+        "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Height saved": {
+        "text": "Height saved",
+        "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Hold still · {percent}%": {
+        "text": "Hold still · {percent}%",
+        "context": "zone/ui.py:727. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Hold your comfortable height": {
+        "text": "Hold your comfortable height",
+        "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Invalid camera height": {
+        "text": "Invalid camera height",
+        "context": "core.py:128. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Invalid camera heights": {
+        "text": "Invalid camera heights",
+        "context": "core.py:125. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Invalid camera or alert preference": {
+        "text": "Invalid camera or alert preference",
+        "context": "core.py:114. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Invalid daily totals": {
+        "text": "Invalid daily totals",
+        "context": "progress.py:209. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Invalid history date": {
+        "text": "Invalid history date",
+        "context": "progress.py:120. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Invalid preference range": {
+        "text": "Invalid preference range",
+        "context": "core.py:118. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Invalid saved height": {
+        "text": "Invalid saved height",
+        "context": "core.py:120. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Invalid update state": {
+        "text": "Invalid update state",
+        "context": "update.py:35. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Invalid update target": {
+        "text": "Invalid update target",
+        "context": "update.py:33. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Invalid yellow or red boundary": {
+        "text": "Invalid yellow or red boundary",
+        "context": "core.py:123. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Last 5 minutes": {
+        "text": "Last 5 minutes",
+        "context": "ui.py:91. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Level {value} on a scale from 0 to 3": {
+        "text": "Level {value} on a scale from 0 to 3",
+        "context": "zone/ui.py:159. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Lift back to your chosen height.": {
+        "text": "Lift back to your chosen height.",
+        "context": "ui.py:250. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Live score": {
+        "text": "Live score",
+        "context": "ui.py:407. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Live score over the last five minutes": {
+        "text": "Live score over the last five minutes",
+        "context": "ui.py:47. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "MMM dd": {
+        "text": "MMM dd",
+        "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "MMM dd, yyyy": {
+        "text": "MMM dd, yyyy",
+        "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Next week": {
+        "text": "Next week",
+        "context": "progress_view.py:124. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "No camera found. Check Windows camera permissions.": {
+        "text": "No camera found. Check Windows camera permissions.",
+        "context": "ui.py:591. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "No current measured score. ": {
+        "text": "No current measured score. ",
+        "context": "zone/ui.py:729. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "No tracked time": {
+        "text": "No tracked time",
+        "context": "progress_view.py:177. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "No tracked time yet": {
+        "text": "No tracked time yet",
+        "context": "progress_view.py:161. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Now": {
+        "text": "Now",
+        "context": "zone/ui.py:92. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "On": {
+        "text": "On",
+        "context": "ui.py:475. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "On this PC. Always private.": {
+        "text": "On this PC. Always private.",
+        "context": "ui.py:363. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "One person at a time": {
+        "text": "One person at a time",
+        "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Open Zone": {
+        "text": "Open Zone",
+        "context": "ui.py:377. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Pause": {
+        "text": "Pause",
+        "context": "ui.py:432. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Paused": {
+        "text": "Paused",
+        "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Posture": {
+        "text": "Posture",
+        "context": "ui.py:336. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Previous week": {
+        "text": "Previous week",
+        "context": "progress_view.py:119. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Progress": {
+        "text": "Progress",
+        "context": "ui.py:336. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Quit app": {
+        "text": "Quit app",
+        "context": "ui.py:502. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Red": {
+        "text": "Red",
+        "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Red alert delay": {
+        "text": "Red alert delay",
+        "context": "ui.py:466. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Red alert enabled": {
+        "text": "Red alert enabled",
+        "context": "ui.py:476. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Red starts here": {
+        "text": "Red starts here",
+        "context": "ui.py:147. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Reset height": {
+        "text": "Reset height",
+        "context": "ui.py:730. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Resume": {
+        "text": "Resume",
+        "context": "ui.py:732. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Saved settings couldn’t be read. Camera remains off.": {
+        "text": "Saved settings couldn’t be read. Camera remains off.",
+        "context": "ui.py:323. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Saved settings must contain an object": {
+        "text": "Saved settings must contain an object",
+        "context": "core.py:153. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Score uses tracked time only. Pauses and time away are excluded.": {
+        "text": "Score uses tracked time only. Pauses and time away are excluded.",
+        "context": "progress_view.py:147. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Session locked": {
+        "text": "Session locked",
+        "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Set my height": {
+        "text": "Set my height",
+        "context": "ui.py:435. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Set your height": {
+        "text": "Set your height",
+        "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Settings": {
+        "text": "Settings",
+        "context": "ui.py:454. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Signing out": {
+        "text": "Signing out",
+        "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Sleep": {
+        "text": "Sleep",
+        "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Strict": {
+        "text": "Strict",
+        "context": "ui.py:465. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "The running Zone session could not be reached for updating.": {
+        "text": "The running Zone session could not be reached for updating.",
+        "context": "lifecycle.py:106. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "This camera target runs on Windows only.": {
+        "text": "This camera target runs on Windows only.",
+        "context": "sensor.py:84. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Today": {
+        "text": "Today",
+        "context": "progress_view.py:76. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Try again": {
+        "text": "Try again",
+        "context": "ui.py:730. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Unreadable daily progress was preserved as {file}. Starting a new history.": {
+        "text": "Unreadable daily progress was preserved as {file}. Starting a new history.",
+        "context": "zone/progress.py:220. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Unreadable settings were preserved and cannot be overwritten": {
+        "text": "Unreadable settings were preserved and cannot be overwritten",
+        "context": "core.py:164. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Unsupported or unreadable history": {
+        "text": "Unsupported or unreadable history",
+        "context": "progress.py:202. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Unsupported settings version": {
+        "text": "Unsupported settings version",
+        "context": "core.py:155. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Update handoff is too large": {
+        "text": "Update handoff is too large",
+        "context": "update.py:92. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Update intent could not be verified. Camera remains off.": {
+        "text": "Update intent could not be verified. Camera remains off.",
+        "context": "update.py:105. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Update stopped: {error}": {
+        "text": "Update stopped: {error}",
+        "context": "zone/ui.py:801. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Update target must be a lowercase SHA-256 digest": {
+        "text": "Update target must be a lowercase SHA-256 digest",
+        "context": "lifecycle.py:97. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Yellow": {
+        "text": "Yellow",
+        "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Yellow starts here": {
+        "text": "Yellow starts here",
+        "context": "ui.py:147. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Your selected camera is unavailable. Choose it again; no other camera was opened.": {
+        "text": "Your selected camera is unavailable. Choose it again; no other camera was opened.",
+        "context": "sensor.py:92. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Zone": {
+        "text": "Zone",
+        "context": "ui.py:313. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Zone Windows runs on Windows. Use tests/render_ui.py for a camera-free UI preview.": {
+        "text": "Zone Windows runs on Windows. Use tests/render_ui.py for a camera-free UI preview.",
+        "context": "Platform restriction shown on unsupported engineering host. Preserve code filename."
+      },
+      "Zone could not acquire its session. Close the existing Zone process and try again.": {
+        "text": "Zone could not acquire its session. Close the existing Zone process and try again.",
+        "context": "lifecycle.py:86. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Zone could not receive the update request.": {
+        "text": "Zone could not receive the update request.",
+        "context": "lifecycle.py:109. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Zone did not confirm update cleanup. Its files were not safe to replace.": {
+        "text": "Zone did not confirm update cleanup. Its files were not safe to replace.",
+        "context": "lifecycle.py:115. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Zone is already running but could not receive the open request.": {
+        "text": "Zone is already running but could not receive the open request.",
+        "context": "lifecycle.py:50. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Zone is already running but did not confirm opening its controls.": {
+        "text": "Zone is already running but did not confirm opening its controls.",
+        "context": "lifecycle.py:54. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "Zone · {state}": {
+        "text": "Zone · {state}",
+        "context": "zone/ui.py:723. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "ddd": {
+        "text": "ddd",
+        "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "dddd, MMM dd": {
+        "text": "dddd, MMM dd",
+        "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "tracked": {
+        "text": "tracked",
+        "context": "progress_view.py:59. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "{count} seconds": {
+        "forms": {
+          "one": "{count} second",
+          "other": "{count} seconds"
+        },
+        "context": "Full spoken/accessibility duration; named count is numeric. Add tested plural families before approving languages."
+      },
+      "{date}, score {score}": {
+        "text": "{date}, score {score}",
+        "context": "zone/progress_view.py:176. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "{duration} total tracked time": {
+        "text": "{duration} total tracked time",
+        "context": "zone/progress_view.py:161. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "{duration} tracked": {
+        "text": "{duration} tracked",
+        "context": "zone/progress_view.py:177. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "{first} – {last}": {
+        "text": "{first} – {last}",
+        "context": "zone/progress_view.py:168. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "{hours}h {minutes}m": {
+        "text": "{hours}h {minutes}m",
+        "context": "Complete compact tracked-duration display. Units and field order may change; preserve named fields and translate the whole format."
+      },
+      "{level} level. Use arrow keys or drag.": {
+        "text": "{level} level. Use arrow keys or drag.",
+        "context": "zone/ui.py:102. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "{minutes}m {seconds}s": {
+        "text": "{minutes}m {seconds}s",
+        "context": "Complete compact tracked-duration display. Units and field order may change; preserve named fields and translate the whole format."
+      },
+      "{reason}. Camera off; turn Camera on when you’re ready.": {
+        "text": "{reason}. Camera off; turn Camera on when you’re ready.",
+        "context": "zone/ui.py:776. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "{score} / 100": {
+        "text": "{score} / 100",
+        "context": "zone/progress_view.py:158. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "{state}. {score}Neutral dotted links span untracked time between readings.": {
+        "text": "{state}. {score}Neutral dotted links span untracked time between readings.",
+        "context": "zone/ui.py:729. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "{value} seconds": {
+        "text": "{value} seconds",
+        "context": "zone/ui.py:530. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "{value}%": {
+        "text": "{value}%",
+        "context": "zone/progress_view.py:165. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "{value}h": {
+        "text": "{value}h",
+        "context": "zone/progress_view.py:27. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "{value}m": {
+        "text": "{value}m",
+        "context": "zone/progress_view.py:25. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "{value}s": {
+        "text": "{value}s",
+        "context": "zone/progress_view.py:22. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "{value}×": {
+        "text": "{value}×",
+        "context": "zone/ui.py:531. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "© 2026 Gramercy Systems Inc": {
+        "text": "© 2026 Gramercy Systems Inc",
+        "context": "ui.py:359. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      },
+      "— / 100": {
+        "text": "— / 100",
+        "context": "progress_view.py:81. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+      }
+    }
+  },
+  "web": {
+    "demo.basic_functionality_only": "Basic functionality only.",
+    "demo.live_demo_unavailable_in_this_browser": "Live demo unavailable in this browser.",
+    "demo.camera_off": "Camera off",
+    "demo.try_in_the_browser": "Try in the browser",
+    "demo.keep_your_face_in_view_to_set_your_height": "Keep your face in view to set your height.",
+    "demo.come_back_into_view_to_continue": "Come back into view to continue.",
+    "demo.finding_you": "Finding you",
+    "demo.sit_upright_then_set_your_height": "Sit upright, then set your height.",
+    "demo.hold_still_for_two_seconds": "Hold still for two seconds…",
+    "demo.hold_still_a_moment_we_re_setting_your_height": "Hold still a moment. We’re setting your height.",
+    "demo.reset_height": "Reset height",
+    "demo.in_green": "In green",
+    "demo.in_yellow": "In yellow",
+    "demo.in_red": "In red",
+    "demo.back_in_green_the_cue_is_gone": "Back in green. The cue is gone.",
+    "demo.try_slouching_a_little": "Try slouching a little.",
+    "demo.that_s_yellow_now_sit_upright": "That’s yellow. Now sit upright.",
+    "demo.that_s_red_now_sit_upright": "That’s red. Now sit upright.",
+    "demo.tracking_stalled_try_the_demo_again": "Tracking stalled. Try the demo again.",
+    "demo.your_camera_couldn_t_be_read_try_the_demo_again": "Your camera couldn’t be read. Try the demo again.",
+    "demo.this_demo_needs_a_current_browser_with_camera_support_try_chrome": "This demo needs a current browser with camera support. Try Chrome, Edge or Safari over HTTPS.",
+    "demo.stop_demo": "Stop demo",
+    "demo.getting_ready": "Getting ready",
+    "demo.allow_camera_access_to_try_zone": "Allow camera access to try Zone.",
+    "demo.setup_took_too_long_check_camera_access_and_try_again": "Setup took too long. Check camera access and try again.",
+    "demo.your_camera_disconnected_reconnect_it_and_try_again": "Your camera disconnected. Reconnect it and try again.",
+    "demo.loading_the_on_device_tracker": "Loading the on-device tracker…",
+    "demo.the_tracker_couldn_t_load_refresh_the_page_and_try_again": "The tracker couldn’t load. Refresh the page and try again.",
+    "demo.the_tracker_couldn_t_run_in_this_browser_try_a_current_chrome_ed": "The tracker couldn’t run in this browser. Try a current Chrome, Edge or Safari.",
+    "demo.set_my_height": "Set my height",
+    "demo.pause_live_demo": "Pause live demo",
+    "demo.camera_access_was_declined_allow_this_site_s_camera_in_your_brow": "Camera access was declined. Allow this site’s camera in your browser, then try again.",
+    "demo.no_camera_was_found_connect_one_and_try_again": "No camera was found. Connect one and try again.",
+    "demo.your_camera_is_busy_or_unavailable_close_other_camera_apps_and_t": "Your camera is busy or unavailable. Close other camera apps and try again.",
+    "demo.your_camera_couldn_t_start_check_camera_access_and_try_again": "Your camera couldn’t start. Check camera access and try again.",
+    "demo.resume_live_demo": "Resume live demo",
+    "demo.demo_paused": "Demo paused.",
+    "demo.tracking_resumed": "Tracking resumed.",
+    "demo.your_camera_couldn_t_resume_try_the_demo_again": "Your camera couldn’t resume. Try the demo again.",
+    "demo.setting_height": "Setting height",
+    "playback.play_demo": "Play demo",
+    "playback.pause_demo": "Pause demo",
+    "playback.play_film": "Play film",
+    "playback.pause_film": "Pause film",
+    "playback.missing_demo": "The demo couldn’t load. Please refresh to try again.",
+    "playback.missing_film": "The film couldn’t load. Please refresh to try again.",
+    "alternatives.content.001": "Compare Zone’s facial-height reminder with a timer, wearable sensor and workspace adjustments. A fair guide to mechanisms, not a ranking of results.",
+    "alternatives.title.002": "Zone · Find the reminder that fits",
+    "alternatives.a.003": "Skip to content",
+    "alternatives.aria_label.004": "Zone home",
+    "alternatives.aria_label.005": "Main navigation",
+    "alternatives.a.006": "Your workday",
+    "alternatives.a.007": "Get started",
+    "alternatives.a.008": "Alternatives",
+    "alternatives.a.009": "Privacy",
+    "alternatives.a.010": "Questions",
+    "alternatives.span.011": "Private preview",
+    "alternatives.h1.012": "Stand tall.",
+    "alternatives.h1.013": "Find what fits your day.",
+    "alternatives.p.014": "A cue tied to your position. A break on a timer. A change to your desk. These approaches address different parts of your working day.",
+    "alternatives.p.015": "We make Zone. This guide compares mechanisms, not product performance or medical outcomes.",
+    "alternatives.h2.016": "When you want to notice",
+    "alternatives.h2.017": "that you’ve sunk lower.",
+    "alternatives.h3.018": "Zone’s facial-height reminder",
+    "alternatives.p.019": "You choose a reference. The Mac preview compares your face’s height in the camera image with it, then gives a visual cue when you drop below it.",
+    "alternatives.p.020": "That makes it a specific kind of desk reminder: it needs your face visible and the camera fixed. Looking down can also lower your face in the frame. It doesn’t assess your spine or shoulders.",
+    "alternatives.p.021": "Mac preview. Windows is in development. Public access and pricing are not announced here.",
+    "alternatives.a.022": "See how to set your reference",
+    "alternatives.h2.023": "When you want a prompt",
+    "alternatives.h2.024": "after some time.",
+    "alternatives.h3.025": "A break timer",
+    "alternatives.p.026": "A timer alerts you after an interval, regardless of your sitting position. It can be a straightforward choice if elapsed time is what you want to notice.",
+    "alternatives.p.027": "You choose an interval and decide how to respond. It doesn’t need to know whether you’ve moved lower.",
+    "alternatives.h2.028": "When you want the sensor",
+    "alternatives.h2.029": "on your body.",
+    "alternatives.h3.030": "A wearable sensor",
+    "alternatives.p.031": "A wearable responds to movement or orientation where the sensor is worn. Setup and behavior depend on the device.",
+    "alternatives.p.032": "The tradeoff is something to wear and maintain, including fit, placement and charging. Check the individual device’s capabilities; this guide does not rank or test wearable products.",
+    "alternatives.h2.033": "When you want to change",
+    "alternatives.h2.034": "the workspace itself.",
+    "alternatives.h3.035": "Chair and monitor adjustments",
+    "alternatives.p.036": "Changing a chair or monitor changes the physical setup. A reminder, by comparison, prompts you to notice something while you work.",
+    "alternatives.p.037": "Those are different jobs. If you change your setup while using Zone, capture a fresh facial-height reference.",
+    "alternatives.h2.038": "Your day.",
+    "alternatives.h2.039": "Your choice.",
+    "alternatives.p.040": "Choose the mechanism that matches what you want to notice. No approach in this guide is presented as proof of height gain, lasting correction or medical benefit.",
+    "alternatives.a.041": "Explore Zone for your workday",
+    "alternatives.a.042": "Read the practical questions and limits",
+    "alternatives.p.043": "Stand tall. Stay in your Zone.",
+    "alternatives.p.044": "Mac preview. Windows in development.",
+    "alternatives.p.045": "Private preview · October 2026",
+    "alternatives.a.046": "Back to top",
+    "audiences.content.001": "Zone for developers, designers and considered workspaces. A facial-height reference you choose, and a visual reminder. Mac preview. Windows in development.",
+    "audiences.title.002": "Zone · A small reminder for your workday",
+    "audiences.a.003": "Skip to content",
+    "audiences.aria_label.004": "Zone home",
+    "audiences.aria_label.005": "Main navigation",
+    "audiences.a.006": "Your workday",
+    "audiences.a.007": "Get started",
+    "audiences.a.008": "Alternatives",
+    "audiences.a.009": "How it works",
+    "audiences.a.010": "Privacy",
+    "audiences.a.011": "Questions",
+    "audiences.span.012": "Private preview",
+    "audiences.h1.013": "Deep in the work.",
+    "audiences.h1.014": "A moment for you.",
+    "audiences.p.015": "One more line. One more pixel. Somewhere along the way, you’ve sunk toward the screen. Zone brings your sitting position back to mind with a visual cue tied to the facial height you choose.",
+    "audiences.p.016": "Mac preview. Windows in development.",
+    "audiences.aria_label.017": "Find your workday",
+    "audiences.a.018": "For developers",
+    "audiences.a.019": "For designers",
+    "audiences.a.020": "For a considered workspace",
+    "audiences.h2.021": "For the developer",
+    "audiences.h2.022": "on one more line.",
+    "audiences.p.023": "You sit down to fix one bug. A few edits later, you’re closer to the terminal than you meant to be. Zone gives you a way to notice.",
+    "audiences.p.024": "Choose your facial-height reference before settling in. When Zone detects that you’ve dropped below it, color at the screen edges provides a reminder. Return to your chosen height and the ordinary cue clears.",
+    "audiences.p.025": "The reference is yours. So is the choice to adjust, keep working or pause Zone.",
+    "audiences.aria_label.026": "Open full-size One more line graphic",
+    "audiences.alt.027": "One more line. One small reset. A quiet cue can bring your sitting position back to mind.",
+    "audiences.figcaption.028": "For the moment one more line becomes one more hour.",
+    "audiences.aria_label.029": "Open full-size developer reminder graphic",
+    "audiences.alt.030": "A reference. A quiet cue. Your choice. Set a facial-height reference, notice the cue, choose your reset.",
+    "audiences.figcaption.031": "A reference you set. A response you choose.",
+    "audiences.aria_label.032": "Developer campaign film",
+    "audiences.video.033": "Your browser cannot play this film.",
+    "audiences.a.034": "Open the developer film.",
+    "audiences.figcaption.035": "One more line · 16 seconds. Silent illustration, not app footage.",
+    "audiences.summary.036": "Read the film",
+    "audiences.p.037": "“One more line.” Code-like lines appear as the Zone mark drifts lower. “Deep in the work.” A marker lowers beneath a chosen facial-height reference, and a cue appears. “Stop shrinking into your screen.” “Explore the preview.”",
+    "audiences.h2.038": "For the designer",
+    "audiences.h2.039": "in the details.",
+    "audiences.p.040": "The spacing. The alignment. That last pixel. Detail work pulls you in, and your sitting position can slip out of mind.",
+    "audiences.p.041": "Zone compares your facial height with a reference you choose. A visual cue can help you notice when you’ve settled lower, without giving you a posture score or prescribing an ideal position.",
+    "audiences.p.042": "Leaning in or looking down can also lower your face in the camera frame. Zone sees that change; it doesn’t know why you moved.",
+    "audiences.aria_label.043": "Open full-size One more pixel graphic",
+    "audiences.alt.044": "One more pixel. One small reset. Alignment guides surround the Zone mark.",
+    "audiences.figcaption.045": "You noticed the alignment. Notice your position, too.",
+    "audiences.aria_label.046": "Open full-size designer reference graphic",
+    "audiences.alt.047": "You set the baseline. Two diagrams show a chosen reference and a lower facial position being noticed.",
+    "audiences.figcaption.048": "Your chosen height is the reference.",
+    "audiences.aria_label.049": "Designer campaign film",
+    "audiences.video.050": "Your browser cannot play this film.",
+    "audiences.a.051": "Open the designer film.",
+    "audiences.figcaption.052": "One more pixel · 15 seconds. Silent illustration, not app footage.",
+    "audiences.summary.053": "Read the film",
+    "audiences.p.054": "“One more pixel.” Alignment guides frame the Zone mark. “Then a moment for you.” A marker lowers beneath a chosen facial-height reference, and a cue appears. “Stand tall. Stay in your Zone.” “Explore the preview.”",
+    "audiences.h2.055": "For a desk",
+    "audiences.h2.056": "you’ve made your own.",
+    "audiences.p.057": "You chose the chair, the light and the keyboard with care. Make a little room for a check-in with yourself.",
+    "audiences.p.058": "Sit the way you want to work, then capture your facial-height reference. Zone uses the camera view to notice when you drop below it and gives you a visual reminder.",
+    "audiences.p.059": "Keep the camera fixed and your face visible. If you move the camera or change your chair or desk, set your height again.",
+    "audiences.aria_label.060": "Open full-size considered workspace graphic",
+    "audiences.alt.061": "The desk. The chair. Your height. A workspace that makes room for you.",
+    "audiences.figcaption.062": "A considered workspace starts with you.",
+    "audiences.aria_label.063": "Open full-size workspace reference graphic",
+    "audiences.alt.064": "A small cue. A considered workspace. The reference you choose is shown as a horizontal line through the Zone mark.",
+    "audiences.figcaption.065": "A small reminder in a space that’s yours.",
+    "audiences.aria_label.066": "Considered workspace campaign film",
+    "audiences.video.067": "Your browser cannot play this film.",
+    "audiences.a.068": "Open the workspace film.",
+    "audiences.figcaption.069": "A considered workspace · 15 seconds. Silent illustration, not app footage.",
+    "audiences.summary.070": "Read the film",
+    "audiences.p.071": "“The desk. The chair.” Furniture geometry settles into place. “A considered workspace.” “Now choose your reference.” A marker lowers beneath the reference, and a cue appears. “Take up your space.” “Explore the preview.”",
+    "audiences.h2.072": "Your reference.",
+    "audiences.h2.073": "Your next move.",
+    "audiences.a.074": "Explore the Mac preview",
+    "audiences.p.075": "The Mac preview needs an Apple Silicon Mac, macOS 14 or later, and a camera with your face in view. Windows is in development. A public download and pricing are not available yet.",
+    "audiences.p.076": "Zone notices camera-relative facial height. It doesn’t assess your spine or shoulders, or establish height gain, lasting posture improvement or medical benefits.",
+    "audiences.p.077": "These graphics and films illustrate the idea. They aren’t app footage, customer stories or measured results.",
+    "audiences.a.078": "Read the practical questions",
+    "audiences.a.079": "Camera and privacy details",
+    "audiences.p.080": "Stand tall. Stay in your Zone.",
+    "audiences.p.081": "Mac preview. Windows in development.",
+    "audiences.p.082": "Private preview · October 2026",
+    "audiences.a.083": "Back to top",
+    "getting_started.content.001": "How the Zone Mac preview works: choose a camera, capture your facial-height reference and notice the visual cue. Private preview. Windows in development.",
+    "getting_started.title.002": "Zone · Getting started",
+    "getting_started.a.003": "Skip to content",
+    "getting_started.aria_label.004": "Zone home",
+    "getting_started.aria_label.005": "Main navigation",
+    "getting_started.a.006": "Your workday",
+    "getting_started.a.007": "Get started",
+    "getting_started.a.008": "Alternatives",
+    "getting_started.a.009": "Privacy",
+    "getting_started.a.010": "Questions",
+    "getting_started.span.011": "Private preview",
+    "getting_started.h1.012": "Stand tall.",
+    "getting_started.h1.013": "Start with your reference.",
+    "getting_started.p.014": "Choose the sitting height you want to return to. Zone’s Mac preview compares your face’s height in the camera frame with that reference and gives you a visual cue when you drift lower.",
+    "getting_started.p.015": "Mac preview. Windows in development.",
+    "getting_started.h2.016": "Before you begin.",
+    "getting_started.p.017": "The current preview needs an Apple Silicon Mac running macOS 14 or later, and an available camera checked with your setup. Keep the camera fixed, with your eyes, nose and chin in view.",
+    "getting_started.p.018": "This is a guide to the private preview. There is no public download or pricing announcement here.",
+    "getting_started.p.019": "Camera sharing and screen-share behavior have not been confirmed. For now, plan to pause Zone during calls.",
+    "getting_started.h2.020": "A small check-in.",
+    "getting_started.h2.021": "Then back to work.",
+    "getting_started.p.022": "Your reference is a camera-relative facial height, not an assessment of your spine or shoulders.",
+    "getting_started.h3.023": "Choose your camera.",
+    "getting_started.p.024": "Select an available camera in Zone. Keep it steady and use lighting that gives it a clear view of your face.",
+    "getting_started.h3.025": "Turn the camera on.",
+    "getting_started.p.026": "On a normal launch, it stays off until you turn it on. macOS asks for camera permission the first time.",
+    "getting_started.h3.027": "Set your height.",
+    "getting_started.p.028": "Sit comfortably in the position you choose. Select",
+    "getting_started.strong.029": "Set my height",
+    "getting_started.p.030": "and hold still for three seconds. Once the reference saves, monitoring begins.",
+    "getting_started.h3.031": "Notice the cue.",
+    "getting_started.p.032": "Drift lower and color appears at the screen edges. Return to your chosen height and the ordinary cue clears. Adjust the reminders or pause when you want.",
+    "getting_started.h2.033": "Keep the reference",
+    "getting_started.h2.034": "useful to you.",
+    "getting_started.h3.035": "Moved your setup?",
+    "getting_started.p.036": "Set your height again after moving the camera or changing your chair or desk. Turn off automatic camera reframing for Zone. Each camera has its own saved height.",
+    "getting_started.h3.037": "Looking down or away?",
+    "getting_started.p.038": "Looking down can lower your face in the frame and trigger a cue. Losing face tracking can pause reminders.",
+    "getting_started.a.039": "Read the detailed FAQ for recovery behavior.",
+    "getting_started.h3.040": "Finished for now?",
+    "getting_started.p.041": "Use Pause, Camera off or Quit. Closing the window leaves Zone running in the menu bar; sleeping your Mac stops the camera.",
+    "getting_started.h2.042": "A reminder.",
+    "getting_started.h2.043": "Your choice.",
+    "getting_started.p.044": "The Mac preview processes camera frames on your Mac without recording or uploading camera video. That statement describes the current Mac camera path.",
+    "getting_started.p.045": "“Stand tall” is the aspiration. Zone does not establish height gain, lasting posture improvement or medical benefits.",
+    "getting_started.a.046": "Read the camera and privacy details",
+    "getting_started.a.047": "Compare different kinds of reminder",
+    "getting_started.p.048": "Stand tall. Stay in your Zone.",
+    "getting_started.p.049": "Mac preview. Windows in development.",
+    "getting_started.p.050": "Private preview · October 2026",
+    "getting_started.a.051": "Back to top",
+    "index.content.001": "Stand tall. A quiet cue when you slouch at your desk. Zone for Mac and Windows. Free to download.",
+    "index.title.002": "Zone · Stand tall.",
+    "index.content.003": "Zone · Stand tall.",
+    "index.content.004": "A quiet cue when you slouch at your desk. Zone for Mac and Windows. Free to download.",
+    "index.content.005": "A fictional scene of Mateo at his laptop, annotated: good at pixels. bad at posture.",
+    "index.content.006": "Zone · Stand tall.",
+    "index.content.007": "A quiet cue when you slouch at your desk. Zone for Mac and Windows. Free to download.",
+    "index.content.008": "A fictional scene of Mateo at his laptop, annotated: good at pixels. bad at posture.",
+    "index.structured_description.009": "A camera-relative posture reminder for Mac and Windows. Zone compares your face height against a reference you choose and gives a visual cue. Camera processing happens on your computer.",
+    "index.structured_os.010": "macOS 14 or later on Apple silicon",
+    "index.structured_os.011": "Windows 11 on x64",
+    "index.a.012": "Skip to content",
+    "index.aria_label.013": "Zone, back to top",
+    "index.aria_label.014": "Main navigation",
+    "index.a.015": "How it works",
+    "index.a.016": "Privacy",
+    "index.h1.017": "Stand tall.",
+    "index.p.018": "A quiet cue when you slouch at your desk.",
+    "index.aria_label.019": "Download Zone",
+    "index.span.020": "Download for Mac",
+    "index.span.021": "Download for Windows",
+    "index.p.022": "Free to download.",
+    "index.p.023": "Mac beta · Apple silicon · macOS 14+",
+    "index.p.024": "Apple signing is pending.",
+    "index.a.025": "Installation help",
+    "index.p.026": "Windows beta · Windows 11 · x64",
+    "index.p.027": "Unsigned beta.",
+    "index.a.028": "Installation help",
+    "index.aria_label.029": "Zone dashboard: Mateo gradually slouches from an upright position, holds just into red for about two seconds, then smoothly sits upright again. The tracking points, score, graph and height indicator follow the same measured movement.",
+    "index.video.030": "Your browser cannot play this demo.",
+    "index.a.031": "Open the Zone demonstration.",
+    "index.aria_label.032": "Your live Zone demo",
+    "index.h2.033": "Live score",
+    "index.aria_label.034": "Your face-height score over the last minute",
+    "index.span.035": "Last minute",
+    "index.span.036": "Now",
+    "index.strong.037": "A little room to reset.",
+    "index.span.038": "Come back to your chosen height.",
+    "index.aria_label.039": "Height relative to your chosen position",
+    "index.span.040": "Chosen height",
+    "index.span.041": "Yellow",
+    "index.span.042": "Red",
+    "index.p.043": "Camera off",
+    "index.aria_label.044": "Your camera preview",
+    "index.p.045": "Starting your camera…",
+    "index.button.046": "Set my height",
+    "index.button.047": "Try in the browser",
+    "index.p.048": "Live demo available on desktop.",
+    "index.aria_label.049": "Play demo",
+    "index.h2.050": "Stop shrinking into your screen.",
+    "index.p.051": "One more line of code. One more design detail. Somewhere along the way, you’ve sunk a little lower in your chair.",
+    "index.h2.052": "I’m Mateo,",
+    "index.h2.053": "I’m a designer.",
+    "index.p.054": "I notice a two-pixel misalignment before I notice I’ve spent the afternoon folded over my laptop.",
+    "index.p.055": "I love making things. I’m tired of bad posture. Let’s stand tall.",
+    "index.alt.056": "A fictional scene of Mateo at his laptop in an ordinary kitchen, annotated in white handwriting: good at pixels. bad at posture. An arrow points to his hunched shoulders.",
+    "index.aria_label.057": "Stand tall. Zone brand film",
+    "index.video.058": "Your browser cannot play this video.",
+    "index.a.059": "Open the Stand tall film.",
+    "index.aria_label.060": "Play film",
+    "index.h2.061": "Your webcam is on, but Zone isn’t recording or broadcasting.",
+    "index.p.062": "All camera processing is done on your computer.",
+    "index.a.063": "View the code on GitHub",
+    "index.h2.064": "Practical details.",
+    "index.summary.065": "What does Zone measure?",
+    "index.p.066": "Your face’s height in the camera frame against a reference you choose. Keep the camera fixed and your face visible. Looking down can also trigger a cue; Zone doesn’t measure your spine or shoulders.",
+    "index.summary.067": "How does the cue work?",
+    "index.p.068": "Zone notices when your face sits lower in the camera frame and gives you a cue. It’s a reminder to check how you’re sitting, not a measurement of your spine or shoulders.",
+    "index.summary.069": "What do I need?",
+    "index.p.070": "A camera with a clear view of your face, and a desk where it can stay in place. Mac requires Apple Silicon and macOS 14 or later. Windows requires Windows 11 on an x64 PC.",
+    "index.summary.071": "Can I change the reminders?",
+    "index.p.072": "Yes. Adjust how far you can drift, change the edge-color strength, or turn off the reminder card and keep only edge color.",
+    "index.summary.073": "What if I look away or leave my desk?",
+    "index.p.074": "Time out of view doesn’t count toward your score. Face the camera again to resume tracking. If you drop out of view while already in red, the red reminder can stay until you return.",
+    "index.summary.075": "What if I move my camera?",
+    "index.p.076": "Set your height again after moving the camera or changing your chair or desk. Zone needs a fixed view to compare against the reference you chose.",
+    "index.summary.077": "Can I use Zone during a video call?",
+    "index.p.078": "It depends on your camera and its driver. Some cameras can’t be shared between apps. If your call needs the camera, turn Camera off in Zone or choose a different camera.",
+    "index.summary.079": "Does closing the window stop Zone?",
+    "index.p.080": "No. Zone stays in your Mac’s menu bar or Windows tray. Use Pause, Camera off or Quit when you want it to stop.",
+    "index.summary.081": "Does time away count against my progress?",
+    "index.p.082": "No. Progress uses tracked time only. Pauses, camera-off time and time when Zone can’t see your face are excluded.",
+    "index.summary.083": "Is any camera footage saved or sent anywhere?",
+    "index.p.084": "No. All camera processing is done on your computer. Zone doesn’t record or save camera images or video, capture microphone audio, or upload face data. Your settings and progress history stay on your computer too.",
+    "index.summary.085": "What does Zone cost?",
+    "index.p.086": "The Mac and Windows betas are free to download and use. No payment, account or subscription.",
+    "index.p.087": "© 2026 Gramercy Systems Inc.",
+    "index.a.088": "Back to top",
+    "demo.paused": "Paused",
+    "not_found.title.001": "Page not found · Zone",
+    "not_found.a.002": "Skip to content",
+    "not_found.aria_label.003": "Zone home",
+    "not_found.h1.004": "Page not found.",
+    "not_found.p.005": "This address doesn’t lead to a page. You can return to the Zone home page.",
+    "not_found.a.006": "Go to Zone home",
+    "not_found.footer.007": "Zone · Private preview",
+    "downloads_beta.content.001": "Download the free Zone beta for Mac and Windows. Camera processing stays on your computer.",
+    "downloads_beta.title.002": "Zone for Mac and Windows · Free beta",
+    "downloads_beta.a.003": "Skip to content",
+    "downloads_beta.span.004": "zone.",
+    "downloads_beta.span.005": "By Gramercy Systems",
+    "downloads_beta.h1.006": "Download Zone.",
+    "downloads_beta.p.007": "A gentle reminder when you drift below your chosen sitting height.",
+    "downloads_beta.p.008": "Free beta · Mac and Windows",
+    "downloads_beta.a.009": "Download for Mac",
+    "downloads_beta.a.010": "Download for Windows",
+    "downloads_beta.a.011": "Mac ZIP instead",
+    "downloads_beta.p.012": "Mac: Apple silicon, macOS 14 or later",
+    "downloads_beta.p.013": "Windows: x64 PC, Windows 11 or later",
+    "downloads_beta.p.014": "Camera required. No payment, account or subscription.",
+    "downloads_beta.h2.015": "Before you download",
+    "downloads_beta.p.016": "Apple Developer ID signing and notarization are pending. This beta has a development signature, so macOS may block its first launch.",
+    "downloads_beta.p.017": "The Windows beta is unsigned, so Windows may show an unknown publisher or block the installer. Keep your system protections enabled.",
+    "downloads_beta.a.018": "Mac installation",
+    "downloads_beta.a.019": "Windows installation",
+    "downloads_beta.aria_label.020": "Zone reminders",
+    "downloads_beta.span.021": "Green: your screen stays clear",
+    "downloads_beta.span.022": "Yellow: a gentle edge effect",
+    "downloads_beta.span.023": "Red: a reminder to reset",
+    "downloads_beta.h2.024": "Install on Mac",
+    "downloads_beta.strong.025": "Drag Zone into Applications.",
+    "downloads_beta.p.026": "Open the disk image. With the ZIP, extract the folder first, then drag Zone.app into Applications.",
+    "downloads_beta.strong.027": "Try opening Zone.",
+    "downloads_beta.p.028": "If macOS cannot verify the developer and you choose to proceed, go to System Settings → Privacy",
+    "downloads_beta.p.029": "Security → Open Anyway. This is a per-app exception.",
+    "downloads_beta.strong.030": "Keep system protections on.",
+    "downloads_beta.p.031": "If macOS reports malware or a damaged app, stop and",
+    "downloads_beta.a.032": "contact us",
+    "downloads_beta.p.033": ". See",
+    "downloads_beta.a.034": "Apple’s explanation",
+    "downloads_beta.p.035": "of these messages.",
+    "downloads_beta.h2.036": "Set your height",
+    "downloads_beta.strong.037": "Turn Camera on in Posture.",
+    "downloads_beta.p.038": "Allow camera access, select your camera and keep it fixed.",
+    "downloads_beta.strong.039": "Sit comfortably. Set your height.",
+    "downloads_beta.p.040": "Keep your eyes, nose and chin visible. Hold still during capture; tracking starts when your height is saved.",
+    "downloads_beta.strong.041": "Close the controls and get on with your day.",
+    "downloads_beta.p.042": "Zone keeps tracking in the menu bar. Click its icon to return, or choose Quit app to stop.",
+    "downloads_beta.h2.043": "Install on Windows",
+    "downloads_beta.p.044": "Beta 1 · Version 1.0.0 · Windows 11 x64. This is an early beta; real webcam compatibility and performance are still being tested.",
+    "downloads_beta.strong.045": "Download the Windows installer.",
+    "downloads_beta.p.046": "Check that it came from downloads.zoneatwork.com. Signing is pending, so an unknown-publisher warning is expected. If Windows blocks installation, keep security protections enabled and",
+    "downloads_beta.a.047": "contact us",
+    "downloads_beta.strong.048": "Install for your Windows account.",
+    "downloads_beta.p.049": "The installer includes the runtime libraries and shows their license terms. It does not need administrator access, start Zone automatically or enable your camera.",
+    "downloads_beta.strong.050": "Open Zone from Start.",
+    "downloads_beta.p.051": "Turn Camera on, select your webcam and set your height while sitting comfortably. Closing the controls leaves Zone in the system tray. Use Camera off or Quit app to release your camera.",
+    "downloads_beta.a.052": "Windows installation guide",
+    "downloads_beta.a.053": "Windows checksums",
+    "downloads_beta.a.054": "Matching library sources",
+    "downloads_beta.h2.055": "Camera processing stays on your computer.",
+    "downloads_beta.p.056": "Zone does not record camera video, use the microphone, upload face data or send app analytics. Your settings and progress stay local. Turn Camera off or quit Zone to release the camera.",
+    "downloads_beta.p.057": "These betas follow camera-relative facial height; they do not measure your spine or provide a medical assessment. Daily Progress currently uses New York time. Updates are manual. Intel Macs and Windows ARM are not included.",
+    "downloads_beta.a.058": "Privacy details",
+    "downloads_beta.a.059": "Installation guide",
+    "downloads_beta.a.060": "File checksums",
+    "downloads_beta.a.061": "Send beta feedback",
+    "downloads_beta.span.062": "© 2026 Gramercy Systems 212 Inc",
+    "downloads_beta.span.063": "Free Mac and Windows betas · Signing pending"
+  },
+  "extra_ui": [
+    "Language",
+    "System default",
+    "Restart Zone to apply the language."
+  ],
+  "camera_prompt": {
+    "NSCameraUsageDescription": "Zone uses your selected camera to calibrate your posture zones and remind you when you leave them. Video is processed on this Mac and is not recorded or uploaded."
+  },
+  "installer_custom_messages": {
+    "DesktopShortcut": "Create a desktop shortcut",
+    "ReleaseCameraFailed": "Could not ask Zone to release its camera. Close Zone and try again.",
+    "SafeUpdateFailed": "Zone did not confirm a safe update. Its files have not been replaced. Close Zone and try again.",
+    "OpenAfterUpdate": "Zone was updated. Open it from Start to continue; your settings are saved.",
+    "CloseBeforeUninstall": "Close Zone before uninstalling so its camera and history can be released safely."
+  }
+}

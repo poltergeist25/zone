@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="hi" dir="ltr">
+<head>
+  <meta charset="utf-8">
+<script data-zone-language-routing>
+// Inlined before page content by build.py; no request, cookie or translation service.
+(() => {
+  const supported = ["en", "es", "fr", "de", "pt-BR", "ja", "ko", "zh-Hans", "ar", "he", "it", "zh-Hant", "pl", "id", "tr", "ru", "nl", "vi", "hi", "sv", "uk", "cs", "th", "ro", "fi", "da", "nb", "hu", "el", "pt-PT", "bg", "sk", "hr", "lt", "sr-Latn", "sr-Cyrl", "sl", "et", "ms", "lv", "fil"];
+  const key = 'zone.website.language';
+  const url = new URL(window.location.href);
+  const pageLanguage = document.documentElement.lang;
+  const selected = url.searchParams.get('lang');
+  const read = () => { try { return localStorage.getItem(key); } catch { return null; } };
+  const save = value => { try { localStorage.setItem(key, value); } catch { /* Private storage may be unavailable. */ } };
+
+  // Picker links carry their choice even when opened in another tab or when
+  // storage is blocked. Direct locale links otherwise keep their own language.
+  if (supported.includes(selected) && selected === pageLanguage) {
+    save(selected);
+    url.searchParams.delete('lang');
+    try { history.replaceState(null, '', url.pathname + url.search + url.hash); } catch { /* Keep the usable URL. */ }
+    return;
+  }
+  if (url.pathname !== '/' && url.pathname !== '/index.html') return;
+
+  const match = candidate => {
+    if (typeof candidate !== 'string') return null;
+    const tag = candidate.replaceAll('_', '-').toLowerCase();
+    const exact = supported.find(value => value.toLowerCase() === tag);
+    if (exact) return exact;
+    const parts = tag.split('-');
+    if (parts[0] === 'sr' || parts[0] === 'sh') {
+      // An explicit Serbian script wins over region and Unicode extensions.
+      const extension = parts.findIndex((part, index) => index > 0 && /^[a-z0-9]$/.test(part));
+      const core = extension < 0 ? parts : parts.slice(0, extension);
+      const script = core.slice(1).find(part => /^[a-z]{4}$/.test(part));
+      const wanted = script === 'latn' || (!script && parts[0] === 'sh') ? 'sr-Latn'
+        : script === 'cyrl' || !script ? 'sr-Cyrl' : null;
+      return supported.includes(wanted) ? wanted : null;
+    }
+    if (parts[0] === 'tl') return supported.includes('fil') ? 'fil' : null;
+    if (parts[0] === 'zh') {
+      const script = parts.find(part => part === 'hans' || part === 'hant');
+      const wanted = script === 'hant' || (!script && parts.some(part => ['tw','hk','mo'].includes(part))) ? 'zh-Hant'
+        : script === 'hans' || tag === 'zh' || parts.some(part => ['cn','sg'].includes(part)) ? 'zh-Hans' : null;
+      return supported.includes(wanted) ? wanted : null;
+    }
+    const alias = ({pt: 'pt-BR', iw: 'he', in: 'id', no: 'nb', 'no-no': 'nb'})[tag];
+    if (alias && supported.includes(alias)) return alias;
+    const base = tag.split('-')[0];
+    if (tag.startsWith('pt-pt-') && supported.includes('pt-PT')) return 'pt-PT';
+    if (base === 'no' && supported.includes('nb')) return 'nb';
+    if (base === 'pt' && supported.includes('pt-BR')) return 'pt-BR';
+    if (base === 'iw' && supported.includes('he')) return 'he';
+    if (base === 'in' && supported.includes('id')) return 'id';
+    return supported.includes(base) ? base : null;
+  };
+  const saved = read();
+  const preferences = navigator.languages?.length ? navigator.languages : [navigator.language];
+  const chosen = supported.includes(selected) ? selected
+    : supported.includes(saved) ? saved : preferences.map(match).find(Boolean) || 'en';
+  if (supported.includes(selected)) save(selected);
+  if (chosen === 'en') return;
+  url.pathname = '/' + chosen + '/';
+  // Preserve campaign parameters, anchors and an explicit choice if storage fails.
+  window.location.replace(url.href);
+})();
+</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Zone का Mac पूर्वावलोकन कैसे काम करता है: कैमरा चुनें, चेहरे की ऊँचाई का संदर्भ लें और दृश्य संकेत देखें। निजी पूर्वावलोकन। Windows पर काम जारी है।">
+  <meta name="theme-color" content="#1f4033">
+  <title>Zone · शुरुआत करें</title>
+  <link rel="stylesheet" href="/styles.css?v=20261101-languages40">
+  <link rel="canonical" href="https://zoneatwork.com/hi/getting-started.html">
+  <link rel="alternate" hreflang="en" href="https://zoneatwork.com/getting-started.html">
+  <link rel="alternate" hreflang="es" href="https://zoneatwork.com/es/getting-started.html">
+  <link rel="alternate" hreflang="fr" href="https://zoneatwork.com/fr/getting-started.html">
+  <link rel="alternate" hreflang="de" href="https://zoneatwork.com/de/getting-started.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://zoneatwork.com/pt-BR/getting-started.html">
+  <link rel="alternate" hreflang="ja" href="https://zoneatwork.com/ja/getting-started.html">
+  <link rel="alternate" hreflang="ko" href="https://zoneatwork.com/ko/getting-started.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://zoneatwork.com/zh-Hans/getting-started.html">
+  <link rel="alternate" hreflang="ar" href="https://zoneatwork.com/ar/getting-started.html">
+  <link rel="alternate" hreflang="he" href="https://zoneatwork.com/he/getting-started.html">
+  <link rel="alternate" hreflang="it" href="https://zoneatwork.com/it/getting-started.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://zoneatwork.com/zh-Hant/getting-started.html">
+  <link rel="alternate" hreflang="pl" href="https://zoneatwork.com/pl/getting-started.html">
+  <link rel="alternate" hreflang="id" href="https://zoneatwork.com/id/getting-started.html">
+  <link rel="alternate" hreflang="tr" href="https://zoneatwork.com/tr/getting-started.html">
+  <link rel="alternate" hreflang="ru" href="https://zoneatwork.com/ru/getting-started.html">
+  <link rel="alternate" hreflang="nl" href="https://zoneatwork.com/nl/getting-started.html">
+  <link rel="alternate" hreflang="vi" href="https://zoneatwork.com/vi/getting-started.html">
+  <link rel="alternate" hreflang="hi" href="https://zoneatwork.com/hi/getting-started.html">
+  <link rel="alternate" hreflang="sv" href="https://zoneatwork.com/sv/getting-started.html">
+  <link rel="alternate" hreflang="uk" href="https://zoneatwork.com/uk/getting-started.html">
+  <link rel="alternate" hreflang="cs" href="https://zoneatwork.com/cs/getting-started.html">
+  <link rel="alternate" hreflang="th" href="https://zoneatwork.com/th/getting-started.html">
+  <link rel="alternate" hreflang="ro" href="https://zoneatwork.com/ro/getting-started.html">
+  <link rel="alternate" hreflang="fi" href="https://zoneatwork.com/fi/getting-started.html">
+  <link rel="alternate" hreflang="da" href="https://zoneatwork.com/da/getting-started.html">
+  <link rel="alternate" hreflang="nb" href="https://zoneatwork.com/nb/getting-started.html">
+  <link rel="alternate" hreflang="hu" href="https://zoneatwork.com/hu/getting-started.html">
+  <link rel="alternate" hreflang="el" href="https://zoneatwork.com/el/getting-started.html">
+  <link rel="alternate" hreflang="pt-PT" href="https://zoneatwork.com/pt-PT/getting-started.html">
+  <link rel="alternate" hreflang="bg" href="https://zoneatwork.com/bg/getting-started.html">
+  <link rel="alternate" hreflang="sk" href="https://zoneatwork.com/sk/getting-started.html">
+  <link rel="alternate" hreflang="hr" href="https://zoneatwork.com/hr/getting-started.html">
+  <link rel="alternate" hreflang="lt" href="https://zoneatwork.com/lt/getting-started.html">
+  <link rel="alternate" hreflang="sr-Latn" href="https://zoneatwork.com/sr-Latn/getting-started.html">
+  <link rel="alternate" hreflang="sr-Cyrl" href="https://zoneatwork.com/sr-Cyrl/getting-started.html">
+  <link rel="alternate" hreflang="sl" href="https://zoneatwork.com/sl/getting-started.html">
+  <link rel="alternate" hreflang="et" href="https://zoneatwork.com/et/getting-started.html">
+  <link rel="alternate" hreflang="ms" href="https://zoneatwork.com/ms/getting-started.html">
+  <link rel="alternate" hreflang="lv" href="https://zoneatwork.com/lv/getting-started.html">
+  <link rel="alternate" hreflang="fil" href="https://zoneatwork.com/fil/getting-started.html">
+  <link rel="alternate" hreflang="x-default" href="https://zoneatwork.com/getting-started.html">
+</head>
+<body class="guide-page">
+  <a class="skip-link" href="#main">सीधे सामग्री पर जाएँ</a>
+  <div class="forest" id="top"><header class="site-header wrap">
+    <a class="brand" href="/hi/index.html" aria-label="Zone होम">zone</a>
+    <nav aria-label="मुख्य नेविगेशन"><a href="/hi/audiences.html">आपका कार्यदिवस</a><a href="/hi/getting-started.html" aria-current="page">शुरू करें</a><a href="/hi/alternatives.html">विकल्प</a><a href="/hi/index.html#privacy">गोपनीयता</a><a href="/hi/index.html#questions">सवाल</a></nav>
+    <span class="preview-label">निजी पूर्वावलोकन</span>
+  </header></div>
+  <main id="main">
+    <section class="forest guide-opening"><div class="wrap"><h1>सीधे बैठें।<br>अपने संदर्भ से शुरुआत करें।</h1><p>बैठने की वह ऊँचाई चुनें जहाँ आप वापस आना चाहते हैं। Zone का Mac पूर्वावलोकन कैमरे के फ़्रेम में चेहरे की ऊँचाई की उस संदर्भ से तुलना करता है और नीचे जाने पर दृश्य संकेत देता है।</p><p class="guide-availability">Mac पूर्वावलोकन। Windows पर काम जारी है।</p></div></section>
+    <section class="section wrap guide-layout" aria-labelledby="before-title">
+      <div><h2 id="before-title">शुरू करने से पहले।</h2></div>
+      <div class="guide-copy"><p>मौजूदा पूर्वावलोकन के लिए macOS 14 या नया संस्करण चलाने वाला Apple Silicon Mac और आपके सेटअप के साथ जाँचा उपलब्ध कैमरा चाहिए। कैमरा स्थिर रखें और आँखें, नाक और ठुड्डी दिखाई दें।</p><p>यह निजी पूर्वावलोकन की गाइड है। यहाँ सार्वजनिक डाउनलोड या कीमत की घोषणा नहीं है।</p><p>कैमरा शेयरिंग और स्क्रीन शेयरिंग का व्यवहार अभी पुष्टि नहीं किया गया है। फिलहाल कॉल के दौरान Zone रोकने की योजना बनाएँ।</p></div>
+    </section>
+    <section class="how section wrap guide-rule" aria-labelledby="setup-title">
+      <div class="section-lead"><h2 id="setup-title">एक छोटा ध्यान।<br>फिर काम पर वापस।</h2><p>आपका संदर्भ कैमरे के सापेक्ष चेहरे की ऊँचाई है, रीढ़ या कंधों का मूल्यांकन नहीं।</p></div>
+      <ol class="steps">
+        <li><div><h3>अपना कैमरा चुनें।</h3><p>Zone में उपलब्ध कैमरा चुनें। उसे स्थिर रखें और ऐसी रोशनी में बैठें जहाँ चेहरा साफ़ दिखे।</p></div></li>
+        <li><div><h3>कैमरा चालू करें।</h3><p>सामान्य शुरुआत में वह बंद रहता है जब तक आप चालू न करें। macOS पहली बार कैमरे की अनुमति माँगता है।</p></div></li>
+        <li><div><h3>अपनी ऊँचाई सेट करें।</h3><p>अपनी चुनी स्थिति में आराम से बैठें। चुनें <strong>मेरी ऊँचाई सेट करें</strong> और तीन सेकंड स्थिर रहें। संदर्भ सहेजते ही निगरानी शुरू होती है।</p></div></li>
+        <li><div><h3>संकेत पर ध्यान दें।</h3><p>नीचे झुकें और स्क्रीन के किनारों पर रंग आएगा। अपनी चुनी ऊँचाई पर लौटें और सामान्य संकेत हट जाएगा। रिमाइंडर बदलें या जब चाहें रोकें।</p></div></li>
+      </ol>
+    </section>
+    <section class="section wrap guide-layout guide-rule" aria-labelledby="adjust-title">
+      <h2 id="adjust-title">संदर्भ को बनाए रखें<br>अपने लिए उपयोगी।</h2>
+      <div class="guide-copy"><h3>क्या आपका सेटअप बदला है?</h3><p>कैमरा हिलाने या कुर्सी या डेस्क बदलने पर ऊँचाई फिर सेट करें। Zone के लिए कैमरे की अपने-आप रीफ़्रेमिंग बंद करें। हर कैमरे की अपनी सहेजी ऊँचाई होती है।</p><h3>नीचे या दूसरी ओर देख रहे हैं?</h3><p>नीचे देखने से चेहरा फ़्रेम में नीचे हो सकता है और संकेत आ सकता है। चेहरा ट्रैक न हो पाने पर रिमाइंडर रुक सकते हैं। <a href="/hi/index.html#questions">ट्रैकिंग फिर शुरू होने के बारे में विस्तृत FAQ पढ़ें।</a></p><h3>अभी के लिए पूरा हुआ?</h3><p>रोकें, कैमरा बंद या ऐप बंद करें का इस्तेमाल करें। विंडो बंद करने पर Zone मेन्यू पट्टी में चलता रहता है; Mac के स्लीप में जाने पर कैमरा रुकता है।</p></div>
+    </section>
+    <section class="forest section"><div class="wrap guide-layout"><h2>एक रिमाइंडर।<br>आपकी पसंद।</h2><div class="guide-copy"><p>Mac पूर्वावलोकन आपके Mac पर कैमरा फ़्रेम प्रोसेस करता है, बिना कैमरा वीडियो रिकॉर्ड या अपलोड किए। यह विवरण Mac के मौजूदा कैमरा मार्ग के बारे में है।</p><p>“सीधे बैठें” एक आकांक्षा है। Zone कद बढ़ने, मुद्रा में स्थायी सुधार या चिकित्सा लाभ सिद्ध नहीं करता।</p><p><a href="/hi/index.html#privacy">कैमरा और गोपनीयता की जानकारी पढ़ें</a></p><p><a href="/hi/alternatives.html">अलग-अलग तरह के रिमाइंडर की तुलना करें</a></p></div></div></section>
+  </main>
+  <footer class="forest site-footer"><div class="wrap footer-inner"><div><a class="footer-wordmark" href="/hi/index.html">zone</a><p>सीधे बैठें। अपने Zone में रहें।</p></div><div class="footer-details"><details class="language-picker"><summary aria-label="भाषा"><bdi>हिन्दी</bdi><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></summary><nav aria-label="भाषा"><a href="/getting-started.html?lang=en" lang="en" hreflang="en"><bdi>English</bdi></a><a href="/es/getting-started.html?lang=es" lang="es" hreflang="es"><bdi>Español</bdi></a><a href="/fr/getting-started.html?lang=fr" lang="fr" hreflang="fr"><bdi>Français</bdi></a><a href="/de/getting-started.html?lang=de" lang="de" hreflang="de"><bdi>Deutsch</bdi></a><a href="/pt-BR/getting-started.html?lang=pt-BR" lang="pt-BR" hreflang="pt-BR"><bdi>Português (Brasil)</bdi></a><a href="/ja/getting-started.html?lang=ja" lang="ja" hreflang="ja"><bdi>日本語</bdi></a><a href="/ko/getting-started.html?lang=ko" lang="ko" hreflang="ko"><bdi>한국어</bdi></a><a href="/zh-Hans/getting-started.html?lang=zh-Hans" lang="zh-Hans" hreflang="zh-Hans"><bdi>简体中文</bdi></a><a href="/ar/getting-started.html?lang=ar" lang="ar" hreflang="ar"><bdi>العربية</bdi></a><a href="/he/getting-started.html?lang=he" lang="he" hreflang="he"><bdi>עברית</bdi></a><a href="/it/getting-started.html?lang=it" lang="it" hreflang="it"><bdi>Italiano</bdi></a><a href="/zh-Hant/getting-started.html?lang=zh-Hant" lang="zh-Hant" hreflang="zh-Hant"><bdi>繁體中文</bdi></a><a href="/pl/getting-started.html?lang=pl" lang="pl" hreflang="pl"><bdi>Polski</bdi></a><a href="/id/getting-started.html?lang=id" lang="id" hreflang="id"><bdi>Bahasa Indonesia</bdi></a><a href="/tr/getting-started.html?lang=tr" lang="tr" hreflang="tr"><bdi>Türkçe</bdi></a><a href="/ru/getting-started.html?lang=ru" lang="ru" hreflang="ru"><bdi>Русский</bdi></a><a href="/nl/getting-started.html?lang=nl" lang="nl" hreflang="nl"><bdi>Nederlands</bdi></a><a href="/vi/getting-started.html?lang=vi" lang="vi" hreflang="vi"><bdi>Tiếng Việt</bdi></a><a href="/hi/getting-started.html?lang=hi" lang="hi" hreflang="hi" aria-current="page"><bdi>हिन्दी</bdi></a><a href="/sv/getting-started.html?lang=sv" lang="sv" hreflang="sv"><bdi>Svenska</bdi></a><a href="/uk/getting-started.html?lang=uk" lang="uk" hreflang="uk"><bdi>Українська</bdi></a><a href="/cs/getting-started.html?lang=cs" lang="cs" hreflang="cs"><bdi>Čeština</bdi></a><a href="/th/getting-started.html?lang=th" lang="th" hreflang="th"><bdi>ไทย</bdi></a><a href="/ro/getting-started.html?lang=ro" lang="ro" hreflang="ro"><bdi>Română</bdi></a><a href="/fi/getting-started.html?lang=fi" lang="fi" hreflang="fi"><bdi>Suomi</bdi></a><a href="/da/getting-started.html?lang=da" lang="da" hreflang="da"><bdi>Dansk</bdi></a><a href="/nb/getting-started.html?lang=nb" lang="nb" hreflang="nb"><bdi>Norsk bokmål</bdi></a><a href="/hu/getting-started.html?lang=hu" lang="hu" hreflang="hu"><bdi>Magyar</bdi></a><a href="/el/getting-started.html?lang=el" lang="el" hreflang="el"><bdi>Ελληνικά</bdi></a><a href="/pt-PT/getting-started.html?lang=pt-PT" lang="pt-PT" hreflang="pt-PT"><bdi>Português (Portugal)</bdi></a><a href="/bg/getting-started.html?lang=bg" lang="bg" hreflang="bg"><bdi>Български</bdi></a><a href="/sk/getting-started.html?lang=sk" lang="sk" hreflang="sk"><bdi>Slovenčina</bdi></a><a href="/hr/getting-started.html?lang=hr" lang="hr" hreflang="hr"><bdi>Hrvatski</bdi></a><a href="/lt/getting-started.html?lang=lt" lang="lt" hreflang="lt"><bdi>Lietuvių</bdi></a><a href="/sr-Latn/getting-started.html?lang=sr-Latn" lang="sr-Latn" hreflang="sr-Latn"><bdi>Srpski (latinica)</bdi></a><a href="/sr-Cyrl/getting-started.html?lang=sr-Cyrl" lang="sr-Cyrl" hreflang="sr-Cyrl"><bdi>Српски (ћирилица)</bdi></a><a href="/sl/getting-started.html?lang=sl" lang="sl" hreflang="sl"><bdi>Slovenščina</bdi></a><a href="/et/getting-started.html?lang=et" lang="et" hreflang="et"><bdi>Eesti</bdi></a><a href="/ms/getting-started.html?lang=ms" lang="ms" hreflang="ms"><bdi>Bahasa Melayu</bdi></a><a href="/lv/getting-started.html?lang=lv" lang="lv" hreflang="lv"><bdi>Latviešu</bdi></a><a href="/fil/getting-started.html?lang=fil" lang="fil" hreflang="fil"><bdi>Filipino</bdi></a></nav></details><p>Mac पूर्वावलोकन। Windows पर काम जारी है।</p><p>निजी पूर्वावलोकन · अक्टूबर 2026</p><a href="#top">ऊपर वापस जाएँ</a></div></div></footer>
+</body>
+</html>

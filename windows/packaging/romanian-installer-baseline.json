@@ -1,0 +1,30 @@
+{
+  "source_url": "https://raw.githubusercontent.com/jrsoftware/issrc/2527da77ff7983514f535d19391a748c5d898336/Files/Default.isl",
+  "source_commit": "2527da77ff7983514f535d19391a748c5d898336",
+  "source_sha256": "f2bbf8236200fd41919ac9cfde05841066ae4194deb36d06dc9445fdef99883b",
+  "messages": {
+    "ArchiveIncorrectPassword": "The password is incorrect",
+    "ArchiveIsCorrupted": "The archive is corrupted",
+    "ArchiveUnsupportedFormat": "The archive format is unsupported",
+    "ButtonStopExtraction": "&Stop extraction",
+    "DownloadingLabel2": "Downloading files...",
+    "ErrorDownloading": "An error occurred while trying to download a file:",
+    "ErrorExtracting": "An error occurred while trying to extract an archive:",
+    "ErrorExtractionAborted": "Extraction aborted",
+    "ErrorExtractionFailed": "Extraction failed: %1",
+    "ExtractingLabel": "Extracting files...",
+    "RetryCancelCancel": "Cancel",
+    "RetryCancelRetry": "&Try again",
+    "RetryCancelSelectAction": "Select action",
+    "SourceVerificationFailed": "Verification of the source file failed: %1",
+    "StatusDownloadFiles": "Downloading files...",
+    "StopExtraction": "Are you sure you want to stop the extraction?",
+    "VerificationFileHashIncorrect": "The hash of the file is incorrect",
+    "VerificationFileNameIncorrect": "The name of the file is incorrect",
+    "VerificationFileSizeIncorrect": "The size of the file is incorrect",
+    "VerificationFileTagIncorrect": "The tag of the file is incorrect",
+    "VerificationKeyNotFound": "The signature file \"%1\" uses an unknown key",
+    "VerificationSignatureDoesntExist": "The signature file \"%1\" does not exist",
+    "VerificationSignatureInvalid": "The signature file \"%1\" is invalid"
+  }
+}

@@ -4,6 +4,8 @@ The per-user installer negotiates with the existing owner over its local pipe.
 It may resume only the exact saved profile into the exact new executable hash.
 This does not download updates or grant a publisher trust/signing identity.
 """
+
+from .i18n import t
 import hashlib
 import json
 import math
@@ -30,9 +32,9 @@ def settings_hash(profile):
 
 def write_handoff(profile, target_hash, *, camera, mode, page, visible, old_pid=None, now=None):
     if not isinstance(target_hash, str) or not re.fullmatch(r"[0-9a-f]{64}", target_hash):
-        raise ValueError("Invalid update target")
+        raise ValueError(t("Invalid update target"))
     if mode not in ("active", "paused", "off") or page not in (0, 1, 2):
-        raise ValueError("Invalid update state")
+        raise ValueError(t("Invalid update state"))
     profile = Path(profile).resolve()
     profile.mkdir(parents=True, exist_ok=True)
     stamp = time.time() if now is None else now
@@ -89,7 +91,7 @@ def consume_handoff(profile, executable, *, now=None, alive=process_alive):
         return None
     try:
         if consumed.stat().st_size > 8192:
-            raise ValueError("Update handoff is too large")
+            raise ValueError(t("Update handoff is too large"))
         value = json.loads(consumed.read_text(encoding="utf-8"))
         stamp = time.time() if now is None else now
         created, expires = value.get("created"), value.get("expires")
@@ -102,7 +104,7 @@ def consume_handoff(profile, executable, *, now=None, alive=process_alive):
                 or value.get("mode") not in ("active", "paused", "off")
                 or type(value.get("page")) is not int or value["page"] not in (0, 1, 2)
                 or type(value.get("visible")) is not bool or not isinstance(value.get("camera"), str)):
-            raise ValueError("Update intent could not be verified. Camera remains off.")
+            raise ValueError(t("Update intent could not be verified. Camera remains off."))
         return value
     finally:
         consumed.unlink(missing_ok=True)

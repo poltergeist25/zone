@@ -4,6 +4,8 @@ Only activation and a digest-bound update request cross the per-user local
 pipe. Sleep, lock and sign-out stop the owning session; wake/unlock never
 restart a camera.
 """
+
+from .i18n import t
 import ctypes
 import hashlib
 import os
@@ -47,11 +49,11 @@ class InstanceGuard:
             return False
         if not self._write_request(socket, b"activate\n"):
             socket.abort()
-            raise RuntimeError("Zone is already running but could not receive the open request.")
+            raise RuntimeError(t("Zone is already running but could not receive the open request."))
         reply = self._read_reply(socket, 1500)
         socket.abort()
         if reply != b"opened\n":
-            raise RuntimeError("Zone is already running but did not confirm opening its controls.")
+            raise RuntimeError(t("Zone is already running but did not confirm opening its controls."))
         return True
 
     @staticmethod
@@ -83,7 +85,7 @@ class InstanceGuard:
         # Reconcile a simultaneous launch once. Never unlink another owner.
         if self._send_activation():
             return False
-        raise RuntimeError("Zone could not acquire its session. Close the existing Zone process and try again.")
+        raise RuntimeError(t("Zone could not acquire its session. Close the existing Zone process and try again."))
 
     def request_update(self, target_sha256, timeout_ms=10000):
         """Ask the same-user owner to prepare its fixed update handoff.
@@ -94,7 +96,7 @@ class InstanceGuard:
         The caller still verifies actual process exit before replacing files.
         """
         if not isinstance(target_sha256, str) or re.fullmatch(r"[0-9a-f]{64}", target_sha256) is None:
-            raise ValueError("Update target must be a lowercase SHA-256 digest")
+            raise ValueError(t("Update target must be a lowercase SHA-256 digest"))
         request = b"prepare-update " + target_sha256.encode("ascii") + b"\n"
         socket = QLocalSocket()
         socket.connectToServer(self.name)
@@ -103,16 +105,16 @@ class InstanceGuard:
             if self.server.listen(self.name):
                 self.server.close()
                 return False
-            raise RuntimeError("The running Zone session could not be reached for updating.")
+            raise RuntimeError(t("The running Zone session could not be reached for updating."))
         if not self._write_request(socket, request):
             socket.abort()
-            raise RuntimeError("Zone could not receive the update request.")
+            raise RuntimeError(t("Zone could not receive the update request."))
         # Read the bounded, newline-terminated response without trusting partial
         # bytes or an EOF as a successful handoff.
         reply = self._read_reply(socket, timeout_ms)
         socket.abort()
         if reply != b"ready\n":
-            raise RuntimeError("Zone did not confirm update cleanup. Its files were not safe to replace.")
+            raise RuntimeError(t("Zone did not confirm update cleanup. Its files were not safe to replace."))
         return True
 
     def _accept(self):
@@ -228,7 +230,7 @@ class WindowsSessionEvents(QAbstractNativeEventFilter):
         self.wts.WTSUnRegisterSessionNotification.argtypes = [ctypes.c_void_p]
         self.wts.WTSUnRegisterSessionNotification.restype = ctypes.c_int
         if not self.wts.WTSRegisterSessionNotification(self.hwnd, 0):
-            raise OSError(ctypes.get_last_error(), "Could not observe Windows session changes")
+            raise OSError(ctypes.get_last_error(), t("Could not observe Windows session changes"))
         self.registered = True
         self.app.installNativeEventFilter(self)
         self.installed = True

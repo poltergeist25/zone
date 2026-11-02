@@ -2,21 +2,25 @@ import os
 from pathlib import Path
 import platform
 import sys
+from .i18n import t, current_catalog, configure_from_settings
 
 
 def main():
     # Prevent this Windows candidate from borrowing the live Mac's camera.
     if platform.system() != "Windows":
-        raise SystemExit("Zone Windows runs on Windows. Use tests/render_ui.py for a camera-free UI preview.")
+        raise SystemExit(t("Zone Windows runs on Windows. Use tests/render_ui.py for a camera-free UI preview."))
+    profile = Path(os.environ["LOCALAPPDATA"])/"Gramercy Systems"/"Zone Windows"
+    catalog = configure_from_settings(profile/"settings.json")
     from PySide6.QtWidgets import QApplication
-    from PySide6.QtCore import QTimer
+    from PySide6.QtCore import QTimer, QLocale, Qt
     from .core import Store
     from .ui import MainWindow
     from .lifecycle import InstanceGuard, WindowsSessionEvents
     app = QApplication(sys.argv)
+    QLocale.setDefault(QLocale(catalog.language))
+    app.setLayoutDirection(Qt.LayoutDirection.RightToLeft if catalog.direction == "rtl" else Qt.LayoutDirection.LeftToRight)
     app.setQuitOnLastWindowClosed(False)
     base = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent.parent))
-    profile = Path(os.environ["LOCALAPPDATA"])/"Gramercy Systems"/"Zone Windows"
     if "--prepare-update" in sys.argv:
         from .update import process_alive
         import json

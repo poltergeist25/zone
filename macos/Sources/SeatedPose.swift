@@ -100,7 +100,7 @@ final class SeatedPoseDetector {
                         let match=trial.select([FaceCandidate(box:box,signature:signature,yaw:lastVerifiedYaw,returnAnchorEligible:verifiedBand==0)],at:now)
                         if match.index==0,match.loss == .unknown {
                             continuity=trial;patchPasses += 1;lastPath="patch";lastFallback=""
-                            return SeatedDetection(features:features,guidance:"Tracking your height.",points:points)
+                            return SeatedDetection(features:features,guidance:L("Tracking your height."),points:points)
                         }
                         reason="subject mismatch"
                     } else {reason="zone transition"}
@@ -146,8 +146,8 @@ final class SeatedPoseDetector {
         let selection=continuity.select(candidates,at:now)
         guard let index=selection.index else {
             return SeatedDetection(features:nil,guidance:selection.loss == .ambiguous
-                ? "Keep the person setting their height centered. Waiting for a clear match."
-                : "Looking for your face. Keep your eyes, nose and chin visible.",loss:selection.loss)
+                ? L("Keep the person setting their height centered. Waiting for a clear match.")
+                : L("Looking for your face. Keep your eyes, nose and chin visible."),loss:selection.loss)
         }
         var result=decoded[index];result.loss=selection.loss
         if result.features != nil {lastVerifiedYaw=faces[index].yaw?.doubleValue}
@@ -170,9 +170,9 @@ final class SeatedPoseDetector {
         guard let chin=lowestContourPoint(face.landmarks?.faceContour),
               let left=center(face.landmarks?.leftEye),let right=center(face.landmarks?.rightEye),
               let nose=center(face.landmarks?.noseCrest ?? face.landmarks?.nose) else {
-            return SeatedDetection(features:nil,guidance:"Keep your eyes, nose and chin visible to the camera. A little more light may help.")
+            return SeatedDetection(features:nil,guidance:L("Keep your eyes, nose and chin visible to the camera. A little more light may help."))
         }
         let features=SeatedGeometry.features(face:face.boundingBox,leftEye:left,rightEye:right,nose:nose,chin:chin,confidence:Double(face.confidence),aspect:aspect)
-        return SeatedDetection(features:features,guidance:features == nil ? "Move a little closer and face the camera." : "Tracking measures how far your face drops below your comfortable height.",points:features == nil ? []:[left,right,nose,chin])
+        return SeatedDetection(features:features,guidance:features == nil ? L("Move a little closer and face the camera.") : L("Tracking measures how far your face drops below your comfortable height."),points:features == nil ? []:[left,right,nose,chin])
     }
 }

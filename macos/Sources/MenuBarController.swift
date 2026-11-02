@@ -10,6 +10,7 @@ final class ZoneAppDelegate:NSObject,NSApplicationDelegate,NSWindowDelegate {
     private(set) var statusItem:NSStatusItem?
     private var subscription:AnyCancellable?
     private var visualPolicyObserver:NSObjectProtocol?
+    private var languageObserver:NSObjectProtocol?
     private var lastStatus=""
     private var lastPresentationKey=""
     var isMenuIconAnimating:Bool{false}
@@ -25,7 +26,7 @@ final class ZoneAppDelegate:NSObject,NSApplicationDelegate,NSWindowDelegate {
             (page:self?.model.controlsPage.rawValue ?? "Posture",visible:self?.controlsWindow.map{$0.isVisible || $0.isMiniaturized} ?? false)
         }
     }
-    deinit{subscription?.cancel();if let visualPolicyObserver{NotificationCenter.default.removeObserver(visualPolicyObserver)}}
+    deinit{subscription?.cancel();if let visualPolicyObserver{NotificationCenter.default.removeObserver(visualPolicyObserver)};if let languageObserver{NotificationCenter.default.removeObserver(languageObserver)}}
 
     func applicationDidFinishLaunching(_ notification:Notification) {
         NSApp.setActivationPolicy(.accessory)
@@ -34,7 +35,7 @@ final class ZoneAppDelegate:NSObject,NSApplicationDelegate,NSWindowDelegate {
         installStatusItem()
         if let receipt=model.consumeUpdateResume() {
             if NSRunningApplication(processIdentifier:receipt.request.sourcePID)?.isTerminated == false {
-                model.message="The previous Zone instance is still closing. Turn Camera on when ready.";showControls();return
+                model.setMessage(LM("The previous Zone instance is still closing. Turn Camera on when ready."));showControls();return
             }
             model.controlsPage=ControlsPage(rawValue:receipt.state.page) ?? .posture
             if receipt.state.controlsVisible {showControls()}
@@ -143,6 +144,12 @@ final class ZoneAppDelegate:NSObject,NSApplicationDelegate,NSWindowDelegate {
         if visualPolicyObserver==nil {
             visualPolicyObserver=NotificationCenter.default.addObserver(forName:.diagnosticVisualPolicyChanged,object:nil,queue:.main){[weak self] _ in self?.refreshStatus()}
         }
+        if languageObserver==nil {
+            languageObserver=NotificationCenter.default.addObserver(forName:ZoneLocalization.didChange,object:nil,queue:.main){[weak self] _ in
+                guard let self else{return}
+                self.installMainMenu();self.lastStatus="";self.refreshStatus()
+            }
+        }
         if subscription==nil {
             // objectWillChange fires before assignments. Deliver after the batch so
             // the menu-bar description reads the new values, not the previous frame.
@@ -170,32 +177,32 @@ final class ZoneAppDelegate:NSObject,NSApplicationDelegate,NSWindowDelegate {
     }
     func makeStatusMenu()->NSMenu {
         let menu=NSMenu(title:"Zone")
-        menu.addItem(item("Open Zone",action:#selector(showControls),key:""))
+        menu.addItem(item(L("Open Zone"),action:#selector(showControls),key:""))
         menu.addItem(.separator())
-        menu.addItem(item("Quit app",action:#selector(quitZone),key:"q"))
+        menu.addItem(item(L("Quit app"),action:#selector(quitZone),key:"q"))
         return menu
     }
 
     private var statusSummary:String {
-        if model.loading{return "Starting camera"}
-        if !model.active{return "Camera off"}
-        if model.paused{return "Reminders paused"}
-        if model.state=="lost"{return "Tracking paused"}
+        if model.loading{return L("Starting camera")}
+        if !model.active{return L("Camera off")}
+        if model.paused{return L("Reminders paused")}
+        if model.state=="lost"{return L("Tracking paused")}
         if !model.monitoring {
             switch model.stage {
-            case "green":return "Setup: comfortable height"
-            case "yellow":return "Setup: yellow boundary"
-            case "red":return "Setup: red boundary"
-            case "review":return model.persistenceMessage == nil ? "Finishing height setup":"Height not saved"
-            default:return "Setting up your zones"
+            case "green":return L("Setup: comfortable height")
+            case "yellow":return L("Setup: yellow boundary")
+            case "red":return L("Setup: red boundary")
+            case "review":return model.persistenceMessage == nil ? L("Finishing height setup"):L("Height not saved")
+            default:return L("Setting up your zones")
             }
         }
-        if model.state=="lost" || (!model.hasPose && !model.bottomExitHeld){return "Tracking paused"}
+        if model.state=="lost" || (!model.hasPose && !model.bottomExitHeld){return L("Tracking paused")}
         switch model.state {
-        case "inside":return "Green: in your zone"
-        case "yellow":return "Yellow: near your edge"
-        case "outside","alert":return "Red: outside your zone"
-        default:return "Finding your position"
+        case "inside":return L("Green: in your zone")
+        case "yellow":return L("Yellow: near your edge")
+        case "outside","alert":return L("Red: outside your zone")
+        default:return L("Finding your position")
         }
     }
 
@@ -248,9 +255,9 @@ final class ZoneAppDelegate:NSObject,NSApplicationDelegate,NSWindowDelegate {
         if statusItem?.button?.title != "" {statusItem?.button?.title=""}
         guard summary != lastStatus || statusItem?.button?.toolTip==nil else{return}
         lastStatus=summary
-        statusItem?.button?.toolTip="Zone · \(summary)\nClick to open Zone. Right-click to quit."
-        statusItem?.button?.setAccessibilityLabel("Zone: \(summary)")
-        statusItem?.button?.setAccessibilityHelp("Click to open Posture, Progress and Settings. Right-click for Quit app.")
+        statusItem?.button?.toolTip=L("Zone · \(summary)\nClick to open Zone. Right-click to quit.")
+        statusItem?.button?.setAccessibilityLabel(L("Zone: \(summary)"))
+        statusItem?.button?.setAccessibilityHelp(L("Click to open Posture, Progress and Settings. Right-click for Quit app."))
     }
 
     @objc func showSettings(){model.controlsPage = .settings;showControls()}
@@ -263,13 +270,13 @@ final class ZoneAppDelegate:NSObject,NSApplicationDelegate,NSWindowDelegate {
     private func installMainMenu() {
         let main=NSMenu()
         let applicationItem=NSMenuItem(),applicationMenu=NSMenu(title:"Zone")
-        applicationMenu.addItem(item("Open Zone",action:#selector(showControls),key:""))
-        applicationMenu.addItem(item("Settings…",action:#selector(showSettings),key:","))
+        applicationMenu.addItem(item(L("Open Zone"),action:#selector(showControls),key:""))
+        applicationMenu.addItem(item(L("Settings…"),action:#selector(showSettings),key:","))
         applicationMenu.addItem(.separator())
-        applicationMenu.addItem(item("Quit app",action:#selector(quitZone),key:"q"))
+        applicationMenu.addItem(item(L("Quit app"),action:#selector(quitZone),key:"q"))
         applicationItem.submenu=applicationMenu;main.addItem(applicationItem)
-        let windowItem=NSMenuItem(),windowMenu=NSMenu(title:"Window")
-        windowMenu.addItem(item("Hide Controls",action:#selector(hideControls),key:"w"))
+        let windowItem=NSMenuItem(),windowMenu=NSMenu(title:L("Window"))
+        windowMenu.addItem(item(L("Hide Controls"),action:#selector(hideControls),key:"w"))
         windowItem.submenu=windowMenu;main.addItem(windowItem)
         NSApp.mainMenu=main;NSApp.windowsMenu=windowMenu
     }

@@ -1,0 +1,21 @@
+{
+  "ui": {
+    "Language": "Nyelv",
+    "System default": "Rendszer alapértelmezése"
+  },
+  "web_ui": {
+    "language_label": "Nyelv",
+    "system_default": "Rendszer alapértelmezése",
+    "media_language_note": "A felvett videók angol nyelvűek, lefordított feliratokkal.",
+    "english_video_label": "Angol nyelvű videó",
+    "captions_label": "Feliratok"
+  },
+  "installer": {
+    "DesktopShortcut": "Asztali parancsikon létrehozása",
+    "ReleaseCameraFailed": "Nem sikerült kérni a Zone-tól a kamera felszabadítását. Zárd be a Zone-t, és próbáld újra.",
+    "SafeUpdateFailed": "A Zone nem igazolta vissza a biztonságos frissítést. A fájljait nem cseréltük le. Zárd be a Zone-t, és próbáld újra.",
+    "OpenAfterUpdate": "A Zone frissült. A folytatáshoz nyisd meg a Start menüből; a beállításaid mentve vannak.",
+    "CloseBeforeUninstall": "Eltávolítás előtt zárd be a Zone-t, hogy a kamera és az előzmények biztonságosan felszabadíthatók legyenek."
+  },
+  "film_caption": "Akkor is, amikor magával ragad a munka."
+}

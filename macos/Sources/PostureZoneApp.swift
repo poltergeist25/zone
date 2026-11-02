@@ -9,6 +9,8 @@ private let mint=Color(red:0.88,green:0.93,blue:0.86)
 #if !POSTURE_RENDER
 @main struct ZoneApp {
     static func main() {
+        // Read the saved choice before the first lookup; later choices apply live.
+        ZoneLocalization.configureAtStartup(override:PreferencesStore().loadLanguageSelection())
         if CommandLine.arguments.contains("--list-cameras") {
             CameraModel.devices().forEach {print("\($0.localizedName) | \($0.deviceType.rawValue)")}
             return
@@ -33,7 +35,7 @@ enum ZoneBranding {
     static func copyright(at date:Date)->String {
         var calendar=Calendar(identifier:.gregorian)
         calendar.timeZone=TimeZone(identifier:"America/New_York")!
-        return "© \(calendar.component(.year,from:date)) Gramercy Systems Inc"
+        return L("© \(calendar.component(.year,from:date)) Gramercy Systems Inc")
     }
 }
 
@@ -61,8 +63,12 @@ struct BalancedPostureColumns:Layout {
 
 struct MainView:View {
     @ObservedObject var model:CameraModel
+    @ObservedObject private var localization = ZoneLocalization.shared
     var onHideControls:()->Void = {}
     var onQuit:()->Void = {}
+    // Render fixtures may inject direction; ordinary controls follow live language.
+    var languages:[String]=ZoneLocalization.catalog.approved
+    var layoutDirection:LayoutDirection?
     var body:some View {
         VStack(spacing:0) {
             HStack(spacing:24) {
@@ -70,10 +76,11 @@ struct MainView:View {
                 HStack(spacing:32) {
                     ForEach(ControlsPage.allCases,id:\.self) {page in
                         Button {model.controlsPage=page} label: {
-                            Text(page.rawValue)
+                            Text(localizedLabel(page.rawValue))
                                 .font(.system(size:14,weight:model.controlsPage==page ? .semibold:.regular))
                                 .foregroundStyle(forest.opacity(model.controlsPage==page ? 1:0.68))
-                                .frame(width:80).padding(.vertical,8)
+                                .fixedSize(horizontal:true,vertical:false)
+                                .frame(minWidth:80).padding(.vertical,8)
                                 .contentShape(Rectangle())
                                 .overlay(alignment:.bottom) {
                                     if model.controlsPage==page {
@@ -82,9 +89,9 @@ struct MainView:View {
                                 }
                         }.buttonStyle(.plain)
                             .accessibilityAddTraits(model.controlsPage==page ? .isSelected:[])
-                            .help("Show \(page.rawValue.lowercased())")
+                            .help(L("Show \(localizedLabel(page.rawValue).lowercased())"))
                     }
-                }.accessibilityElement(children:.contain).accessibilityLabel("Controls page")
+                }.accessibilityElement(children:.contain).accessibilityLabel(L("Controls page"))
                 Spacer()
             }.padding(.horizontal,28).padding(.vertical,12)
             Divider().overlay(forest.opacity(0.1))
@@ -101,25 +108,29 @@ struct MainView:View {
                     Text(ZoneBranding.copyright(at:context.date)).font(.system(size:11)).foregroundStyle(forest.opacity(0.7))
                 }
                 Spacer()
-                Label("Private on this Mac",systemImage:"lock.shield")
+                Label(L("Private on this Mac"),systemImage:"lock.shield")
                     .font(.system(size:13,weight:.medium))
                     .padding(.horizontal,12).padding(.vertical,8)
                     .background(mint.opacity(0.7),in:Capsule())
             }.padding(.horizontal,28).padding(.vertical,12)
         }.frame(width:ZoneWindowLayout.size.width,height:ZoneWindowLayout.size.height)
         .background(paper).foregroundStyle(forest)
+        .environment(\.locale,ZoneLocalization.locale)
+        .environment(\.layoutDirection,layoutDirection ?? (ZoneLocalization.isRightToLeft ? .rightToLeft:.leftToRight))
     }
     private var posturePage:some View {
         BalancedPostureColumns {
             VStack(alignment:.leading,spacing:16) {
                 LiveScoreChart(store:model.liveScore,inactiveStatus:inactiveTrackingStatus)
                     .frame(maxWidth:.infinity,maxHeight:.infinity)
+                    // Score chronology is numeric geometry: oldest left, now right, in every language.
+                    .environment(\.layoutDirection,.leftToRight)
                 HStack(alignment:.center,spacing:16) {
                     cameraPanel
                     VStack(alignment:.leading,spacing:9) {
                         cameraToggle
                         cameraChooser
-                        Text(model.loading ? "Opening your camera…":model.paused ? "Height saved.":!model.active ? "Your video stays on this Mac.":model.state=="lost" ? "Bring your face back into view.":"The dotted line is your chosen height.")
+                        Text(model.loading ? L("Opening your camera…"):model.paused ? L("Height saved."):!model.active ? L("Your video stays on this Mac."):model.state=="lost" ? L("Bring your face back into view."):L("The dotted line is your chosen height."))
                             .font(.system(size:11)).foregroundStyle(forest.opacity(0.7))
                             .fixedSize(horizontal:false,vertical:true)
                     }.frame(maxWidth:.infinity,alignment:.leading)
@@ -140,7 +151,7 @@ struct MainView:View {
                 VStack(spacing:8) {
                     Image(systemName:model.paused ? "pause.circle":"person.crop.rectangle")
                         .font(.system(size:36,weight:.ultraLight))
-                        .accessibilityLabel(model.paused ? "Camera paused":"Camera off")
+                        .accessibilityLabel(model.paused ? L("Camera paused"):L("Camera off"))
                 }.foregroundStyle(mint)
             }
             if model.active && !model.paused {
@@ -152,30 +163,32 @@ struct MainView:View {
                     .allowsHitTesting(false)
             }
         }.frame(width:180,height:102)
+            // The landmark guide is drawn over mirrored video; its geometry never follows text direction.
+            .environment(\.layoutDirection,.leftToRight)
     }
     private var cameraToggle:some View {
-        Toggle(model.cameraEnabled ? "Camera on":"Camera off",isOn:Binding(get:{model.cameraEnabled},set:{model.setCameraEnabled($0)}))
+        Toggle(model.cameraEnabled ? L("Camera on"):L("Camera off"),isOn:Binding(get:{model.cameraEnabled},set:{model.setCameraEnabled($0)}))
             .toggleStyle(.switch).controlSize(.small)
             .font(.system(size:12,weight:.semibold)).tint(Color(red:0.25,green:0.56,blue:0.40))
             .disabled(model.selectedID.isEmpty && !model.cameraEnabled)
-            .help("Turn the selected camera on or off. Your saved height is kept.")
+            .help(L("Turn the selected camera on or off. Your saved height is kept."))
     }
     private var cameraChooser:some View {
         HStack(spacing:10) {
-            Picker("Camera",selection:Binding(get:{model.selectedID},set:{model.select($0)})) {
-                if model.selectedID.isEmpty {Text("Choose a camera").tag("")}
-                ForEach(model.cameras){camera in Text(camera.name).tag(camera.id)}
+            Picker(L("Camera"),selection:Binding(get:{model.selectedID},set:{model.select($0)})) {
+                if model.selectedID.isEmpty {Text(L("Choose a camera")).tag("")}
+                ForEach(model.cameras){camera in Text(camera.displayName).tag(camera.id)}
             }.labelsHidden().frame(maxWidth:.infinity)
             Button(action:model.refreshCameras){Image(systemName:"arrow.clockwise")}
-                .accessibilityLabel("Refresh cameras").help("Refresh available cameras")
+                .accessibilityLabel(L("Refresh cameras")).help(L("Refresh available cameras"))
         }.controlSize(.regular)
     }
     private var heightPanel:some View {
         VStack(alignment:.leading,spacing:12) {
             if model.paused {
                 VStack(alignment:.leading,spacing:5) {
-                    Text("Paused").font(.system(size:16,weight:.semibold))
-                    Text("Camera off · height saved").font(.system(size:11)).foregroundStyle(forest.opacity(0.7))
+                    Text(L("Paused")).font(.system(size:16,weight:.semibold))
+                    Text(L("Camera off · height saved")).font(.system(size:11)).foregroundStyle(forest.opacity(0.7))
                 }
             }
             if !model.paused && (model.loading || model.state=="error" || (model.active && (model.bottomExitHeld || model.score == nil || model.stage=="green" || model.state=="lost"))) {
@@ -183,7 +196,7 @@ struct MainView:View {
                     .fixedSize(horizontal:false,vertical:true)
             }
             if !model.paused && !model.active && !model.loading && model.state != "error" {
-                Text(model.hasSavedCalibration ? "Turn Camera on to resume.":"Choose a camera, then turn Camera on to set your height.")
+                Text(model.hasSavedCalibration ? L("Turn Camera on to resume."):L("Choose a camera, then turn Camera on to set your height."))
                     .font(.system(size:12)).lineSpacing(3).fixedSize(horizontal:false,vertical:true)
             }
             if let problem=model.persistenceMessage {
@@ -200,42 +213,42 @@ struct MainView:View {
             }
             heightActions
             if model.canUndoHeightReset {
-                Button("Go back",action:model.undoHeightReset)
+                Button(L("Go back"),action:model.undoHeightReset)
                     .buttonStyle(.plain).font(.system(size:12,weight:.medium)).underline().disabled(model.loading)
             }
         }.padding(20).frame(maxWidth:.infinity,maxHeight:.infinity,alignment:.topLeading)
             .background(mint,in:RoundedRectangle(cornerRadius:22))
     }
     private var inactiveTrackingStatus:String {
-        if model.paused {return "Paused"}
-        if model.loading {return "Starting camera"}
-        if model.state=="error" {return "Tracking unavailable"}
-        if !model.active {return "Camera off"}
-        if model.state=="lost" || !model.hasPose {return "Looking for you"}
-        return "Finding your height"
+        if model.paused {return L("Paused")}
+        if model.loading {return L("Starting camera")}
+        if model.state=="error" {return L("Tracking unavailable")}
+        if !model.active {return L("Camera off")}
+        if model.state=="lost" || !model.hasPose {return L("Looking for you")}
+        return L("Finding your height")
     }
     @ViewBuilder private var heightActions:some View {
         if model.active && model.stage=="green" {
-            Button(model.capturing ? "Hold still…":"Set my height",action:model.capture)
+            Button(model.capturing ? L("Hold still…"):L("Set my height"),action:model.capture)
                 .buttonStyle(PrimaryButton()).disabled(!model.hasPose || model.capturing)
         } else if model.active && model.stage=="review" {
             VStack(spacing:12) {
-                Button("Try saving again",action:model.confirm).buttonStyle(PrimaryButton())
+                Button(L("Try saving again"),action:model.confirm).buttonStyle(PrimaryButton())
                     .disabled(!model.hasPose || model.paused || !PostureEngine.validThresholds(yellow:model.yellow,red:model.red))
-                Button("Set my height again",action:model.back).buttonStyle(.plain).font(.system(size:12))
+                Button(L("Set my height again"),action:model.back).buttonStyle(.plain).font(.system(size:12))
             }
         } else if model.active && model.monitoring {
             VStack(alignment:.leading,spacing:10) {
                 HStack(spacing:10) {
-                    Button(model.paused ? "Resume":"Pause",action:model.togglePause).buttonStyle(PrimaryButton())
-                    Button("Reset height",action:model.restartSetup)
+                    Button(model.paused ? L("Resume"):L("Pause"),action:model.togglePause).buttonStyle(PrimaryButton())
+                    Button(L("Reset height"),action:model.restartSetup)
                         .buttonStyle(.plain).font(.system(size:12,weight:.regular))
                         .frame(width:96,height:42)
                         .background(.white.opacity(0.35),in:RoundedRectangle(cornerRadius:10))
                         .overlay(RoundedRectangle(cornerRadius:10).stroke(forest.opacity(0.12),lineWidth:0.5))
                 }
                 if let until=model.pauseUntil {
-                    Text("Resumes at \(Self.pauseTime(until))").font(.system(size:11)).foregroundStyle(.secondary)
+                    Text(L("Resumes at \(Self.pauseTime(until))")).font(.system(size:11)).foregroundStyle(.secondary)
                 }
             }
         }
@@ -243,34 +256,36 @@ struct MainView:View {
     private var settingsPage:some View {
         ScrollView {
             VStack(alignment:.leading,spacing:20) {
-                Text("Settings").font(.system(size:30,design:.serif))
+                Text(L("Settings")).font(.system(size:30,design:.serif))
                 VStack(spacing:20) {
                     forgiveness
                     Divider().overlay(forest.opacity(0.1))
                     VStack(alignment:.leading,spacing:14) {
                         HStack {
-                            Text("Red alert").font(.system(size:13,weight:.semibold))
+                            Text(L("Red alert")).font(.system(size:13,weight:.semibold))
                             Spacer()
-                            Toggle("Red alert",isOn:Binding(get:{model.redAlertEnabled},set:{model.setRedAlertEnabled($0)}))
+                            Toggle(L("Red alert"),isOn:Binding(get:{model.redAlertEnabled},set:{model.setRedAlertEnabled($0)}))
                                 .toggleStyle(.switch).labelsHidden().tint(forest)
-                                .accessibilityLabel("Automatic red alert")
-                                .help("Show the focus card when you stay in red. Edge effects remain on.")
+                                .accessibilityLabel(L("Automatic red alert"))
+                                .help(L("Show the focus card when you stay in red. Edge effects remain on."))
                         }
                         reminderTiming
                     }
                     Divider().overlay(forest.opacity(0.1))
                     VStack(alignment:.leading,spacing:10) {
                         HStack {
-                            Text("Effect strength").font(.system(size:13,weight:.semibold))
+                            Text(L("Effect strength")).font(.system(size:13,weight:.semibold))
                             Spacer()
-                            Text("\(model.smokeDepth.formatted(.number.precision(.fractionLength(0...1))))×")
+                            Text("\(model.smokeDepth.formatted(.number.precision(.fractionLength(0...1)).locale(ZoneLocalization.locale)))×")
                                 .font(.system(size:12)).monospacedDigit()
                         }
                         Slider(value:Binding(get:{model.smokeDepth},set:{model.setSmokeDepth($0)}),in:0...10)
-                            .tint(forest).accessibilityLabel("Effect strength")
-                        Text("Default: \(PosturePreferences.defaultEffectStrength.formatted(.number.precision(.fractionLength(0...1))))×")
+                            .tint(forest).accessibilityLabel(L("Effect strength"))
+                        Text(L("Default: \(PosturePreferences.defaultEffectStrength.formatted(.number.precision(.fractionLength(0...1)).locale(ZoneLocalization.locale)))×"))
                             .font(.system(size:11)).foregroundStyle(.secondary)
                     }
+                    Divider().overlay(forest.opacity(0.1))
+                    languageChooser
                 }.padding(22).background(mint,in:RoundedRectangle(cornerRadius:20))
                 if let problem=model.persistenceMessage {
                     Label(problem,systemImage:"exclamationmark.circle").font(.system(size:12))
@@ -279,34 +294,55 @@ struct MainView:View {
                 HStack {
                     Spacer()
                     Button(action:onQuit) {
-                        Label("Quit app",systemImage:"power")
+                        Label(L("Quit app"),systemImage:"power")
                             .font(.system(size:14,weight:.semibold)).frame(minWidth:134,minHeight:32)
                     }.buttonStyle(.borderedProminent).controlSize(.large).tint(forest)
-                        .help("Stop the camera and quit Zone (⌘Q)")
+                        .help(L("Stop the camera and quit Zone (⌘Q)"))
                 }
             }.frame(maxWidth:620,alignment:.leading).padding(.horizontal,28).padding(.vertical,24).frame(maxWidth:.infinity)
         }
     }
     private var forgiveness:some View {
         VStack(alignment:.leading,spacing:10) {
-            Text("Forgiveness").font(.system(size:13,weight:.semibold))
+            Text(L("Forgiveness")).font(.system(size:13,weight:.semibold))
             Slider(value:Binding(get:{model.forgiveness},set:{model.setForgiveness($0)}),in:0...1)
-                .tint(forest).accessibilityLabel("Posture forgiveness")
-                .help("Moves both yellow and red boundaries while keeping your chosen height. Left is stricter; right gives more room to move.")
+                .tint(forest).accessibilityLabel(L("Posture forgiveness"))
+                .help(L("Moves both yellow and red boundaries while keeping your chosen height. Left is stricter; right gives more room to move."))
             ZStack {
-                Text("Default")
-                HStack {Text("Strict");Spacer();Text("Forgiving")}
+                Text(L("Default"))
+                HStack {Text(L("Strict"));Spacer();Text(L("Forgiving"))}
             }.font(.system(size:11)).foregroundStyle(.secondary)
         }
     }
+    private var languageChooser:some View {
+        VStack(alignment:.leading,spacing:8) {
+            HStack(spacing:16) {
+                Text(L("Language")).font(.system(size:13,weight:.semibold))
+                Spacer(minLength:12)
+                // Native pop-up: keyboard focusable, mirrors in RTL, choices are
+                // only reviewed bundled languages. "" is the macOS default.
+                Picker(L("Language"),selection:Binding(
+                    get:{ZoneCatalog.approvedOverride(model.language,approved:languages) ?? ""},
+                    set:{model.setLanguage($0.isEmpty ? nil:$0)})) {
+                    Text(L("System default")).tag("")
+                    ForEach(languages,id:\.self) {tag in
+                        Text(ZoneLocalization.languageNames[tag] ?? ZoneLocalization.displayName(tag)).tag(tag)
+                    }
+                }.labelsHidden().fixedSize().accessibilityLabel(L("Language"))
+            }
+        }
+    }
     private static func pauseTime(_ date:Date)->String {
-        let formatter=DateFormatter();formatter.timeZone=TimeZone(identifier:"America/New_York");formatter.dateFormat="h:mm a z";return formatter.string(from:date)
+        let formatter=DateFormatter();formatter.timeZone=TimeZone(identifier:"America/New_York");formatter.locale=ZoneLocalization.locale
+        if ZoneLocalization.catalog.language == "en" {formatter.dateFormat="h:mm a z"}
+        else {formatter.setLocalizedDateFormatFromTemplate("jmz")}
+        return formatter.string(from:date)
     }
     private var reminderTiming:some View {
         VStack(alignment:.leading,spacing:10) {
-            HStack{Text("Delay").font(.system(size:13,weight:.semibold));Spacer();Text(String(format:"%.1f seconds",model.delay)).font(.system(size:12)).monospacedDigit()}
-            Slider(value:Binding(get:{model.delay},set:{model.delay=$0;model.applyThresholds()}),in:1...5).tint(forest).accessibilityLabel("Red alert delay")
-            Text("Default: \(PosturePreferences.defaultAlertDelay.formatted(.number.precision(.fractionLength(0...1)))) seconds")
+            HStack{Text(L("Delay")).font(.system(size:13,weight:.semibold));Spacer();Text(LF("%.1f seconds",model.delay)).font(.system(size:12)).monospacedDigit()}
+            Slider(value:Binding(get:{model.delay},set:{model.delay=$0;model.applyThresholds()}),in:1...5).tint(forest).accessibilityLabel(L("Red alert delay"))
+            Text(L("Default: \(PosturePreferences.defaultAlertDelay.formatted(.number.precision(.fractionLength(0...1)).locale(ZoneLocalization.locale))) seconds"))
                 .font(.system(size:11)).foregroundStyle(.secondary)
         }
     }

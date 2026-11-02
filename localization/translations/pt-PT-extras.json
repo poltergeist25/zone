@@ -1,0 +1,21 @@
+{
+  "ui": {
+    "Language": "Idioma",
+    "System default": "Predefinição do sistema"
+  },
+  "web_ui": {
+    "language_label": "Idioma",
+    "system_default": "Predefinição do sistema",
+    "media_language_note": "Os vídeos gravados estão em inglês, com legendas traduzidas.",
+    "english_video_label": "Vídeo em inglês",
+    "captions_label": "Legendas"
+  },
+  "installer": {
+    "DesktopShortcut": "Criar um atalho no ambiente de trabalho",
+    "ReleaseCameraFailed": "Não foi possível pedir ao Zone para libertar a câmara. Feche o Zone e tente novamente.",
+    "SafeUpdateFailed": "O Zone não confirmou uma atualização segura. Os ficheiros não foram substituídos. Feche o Zone e tente novamente.",
+    "OpenAfterUpdate": "O Zone foi atualizado. Abra-o a partir de Iniciar para continuar; as definições foram guardadas.",
+    "CloseBeforeUninstall": "Feche o Zone antes de desinstalar para que a câmara e o histórico possam ser libertados em segurança."
+  },
+  "film_caption": "Mesmo quando o trabalho o absorve."
+}

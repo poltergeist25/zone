@@ -1,0 +1,2 @@
+/* Zone translation. Preserve keys, placeholders and product names. */
+"NSCameraUsageDescription" = "Zone verwendet deine ausgewählte Kamera, um deine Haltungszonen zu kalibrieren und dich beim Verlassen daran zu erinnern. Das Video wird auf diesem Mac verarbeitet und weder aufgezeichnet noch hochgeladen.";

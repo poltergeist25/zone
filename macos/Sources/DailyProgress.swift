@@ -94,7 +94,8 @@ final class ProgressStore:ObservableObject {
             .appendingPathComponent("Posture Zone",isDirectory:true).appendingPathComponent("daily-progress.json")
     }
     @Published private(set) var days:[DayProgress]=[]
-    @Published private(set) var errorMessage:String?
+    @Published private var errorMessageSource:ZoneMessage?
+    var errorMessage:String? {errorMessageSource.map(L)}
     let url:URL
     // Samples further apart than this are a break in monitoring, not posture time.
     let maxSampleGap:TimeInterval
@@ -192,9 +193,9 @@ final class ProgressStore:ObservableObject {
             try data.write(to:url,options:.atomic)
             try FileManager.default.setAttributes([.posixPermissions:0o600],ofItemAtPath:url.path)
             dirty=false
-            if errorMessage != nil {errorMessage=nil}
+            if errorMessageSource != nil {errorMessageSource=nil}
         } catch {
-            errorMessage="Could not save daily progress: \(error.localizedDescription)"
+            errorMessageSource=LM("Could not save daily progress: \(error.localizedDescription)")
         }
     }
 
@@ -213,8 +214,8 @@ final class ProgressStore:ObservableObject {
             let aside=url.deletingPathExtension().appendingPathExtension("unreadable-\(Int(Date().timeIntervalSince1970)).json")
             let moved=(try? FileManager.default.moveItem(at:url,to:aside)) != nil
             writeBlocked = !moved
-            errorMessage=moved ? "Daily progress was unreadable and was set aside at \(aside.lastPathComponent). Starting a new history."
-                : "Daily progress could not be read and will not be overwritten: \(error.localizedDescription)"
+            errorMessageSource=moved ? LM("Daily progress was unreadable and was set aside at \(aside.lastPathComponent). Starting a new history.")
+                : LM("Daily progress could not be read and will not be overwritten: \(error.localizedDescription)")
         }
     }
 }

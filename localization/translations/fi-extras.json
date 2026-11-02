@@ -1,0 +1,21 @@
+{
+  "ui": {
+    "Language": "Kieli",
+    "System default": "Järjestelmän oletus"
+  },
+  "web_ui": {
+    "language_label": "Kieli",
+    "system_default": "Järjestelmän oletus",
+    "media_language_note": "Tallennetut videot ovat englanniksi, ja niissä on käännetyt tekstitykset.",
+    "english_video_label": "Englanninkielinen video",
+    "captions_label": "Tekstitykset"
+  },
+  "installer": {
+    "DesktopShortcut": "Luo työpöydän pikakuvake",
+    "ReleaseCameraFailed": "Zonea ei voitu pyytää vapauttamaan kameraansa. Sulje Zone ja yritä uudelleen.",
+    "SafeUpdateFailed": "Zone ei vahvistanut turvallista päivitystä. Sen tiedostoja ei ole korvattu. Sulje Zone ja yritä uudelleen.",
+    "OpenAfterUpdate": "Zone päivitettiin. Jatka avaamalla se Käynnistä-valikosta. Asetuksesi on tallennettu.",
+    "CloseBeforeUninstall": "Sulje Zone ennen asennuksen poistamista, jotta sen kamera ja historia voidaan vapauttaa turvallisesti."
+  },
+  "film_caption": "Vaikka työ veisi mennessään."
+}

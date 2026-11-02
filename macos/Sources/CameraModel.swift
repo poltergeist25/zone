@@ -3,7 +3,12 @@ import AVFoundation
 import Vision
 import AppKit
 
-struct CameraChoice: Identifiable { let id: String; let name: String }
+struct CameraChoice: Identifiable {
+    let id: String
+    let name: String
+    var isUnavailable=false
+    var displayName:String {isUnavailable ? L("Selected camera unavailable"):name}
+}
 
 final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSampleBufferDelegate {
     let liveScore=LiveScoreStore()
@@ -56,14 +61,16 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
     private let seatedDetector=SeatedPoseDetector()
     private let analysisFrames=AnalysisFrames()
     private let motionGate=FaceMotionGate()
-    private var trackingGuidance="Looking for your face. Keep your eyes and nose visible."
+    private var trackingGuidance=L("Looking for your face. Keep your eyes and nose visible.")
     @Published var controlsPage:ControlsPage = .posture
     @Published var cameras:[CameraChoice]=[]
     @Published var selectedID=""
     @Published var active=false
     @Published var loading=false
     @Published var state="idle"
-    @Published var message="Choose your camera. Your video stays on this Mac."
+    @Published private var messageSource=LM("Choose your camera. Your video stays on this Mac.")
+    var message:String {get{L(messageSource)} set{messageSource=ZoneMessage(stringLiteral:newValue)}}
+    func setMessage(_ value:ZoneMessage) {messageSource=value}
     @Published var stage="idle"
     @Published var capturing=false
     @Published var progress=0.0
@@ -75,6 +82,8 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
     @Published private(set) var liveChartMotion:LiveChartMotion = .responsive
     @Published private(set) var redAlertEnabled=true
     @Published private(set) var menuBarStyle:MenuBarStyle = .color
+    /// Saved message-language override (nil = macOS). Applied immediately on save.
+    @Published private(set) var language:String?
     @Published var hasPose=false
     @Published private(set) var bottomExitHeld=false
     @Published private(set) var landmarks:[CGPoint]=[]
@@ -88,8 +97,9 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
     @Published private(set) var canUndoHeightReset=false
     var setupCheckComplete:Bool {setupCheckPhase == "done"}
     @Published private(set) var hasSavedCalibration=false
-    @Published var persistenceMessage:String?
-    var savedSetupDescription:String? {hasSavedCalibration ? "Your height and levels are saved.":nil}
+    @Published private var persistenceMessageSource:ZoneMessage?
+    var persistenceMessage:String? {persistenceMessageSource.map(L)}
+    var savedSetupDescription:String? {hasSavedCalibration ? L("Your height and levels are saved."):nil}
     var monitoring:Bool { stage == "monitoring" }
     static func devices()->[AVCaptureDevice] {
         AVCaptureDevice.DiscoverySession(deviceTypes:[.builtInWideAngleCamera,.external,.continuityCamera],mediaType:.video,position:.unspecified).devices
@@ -102,21 +112,21 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
         self.progressStore=ProgressStore(url:store.url.deletingLastPathComponent().appendingPathComponent("daily-progress.json"))
         super.init()
         do {
-            if let saved=try store.load() {preferences=saved;redAlertEnabled=saved.resolvedRedAlertEnabled;liveChartMotion=saved.resolvedLiveChartMotion;menuBarStyle=saved.resolvedMenuBarStyle;edgeEffectStyle=saved.edgeEffectStyle ?? .tide;reminderMode=saved.reminderMode == .menuBar ? .menuBar:.smoke;smokeDepth=saved.resolvedSmokeDepth;selectedID=saved.selectedCameraID ?? "";delay=saved.delay;yellow=saved.yellow;red=saved.red}
-        } catch {persistenceMessage="Could not load saved settings. \(error.localizedDescription)"}
+            if let saved=try store.load() {preferences=saved;redAlertEnabled=saved.resolvedRedAlertEnabled;liveChartMotion=saved.resolvedLiveChartMotion;menuBarStyle=saved.resolvedMenuBarStyle;edgeEffectStyle=saved.edgeEffectStyle ?? .tide;reminderMode=saved.reminderMode == .menuBar ? .menuBar:.smoke;smokeDepth=saved.resolvedSmokeDepth;selectedID=saved.selectedCameraID ?? "";delay=saved.delay;yellow=saved.yellow;red=saved.red;language=saved.language}
+        } catch {persistenceMessageSource=LM("Could not load saved settings. \(error.localizedDescription)")}
         alerts.setReminderMode(reminderMode,depth:CGFloat(smokeDepth))
         alerts.setEdgeEffectStyle(edgeEffectStyle)
         alerts.setRedAlertEnabled(redAlertEnabled)
         if observesLifecycle {refreshCameras()};refreshSavedState()
-        if hasSavedCalibration {message="Your zones are saved. Start the camera to resume with this setup."}
+        if hasSavedCalibration {messageSource=LM("Your zones are saved. Start the camera to resume with this setup.")}
         alerts.pauseAction={ [weak self] in self?.togglePause() }
         guard observesLifecycle else{return}
         for name in [AVCaptureDevice.wasConnectedNotification,AVCaptureDevice.wasDisconnectedNotification] {
             observers.append(NotificationCenter.default.addObserver(forName:name,object:nil,queue:.main) { [weak self] _ in self?.refreshCameras() })
         }
-        observers.append(NSWorkspace.shared.notificationCenter.addObserver(forName:NSWorkspace.willSleepNotification,object:nil,queue:.main) { [weak self] _ in self?.stop("Camera stopped before sleep. Your saved zones are kept; start again when ready.") })
+        observers.append(NSWorkspace.shared.notificationCenter.addObserver(forName:NSWorkspace.willSleepNotification,object:nil,queue:.main) { [weak self] _ in self?.stop(LM("Camera stopped before sleep. Your saved zones are kept; start again when ready.")) })
         observers.append(NotificationCenter.default.addObserver(forName:NSApplication.willTerminateNotification,object:nil,queue:.main) { [weak self] _ in self?.prepareForApplicationTermination() })
-        observers.append(NotificationCenter.default.addObserver(forName:AVCaptureSession.runtimeErrorNotification,object:session,queue:.main) { [weak self] _ in self?.stop("Camera interrupted. Check the connection, then start again.") })
+        observers.append(NotificationCenter.default.addObserver(forName:AVCaptureSession.runtimeErrorNotification,object:session,queue:.main) { [weak self] _ in self?.stop(LM("Camera interrupted. Check the connection, then start again.")) })
         staleTimer=Timer.scheduledTimer(withTimeInterval:0.3,repeats:true) { [weak self] _ in
             guard let self else{return}
             self.pollPause()
@@ -139,12 +149,12 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
     func refreshCameras() {
         let devices=Self.devices(); cameras=devices.map { CameraChoice(id:$0.uniqueID,name:$0.localizedName) }
         if selectedID.isEmpty { selectedID=(devices.first { $0.localizedName.localizedCaseInsensitiveContains("Studio Display") })?.uniqueID ?? "" }
-        else if !devices.contains(where:{$0.uniqueID==selectedID}) && (active || loading) { stop("Selected camera disconnected. Choose a camera explicitly and start again.") }
-        if !selectedID.isEmpty && !cameras.contains(where:{$0.id==selectedID}) {cameras.append(CameraChoice(id:selectedID,name:"Selected camera unavailable"))}
+        else if !devices.contains(where:{$0.uniqueID==selectedID}) && (active || loading) { stop(LM("Selected camera disconnected. Choose a camera explicitly and start again.")) }
+        if !selectedID.isEmpty && !cameras.contains(where:{$0.id==selectedID}) {cameras.append(CameraChoice(id:selectedID,name:"",isUnavailable:true))}
     }
     func select(_ id:String) {
         if id != selectedID {
-            stop("Camera changed. Start again to use this camera’s zones.");selectedID=id
+            stop(LM("Camera changed. Start again to use this camera’s zones."));selectedID=id
             yellow=preferences.yellow;red=preferences.red;refreshSavedState();persistSettings()
         }
     }
@@ -160,12 +170,12 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
     private func startCamera(resumeSaved:Bool) {
         guard !active && !loading else{return}
         updatePausedSession=false;updateResumeStarter=nil;updateAuthorizationOverride=nil;updateAvailabilityOverride=nil
-        resetSubject();generation=runToken.advance(); let token=generation; warningProgress=0;loading=true; message="Waiting for camera permission…"
+        resetSubject();generation=runToken.advance(); let token=generation; warningProgress=0;loading=true; messageSource=LM("Waiting for camera permission…")
         let proceed: (Bool)->Void={ [weak self] allowed in DispatchQueue.main.async {
             guard let self,token==self.generation else{return}
-            guard allowed else { self.loading=false; self.state="error"; self.message="Allow Zone in System Settings → Privacy & Security → Camera, then try again."; return }
-            guard let device=Self.devices().first(where:{$0.uniqueID==self.selectedID}) else {self.loading=false;self.state="error";self.message="Choose an available camera, then start again.";return}
-            self.message="Opening \(device.localizedName)…"
+            guard allowed else { self.loading=false; self.state="error"; self.messageSource=LM("Allow Zone in System Settings → Privacy & Security → Camera, then try again."); return }
+            guard let device=Self.devices().first(where:{$0.uniqueID==self.selectedID}) else {self.loading=false;self.state="error";self.messageSource=LM("Choose an available camera, then start again.");return}
+            self.messageSource=LM("Opening \(device.localizedName)…")
             self.queue.async { [weak self] in
                 guard let self,self.runToken.accepts(token) else{return}
                 do {
@@ -191,15 +201,15 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
                     try self.configureCaptureRate(device)
                     DispatchQueue.main.async {
                         guard token==self.generation else{return}
-                        guard self.session.isRunning else {self.stop("Camera did not start. Check the connection, then try again.");self.state="error";return}
+                        guard self.session.isRunning else {self.stop(LM("Camera did not start. Check the connection, then try again."));self.state="error";return}
                         self.loading=false;self.active=true;self.stage="green";self.state="ready";self.lastFrame=ProcessInfo.processInfo.systemUptime;self.lastAnalysisTime=self.lastFrame
                         self.activity=ProcessInfo.processInfo.beginActivity(options:[.userInitiatedAllowingIdleSystemSleep],reason:"On-device posture tracking while you work")
                         if resumeSaved,let saved=self.preferences.calibration(for:device.uniqueID),self.engine.restoreValidated(baseline:saved.poseFeatures,yellow:saved.yellow,red:saved.red,delay:self.delay) {
                             self.yellow=saved.yellow;self.red=saved.red;self.stage="monitoring";self.paused=false;self.score=nil;self.alerts.hide()
-                            self.message="Resumed your saved zones. Keep your camera and seating setup in the same position."
-                        } else {self.yellow=PosturePreferences.newYellow;self.red=PosturePreferences.newRed;self.message="Sit at a comfortable height. Set it once, then adjust the two levels on your meter."}
+                            self.messageSource=LM("Resumed your saved zones. Keep your camera and seating setup in the same position.")
+                        } else {self.yellow=PosturePreferences.newYellow;self.red=PosturePreferences.newRed;self.messageSource=LM("Sit at a comfortable height. Set it once, then adjust the two levels on your meter.")}
                     }
-                } catch { DispatchQueue.main.async { guard token==self.generation else{return};self.stop("Could not open this camera. Close other camera apps and try again.");self.state="error" } }
+                } catch { DispatchQueue.main.async { guard token==self.generation else{return};self.stop(LM("Could not open this camera. Close other camera apps and try again."));self.state="error" } }
             }
         }}
         switch AVCaptureDevice.authorizationStatus(for:.video) {
@@ -208,14 +218,14 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
         default:proceed(false)
         }
     }
-    func stop(_ explanation:String="Camera off. Start whenever you’re ready.") {
+    func stop(_ explanation:ZoneMessage=LM("Camera off. Start whenever you’re ready.")) {
         updatePausedSession=false;updateResumeStarter=nil;updateAuthorizationOverride=nil;updateAvailabilityOverride=nil
         progressStore.record(score:nil,yellow:yellow,red:red,eligible:false);progressStore.flush();liveScore.interrupt()
         resetSubject();generation=runToken.advance();active=false;loading=false;engine.reset();sampler.reset();alerts.hide()
         pauseUntil=nil;lossSince=nil;reacquiredSince=nil;awaitingReacquisition=false;setupCheck.reset();setupCheckPhase="lower"
         previousCalibration=nil;canUndoHeightReset=false;reviewThresholds=nil;refreshSavedState()
         if let activity {ProcessInfo.processInfo.endActivity(activity);self.activity=nil}
-        pose=nil;hasPose=false;landmarks=[];score=nil;warningProgress=0;paused=false;capturing=false;progress=0;stage="idle";state="idle";message=explanation
+        pose=nil;hasPose=false;landmarks=[];score=nil;warningProgress=0;paused=false;capturing=false;progress=0;stage="idle";state="idle";messageSource=explanation
         queue.async { [weak self] in guard let self else{return};self.currentVideoOutput=nil;self.analysisFrames.clear();self.motionGate.clear();self.seatedDetector.reset();if self.session.isRunning{self.session.stopRunning()} }
     }
     /// Queue-confined association resets plus an epoch reject any old in-flight result.
@@ -233,36 +243,36 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
             let mode:UpdateSessionMode = monitoring && active ? (paused ? .paused:.tracking):(active || loading ? .setup:.off)
             let snapshot=UpdateSessionState(mode:mode,cameraID:selectedID,pauseUntilUnix:pauseUntil?.timeIntervalSince1970,page:context.page,controlsVisible:context.visible,preferencesDigest:try updateResumeStore.currentDigest())
             try updateResumeStore.prepareForTermination(snapshot)
-        } catch {persistenceMessage="Could not prepare tracking to resume after update. \(error.localizedDescription)"}
+        } catch {persistenceMessageSource=LM("Could not prepare tracking to resume after update. \(error.localizedDescription)")}
         stop()
     }
     func consumeUpdateResume()->UpdateResumeReceipt? {
         do {
             let receipt=try updateResumeStore.consume()
-            if let reason=updateResumeStore.rejection {message="Update installed. \(reason) Turn Camera on when ready."}
+            if let reason=updateResumeStore.rejection {messageSource=LM("Update installed. \(reason) Turn Camera on when ready.")}
             return receipt
-        } catch {message="Update installed, but tracking could not be restored safely. Turn Camera on when ready.";return nil}
+        } catch {messageSource=LM("Update installed, but tracking could not be restored safely. Turn Camera on when ready.");return nil}
     }
     /// Test closures replace capture only in isolated checks; production always
     /// validates existing permission/device and uses the ordinary capture path.
     func resumeAfterUpdate(_ snapshot:UpdateSessionState,cameraAuthorized:Bool?=nil,cameraAvailable:Bool?=nil,startCameraAction:(()->Void)?=nil) {
         guard snapshot.valid else{return}
         if snapshot.mode == .off {return}
-        if snapshot.mode == .setup {message="Your saved setup is kept. Turn Camera on to finish setting your height.";return}
+        if snapshot.mode == .setup {messageSource=LM("Your saved setup is kept. Turn Camera on to finish setting your height.");return}
         guard snapshot.cameraID==selectedID,let saved=preferences.calibration(for:selectedID) else {
-            state="error";message="Update installed. Your saved camera setup could not be restored. Choose your camera and set your height.";return
+            state="error";messageSource=LM("Update installed. Your saved camera setup could not be restored. Choose your camera and set your height.");return
         }
         if snapshot.mode == .paused {
             guard engine.restoreValidated(baseline:saved.poseFeatures,yellow:saved.yellow,red:saved.red,delay:delay) else{return}
             yellow=saved.yellow;red=saved.red;active=true;paused=true;stage="monitoring";state="paused";engine.pause()
             pauseUntil=snapshot.pauseUntilUnix.map{Date(timeIntervalSince1970:$0)}
             updatePausedSession=true;updateResumeStarter=startCameraAction;updateAuthorizationOverride=cameraAuthorized;updateAvailabilityOverride=cameraAvailable
-            message="Camera paused. Resume when you’re ready.";pollPause();return
+            messageSource=LM("Camera paused. Resume when you’re ready.");pollPause();return
         }
         let authorized=cameraAuthorized ?? (AVCaptureDevice.authorizationStatus(for:.video) == .authorized)
         let available=cameraAvailable ?? Self.devices().contains{$0.uniqueID==selectedID}
         guard authorized,available else {
-            state="error";message=authorized ? "Update installed. Your selected camera is unavailable; reconnect it and turn Camera on.":"Update installed. Allow Camera access in System Settings, then turn Camera on.";return
+            state="error";messageSource=authorized ? LM("Update installed. Your selected camera is unavailable; reconnect it and turn Camera on."):LM("Update installed. Allow Camera access in System Settings, then turn Camera on.");return
         }
         if let startCameraAction{startCameraAction()}else{start()}
     }
@@ -308,7 +318,7 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
         var loss=FaceLossReason.unknown
         var captureInfo:[String:Any]=["frames":frames,"format":CVPixelBufferGetPixelFormatType(buffer),"width":CVPixelBufferGetWidth(buffer),"height":CVPixelBufferGetHeight(buffer)]
         let aspect=Double(CVPixelBufferGetWidth(buffer))/Double(CVPixelBufferGetHeight(buffer))
-        var guidance="Camera analysis interrupted. Keep your face visible and try again."
+        var guidance=L("Camera analysis interrupted. Keep your face visible and try again.")
         let analysisStarted=clock_gettime_nsec_np(CLOCK_THREAD_CPUTIME_ID)
         do {
             let analysisBuffer=analysisFrames.resized(buffer) ?? buffer
@@ -376,7 +386,7 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
                 bottomExitHeld=true;awaitingReacquisition=false;reacquiredSince=nil;lossSince=nil
                 landmarks=[];score=held.score;state=held.state;warningProgress=held.alertProgress
                 sampler.reset();setupCheck.interrupt()
-                message="You moved below the camera. Come back up to your comfortable height."
+                messageSource=LM("You moved below the camera. Come back up to your comfortable height.")
                 if presentsVisuals {alerts.update(held,monitoring:true,paused:false,tracking:true)}
                 return
             }
@@ -393,7 +403,7 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
             landmarks=[];warningProgress=0;score=nil
             _=engine.update(nil,at:now);sampler.reset();progress=0;setupCheck.interrupt()
             alerts.hide()
-            if now-lossSince! >= 1 {state="lost";message="Tracking paused. Bring your face back into view."}
+            if now-lossSince! >= 1 {state="lost";messageSource=LM("Tracking paused. Bring your face back into view.")}
             return
         }
         if bottomExitHeld {bottomExitHeld=false;awaitingReacquisition=false;reacquiredSince=nil}
@@ -418,7 +428,7 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
                 // A completed stable capture is the user's save/start action.
                 // The existing commit path keeps failure visible and retryable.
                 confirm()
-            } else {message=result.unstable ? "A little movement. Hold steady to restart the three seconds." : "Hold your comfortable position for three seconds."}
+            } else {messageSource=result.unstable ? LM("A little movement. Hold steady to restart the three seconds.") : LM("Hold your comfortable position for three seconds.")}
         } else if engine.baseline != nil {
             if monitoring {
                 let result=engine.update(value,at:now)
@@ -433,22 +443,22 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
                     self?.analysisInterval=interval
                     self?.seatedDetector.setReference(baseline:baseline,yellow:yellow,red:red)
                 }
-                let nextMessage=result.state=="inside" ? "At your comfortable height. Keep doing your thing." : result.state=="yellow" ? "A little lower. Come back toward your line." : "You’ve sunk below your red level. Come back up when you’re ready."
-                if message != nextMessage {message=nextMessage}
+                let nextMessage=result.state=="inside" ? LM("At your comfortable height. Keep doing your thing.") : result.state=="yellow" ? LM("A little lower. Come back toward your line.") : LM("You’ve sunk below your red level. Come back up when you’re ready.")
+                if messageSource != nextMessage {messageSource=nextMessage}
                 if presentsVisuals {alerts.setReminderMode(reminderMode,depth:CGFloat(smokeDepth));alerts.update(result,monitoring:monitoring,paused:paused,tracking:hasPose)}
             } else if stage=="review" {
                 refreshSetupCheckThresholds()
                 let result=engine.update(value,at:now)
                 score=result.score;state=result.state;warningProgress=result.alertProgress
                 if let current=result.score {setupCheck.update(score:current,yellow:yellow,red:red,at:now);setupCheckPhase=setupCheck.phase}
-                message=persistenceMessage == nil ? "Finishing your height setup…":"Your height could not be saved. Try saving again to start."
+                messageSource=persistenceMessage == nil ? LM("Finishing your height setup…"):LM("Your height could not be saved. Try saving again to start.")
                 if presentsVisuals {
                     if persistenceMessage != nil {alerts.hide()}
                     else {alerts.setReminderMode(reminderMode,depth:CGFloat(smokeDepth));alerts.update(result,monitoring:true,paused:paused,tracking:hasPose)}
                 }
             }
 
-        } else {state="ready";message="Sit comfortably, then set your height. That’s the only capture."}
+        } else {state="ready";messageSource=LM("Sit comfortably, then set your height. That’s the only capture.")}
     }
     func capture() {
         guard active,hasPose,stage=="green" else{return}
@@ -470,7 +480,7 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
         pose=nil;hasPose=false;lossSince=nil;reacquiredSince=nil;awaitingReacquisition=false
         engine.reset();sampler.reset();alerts.hide();warningProgress=0;stage="green";capturing=false;paused=false;pauseUntil=nil;progress=0;score=nil
         setupCheck.reset();setupCheckPhase="lower";reviewThresholds=nil
-        message="Set your comfortable height again. Your saved height is kept until you finish."
+        messageSource=LM("Set your comfortable height again. Your saved height is kept until you finish.")
         if needsStart {if let starter{starter()}else{startCamera(resumeSaved:false)}}
     }
     func undoHeightReset() {
@@ -480,7 +490,7 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
         paused=false;pauseUntil=nil;stage=active ? "monitoring":"idle";state=active ? "ready":"idle"
         previousCalibration=nil;canUndoHeightReset=false;setupCheck.reset();setupCheckPhase="lower";reviewThresholds=nil
         setCapturePaused(false)
-        alerts.hide();message="Your previous height and levels are restored.";persistSettings()
+        alerts.hide();messageSource=LM("Your previous height and levels are restored.");persistSettings()
     }
     func back() {
         restartSetup()
@@ -499,11 +509,11 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
         persistSettings(includeConfirmedBaseline:true)
         if persistenceMessage != nil {
             preferences=confirmedPreferences;refreshSavedState(loadBoundaries:false);stage="review"
-            message="Your height could not be saved. Try saving again to start."
+            messageSource=LM("Your height could not be saved. Try saving again to start.")
             return
         }
         previousCalibration=nil;canUndoHeightReset=false;reviewThresholds=nil
-        message="Your zones are set. Monitoring continues while you use other apps."
+        messageSource=LM("Your zones are set. Monitoring continues while you use other apps.")
     }
     private func refreshSetupCheckThresholds() {
         if stage=="review",reviewThresholds?.0 != yellow || reviewThresholds?.1 != red {
@@ -566,6 +576,21 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
         guard redAlertEnabled != enabled else{return}
         redAlertEnabled=enabled;alerts.setRedAlertEnabled(enabled);persistSettings()
     }
+    /// Save before applying; a storage failure keeps the current choice and all
+    /// tracking state. No camera/session, history, calibration or threshold reset.
+    func setLanguage(_ tag:String?) {
+        let selection=ZoneCatalog.approvedOverride(tag,approved:ZoneLocalization.catalog.approved)
+        guard language != selection else{return}
+        var next=preferences;next.language=selection
+        do {
+            try store.save(next)
+            preferences=next;language=selection;persistenceMessageSource=nil
+            ZoneLocalization.apply(override:selection)
+            objectWillChange.send()
+        } catch {
+            persistenceMessageSource=LM("Could not save settings on this Mac. \(error.localizedDescription)")
+        }
+    }
     func setLiveChartMotion(_ motion:LiveChartMotion) {
         guard liveChartMotion != motion else{return}
         liveChartMotion=motion;persistSettings()
@@ -590,8 +615,8 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
         writePreferences()
     }
     private func writePreferences() {
-        do {try store.save(preferences);persistenceMessage=nil;refreshSavedState(loadBoundaries:false)}
-        catch {hasSavedCalibration=false;persistenceMessage="Could not save settings on this Mac. \(error.localizedDescription)"}
+        do {try store.save(preferences);persistenceMessageSource=nil;refreshSavedState(loadBoundaries:false)}
+        catch {hasSavedCalibration=false;persistenceMessageSource=LM("Could not save settings on this Mac. \(error.localizedDescription)")}
     }
     func pauseFor(minutes:Int) {
         guard monitoring,minutes>0 else{return}
@@ -629,7 +654,7 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
             let available=updateAvailabilityOverride ?? Self.devices().contains{$0.uniqueID==selectedID}
             updatePausedSession=false;updateResumeStarter=nil;updateAuthorizationOverride=nil;updateAvailabilityOverride=nil
             active=false;paused=false;pauseUntil=nil;engine.reset();hasPose=false;score=nil;state="idle";stage="idle"
-            if automatic && (!authorized || !available) {state="error";message="Camera could not resume after the pause. Check your selected camera and permission.";return}
+            if automatic && (!authorized || !available) {state="error";messageSource=LM("Camera could not resume after the pause. Check your selected camera and permission.");return}
             if let starter{starter()}else{start()}
             return
         }
@@ -638,10 +663,10 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
         if value,let activity {ProcessInfo.processInfo.endActivity(activity);self.activity=nil}
         else if !value,active,activity==nil {activity=ProcessInfo.processInfo.beginActivity(options:[.userInitiatedAllowingIdleSystemSleep],reason:"On-device posture tracking while you work")}
         setCapturePaused(value)
-        if value {engine.pause();score=nil;state="paused";message=pauseUntil == nil ? "Camera and reminders paused. Resume whenever you’re ready.":"Camera and reminders paused for a little while."}
+        if value {engine.pause();score=nil;state="paused";messageSource=pauseUntil == nil ? LM("Camera and reminders paused. Resume whenever you’re ready."):LM("Camera and reminders paused for a little while.")}
         else {
             pauseUntil=nil;engine.resume();lossSince=nil;reacquiredSince=nil;awaitingReacquisition=true
-            state="ready";message="Resuming your zones…"
+            state="ready";messageSource=LM("Resuming your zones…")
         }
     }
 }

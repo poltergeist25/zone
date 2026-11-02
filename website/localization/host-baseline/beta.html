@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Download the free Zone beta for Mac and Windows. Camera processing stays on your computer.">
+  <meta name="theme-color" content="#f6f4eb">
+  <title>Zone for Mac and Windows · Free beta</title>
+  <style>
+    :root{color-scheme:light;--paper:#f6f4eb;--ink:#203f32;--muted:#526959;--line:#c7cfc0;--green:#408d66;--yellow:#946014;--red:#b13f35;--wash:#e1ecd9}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:2rem;scrollbar-color:var(--muted) var(--paper)}
+    body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    ::selection{background:var(--ink);color:var(--paper)}
+    a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}a:hover{color:var(--yellow)}
+    a:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:5px}
+    .skip{position:absolute;top:-100px;left:1rem}.skip:focus{top:1rem;background:var(--paper);padding:.6rem;z-index:1}
+    .page{max-width:1160px;margin:auto;padding:32px clamp(24px,5vw,72px)}
+    header{display:flex;justify-content:space-between;align-items:center;padding-bottom:22px;border-bottom:1px solid var(--line);gap:1rem}
+    .name{font-size:25px;font-weight:650;letter-spacing:-.03em}.maker{font-size:14px;color:var(--muted)}
+    main{padding-top:clamp(44px,7vw,84px)}
+    .intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(270px,.8fr);gap:clamp(32px,6vw,80px);align-items:start}
+    h1{font:400 clamp(3.1rem,6.5vw,5.5rem)/1.06 Georgia,"Times New Roman",serif;letter-spacing:-.035em;text-wrap:balance}
+    h1{margin:0 0 24px}h2{font:400 clamp(1.8rem,3vw,2.5rem)/1.2 Georgia,"Times New Roman",serif;letter-spacing:-.025em;margin:0 0 22px;text-wrap:balance}
+    h3{font-size:17px;margin:0 0 5px}p{margin:0 0 18px;max-width:68ch}
+    .lead{font-size:clamp(20px,2.4vw,25px);line-height:1.45;max-width:31ch}.meta{color:var(--muted);font-size:15px;margin-bottom:24px}
+    .download{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:56px;padding:12px 24px;background:var(--ink);color:#fff;border-radius:8px;text-decoration:none;font-weight:600}
+    .download:hover{background:#315844;color:#fff}.download svg{width:19px;height:19px}
+    .download-options{display:flex;gap:12px;flex-wrap:wrap}.platform-guide{padding-top:46px;margin-top:42px;border-top:1px solid var(--line)}.platform-guide h2{margin-bottom:16px}.platform-guide ol{max-width:68ch}.platform-guide .links{margin-top:24px}
+    .alternative{display:block;width:fit-content;font-size:15px;margin-top:14px}.requirements{font-size:14px;color:var(--muted);margin-top:18px}
+    .beta-note{border-top:2px solid var(--yellow);padding-top:18px;margin-top:4px}
+    .beta-note h2{font:600 19px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:0;margin-bottom:12px}
+    .beta-note p{font-size:16px}.beta-note a{font-size:15px}
+    .zones{display:flex;gap:22px;flex-wrap:wrap;margin:52px 0 0;padding:24px 0;border-block:1px solid var(--line);font-size:15px}
+    .zone{display:flex;align-items:center;gap:8px}.dot{width:9px;height:9px;border-radius:50%;background:var(--green);flex:none}.yellow{background:var(--yellow)}.red{background:var(--red)}
+    .guide{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,80px);padding-top:50px}
+    ol{padding-left:22px;margin:0}li{padding-left:6px;margin-bottom:18px}li p{font-size:16px;color:var(--muted);margin:4px 0 0}
+    .privacy{margin-top:40px;padding:26px 0;border-top:1px solid var(--line)}.privacy h2{font-size:28px;margin-bottom:12px}.privacy p{font-size:16px}
+    .details{font-size:14px;color:var(--muted);margin-top:12px}.links{display:flex;gap:20px;flex-wrap:wrap;font-size:15px}
+    footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:30px;padding:24px 0 10px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+    @media(max-width:700px){.page{padding-top:22px}header{align-items:flex-start}.maker{max-width:16ch;text-align:right}.intro,.guide{grid-template-columns:1fr;gap:32px}.beta-note{margin-top:0}.zones{margin-top:32px;gap:12px 20px}.guide{padding-top:36px}.download{width:100%}.alternative{margin-inline:auto}h1{font-size:3.5rem}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+  <header><span class="name">zone.</span><span class="maker">By Gramercy Systems</span></header>
+  <main id="main">
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <h1 id="title">Download Zone.</h1>
+        <p class="lead">A gentle reminder when you drift below your chosen sitting height.</p>
+        <p class="meta">Free beta · Mac and Windows</p>
+        <div class="download-options"><a class="download" href="/beta/1.0-b83/Zone-1.0-beta.1-b83-macOS-arm64.dmg">Download for Mac <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></a><a class="download" href="/beta/windows-1.0.0-beta.1/Zone-1.0.0-beta.1-Windows-x64-Setup.exe">Download for Windows <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg></a></div>
+        <a class="alternative" href="/beta/1.0-b83/Zone-1.0-beta.1-b83-macOS-arm64.zip">Mac ZIP instead</a>
+        <p class="requirements">Mac: Apple silicon, macOS 14 or later<br>Windows: x64 PC, Windows 11 or later<br>Camera required. No payment, account or subscription.</p>
+      </div>
+      <aside class="beta-note" aria-labelledby="beta-note-title">
+        <h2 id="beta-note-title">Before you download</h2>
+        <p>Apple Developer ID signing and notarization are pending. This beta has a development signature, so macOS may block its first launch.</p>
+        <p>The Windows beta is unsigned, so Windows may show an unknown publisher or block the installer. Keep your system protections enabled.</p>
+        <p><a href="#install">Mac installation</a> · <a href="#windows">Windows installation</a></p>
+      </aside>
+    </section>
+    <div class="zones" aria-label="Zone reminders">
+      <span class="zone"><span class="dot"></span>Green: your screen stays clear</span>
+      <span class="zone"><span class="dot yellow"></span>Yellow: a gentle edge effect</span>
+      <span class="zone"><span class="dot red"></span>Red: a reminder to reset</span>
+    </div>
+    <div class="guide">
+      <section id="install" aria-labelledby="install-title">
+        <h2 id="install-title">Install on Mac</h2>
+        <ol>
+          <li><strong>Drag Zone into Applications.</strong><p>Open the disk image. With the ZIP, extract the folder first, then drag Zone.app into Applications.</p></li>
+          <li><strong>Try opening Zone.</strong><p>If macOS cannot verify the developer and you choose to proceed, go to System Settings → Privacy &amp; Security → Open Anyway. This is a per-app exception.</p></li>
+          <li><strong>Keep system protections on.</strong><p>If macOS reports malware or a damaged app, stop and <a href="mailto:help@zoneatwork.com?subject=Zone%20beta%201%20installation">contact us</a>. See <a href="https://support.apple.com/en-us/102445">Apple’s explanation</a> of these messages.</p></li>
+        </ol>
+      </section>
+      <section aria-labelledby="start-title">
+        <h2 id="start-title">Set your height</h2>
+        <ol>
+          <li><strong>Turn Camera on in Posture.</strong><p>Allow camera access, select your camera and keep it fixed.</p></li>
+          <li><strong>Sit comfortably. Set your height.</strong><p>Keep your eyes, nose and chin visible. Hold still during capture; tracking starts when your height is saved.</p></li>
+          <li><strong>Close the controls and get on with your day.</strong><p>Zone keeps tracking in the menu bar. Click its icon to return, or choose Quit app to stop.</p></li>
+        </ol>
+      </section>
+    </div>
+    <section class="platform-guide" id="windows" aria-labelledby="windows-title">
+      <h2 id="windows-title">Install on Windows</h2>
+      <p>Beta 1 · Version 1.0.0 · Windows 11 x64. This is an early beta; real webcam compatibility and performance are still being tested.</p>
+      <ol>
+        <li><strong>Download the Windows installer.</strong><p>Check that it came from downloads.zoneatwork.com. Signing is pending, so an unknown-publisher warning is expected. If Windows blocks installation, keep security protections enabled and <a href="mailto:help@zoneatwork.com?subject=Zone%20Windows%20beta">contact us</a>.</p></li>
+        <li><strong>Install for your Windows account.</strong><p>The installer includes the runtime libraries and shows their license terms. It does not need administrator access, start Zone automatically or enable your camera.</p></li>
+        <li><strong>Open Zone from Start.</strong><p>Turn Camera on, select your webcam and set your height while sitting comfortably. Closing the controls leaves Zone in the system tray. Use Camera off or Quit app to release your camera.</p></li>
+      </ol>
+      <div class="links"><a href="/beta/windows-1.0.0-beta.1/Zone-Windows-Beta-README.txt">Windows installation guide</a><a href="/beta/windows-1.0.0-beta.1/SHA256SUMS-Windows-beta1.txt">Windows checksums</a><a href="/beta/windows-1.0.0-beta.1/Zone-1.0.0-beta.1-Dependency-Sources.zip">Matching library sources</a></div>
+    </section>
+    <section class="privacy" aria-labelledby="privacy-title">
+      <h2 id="privacy-title">Camera processing stays on your computer.</h2>
+      <p>Zone does not record camera video, use the microphone, upload face data or send app analytics. Your settings and progress stay local. Turn Camera off or quit Zone to release the camera.</p>
+      <p class="details">These betas follow camera-relative facial height; they do not measure your spine or provide a medical assessment. Daily Progress currently uses New York time. Updates are manual. Intel Macs and Windows ARM are not included.</p>
+      <div class="links"><a href="/beta/1.0-b83/Zone-Beta-PRIVACY.md">Privacy details</a><a href="/beta/1.0-b83/Zone-Beta-README.txt">Installation guide</a><a href="/beta/1.0-b83/SHA256SUMS-beta1.txt">File checksums</a><a href="mailto:help@zoneatwork.com?subject=Zone%20beta%201%20feedback">Send beta feedback</a></div>
+    </section>
+  </main>
+  <footer><span>© 2026 Gramercy Systems 212 Inc</span><span>Free Mac and Windows betas · Signing pending</span></footer>
+</div>
+</body>
+</html>

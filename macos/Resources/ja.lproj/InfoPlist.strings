@@ -1,0 +1,2 @@
+/* Zone translation. Keys and format tokens are unchanged. */
+"NSCameraUsageDescription" = "Zoneは選択したカメラで姿勢のゾーンを設定し、範囲を外れたときにお知らせします。映像はこのMac内で処理され、録画・アップロードはされません。";

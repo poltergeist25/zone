@@ -4,14 +4,14 @@ import Foundation
 enum LiveChartMotion:String,CaseIterable,Identifiable {
     case original,responsive,smooth
     var id:String{rawValue}
-    var title:String {switch self {case .original:return "Original";case .responsive:return "Responsive";case .smooth:return "Smooth"}}
+    var title:String {switch self {case .original:return L("Original");case .responsive:return L("Responsive");case .smooth:return L("Smooth")}}
     var interval:Double {switch self {case .original:return 1;case .responsive:return 1.0/3.0;case .smooth:return 1.0/12.0}}
 }
 
 enum MenuBarStyle:String,CaseIterable,Identifiable {
     case color,score
     var id:String{rawValue}
-    var title:String{self == .color ? "Color icon":"Live score"}
+    var title:String{self == .color ? L("Color icon"):L("Live score")}
 }
 
 enum ReminderMode:String,CaseIterable,Codable {
@@ -20,18 +20,18 @@ enum ReminderMode:String,CaseIterable,Codable {
     var smokeScale:CGFloat {
         switch self {case .smoke,.menuBar:return 1;case .smoke2:return 2;case .smokeWide:return 4;case .smoke8:return 8;case .smoke20:return 20}
     }
-    var title:String {self == .menuBar ? "Menu bar glow":"Layered smoke"}
+    var title:String {self == .menuBar ? L("Menu bar glow"):L("Layered smoke")}
     var detail:String {
-        if self == .menuBar {return "The whole top menu bar shifts from green through yellow to red. The color grows stronger and pulses before the focus card appears."}
-        return "Darker layers gather at the edge and fade gently inward. Smoke retreats as soon as your posture improves."
+        if self == .menuBar {return L("The whole top menu bar shifts from green through yellow to red. The color grows stronger and pulses before the focus card appears.")}
+        return L("Darker layers gather at the edge and fade gently inward. Smoke retreats as soon as your posture improves.")
     }
 }
 
 enum EdgeEffectStyle:String,CaseIterable,Codable,Identifiable {
     case smoke,vignette,glow,corners,tide,horizon
     var id:String{rawValue}
-    var title:String {switch self{case .smoke:return "A · Smoke";case .vignette:return "B · Vignette";case .glow:return "C · Edge glow";case .corners:return "D · Corners";case .tide:return "E · Side tide";case .horizon:return "F · Horizon"}}
-    var detail:String {switch self{case .smoke:return "Layered, softly moving mist around every edge.";case .vignette:return "A smooth, still wash that deepens as you sink.";case .glow:return "A fine perimeter with a soft spill of light.";case .corners:return "Four warm brackets that lengthen as you sink.";case .tide:return "Soft color deepens from the sides, leaving the top and bottom clear.";case .horizon:return "A quiet band of color that lowers from the top edge."}}
+    var title:String {switch self{case .smoke:return L("A · Smoke");case .vignette:return L("B · Vignette");case .glow:return L("C · Edge glow");case .corners:return L("D · Corners");case .tide:return L("E · Side tide");case .horizon:return L("F · Horizon")}}
+    var detail:String {switch self{case .smoke:return L("Layered, softly moving mist around every edge.");case .vignette:return L("A smooth, still wash that deepens as you sink.");case .glow:return L("A fine perimeter with a soft spill of light.");case .corners:return L("Four warm brackets that lengthen as you sink.");case .tide:return L("Soft color deepens from the sides, leaving the top and bottom clear.");case .horizon:return L("A quiet band of color that lowers from the top edge.")}}
 }
 
 struct SavedCalibration:Codable {
@@ -66,6 +66,10 @@ struct PosturePreferences:Codable {
     var resolvedMenuBarStyle:MenuBarStyle {.color}
     var redAlertEnabled:Bool?
     var resolvedRedAlertEnabled:Bool {redAlertEnabled ?? true}
+    // Optional BCP-47 message-language override; nil follows macOS. An unknown
+    // or later-removed tag is kept verbatim but never invalidates saved heights.
+    var language:String?
+    func resolvedLanguageOverride(approved:[String])->String? {ZoneCatalog.approvedOverride(language,approved:approved)}
     var smokeDepth:Double?
     static let defaultEffectStrength=8.0
     static let defaultAlertDelay=2.0
@@ -92,7 +96,7 @@ struct PosturePreferences:Codable {
 
 enum PreferencesError:LocalizedError {
     case invalid
-    var errorDescription:String? {"Saved settings were invalid or from an incompatible tracking version. Set your zones again."}
+    var errorDescription:String? {L("Saved settings were invalid or from an incompatible tracking version. Set your zones again.")}
 }
 
 final class PreferencesStore {
@@ -115,6 +119,13 @@ final class PreferencesStore {
         }
         guard preferences.valid else{throw PreferencesError.invalid}
         return preferences
+    }
+    /// One tolerant read before the startup catalog is built. It decodes only the
+    /// optional language field, so an invalid or older file simply follows macOS.
+    func loadLanguageSelection()->String? {
+        struct LanguageField:Decodable {var language:String?}
+        guard let data=try? Data(contentsOf:url),let field=try? JSONDecoder().decode(LanguageField.self,from:data) else{return nil}
+        return field.language
     }
     func save(_ preferences:PosturePreferences)throws {
         guard preferences.valid else{throw PreferencesError.invalid}

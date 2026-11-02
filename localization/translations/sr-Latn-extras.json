@@ -1,0 +1,21 @@
+{
+  "ui": {
+    "Language": "Jezik",
+    "System default": "Sistemski podrazumevano"
+  },
+  "web_ui": {
+    "language_label": "Jezik",
+    "system_default": "Sistemski podrazumevano",
+    "media_language_note": "Snimljeni video-zapisi su na engleskom, sa prevedenim titlovima.",
+    "english_video_label": "Video na engleskom",
+    "captions_label": "Titlovi"
+  },
+  "installer": {
+    "DesktopShortcut": "Napravi prečicu na radnoj površini",
+    "ReleaseCameraFailed": "Nije bilo moguće zatražiti da Zone oslobodi kameru. Zatvorite Zone i pokušajte ponovo.",
+    "SafeUpdateFailed": "Zone nije potvrdio bezbedno ažuriranje. Njegove datoteke nisu zamenjene. Zatvorite Zone i pokušajte ponovo.",
+    "OpenAfterUpdate": "Zone je ažuriran. Otvorite ga iz menija Start da nastavite; podešavanja su sačuvana.",
+    "CloseBeforeUninstall": "Zatvorite Zone pre deinstalacije da bi kamera i istorija mogli bezbedno da se oslobode."
+  },
+  "film_caption": "Čak i kada vas rad zaokupi."
+}

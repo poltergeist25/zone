@@ -1,0 +1,21 @@
+{
+  "ui": {
+    "Language": "Dil",
+    "System default": "Sistem varsayılanı"
+  },
+  "web_ui": {
+    "language_label": "Dil",
+    "system_default": "Sistem varsayılanı",
+    "media_language_note": "Kaydedilen videolar İngilizcedir; çevrilmiş altyazılar içerir.",
+    "english_video_label": "İngilizce video",
+    "captions_label": "Altyazılar"
+  },
+  "installer": {
+    "DesktopShortcut": "Masaüstü kısayolu oluştur",
+    "ReleaseCameraFailed": "Zone'dan kamerayı serbest bırakması istenemedi. Zone'u kapatıp yeniden deneyin.",
+    "SafeUpdateFailed": "Zone güvenli güncellemeyi onaylamadı. Dosyaları değiştirilmedi. Zone'u kapatıp yeniden deneyin.",
+    "OpenAfterUpdate": "Zone güncellendi. Devam etmek için Başlat'tan açın; ayarlarınız kaydedildi.",
+    "CloseBeforeUninstall": "Kamera ve geçmişin güvenli biçimde serbest bırakılması için kaldırmadan önce Zone'u kapatın."
+  },
+  "film_caption": "İş sizi içine çekse bile."
+}

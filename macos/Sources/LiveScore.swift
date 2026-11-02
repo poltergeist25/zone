@@ -41,25 +41,26 @@ final class LiveScoreStore:ObservableObject {
             if let value=sample.value {minimum=min(minimum,value);maximum=max(maximum,value)}
             else {hasGaps=true}
         }
-        let status=currentEndpoint(at:date)?.value.map{"Current score \(Int($0.rounded())) out of 100."} ?? "\(inactiveStatus)."
-        guard minimum.isFinite else{return "\(status) No readings in the last five minutes."}
-        return "\(status) Available readings in the last five minutes ranged from \(Int(minimum.rounded())) to \(Int(maximum.rounded()))." + (hasGaps ? " Gaps are time without valid tracking; dotted links connect their measured endpoints.":"")
+        let status=currentEndpoint(at:date)?.value.map{L("Current score \(Int($0.rounded())) out of 100.")} ?? "\(inactiveStatus)."
+        guard minimum.isFinite else{return L("\(status) No readings in the last five minutes.")}
+        return L("\(status) Available readings in the last five minutes ranged from \(Int(minimum.rounded())) to \(Int(maximum.rounded())).") + (hasGaps ? L(" Gaps are time without valid tracking; dotted links connect their measured endpoints."):"")
     }
 }
 
 struct LiveScoreChart:View {
+    @ObservedObject private var localization = ZoneLocalization.shared
     @ObservedObject var store:LiveScoreStore
-    var inactiveStatus="Tracking unavailable"
+    var inactiveStatus=L("Tracking unavailable")
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     var body:some View {
         VStack(alignment:.leading,spacing:16) {
             HStack(alignment:.center) {
                 VStack(alignment:.leading,spacing:6) {
-                    Text("Live score").font(.system(size:16,weight:.semibold))
+                    Text(L("Live score")).font(.system(size:16,weight:.semibold))
                 }
                 Spacer()
                 HStack(alignment:.firstTextBaseline,spacing:5) {
-                    Text(store.current.map{String(Int($0.rounded()))} ?? "—")
+                    Text(store.current.map{ZoneLocalization.integer(Int($0.rounded()))} ?? "—")
                         .font(.system(size:58,weight:.medium,design:.rounded)).monospacedDigit()
                     Text("/ 100").font(.system(size:12)).foregroundStyle(.secondary)
                 }
@@ -107,17 +108,17 @@ struct LiveScoreChart:View {
                     }
                 }.frame(minHeight:220,maxHeight:.infinity)
                 .accessibilityElement(children:.ignore)
-                .accessibilityLabel("Live score chart, last five minutes")
+                .accessibilityLabel(L("Live score chart, last five minutes"))
                 .accessibilityValue(store.historyDescription(at:now,inactiveStatus:inactiveStatus))
             }.frame(maxHeight:.infinity)
             HStack {
-                Text("Last 5 minutes")
+                Text(L("Last 5 minutes"))
                 Spacer()
-                Text(store.current == nil ? inactiveStatus:"Now")
+                Text(store.current == nil ? inactiveStatus:L("Now"))
             }.font(.system(size:10)).foregroundStyle(.secondary)
         }.padding(.leading,28).padding(.trailing,16).padding(.vertical,20).frame(maxHeight:.infinity)
         .background(.white.opacity(0.6),in:RoundedRectangle(cornerRadius:22))
         .accessibilityElement(children:.contain)
-        .help("Live score: 100 at your chosen height, 85 at yellow and 50 at red. Dotted links span untracked time between measured readings; they do not count toward your score. Your daily score separately measures time in each zone.")
+        .help(L("Live score: 100 at your chosen height, 85 at yellow and 50 at red. Dotted links span untracked time between measured readings; they do not count toward your score. Your daily score separately measures time in each zone."))
     }
 }

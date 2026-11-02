@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="it" dir="ltr">
+<head>
+  <meta charset="utf-8">
+<script data-zone-language-routing>
+// Inlined before page content by build.py; no request, cookie or translation service.
+(() => {
+  const supported = ["en", "es", "fr", "de", "pt-BR", "ja", "ko", "zh-Hans", "ar", "he", "it", "zh-Hant", "pl", "id", "tr", "ru", "nl", "vi", "hi", "sv", "uk", "cs", "th", "ro", "fi", "da", "nb", "hu", "el", "pt-PT", "bg", "sk", "hr", "lt", "sr-Latn", "sr-Cyrl", "sl", "et", "ms", "lv", "fil"];
+  const key = 'zone.website.language';
+  const url = new URL(window.location.href);
+  const pageLanguage = document.documentElement.lang;
+  const selected = url.searchParams.get('lang');
+  const read = () => { try { return localStorage.getItem(key); } catch { return null; } };
+  const save = value => { try { localStorage.setItem(key, value); } catch { /* Private storage may be unavailable. */ } };
+
+  // Picker links carry their choice even when opened in another tab or when
+  // storage is blocked. Direct locale links otherwise keep their own language.
+  if (supported.includes(selected) && selected === pageLanguage) {
+    save(selected);
+    url.searchParams.delete('lang');
+    try { history.replaceState(null, '', url.pathname + url.search + url.hash); } catch { /* Keep the usable URL. */ }
+    return;
+  }
+  if (url.pathname !== '/' && url.pathname !== '/index.html') return;
+
+  const match = candidate => {
+    if (typeof candidate !== 'string') return null;
+    const tag = candidate.replaceAll('_', '-').toLowerCase();
+    const exact = supported.find(value => value.toLowerCase() === tag);
+    if (exact) return exact;
+    const parts = tag.split('-');
+    if (parts[0] === 'sr' || parts[0] === 'sh') {
+      // An explicit Serbian script wins over region and Unicode extensions.
+      const extension = parts.findIndex((part, index) => index > 0 && /^[a-z0-9]$/.test(part));
+      const core = extension < 0 ? parts : parts.slice(0, extension);
+      const script = core.slice(1).find(part => /^[a-z]{4}$/.test(part));
+      const wanted = script === 'latn' || (!script && parts[0] === 'sh') ? 'sr-Latn'
+        : script === 'cyrl' || !script ? 'sr-Cyrl' : null;
+      return supported.includes(wanted) ? wanted : null;
+    }
+    if (parts[0] === 'tl') return supported.includes('fil') ? 'fil' : null;
+    if (parts[0] === 'zh') {
+      const script = parts.find(part => part === 'hans' || part === 'hant');
+      const wanted = script === 'hant' || (!script && parts.some(part => ['tw','hk','mo'].includes(part))) ? 'zh-Hant'
+        : script === 'hans' || tag === 'zh' || parts.some(part => ['cn','sg'].includes(part)) ? 'zh-Hans' : null;
+      return supported.includes(wanted) ? wanted : null;
+    }
+    const alias = ({pt: 'pt-BR', iw: 'he', in: 'id', no: 'nb', 'no-no': 'nb'})[tag];
+    if (alias && supported.includes(alias)) return alias;
+    const base = tag.split('-')[0];
+    if (tag.startsWith('pt-pt-') && supported.includes('pt-PT')) return 'pt-PT';
+    if (base === 'no' && supported.includes('nb')) return 'nb';
+    if (base === 'pt' && supported.includes('pt-BR')) return 'pt-BR';
+    if (base === 'iw' && supported.includes('he')) return 'he';
+    if (base === 'in' && supported.includes('id')) return 'id';
+    return supported.includes(base) ? base : null;
+  };
+  const saved = read();
+  const preferences = navigator.languages?.length ? navigator.languages : [navigator.language];
+  const chosen = supported.includes(selected) ? selected
+    : supported.includes(saved) ? saved : preferences.map(match).find(Boolean) || 'en';
+  if (supported.includes(selected)) save(selected);
+  if (chosen === 'en') return;
+  url.pathname = '/' + chosen + '/';
+  // Preserve campaign parameters, anchors and an explicit choice if storage fails.
+  window.location.replace(url.href);
+})();
+</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Confronta il promemoria basato sull’altezza del viso di Zone con un timer, un sensore indossabile e modifiche alla postazione. Una guida equa ai meccanismi, non una classifica dei risultati.">
+  <meta name="theme-color" content="#1f4033">
+  <title>Zone · Trova il promemoria adatto a te</title>
+  <link rel="stylesheet" href="/styles.css?v=20261101-languages40">
+  <link rel="canonical" href="https://zoneatwork.com/it/alternatives.html">
+  <link rel="alternate" hreflang="en" href="https://zoneatwork.com/alternatives.html">
+  <link rel="alternate" hreflang="es" href="https://zoneatwork.com/es/alternatives.html">
+  <link rel="alternate" hreflang="fr" href="https://zoneatwork.com/fr/alternatives.html">
+  <link rel="alternate" hreflang="de" href="https://zoneatwork.com/de/alternatives.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://zoneatwork.com/pt-BR/alternatives.html">
+  <link rel="alternate" hreflang="ja" href="https://zoneatwork.com/ja/alternatives.html">
+  <link rel="alternate" hreflang="ko" href="https://zoneatwork.com/ko/alternatives.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://zoneatwork.com/zh-Hans/alternatives.html">
+  <link rel="alternate" hreflang="ar" href="https://zoneatwork.com/ar/alternatives.html">
+  <link rel="alternate" hreflang="he" href="https://zoneatwork.com/he/alternatives.html">
+  <link rel="alternate" hreflang="it" href="https://zoneatwork.com/it/alternatives.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://zoneatwork.com/zh-Hant/alternatives.html">
+  <link rel="alternate" hreflang="pl" href="https://zoneatwork.com/pl/alternatives.html">
+  <link rel="alternate" hreflang="id" href="https://zoneatwork.com/id/alternatives.html">
+  <link rel="alternate" hreflang="tr" href="https://zoneatwork.com/tr/alternatives.html">
+  <link rel="alternate" hreflang="ru" href="https://zoneatwork.com/ru/alternatives.html">
+  <link rel="alternate" hreflang="nl" href="https://zoneatwork.com/nl/alternatives.html">
+  <link rel="alternate" hreflang="vi" href="https://zoneatwork.com/vi/alternatives.html">
+  <link rel="alternate" hreflang="hi" href="https://zoneatwork.com/hi/alternatives.html">
+  <link rel="alternate" hreflang="sv" href="https://zoneatwork.com/sv/alternatives.html">
+  <link rel="alternate" hreflang="uk" href="https://zoneatwork.com/uk/alternatives.html">
+  <link rel="alternate" hreflang="cs" href="https://zoneatwork.com/cs/alternatives.html">
+  <link rel="alternate" hreflang="th" href="https://zoneatwork.com/th/alternatives.html">
+  <link rel="alternate" hreflang="ro" href="https://zoneatwork.com/ro/alternatives.html">
+  <link rel="alternate" hreflang="fi" href="https://zoneatwork.com/fi/alternatives.html">
+  <link rel="alternate" hreflang="da" href="https://zoneatwork.com/da/alternatives.html">
+  <link rel="alternate" hreflang="nb" href="https://zoneatwork.com/nb/alternatives.html">
+  <link rel="alternate" hreflang="hu" href="https://zoneatwork.com/hu/alternatives.html">
+  <link rel="alternate" hreflang="el" href="https://zoneatwork.com/el/alternatives.html">
+  <link rel="alternate" hreflang="pt-PT" href="https://zoneatwork.com/pt-PT/alternatives.html">
+  <link rel="alternate" hreflang="bg" href="https://zoneatwork.com/bg/alternatives.html">
+  <link rel="alternate" hreflang="sk" href="https://zoneatwork.com/sk/alternatives.html">
+  <link rel="alternate" hreflang="hr" href="https://zoneatwork.com/hr/alternatives.html">
+  <link rel="alternate" hreflang="lt" href="https://zoneatwork.com/lt/alternatives.html">
+  <link rel="alternate" hreflang="sr-Latn" href="https://zoneatwork.com/sr-Latn/alternatives.html">
+  <link rel="alternate" hreflang="sr-Cyrl" href="https://zoneatwork.com/sr-Cyrl/alternatives.html">
+  <link rel="alternate" hreflang="sl" href="https://zoneatwork.com/sl/alternatives.html">
+  <link rel="alternate" hreflang="et" href="https://zoneatwork.com/et/alternatives.html">
+  <link rel="alternate" hreflang="ms" href="https://zoneatwork.com/ms/alternatives.html">
+  <link rel="alternate" hreflang="lv" href="https://zoneatwork.com/lv/alternatives.html">
+  <link rel="alternate" hreflang="fil" href="https://zoneatwork.com/fil/alternatives.html">
+  <link rel="alternate" hreflang="x-default" href="https://zoneatwork.com/alternatives.html">
+</head>
+<body class="guide-page">
+  <a class="skip-link" href="#main">Vai al contenuto</a>
+  <div class="forest" id="top"><header class="site-header wrap">
+    <a class="brand" href="/it/index.html" aria-label="Home di Zone">zone</a>
+    <nav aria-label="Navigazione principale"><a href="/it/audiences.html">La tua giornata di lavoro</a><a href="/it/getting-started.html">Inizia</a><a href="/it/alternatives.html" aria-current="page">Alternative</a><a href="/it/index.html#privacy">Privacy</a><a href="/it/index.html#questions">Domande</a></nav>
+    <span class="preview-label">Anteprima privata</span>
+  </header></div>
+  <main id="main">
+    <section class="forest guide-opening"><div class="wrap"><h1>Stai dritto.<br>Trova ciò che si adatta alla tua giornata.</h1><p>Un segnale legato alla tua posizione. Una pausa a tempo. Una modifica alla scrivania. Questi approcci riguardano aspetti diversi della tua giornata di lavoro.</p><p class="guide-availability">Zone è un nostro prodotto. Questa guida confronta meccanismi, non prestazioni dei prodotti o risultati medici.</p></div></section>
+    <section class="section wrap guide-layout" aria-labelledby="zone-title">
+      <h2 id="zone-title">Quando vuoi accorgerti<br>di esserti abbassato.</h2>
+      <div class="guide-copy"><h3>Il promemoria di Zone basato sull’altezza del viso</h3><p>Scegli un riferimento. L’anteprima per Mac confronta con esso l’altezza del viso nell’immagine della fotocamera, poi mostra un segnale visivo quando scendi al di sotto.</p><p>È quindi un tipo specifico di promemoria da scrivania: richiede che il viso sia visibile e la fotocamera fissa. Anche guardare in basso può abbassare il viso nell’inquadratura. Non valuta la colonna vertebrale né le spalle.</p><p>Anteprima per Mac. Windows è in sviluppo. Accesso pubblico e prezzi non sono annunciati qui.</p><p><a href="/it/getting-started.html">Scopri come impostare il tuo riferimento</a></p></div>
+    </section>
+    <section class="section wrap guide-layout guide-rule" aria-labelledby="timer-title">
+      <h2 id="timer-title">Quando vuoi un avviso<br>dopo un certo tempo.</h2>
+      <div class="guide-copy"><h3>Un timer per le pause</h3><p>Un timer ti avvisa dopo un intervallo, indipendentemente da come sei seduto. Può essere una scelta semplice se ciò che vuoi notare è il tempo trascorso.</p><p>Scegli un intervallo e decidi come rispondere. Non ha bisogno di sapere se ti sei abbassato.</p></div>
+    </section>
+    <section class="section wrap guide-layout guide-rule" aria-labelledby="wearable-title">
+      <h2 id="wearable-title">Quando vuoi il sensore<br>sul corpo.</h2>
+      <div class="guide-copy"><h3>Un sensore indossabile</h3><p>Un dispositivo indossabile reagisce al movimento o all’orientamento nel punto in cui è indossato il sensore. Configurazione e comportamento dipendono dal dispositivo.</p><p>Il compromesso è dover indossare e gestire qualcosa, tra vestibilità, posizionamento e ricarica. Verifica le funzioni del singolo dispositivo; questa guida non classifica né testa prodotti indossabili.</p></div>
+    </section>
+    <section class="section wrap guide-layout guide-rule" aria-labelledby="desk-title">
+      <h2 id="desk-title">Quando vuoi cambiare<br>la postazione stessa.</h2>
+      <div class="guide-copy"><h3>Regolazioni di sedia e monitor</h3><p>Cambiare sedia o monitor modifica l’assetto fisico. Un promemoria, invece, ti invita a notare qualcosa mentre lavori.</p><p>Sono compiti diversi. Se cambi la tua postazione mentre usi Zone, acquisisci un nuovo riferimento dell’altezza del viso.</p></div>
+    </section>
+    <section class="forest section"><div class="wrap guide-layout"><h2>La tua giornata.<br>La tua scelta.</h2><div class="guide-copy"><p>Scegli il meccanismo adatto a ciò che vuoi notare. Nessun approccio in questa guida viene presentato come prova di aumento di statura, correzione duratura o benefici medici.</p><p><a href="/it/audiences.html">Scopri Zone per la tua giornata di lavoro</a></p><p><a href="/it/index.html#questions">Leggi le domande pratiche e i limiti</a></p></div></div></section>
+  </main>
+  <footer class="forest site-footer"><div class="wrap footer-inner"><div><a class="footer-wordmark" href="/it/index.html">zone</a><p>Stai dritto. Resta nella tua Zone.</p></div><div class="footer-details"><details class="language-picker"><summary aria-label="Lingua"><bdi>Italiano</bdi><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></summary><nav aria-label="Lingua"><a href="/alternatives.html?lang=en" lang="en" hreflang="en"><bdi>English</bdi></a><a href="/es/alternatives.html?lang=es" lang="es" hreflang="es"><bdi>Español</bdi></a><a href="/fr/alternatives.html?lang=fr" lang="fr" hreflang="fr"><bdi>Français</bdi></a><a href="/de/alternatives.html?lang=de" lang="de" hreflang="de"><bdi>Deutsch</bdi></a><a href="/pt-BR/alternatives.html?lang=pt-BR" lang="pt-BR" hreflang="pt-BR"><bdi>Português (Brasil)</bdi></a><a href="/ja/alternatives.html?lang=ja" lang="ja" hreflang="ja"><bdi>日本語</bdi></a><a href="/ko/alternatives.html?lang=ko" lang="ko" hreflang="ko"><bdi>한국어</bdi></a><a href="/zh-Hans/alternatives.html?lang=zh-Hans" lang="zh-Hans" hreflang="zh-Hans"><bdi>简体中文</bdi></a><a href="/ar/alternatives.html?lang=ar" lang="ar" hreflang="ar"><bdi>العربية</bdi></a><a href="/he/alternatives.html?lang=he" lang="he" hreflang="he"><bdi>עברית</bdi></a><a href="/it/alternatives.html?lang=it" lang="it" hreflang="it" aria-current="page"><bdi>Italiano</bdi></a><a href="/zh-Hant/alternatives.html?lang=zh-Hant" lang="zh-Hant" hreflang="zh-Hant"><bdi>繁體中文</bdi></a><a href="/pl/alternatives.html?lang=pl" lang="pl" hreflang="pl"><bdi>Polski</bdi></a><a href="/id/alternatives.html?lang=id" lang="id" hreflang="id"><bdi>Bahasa Indonesia</bdi></a><a href="/tr/alternatives.html?lang=tr" lang="tr" hreflang="tr"><bdi>Türkçe</bdi></a><a href="/ru/alternatives.html?lang=ru" lang="ru" hreflang="ru"><bdi>Русский</bdi></a><a href="/nl/alternatives.html?lang=nl" lang="nl" hreflang="nl"><bdi>Nederlands</bdi></a><a href="/vi/alternatives.html?lang=vi" lang="vi" hreflang="vi"><bdi>Tiếng Việt</bdi></a><a href="/hi/alternatives.html?lang=hi" lang="hi" hreflang="hi"><bdi>हिन्दी</bdi></a><a href="/sv/alternatives.html?lang=sv" lang="sv" hreflang="sv"><bdi>Svenska</bdi></a><a href="/uk/alternatives.html?lang=uk" lang="uk" hreflang="uk"><bdi>Українська</bdi></a><a href="/cs/alternatives.html?lang=cs" lang="cs" hreflang="cs"><bdi>Čeština</bdi></a><a href="/th/alternatives.html?lang=th" lang="th" hreflang="th"><bdi>ไทย</bdi></a><a href="/ro/alternatives.html?lang=ro" lang="ro" hreflang="ro"><bdi>Română</bdi></a><a href="/fi/alternatives.html?lang=fi" lang="fi" hreflang="fi"><bdi>Suomi</bdi></a><a href="/da/alternatives.html?lang=da" lang="da" hreflang="da"><bdi>Dansk</bdi></a><a href="/nb/alternatives.html?lang=nb" lang="nb" hreflang="nb"><bdi>Norsk bokmål</bdi></a><a href="/hu/alternatives.html?lang=hu" lang="hu" hreflang="hu"><bdi>Magyar</bdi></a><a href="/el/alternatives.html?lang=el" lang="el" hreflang="el"><bdi>Ελληνικά</bdi></a><a href="/pt-PT/alternatives.html?lang=pt-PT" lang="pt-PT" hreflang="pt-PT"><bdi>Português (Portugal)</bdi></a><a href="/bg/alternatives.html?lang=bg" lang="bg" hreflang="bg"><bdi>Български</bdi></a><a href="/sk/alternatives.html?lang=sk" lang="sk" hreflang="sk"><bdi>Slovenčina</bdi></a><a href="/hr/alternatives.html?lang=hr" lang="hr" hreflang="hr"><bdi>Hrvatski</bdi></a><a href="/lt/alternatives.html?lang=lt" lang="lt" hreflang="lt"><bdi>Lietuvių</bdi></a><a href="/sr-Latn/alternatives.html?lang=sr-Latn" lang="sr-Latn" hreflang="sr-Latn"><bdi>Srpski (latinica)</bdi></a><a href="/sr-Cyrl/alternatives.html?lang=sr-Cyrl" lang="sr-Cyrl" hreflang="sr-Cyrl"><bdi>Српски (ћирилица)</bdi></a><a href="/sl/alternatives.html?lang=sl" lang="sl" hreflang="sl"><bdi>Slovenščina</bdi></a><a href="/et/alternatives.html?lang=et" lang="et" hreflang="et"><bdi>Eesti</bdi></a><a href="/ms/alternatives.html?lang=ms" lang="ms" hreflang="ms"><bdi>Bahasa Melayu</bdi></a><a href="/lv/alternatives.html?lang=lv" lang="lv" hreflang="lv"><bdi>Latviešu</bdi></a><a href="/fil/alternatives.html?lang=fil" lang="fil" hreflang="fil"><bdi>Filipino</bdi></a></nav></details><p>Anteprima per Mac. Windows in sviluppo.</p><p>Anteprima privata · ottobre 2026</p><a href="#top">Torna su</a></div></div></footer>
+</body>
+</html>

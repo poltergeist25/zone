@@ -27,3 +27,7 @@ Installer/signing options in `build.ps1` need the corresponding official tools, 
 Keep the licenses, notices and any required dependency-source companion with redistributed binaries. See [THIRD-PARTY.md](THIRD-PARTY.md), [packaging/licensing.md](packaging/licensing.md), and [source-manifest.json](packaging/source-manifest.json).
 
 Settings and progress are local. The app has no cloud account, camera upload, microphone-capture or analytics feature. See [the privacy guide](../PRIVACY.md) and inspect `zone/` for the complete application implementation.
+
+## Localization
+
+`zone/locales/languages.json` registers 41 approved catalogs; each `zone/locales/<locale>.json` contains every UI message, and `python -m zone.i18n --check` validates them (also run by `build.ps1`). Settings offers **System default** plus each language's autonym. Installer custom messages are in `packaging/installer-translations.json`; pinned upstream Inno Setup language files and their provenance are in `packaging/vendor-languages/` (`manifest.json`), with separate compatibility overlays (`*-installer-overrides.json`/`*-installer-baseline.json`) and the product-owned `packaging/product-languages/Filipino.isl`. Plural behavior is checked against `tests/fixtures/CLDR-CARDINALS.json`.

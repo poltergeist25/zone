@@ -1,0 +1,21 @@
+{
+  "ui": {
+    "Language": "اللغة",
+    "System default": "لغة النظام",
+    "Restart Zone to apply the language.": "أعد تشغيل Zone لتطبيق اللغة."
+  },
+  "installer": {
+    "DesktopShortcut": "إنشاء اختصار على سطح المكتب",
+    "ReleaseCameraFailed": "تعذّر مطالبة Zone بتحرير الكاميرا. أغلق Zone وأعد المحاولة.",
+    "SafeUpdateFailed": "لم يؤكد Zone تحديثًا آمنًا، ولم تُستبدل ملفاته. أغلق Zone وأعد المحاولة.",
+    "OpenAfterUpdate": "تم تحديث Zone. افتحه من قائمة ابدأ للمتابعة؛ إعداداتك محفوظة.",
+    "CloseBeforeUninstall": "أغلق Zone قبل إلغاء تثبيته لتحرير الكاميرا والسجل بأمان."
+  },
+  "web_ui": {
+    "language_label": "اللغة",
+    "system_default": "لغة النظام",
+    "media_language_note": "النص داخل الفيديو والصور المسجّلة بالإنجليزية. يستخدم العرض المباشر لغتك المختارة.",
+    "english_video_label": "فيديو بالإنجليزية",
+    "captions_label": "الترجمة النصية"
+  }
+}

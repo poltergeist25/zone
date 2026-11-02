@@ -7,14 +7,21 @@ import time
 from PySide6.QtWidgets import QApplication
 from zone.core import Store, Calibration, Result
 from zone.ui import MainWindow
+from zone.i18n import configure_language, LANGUAGE_CHOICES, ROOT
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("output", type=Path)
+    parser.add_argument("--language", choices=["system", *(tag for tag, _ in LANGUAGE_CHOICES)], default="system")
+    parser.add_argument("--catalog-root", type=Path, default=ROOT)
     args = parser.parse_args()
+    catalog = configure_language(args.language, root=args.catalog_root)
     args.output.mkdir(parents=True, exist_ok=True)
+    from PySide6.QtCore import Qt, QLocale
     app = QApplication([])
+    QLocale.setDefault(QLocale(catalog.language))
+    app.setLayoutDirection(Qt.LayoutDirection.RightToLeft if catalog.direction == "rtl" else Qt.LayoutDirection.LeftToRight)
     with tempfile.TemporaryDirectory() as tmp:
         window = MainWindow(Store(Path(tmp)/"settings.json"), Path(tmp)/"unused.task", preview=True)
         window.show()
@@ -57,7 +64,13 @@ def main():
         app.processEvents()
         window.grab().save(str(args.output/"save-error.png"))
         window.hide()
-        print("Five synthetic native Qt renders; host platform is not Windows.")
+        window.timer.stop()
+        window.visible_timer.stop()
+        window.save_timer.stop()
+        window.card.deleteLater()
+        window.deleteLater()
+        app.processEvents()
+        print(f"Six synthetic native Qt renders; requested={args.language}, resolved={catalog.language}, direction={catalog.direction}. Host renders do not establish Windows acceptance.")
 
 
 if __name__ == "__main__":

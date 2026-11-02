@@ -1,0 +1,21 @@
+{
+  "ui": {
+    "Language": "語言",
+    "System default": "系統預設"
+  },
+  "web_ui": {
+    "language_label": "語言",
+    "system_default": "系統預設",
+    "media_language_note": "錄製的影片為英語，附有翻譯字幕。",
+    "english_video_label": "英語影片",
+    "captions_label": "字幕"
+  },
+  "installer": {
+    "DesktopShortcut": "建立桌面捷徑",
+    "ReleaseCameraFailed": "無法要求 Zone 釋放相機。請關閉 Zone 後再試一次。",
+    "SafeUpdateFailed": "Zone 未確認可安全更新。其檔案尚未替換。請關閉 Zone 後再試一次。",
+    "OpenAfterUpdate": "Zone 已更新。請從「開始」開啟以繼續；你的設定已儲存。",
+    "CloseBeforeUninstall": "解除安裝前請先關閉 Zone，以安全釋放相機與歷史紀錄。"
+  },
+  "film_caption": "即使工作讓你全神貫注。"
+}

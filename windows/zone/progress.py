@@ -3,6 +3,8 @@
 Only intervals between two eligible observations count. Calendar buckets follow
 America/New_York, matching Zone for Mac; repeated fall-back hours share a bucket.
 """
+
+from .i18n import t
 from copy import deepcopy
 from dataclasses import asdict, dataclass, field
 from datetime import date, datetime, timedelta
@@ -117,7 +119,7 @@ class ProgressStore:
     def day(self, date_id=None):
         key = date_id if date_id is not None else datetime.fromtimestamp(self.now(), EASTERN).date().isoformat()
         if not _valid_date(key):
-            raise ValueError("Invalid history date")
+            raise ValueError(t("Invalid history date"))
         return deepcopy(self._days.get(key, DayProgress(date_id=key)))
 
     def record(self, state, at, eligible=True):
@@ -186,7 +188,7 @@ class ProgressStore:
             self.error_message = None
             return True
         except (OSError, ValueError, TypeError) as error:
-            self.error_message = f"Could not save daily progress: {error}"
+            self.set_error("Could not save daily progress: {error}", error=str(error))
             return False
         finally:
             if temporary is not None and os.path.exists(temporary):
@@ -199,14 +201,14 @@ class ProgressStore:
             data = json.loads(self.path.read_text(encoding="utf-8"))
             if (not isinstance(data, dict) or type(data.get("version")) is not int or data.get("version") != 1
                     or data.get("time_zone") != TIME_ZONE or not isinstance(data.get("days"), list)):
-                raise ValueError("Unsupported or unreadable history")
+                raise ValueError(t("Unsupported or unreadable history"))
             loaded = {}
             for item in data["days"]:
                 item = dict(item)
                 item["hours"] = [HourProgress(**h) for h in item["hours"]]
                 day = DayProgress(**item)
                 if not day.valid or day.date_id in loaded:
-                    raise ValueError("Invalid daily totals")
+                    raise ValueError(t("Invalid daily totals"))
                 loaded[day.date_id] = day
             self._days = loaded
         except (OSError, ValueError, TypeError, KeyError, OverflowError) as error:
@@ -215,7 +217,16 @@ class ProgressStore:
             aside = self.path.with_name(f"{self.path.stem}.unreadable-{uuid4().hex}.json")
             try:
                 self.path.rename(aside)
-                self.error_message = f"Unreadable daily progress was preserved as {aside.name}. Starting a new history."
+                self.set_error("Unreadable daily progress was preserved as {file}. Starting a new history.", file=aside.name)
             except OSError:
                 self._write_blocked = True
-                self.error_message = f"Daily progress could not be read and will not be overwritten: {error}"
+                self.set_error("Daily progress could not be read and will not be overwritten: {error}", error=str(error))
+
+    def set_error(self, key, **values):
+        self._error_translation = (key, values)
+        self.error_message = t(key, **values)
+
+    def retranslate_error(self):
+        if self.error_message and getattr(self, "_error_translation", None):
+            key, values = self._error_translation
+            self.error_message = t(key, **values)

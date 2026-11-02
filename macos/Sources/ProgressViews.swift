@@ -22,26 +22,36 @@ enum ProgressTimeline {
     static func title(_ date:Date,_ format:String)->String {
         let formatter=DateFormatter();formatter.calendar=DailyProgressCalendar.calendar
         formatter.timeZone=DailyProgressCalendar.calendar.timeZone
-        formatter.locale=Locale(identifier:"en_US_POSIX");formatter.dateFormat=format
+        formatter.locale=ZoneLocalization.locale
+        if ZoneLocalization.catalog.language == "en" {formatter.dateFormat=format}
+        else {formatter.setLocalizedDateFormatFromTemplate(format)}
         return formatter.string(from:date)
     }
     static func hourLabel(_ hour:Int)->String {
         let value=hour%24
+        if ZoneLocalization.catalog.language != "en" {
+            let date=DailyProgressCalendar.calendar.date(from:DateComponents(year:2026,month:1,day:1,hour:value))!
+            return title(date,"j")
+        }
         return "\(value%12==0 ? 12:value%12) \(value<12 ? "AM":"PM")"
     }
     static func duration(_ seconds:Double)->String {
         let total=max(0,Int(seconds.rounded(.down)))
-        if total<60{return "\(total)s"}
+        if total<60{return L("\(total)s")}
         let hours=total/3600,minutes=total%3600/60
-        if hours==0{return "\(minutes)m"}
-        return minutes==0 ? "\(hours)h":"\(hours)h \(minutes)m"
+        if hours==0{return L("\(minutes)m")}
+        return minutes==0 ? L("\(hours)h"):L("\(hours)h \(minutes)m")
     }
     static func percent(_ fraction:Double?)->String {
-        fraction.map{"\(Int(($0*100).rounded()))%"} ?? "—"
+        fraction.map {
+            if ZoneLocalization.catalog.language == "en" {return "\(Int(($0*100).rounded()))%"}
+            return $0.formatted(.percent.precision(.fractionLength(0)).locale(ZoneLocalization.locale))
+        } ?? "—"
     }
 }
 
 struct ProgressViewPanel:View {
+    @ObservedObject private var localization = ZoneLocalization.shared
     @ObservedObject var store:ProgressStore
     @State private var selectedID:String?
     @State private var weekOffset=0
@@ -57,41 +67,43 @@ struct ProgressViewPanel:View {
         return VStack(alignment:.leading,spacing:18){
             HStack(alignment:.center){
                 VStack(alignment:.leading,spacing:8){
-                    Text("Progress").font(.system(size:33,design:.serif))
-                    Text(isToday ? "Today":ProgressTimeline.title(date,"EEEE, MMM d"))
+                    Text(L("Progress")).font(.system(size:33,design:.serif))
+                    Text(isToday ? L("Today"):ProgressTimeline.title(date,"EEEE, MMM d"))
                         .font(.system(size:13)).foregroundStyle(forest.opacity(0.65))
                 }
                 Spacer()
                 VStack(alignment:.trailing,spacing:0) {
                     HStack(alignment:.firstTextBaseline,spacing:5){
-                        Text(selected.score.map{"\(Int($0.rounded()))"} ?? "—").font(.system(size:66,design:.serif)).monospacedDigit()
+                        Text(selected.score.map{ZoneLocalization.integer(Int($0.rounded()))} ?? "—").font(.system(size:66,design:.serif)).monospacedDigit()
                         Text("/ 100").font(.system(size:14)).foregroundStyle(forest.opacity(0.55))
                     }
-                    Text("Daily score").font(.system(size:12,weight:.medium)).foregroundStyle(forest.opacity(0.7))
+                    Text(L("Daily score")).font(.system(size:12,weight:.medium)).foregroundStyle(forest.opacity(0.7))
                 }.accessibilityElement(children:.ignore)
-                    .accessibilityLabel(selected.score.map{"Daily score \(Int($0.rounded())) out of 100"} ?? "No tracked daily score yet")
-                    .help("Green earns full credit, yellow half credit. Only valid tracked time counts.")
+                    .accessibilityLabel(selected.score.map{L("Daily score \(Int($0.rounded())) out of 100")} ?? L("No tracked daily score yet"))
+                    .help(L("Green earns full credit, yellow half credit. Only valid tracked time counts."))
             }
             DailyBalanceChart(day:selected)
             VStack(spacing:10){
                 HStack{
-                    Button{moveWeek(-1)}label:{Image(systemName:"chevron.left")}.accessibilityLabel("Previous week")
+                    Button{moveWeek(-1)}label:{Image(systemName:"chevron.left")}.accessibilityLabel(L("Previous week"))
                     Text(weekTitle(week)).font(.system(size:11,weight:.medium)).foregroundStyle(forest.opacity(0.65))
-                    Button{moveWeek(1)}label:{Image(systemName:"chevron.right")}.disabled(weekOffset==0).accessibilityLabel("Next week")
+                    Button{moveWeek(1)}label:{Image(systemName:"chevron.right")}.disabled(weekOffset==0).accessibilityLabel(L("Next week"))
                     Spacer()
                     if selectedID != nil || weekOffset != 0 {
-                        Button("Today"){selectedID=nil;weekOffset=0}.font(.system(size:11))
+                        Button(L("Today")){selectedID=nil;weekOffset=0}.font(.system(size:11))
                     }
                 }.buttonStyle(.plain)
                 HStack(spacing:10){
                     ForEach(week,id:\.self){date in weekDay(date,selected:selected.dateID)}
                 }
+                // Day chronology stays Monday→Sunday, matching the chart time axis; text inside stays localized.
+                .environment(\.layoutDirection,.leftToRight)
             }
             if let message=store.errorMessage {
                 Label(message,systemImage:"exclamationmark.circle").font(.system(size:11)).foregroundStyle(redZone)
                     .fixedSize(horizontal:false,vertical:true)
             }
-            Text("Score uses tracked time only. Pauses and time away are excluded.")
+            Text(L("Score uses tracked time only. Pauses and time away are excluded."))
                 .font(.system(size:11)).foregroundStyle(forest.opacity(0.65))
         }.padding(.horizontal,32).padding(.vertical,18)
             .frame(maxWidth:.infinity,alignment:.topLeading).foregroundStyle(forest)
@@ -104,7 +116,7 @@ struct ProgressViewPanel:View {
             ?? week.first.map(DailyProgressCalendar.dateID)
     }
     private func weekTitle(_ dates:[Date])->String {
-        guard let first=dates.first,let last=dates.last else{return "This week"}
+        guard let first=dates.first,let last=dates.last else{return L("This week")}
         return "\(ProgressTimeline.title(first,"MMM d")) – \(ProgressTimeline.title(last,"MMM d, yyyy"))"
     }
     private func weekDay(_ date:Date,selected:String)->some View {
@@ -115,15 +127,15 @@ struct ProgressViewPanel:View {
         return Button{selectedID=id}label:{
             VStack(spacing:6){
                 Text(ProgressTimeline.title(date,"EEE")).font(.system(size:10,weight:chosen ? .semibold:.regular))
-                Text(day?.score.map{"\(Int($0.rounded()))"} ?? "—").font(.system(size:22,design:.serif)).monospacedDigit()
+                Text(day?.score.map{ZoneLocalization.integer(Int($0.rounded()))} ?? "—").font(.system(size:22,design:.serif)).monospacedDigit()
             }.frame(maxWidth:.infinity).padding(.vertical,10)
                 .background(chosen ? mint:Color.clear,in:RoundedRectangle(cornerRadius:12))
                 .contentShape(RoundedRectangle(cornerRadius:12))
                 .foregroundStyle(forest.opacity(future ? 0.4:1))
         }.buttonStyle(.plain).disabled(future)
-            .accessibilityLabel("\(ProgressTimeline.title(date,"EEEE, MMMM d")), \(day?.score.map{"score \(Int($0.rounded()))"} ?? "no tracked time")")
+            .accessibilityLabel(L("\(ProgressTimeline.title(date,"EEEE, MMMM d")), \(day?.score.map{L("score \(Int($0.rounded()))")} ?? L("no tracked time"))"))
             .accessibilityAddTraits(chosen ? [.isSelected]:[])
-            .help(day.map{"\(ProgressTimeline.duration($0.trackedSeconds)) tracked"} ?? "No tracked time")
+            .help(day.map{L("\(ProgressTimeline.duration($0.trackedSeconds)) tracked")} ?? L("No tracked time"))
     }
 }
 
@@ -144,24 +156,25 @@ enum DailyBalanceSummary {
         return values.enumerated().map {index,seconds in
             let fraction=total>0 ? seconds/total:nil
             let end=min(1,start+(fraction ?? 0))
-            let value=DailyBalanceSegment(id:index,title:["Green","Yellow","Red"][index],seconds:seconds,fraction:fraction,start:start,end:end)
+            let value=DailyBalanceSegment(id:index,title:[L("Green"),L("Yellow"),L("Red")][index],seconds:seconds,fraction:fraction,start:start,end:end)
             start=end;return value
         }
     }
     static func duration(_ seconds:Double)->String {
-        guard seconds>0 else{return "0s"}
-        if seconds<1{return "<1s"}
+        guard seconds>0 else{return L("0s")}
+        if seconds<1{return L("<1s")}
         let total=Int(seconds.rounded(.down))
-        if total<60{return "\(total)s"}
+        if total<60{return L("\(total)s")}
         if total<3600 {
             let minutes=total/60,remainder=total%60
-            return remainder==0 ? "\(minutes)m":"\(minutes)m \(remainder)s"
+            return remainder==0 ? L("\(minutes)m"):L("\(minutes)m \(remainder)s")
         }
         return ProgressTimeline.duration(Double(total))
     }
 }
 
 struct DailyBalanceChart:View {
+    @ObservedObject private var localization = ZoneLocalization.shared
     let day:DayProgress
     private let colors=[greenZone,yellowZone,redZone]
     var body:some View {
@@ -181,13 +194,13 @@ struct DailyBalanceChart:View {
                     Text(day.trackedSeconds>0 ? ProgressTimeline.duration(day.trackedSeconds):"—")
                         .font(.system(size:32,design:.serif)).monospacedDigit()
                         .lineLimit(1).minimumScaleFactor(0.7)
-                    Text("tracked").font(.system(size:11)).foregroundStyle(forest.opacity(0.65))
+                    Text(L("tracked")).font(.system(size:11)).foregroundStyle(forest.opacity(0.65))
                 }.padding(.horizontal,15)
             }.frame(width:160,height:160).padding(7)
                 .accessibilityElement(children:.ignore)
-                .accessibilityLabel(day.trackedSeconds>0 ? "\(DailyBalanceSummary.duration(day.trackedSeconds)) total tracked time":"No tracked time yet")
+                .accessibilityLabel(day.trackedSeconds>0 ? L("\(DailyBalanceSummary.duration(day.trackedSeconds)) total tracked time"):L("No tracked time yet"))
             VStack(alignment:.leading,spacing:18){
-                Text("TIME IN ZONE").font(.system(size:10,weight:.semibold)).tracking(1.6)
+                Text(L("TIME IN ZONE")).font(.system(size:10,weight:.semibold)).tracking(1.6)
                 VStack(alignment:.leading,spacing:16){
                     ForEach(segments){segment in
                         HStack(spacing:10) {
@@ -202,7 +215,7 @@ struct DailyBalanceChart:View {
                                 .font(.system(size:17,weight:.medium)).monospacedDigit()
                                 .lineLimit(1).frame(width:48,alignment:.trailing)
                         }.accessibilityElement(children:.ignore)
-                            .accessibilityLabel(day.trackedSeconds>0 ? "\(segment.title), \(DailyBalanceSummary.duration(segment.seconds)), \(ProgressTimeline.percent(segment.fraction))":"\(segment.title), no tracked time")
+                            .accessibilityLabel(day.trackedSeconds>0 ? "\(segment.title), \(DailyBalanceSummary.duration(segment.seconds)), \(ProgressTimeline.percent(segment.fraction))":L("\(segment.title), no tracked time"))
                     }
                 }
             }.fixedSize(horizontal:true,vertical:false)

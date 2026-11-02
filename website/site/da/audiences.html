@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="da" dir="ltr">
+<head>
+  <meta charset="utf-8">
+<script data-zone-language-routing>
+// Inlined before page content by build.py; no request, cookie or translation service.
+(() => {
+  const supported = ["en", "es", "fr", "de", "pt-BR", "ja", "ko", "zh-Hans", "ar", "he", "it", "zh-Hant", "pl", "id", "tr", "ru", "nl", "vi", "hi", "sv", "uk", "cs", "th", "ro", "fi", "da", "nb", "hu", "el", "pt-PT", "bg", "sk", "hr", "lt", "sr-Latn", "sr-Cyrl", "sl", "et", "ms", "lv", "fil"];
+  const key = 'zone.website.language';
+  const url = new URL(window.location.href);
+  const pageLanguage = document.documentElement.lang;
+  const selected = url.searchParams.get('lang');
+  const read = () => { try { return localStorage.getItem(key); } catch { return null; } };
+  const save = value => { try { localStorage.setItem(key, value); } catch { /* Private storage may be unavailable. */ } };
+
+  // Picker links carry their choice even when opened in another tab or when
+  // storage is blocked. Direct locale links otherwise keep their own language.
+  if (supported.includes(selected) && selected === pageLanguage) {
+    save(selected);
+    url.searchParams.delete('lang');
+    try { history.replaceState(null, '', url.pathname + url.search + url.hash); } catch { /* Keep the usable URL. */ }
+    return;
+  }
+  if (url.pathname !== '/' && url.pathname !== '/index.html') return;
+
+  const match = candidate => {
+    if (typeof candidate !== 'string') return null;
+    const tag = candidate.replaceAll('_', '-').toLowerCase();
+    const exact = supported.find(value => value.toLowerCase() === tag);
+    if (exact) return exact;
+    const parts = tag.split('-');
+    if (parts[0] === 'sr' || parts[0] === 'sh') {
+      // An explicit Serbian script wins over region and Unicode extensions.
+      const extension = parts.findIndex((part, index) => index > 0 && /^[a-z0-9]$/.test(part));
+      const core = extension < 0 ? parts : parts.slice(0, extension);
+      const script = core.slice(1).find(part => /^[a-z]{4}$/.test(part));
+      const wanted = script === 'latn' || (!script && parts[0] === 'sh') ? 'sr-Latn'
+        : script === 'cyrl' || !script ? 'sr-Cyrl' : null;
+      return supported.includes(wanted) ? wanted : null;
+    }
+    if (parts[0] === 'tl') return supported.includes('fil') ? 'fil' : null;
+    if (parts[0] === 'zh') {
+      const script = parts.find(part => part === 'hans' || part === 'hant');
+      const wanted = script === 'hant' || (!script && parts.some(part => ['tw','hk','mo'].includes(part))) ? 'zh-Hant'
+        : script === 'hans' || tag === 'zh' || parts.some(part => ['cn','sg'].includes(part)) ? 'zh-Hans' : null;
+      return supported.includes(wanted) ? wanted : null;
+    }
+    const alias = ({pt: 'pt-BR', iw: 'he', in: 'id', no: 'nb', 'no-no': 'nb'})[tag];
+    if (alias && supported.includes(alias)) return alias;
+    const base = tag.split('-')[0];
+    if (tag.startsWith('pt-pt-') && supported.includes('pt-PT')) return 'pt-PT';
+    if (base === 'no' && supported.includes('nb')) return 'nb';
+    if (base === 'pt' && supported.includes('pt-BR')) return 'pt-BR';
+    if (base === 'iw' && supported.includes('he')) return 'he';
+    if (base === 'in' && supported.includes('id')) return 'id';
+    return supported.includes(base) ? base : null;
+  };
+  const saved = read();
+  const preferences = navigator.languages?.length ? navigator.languages : [navigator.language];
+  const chosen = supported.includes(selected) ? selected
+    : supported.includes(saved) ? saved : preferences.map(match).find(Boolean) || 'en';
+  if (supported.includes(selected)) save(selected);
+  if (chosen === 'en') return;
+  url.pathname = '/' + chosen + '/';
+  // Preserve campaign parameters, anchors and an explicit choice if storage fails.
+  window.location.replace(url.href);
+})();
+</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Zone til udviklere, designere og gennemtænkte arbejdspladser. En ansigtshøjdereference, du vælger, og en visuel påmindelse. Mac-forhåndsversion. Windows under udvikling.">
+  <meta name="theme-color" content="#1f4033">
+  <title>Zone · En lille påmindelse til din arbejdsdag</title>
+  <link rel="stylesheet" href="/styles.css?v=20261101-languages40">
+  <script type="module" src="/app.js?v=20261101-languages40"></script>
+  <link rel="canonical" href="https://zoneatwork.com/da/audiences.html">
+  <link rel="alternate" hreflang="en" href="https://zoneatwork.com/audiences.html">
+  <link rel="alternate" hreflang="es" href="https://zoneatwork.com/es/audiences.html">
+  <link rel="alternate" hreflang="fr" href="https://zoneatwork.com/fr/audiences.html">
+  <link rel="alternate" hreflang="de" href="https://zoneatwork.com/de/audiences.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://zoneatwork.com/pt-BR/audiences.html">
+  <link rel="alternate" hreflang="ja" href="https://zoneatwork.com/ja/audiences.html">
+  <link rel="alternate" hreflang="ko" href="https://zoneatwork.com/ko/audiences.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://zoneatwork.com/zh-Hans/audiences.html">
+  <link rel="alternate" hreflang="ar" href="https://zoneatwork.com/ar/audiences.html">
+  <link rel="alternate" hreflang="he" href="https://zoneatwork.com/he/audiences.html">
+  <link rel="alternate" hreflang="it" href="https://zoneatwork.com/it/audiences.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://zoneatwork.com/zh-Hant/audiences.html">
+  <link rel="alternate" hreflang="pl" href="https://zoneatwork.com/pl/audiences.html">
+  <link rel="alternate" hreflang="id" href="https://zoneatwork.com/id/audiences.html">
+  <link rel="alternate" hreflang="tr" href="https://zoneatwork.com/tr/audiences.html">
+  <link rel="alternate" hreflang="ru" href="https://zoneatwork.com/ru/audiences.html">
+  <link rel="alternate" hreflang="nl" href="https://zoneatwork.com/nl/audiences.html">
+  <link rel="alternate" hreflang="vi" href="https://zoneatwork.com/vi/audiences.html">
+  <link rel="alternate" hreflang="hi" href="https://zoneatwork.com/hi/audiences.html">
+  <link rel="alternate" hreflang="sv" href="https://zoneatwork.com/sv/audiences.html">
+  <link rel="alternate" hreflang="uk" href="https://zoneatwork.com/uk/audiences.html">
+  <link rel="alternate" hreflang="cs" href="https://zoneatwork.com/cs/audiences.html">
+  <link rel="alternate" hreflang="th" href="https://zoneatwork.com/th/audiences.html">
+  <link rel="alternate" hreflang="ro" href="https://zoneatwork.com/ro/audiences.html">
+  <link rel="alternate" hreflang="fi" href="https://zoneatwork.com/fi/audiences.html">
+  <link rel="alternate" hreflang="da" href="https://zoneatwork.com/da/audiences.html">
+  <link rel="alternate" hreflang="nb" href="https://zoneatwork.com/nb/audiences.html">
+  <link rel="alternate" hreflang="hu" href="https://zoneatwork.com/hu/audiences.html">
+  <link rel="alternate" hreflang="el" href="https://zoneatwork.com/el/audiences.html">
+  <link rel="alternate" hreflang="pt-PT" href="https://zoneatwork.com/pt-PT/audiences.html">
+  <link rel="alternate" hreflang="bg" href="https://zoneatwork.com/bg/audiences.html">
+  <link rel="alternate" hreflang="sk" href="https://zoneatwork.com/sk/audiences.html">
+  <link rel="alternate" hreflang="hr" href="https://zoneatwork.com/hr/audiences.html">
+  <link rel="alternate" hreflang="lt" href="https://zoneatwork.com/lt/audiences.html">
+  <link rel="alternate" hreflang="sr-Latn" href="https://zoneatwork.com/sr-Latn/audiences.html">
+  <link rel="alternate" hreflang="sr-Cyrl" href="https://zoneatwork.com/sr-Cyrl/audiences.html">
+  <link rel="alternate" hreflang="sl" href="https://zoneatwork.com/sl/audiences.html">
+  <link rel="alternate" hreflang="et" href="https://zoneatwork.com/et/audiences.html">
+  <link rel="alternate" hreflang="ms" href="https://zoneatwork.com/ms/audiences.html">
+  <link rel="alternate" hreflang="lv" href="https://zoneatwork.com/lv/audiences.html">
+  <link rel="alternate" hreflang="fil" href="https://zoneatwork.com/fil/audiences.html">
+  <link rel="alternate" hreflang="x-default" href="https://zoneatwork.com/audiences.html">
+</head>
+<body class="audience-page">
+  <a class="skip-link" href="#main">Gå til indhold</a>
+  <div class="forest" id="top">
+    <header class="site-header wrap">
+      <a class="brand" href="/da/index.html" aria-label="Zones forside">zone</a>
+      <nav aria-label="Hovednavigation"><a href="/da/audiences.html" aria-current="page">Din arbejdsdag</a><a href="/da/getting-started.html">Kom i gang</a><a href="/da/alternatives.html">Alternativer</a><a href="/da/index.html#how-it-works">Sådan virker det</a><a href="/da/index.html#privacy">Privatliv</a><a href="/da/index.html#questions">Spørgsmål</a></nav>
+      <span class="preview-label">Privat forhåndsversion</span>
+    </header>
+  </div>
+  <main id="main">
+    <section class="forest audience-opening" aria-labelledby="audience-title">
+      <div class="wrap">
+        <h1 id="audience-title">Fordybet i arbejdet.<br>Et øjeblik til dig.</h1>
+        <div class="audience-opening-copy"><p>En linje mere. En pixel mere. Et sted undervejs er du sunket mod skærmen. Zone minder dig om din siddestilling med et visuelt signal knyttet til den ansigtshøjde, du vælger.</p><p class="audience-availability">Mac-forhåndsversion. Windows under udvikling.</p></div>
+        <nav class="audience-jumps" aria-label="Find din arbejdsdag"><a href="#developers">Til udviklere</a><a href="#designers">Til designere</a><a href="#workspace">Til en gennemtænkt arbejdsplads</a></nav>
+      </div>
+    </section>
+
+    <section class="section wrap audience-chapter" id="developers" aria-labelledby="developers-title">
+      <div class="audience-story">
+        <h2 id="developers-title">Til udvikleren,<br>på endnu en linje.</h2>
+        <div><p>Du sætter dig for at rette én fejl. Et par ændringer senere er du tættere på terminalen, end du havde tænkt dig. Zone giver dig en måde at bemærke det på.</p><p>Vælg din ansigtshøjdereference, før du fordyber dig. Når Zone registrerer, at du er kommet under den, giver farve ved skærmens kanter en påmindelse. Vend tilbage til din valgte højde, og det almindelige signal forsvinder.</p><p>Referencen er din. Det er valget om at justere, arbejde videre eller sætte Zone på pause også.</p></div>
+      </div>
+      <div class="audience-media">
+        <figure><a href="/sprint-20261026/graphics/01-developer-hook.png" aria-label="Åbn grafikken En linje mere i fuld størrelse"><img src="/sprint-20261026/graphics/01-developer-hook.png" width="1200" height="1600" loading="lazy" alt="En linje mere. En lille tilbagevenden. Et stille signal kan minde dig om din siddestilling."></a><figcaption>Til det øjeblik, hvor en linje mere bliver til en time mere.</figcaption></figure>
+        <figure><a href="/sprint-20261026/graphics/02-developer-mechanism.png" aria-label="Åbn udviklerpåmindelsen i fuld størrelse"><img src="/sprint-20261026/graphics/02-developer-mechanism.png" width="1200" height="1600" loading="lazy" alt="En reference. Et stille signal. Dit valg. Indstil en ansigtshøjdereference, bemærk signalet, og vælg din tilbagevenden."></a><figcaption>En reference, du indstiller. En reaktion, du vælger.</figcaption></figure>
+        <figure class="audience-film"><video controls playsinline preload="none" width="1080" height="1920" poster="/sprint-20261026/motion/developers-poster.jpg" aria-label="Kampagnefilm til udviklere" aria-describedby="developers-film-caption"><source src="/sprint-20261026/motion/developers.mp4" type="video/mp4">Din browser kan ikke afspille denne film. <a href="/sprint-20261026/motion/developers.mp4">Åbn udviklerfilmen.</a></video><figcaption id="developers-film-caption">En linje mere · 16 sekunder. Lydløs illustration, ikke appoptagelse.<p class="video-status" role="status" hidden></p></figcaption><details><summary>Læs filmen</summary><div><p>»En linje mere.« Kodelignende linjer vises, mens Zone-mærket glider nedad. »Fordybet i arbejdet.« En markør sænkes under en valgt ansigtshøjdereference, og et signal vises. »Hold op med at synke ind i skærmen.« »Udforsk forhåndsversionen.«</p></div></details></figure>
+      </div>
+    </section>
+
+    <section class="section wrap audience-chapter" id="designers" aria-labelledby="designers-title">
+      <div class="audience-story">
+        <h2 id="designers-title">Til designeren,<br>i detaljerne.</h2>
+        <div><p>Afstanden. Justeringen. Den sidste pixel. Detaljearbejde fanger dig, og din siddestilling kan glide ud af tankerne.</p><p>Zone sammenligner din ansigtshøjde med en reference, du vælger. Et visuelt signal kan hjælpe dig med at bemærke, når du er sunket lavere, uden at give dig en holdningsscore eller foreskrive en idealstilling.</p><p>At læne sig ind eller se ned kan også sænke ansigtet i kamerabilledet. Zone ser ændringen; den ved ikke, hvorfor du bevægede dig.</p></div>
+      </div>
+      <div class="audience-media">
+        <figure><a href="/sprint-20261026/graphics/03-designer-hook.png" aria-label="Åbn grafikken En pixel mere i fuld størrelse"><img src="/sprint-20261026/graphics/03-designer-hook.png" width="1200" height="1600" loading="lazy" alt="En pixel mere. En lille tilbagevenden. Justeringslinjer omgiver Zone-mærket."></a><figcaption>Du bemærkede justeringen. Bemærk også din stilling.</figcaption></figure>
+        <figure><a href="/sprint-20261026/graphics/04-designer-mechanism.png" aria-label="Åbn designerens referencegrafik i fuld størrelse"><img src="/sprint-20261026/graphics/04-designer-mechanism.png" width="1200" height="1600" loading="lazy" alt="Du indstiller grundlinjen. To diagrammer viser en valgt reference og en lavere ansigtsposition, der bliver bemærket."></a><figcaption>Din valgte højde er referencen.</figcaption></figure>
+        <figure class="audience-film"><video controls playsinline preload="none" width="1080" height="1920" poster="/sprint-20261026/motion/designers-poster.jpg" aria-label="Kampagnefilm til designere" aria-describedby="designers-film-caption"><source src="/sprint-20261026/motion/designers.mp4" type="video/mp4">Din browser kan ikke afspille denne film. <a href="/sprint-20261026/motion/designers.mp4">Åbn designerfilmen.</a></video><figcaption id="designers-film-caption">En pixel mere · 15 sekunder. Lydløs illustration, ikke appoptagelse.<p class="video-status" role="status" hidden></p></figcaption><details><summary>Læs filmen</summary><div><p>»En pixel mere.« Justeringslinjer indrammer Zone-mærket. »Så et øjeblik til dig.« En markør sænkes under en valgt ansigtshøjdereference, og et signal vises. »Ret dig op. Bliv i din Zone.« »Udforsk forhåndsversionen.«</p></div></details></figure>
+      </div>
+    </section>
+
+    <section class="section wrap audience-chapter" id="workspace" aria-labelledby="workspace-title">
+      <div class="audience-story">
+        <h2 id="workspace-title">Til et bord,<br>du har gjort til dit eget.</h2>
+        <div><p>Du valgte stol, lys og tastatur med omhu. Gør lidt plads til at mærke efter hos dig selv.</p><p>Sid, som du ønsker at arbejde, og registrer så din ansigtshøjdereference. Zone bruger kamerabilledet til at bemærke, når du kommer under den, og giver dig en visuel påmindelse.</p><p>Hold kameraet fast og ansigtet synligt. Hvis du flytter kameraet eller ændrer stol eller bord, skal du indstille højden igen.</p></div>
+      </div>
+      <div class="audience-media">
+        <figure><a href="/sprint-20261026/graphics/05-workspace-hook.png" aria-label="Åbn grafikken af en gennemtænkt arbejdsplads i fuld størrelse"><img src="/sprint-20261026/graphics/05-workspace-hook.png" width="1200" height="1600" loading="lazy" alt="Bordet. Stolen. Din højde. En arbejdsplads, der giver plads til dig."></a><figcaption>En gennemtænkt arbejdsplads starter med dig.</figcaption></figure>
+        <figure><a href="/sprint-20261026/graphics/06-workspace-mechanism.png" aria-label="Åbn arbejdspladsens referencegrafik i fuld størrelse"><img src="/sprint-20261026/graphics/06-workspace-mechanism.png" width="1200" height="1600" loading="lazy" alt="Et lille signal. En gennemtænkt arbejdsplads. Referencen, du vælger, vises som en vandret linje gennem Zone-mærket."></a><figcaption>En lille påmindelse i et rum, der er dit.</figcaption></figure>
+        <figure class="audience-film"><video controls playsinline preload="none" width="1080" height="1920" poster="/sprint-20261026/motion/workspace-poster.jpg" aria-label="Kampagnefilm om en gennemtænkt arbejdsplads" aria-describedby="workspace-film-caption"><source src="/sprint-20261026/motion/workspace.mp4" type="video/mp4">Din browser kan ikke afspille denne film. <a href="/sprint-20261026/motion/workspace.mp4">Åbn arbejdspladsfilmen.</a></video><figcaption id="workspace-film-caption">En gennemtænkt arbejdsplads · 15 sekunder. Lydløs illustration, ikke appoptagelse.<p class="video-status" role="status" hidden></p></figcaption><details><summary>Læs filmen</summary><div><p>»Bordet. Stolen.« Møbelgeometrien falder på plads. »En gennemtænkt arbejdsplads.« »Vælg nu din reference.« En markør sænkes under referencen, og et signal vises. »Tag din plads.« »Udforsk forhåndsversionen.«</p></div></details></figure>
+      </div>
+    </section>
+
+    <section class="forest section audience-next" aria-labelledby="next-title">
+      <div class="wrap audience-story"><div><h2 id="next-title">Din reference.<br>Dit næste træk.</h2><a class="action" href="/da/index.html#how-it-works">Udforsk Mac-forhåndsversionen</a></div><div><p>Mac-forhåndsversionen kræver en Mac med Apple Silicon, macOS 14 eller nyere og et kamera med dit ansigt i billedet. Windows er under udvikling. Offentlig download og priser er ikke tilgængelige endnu.</p><p>Zone registrerer kamerarelativ ansigtshøjde. Den vurderer ikke rygsøjle eller skuldre og dokumenterer ikke øget højde, varig holdningsforbedring eller medicinsk gavn.</p><p>Disse grafikker og film illustrerer idéen. De er ikke appoptagelser, kundehistorier eller målte resultater.</p><p><a href="/da/index.html#questions">Læs de praktiske spørgsmål</a> · <a href="/da/index.html#privacy">Kamera og privatliv i detaljer</a></p></div></div>
+    </section>
+  </main>
+  <footer class="forest site-footer"><div class="wrap footer-inner"><div><a class="footer-wordmark" href="/da/index.html">zone</a><p>Ret dig op. Bliv i din Zone.</p></div><div class="footer-details"><details class="language-picker"><summary aria-label="Sprog"><bdi>Dansk</bdi><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></summary><nav aria-label="Sprog"><a href="/audiences.html?lang=en" lang="en" hreflang="en"><bdi>English</bdi></a><a href="/es/audiences.html?lang=es" lang="es" hreflang="es"><bdi>Español</bdi></a><a href="/fr/audiences.html?lang=fr" lang="fr" hreflang="fr"><bdi>Français</bdi></a><a href="/de/audiences.html?lang=de" lang="de" hreflang="de"><bdi>Deutsch</bdi></a><a href="/pt-BR/audiences.html?lang=pt-BR" lang="pt-BR" hreflang="pt-BR"><bdi>Português (Brasil)</bdi></a><a href="/ja/audiences.html?lang=ja" lang="ja" hreflang="ja"><bdi>日本語</bdi></a><a href="/ko/audiences.html?lang=ko" lang="ko" hreflang="ko"><bdi>한국어</bdi></a><a href="/zh-Hans/audiences.html?lang=zh-Hans" lang="zh-Hans" hreflang="zh-Hans"><bdi>简体中文</bdi></a><a href="/ar/audiences.html?lang=ar" lang="ar" hreflang="ar"><bdi>العربية</bdi></a><a href="/he/audiences.html?lang=he" lang="he" hreflang="he"><bdi>עברית</bdi></a><a href="/it/audiences.html?lang=it" lang="it" hreflang="it"><bdi>Italiano</bdi></a><a href="/zh-Hant/audiences.html?lang=zh-Hant" lang="zh-Hant" hreflang="zh-Hant"><bdi>繁體中文</bdi></a><a href="/pl/audiences.html?lang=pl" lang="pl" hreflang="pl"><bdi>Polski</bdi></a><a href="/id/audiences.html?lang=id" lang="id" hreflang="id"><bdi>Bahasa Indonesia</bdi></a><a href="/tr/audiences.html?lang=tr" lang="tr" hreflang="tr"><bdi>Türkçe</bdi></a><a href="/ru/audiences.html?lang=ru" lang="ru" hreflang="ru"><bdi>Русский</bdi></a><a href="/nl/audiences.html?lang=nl" lang="nl" hreflang="nl"><bdi>Nederlands</bdi></a><a href="/vi/audiences.html?lang=vi" lang="vi" hreflang="vi"><bdi>Tiếng Việt</bdi></a><a href="/hi/audiences.html?lang=hi" lang="hi" hreflang="hi"><bdi>हिन्दी</bdi></a><a href="/sv/audiences.html?lang=sv" lang="sv" hreflang="sv"><bdi>Svenska</bdi></a><a href="/uk/audiences.html?lang=uk" lang="uk" hreflang="uk"><bdi>Українська</bdi></a><a href="/cs/audiences.html?lang=cs" lang="cs" hreflang="cs"><bdi>Čeština</bdi></a><a href="/th/audiences.html?lang=th" lang="th" hreflang="th"><bdi>ไทย</bdi></a><a href="/ro/audiences.html?lang=ro" lang="ro" hreflang="ro"><bdi>Română</bdi></a><a href="/fi/audiences.html?lang=fi" lang="fi" hreflang="fi"><bdi>Suomi</bdi></a><a href="/da/audiences.html?lang=da" lang="da" hreflang="da" aria-current="page"><bdi>Dansk</bdi></a><a href="/nb/audiences.html?lang=nb" lang="nb" hreflang="nb"><bdi>Norsk bokmål</bdi></a><a href="/hu/audiences.html?lang=hu" lang="hu" hreflang="hu"><bdi>Magyar</bdi></a><a href="/el/audiences.html?lang=el" lang="el" hreflang="el"><bdi>Ελληνικά</bdi></a><a href="/pt-PT/audiences.html?lang=pt-PT" lang="pt-PT" hreflang="pt-PT"><bdi>Português (Portugal)</bdi></a><a href="/bg/audiences.html?lang=bg" lang="bg" hreflang="bg"><bdi>Български</bdi></a><a href="/sk/audiences.html?lang=sk" lang="sk" hreflang="sk"><bdi>Slovenčina</bdi></a><a href="/hr/audiences.html?lang=hr" lang="hr" hreflang="hr"><bdi>Hrvatski</bdi></a><a href="/lt/audiences.html?lang=lt" lang="lt" hreflang="lt"><bdi>Lietuvių</bdi></a><a href="/sr-Latn/audiences.html?lang=sr-Latn" lang="sr-Latn" hreflang="sr-Latn"><bdi>Srpski (latinica)</bdi></a><a href="/sr-Cyrl/audiences.html?lang=sr-Cyrl" lang="sr-Cyrl" hreflang="sr-Cyrl"><bdi>Српски (ћирилица)</bdi></a><a href="/sl/audiences.html?lang=sl" lang="sl" hreflang="sl"><bdi>Slovenščina</bdi></a><a href="/et/audiences.html?lang=et" lang="et" hreflang="et"><bdi>Eesti</bdi></a><a href="/ms/audiences.html?lang=ms" lang="ms" hreflang="ms"><bdi>Bahasa Melayu</bdi></a><a href="/lv/audiences.html?lang=lv" lang="lv" hreflang="lv"><bdi>Latviešu</bdi></a><a href="/fil/audiences.html?lang=fil" lang="fil" hreflang="fil"><bdi>Filipino</bdi></a></nav></details><p>Mac-forhåndsversion. Windows under udvikling.</p><p>Privat forhåndsversion · oktober 2026</p><a href="#top">Til toppen</a></div></div></footer>
+</body>
+</html>

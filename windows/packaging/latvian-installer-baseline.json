@@ -1,0 +1,30 @@
+{
+  "source": "Pinned Inno Setup Default.isl",
+  "source_sha256": "f2bbf8236200fd41919ac9cfde05841066ae4194deb36d06dc9445fdef99883b",
+  "language": "lv",
+  "messages": {
+    "DownloadingLabel2": "Downloading files...",
+    "ExtractingLabel": "Extracting files...",
+    "ButtonStopExtraction": "&Stop extraction",
+    "StopExtraction": "Are you sure you want to stop the extraction?",
+    "ErrorExtractionAborted": "Extraction aborted",
+    "ErrorExtractionFailed": "Extraction failed: %1",
+    "ArchiveIncorrectPassword": "The password is incorrect",
+    "ArchiveIsCorrupted": "The archive is corrupted",
+    "ArchiveUnsupportedFormat": "The archive format is unsupported",
+    "RetryCancelSelectAction": "Select action",
+    "RetryCancelRetry": "&Try again",
+    "RetryCancelCancel": "Cancel",
+    "StatusDownloadFiles": "Downloading files...",
+    "SourceVerificationFailed": "Verification of the source file failed: %1",
+    "VerificationSignatureDoesntExist": "The signature file \"%1\" does not exist",
+    "VerificationSignatureInvalid": "The signature file \"%1\" is invalid",
+    "VerificationKeyNotFound": "The signature file \"%1\" uses an unknown key",
+    "VerificationFileNameIncorrect": "The name of the file is incorrect",
+    "VerificationFileTagIncorrect": "The tag of the file is incorrect",
+    "VerificationFileSizeIncorrect": "The size of the file is incorrect",
+    "VerificationFileHashIncorrect": "The hash of the file is incorrect",
+    "ErrorDownloading": "An error occurred while trying to download a file:",
+    "ErrorExtracting": "An error occurred while trying to extract an archive:"
+  }
+}

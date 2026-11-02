@@ -20,3 +20,7 @@ All application Swift sources are in `Sources/`; additional synthetic and explic
 To try a development build, first quit any existing Zone instance normally, then open your separately built app. Opening Zone starts with camera off. Explicitly select a camera, turn it on and set your comfortable height; no private profile is included in this repository.
 
 See the repository [privacy guide](../PRIVACY.md) for source pointers and local-storage behavior.
+
+## Localization
+
+`Resources/Localizations.json` lists the 41 approved locale choices. Each `Resources/<locale>.lproj` holds `Localizable.strings`, `Localizable.stringsdict` (plurals) and `InfoPlist.strings` (camera permission text). English is the source and fallback. Serbian ships in both Latin (`sr-Latn`) and Cyrillic (`sr-Cyrl`); bare `sr` resolves to Cyrillic and an explicit script always wins. `build.sh` validates the catalogs with `tools/localization_catalog.py` and `Tests/test_localization_catalog.py` (which reads the shared plural fixtures in `../windows/tests/fixtures/`) before staging them into the app.

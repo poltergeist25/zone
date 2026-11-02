@@ -1,0 +1,519 @@
+/* English source keys. Preserve {0}, {1}, ... and printf specifiers exactly.
+   Move placeholders as grammar requires; never translate device/brand names. */
+/* LiveScore.swift:46 */
+" Gaps are time without valid tracking; dotted links connect their measured endpoints." = " Gaps are time without valid tracking; dotted links connect their measured endpoints.";
+/* PostureZoneApp.swift:310 */
+"%.1f seconds" = "%.1f seconds";
+/* ProgressViews.swift:161 */
+"0s" = "0s";
+/* ProgressViews.swift:162 */
+"<1s" = "<1s";
+/* VisualStyles.swift:23 */
+"A QUIET COMPANION" = "A QUIET COMPANION";
+/* VisualStyles.swift:378 */
+"A feeling for every zone." = "A feeling for every zone.";
+/* Preferences.swift:34 */
+"A fine perimeter with a soft spill of light." = "A fine perimeter with a soft spill of light.";
+/* VisualStyles.swift:24 */
+"A generous reminder for sustained red, while the quiet edge mist remains." = "A generous reminder for sustained red, while the quiet edge mist remains.";
+/* VisualStyles.swift:13 */
+"A gentle reset." = "A gentle reset.";
+/* CameraModel.swift:436 */
+"A little lower. Come back toward your line." = "A little lower. Come back toward your line.";
+/* VisualStyles.swift:316 */
+"A little moment to reset." = "A little moment to reset.";
+/* CameraModel.swift:421 */
+"A little movement. Hold steady to restart the three seconds." = "A little movement. Hold steady to restart the three seconds.";
+/* VisualStyles.swift:14 */
+"A little room to reset" = "A little room to reset";
+/* VisualStyles.swift:387 */
+"A moment to notice.\nRoom to reset." = "A moment to notice.\nRoom to reset.";
+/* Preferences.swift:34 */
+"A quiet band of color that lowers from the top edge." = "A quiet band of color that lowers from the top edge.";
+/* VisualStyles.swift:15 */
+"A quiet signal that you’re right where you want to be." = "A quiet signal that you’re right where you want to be.";
+/* VisualStyles.swift:24 */
+"A small glass capsule above your work. Color, words and a little reassurance." = "A small glass capsule above your work. Color, words and a little reassurance.";
+/* VisualStyles.swift:387 */
+"A small glass signal.\nAlways in view." = "A small glass signal.\nAlways in view.";
+/* Preferences.swift:34 */
+"A smooth, still wash that deepens as you sink." = "A smooth, still wash that deepens as you sink.";
+/* Preferences.swift:33 */
+"A · Smoke" = "A · Smoke";
+/* VisualStyles.swift:23 */
+"AT THE EDGE OF YOUR ATTENTION" = "AT THE EDGE OF YOUR ATTENTION";
+/* CameraModel.swift:166 */
+"Allow Zone in System Settings → Privacy & Security → Camera, then try again." = "Allow Zone in System Settings → Privacy & Security → Camera, then try again.";
+/* CameraModel.swift:436 */
+"At your comfortable height. Keep doing your thing." = "At your comfortable height. Keep doing your thing.";
+/* PostureZoneApp.swift:256 */
+"Automatic red alert" = "Automatic red alert";
+/* Preferences.swift:33 */
+"B · Vignette" = "B · Vignette";
+/* VisualStyles.swift:241 */
+"Back to Zone" = "Back to Zone";
+/* PostureZoneApp.swift:122 */
+"Bring your face back into view." = "Bring your face back into view.";
+/* Preferences.swift:33 */
+"C · Edge glow" = "C · Edge glow";
+/* HeightThermometer.swift:42 */
+"CHOSEN HEIGHT" = "CHOSEN HEIGHT";
+/* VisualStyles.swift:383 */
+"COMFORTABLE" = "COMFORTABLE";
+/* PostureZoneApp.swift:165 */
+"Camera" = "Camera";
+/* CameraModel.swift:311 */
+"Camera analysis interrupted. Keep your face visible and try again." = "Camera analysis interrupted. Keep your face visible and try again.";
+/* CameraModel.swift:641 */
+"Camera and reminders paused for a little while." = "Camera and reminders paused for a little while.";
+/* CameraModel.swift:641 */
+"Camera and reminders paused. Resume whenever you’re ready." = "Camera and reminders paused. Resume whenever you’re ready.";
+/* CameraModel.swift:147 */
+"Camera changed. Start again to use this camera’s zones." = "Camera changed. Start again to use this camera’s zones.";
+/* CameraModel.swift:632 */
+"Camera could not resume after the pause. Check your selected camera and permission." = "Camera could not resume after the pause. Check your selected camera and permission.";
+/* CameraModel.swift:194 */
+"Camera did not start. Check the connection, then try again." = "Camera did not start. Check the connection, then try again.";
+/* CameraModel.swift:119 */
+"Camera interrupted. Check the connection, then start again." = "Camera interrupted. Check the connection, then start again.";
+/* MenuBarController.swift:181, PostureZoneApp.swift:143, PostureZoneApp.swift:157, PostureZoneApp.swift:213 */
+"Camera off" = "Camera off";
+/* PostureZoneApp.swift:178 */
+"Camera off · height saved" = "Camera off · height saved";
+/* CameraModel.swift:211 */
+"Camera off. Start whenever you’re ready." = "Camera off. Start whenever you’re ready.";
+/* PostureZoneApp.swift:157 */
+"Camera on" = "Camera on";
+/* PostureZoneApp.swift:143 */
+"Camera paused" = "Camera paused";
+/* CameraModel.swift:260 */
+"Camera paused. Resume when you’re ready." = "Camera paused. Resume when you’re ready.";
+/* CameraModel.swift:117 */
+"Camera stopped before sleep. Your saved zones are kept; start again when ready." = "Camera stopped before sleep. Your saved zones are kept; start again when ready.";
+/* PostureZoneApp.swift:166 */
+"Choose a camera" = "Choose a camera";
+/* PostureZoneApp.swift:186 */
+"Choose a camera, then turn Camera on to set your height." = "Choose a camera, then turn Camera on to set your height.";
+/* CameraModel.swift:167 */
+"Choose an available camera, then start again." = "Choose an available camera, then start again.";
+/* VisualStyles.swift:59 */
+"Choose your atmosphere" = "Choose your atmosphere";
+/* VisualStyles.swift:252 */
+"Choose your atmosphere." = "Choose your atmosphere.";
+/* CameraModel.swift:66 */
+"Choose your camera. Your video stays on this Mac." = "Choose your camera. Your video stays on this Mac.";
+/* VisualStyles.swift:358 */
+"Clears as soon as you return below your red boundary." = "Clears as soon as you return below your red boundary.";
+/* MenuBarController.swift:253 */
+"Click to open Posture, Progress and Settings. Right-click for Quit app." = "Click to open Posture, Progress and Settings. Right-click for Quit app.";
+/* VisualStyles.swift:387 */
+"Color at the edge.\nYour work stays clear." = "Color at the edge.\nYour work stays clear.";
+/* Preferences.swift:14 */
+"Color icon" = "Color icon";
+/* VisualStyles.swift:14 */
+"Come back to your position" = "Come back to your position";
+/* VisualStyles.swift:14 */
+"Comfortably in your zone" = "Comfortably in your zone";
+/* PostureZoneApp.swift:87 */
+"Controls page" = "Controls page";
+/* CameraModel.swift:106 */
+"Could not load saved settings. {0}" = "Could not load saved settings. {0}";
+/* CameraModel.swift:202 */
+"Could not open this camera. Close other camera apps and try again." = "Could not open this camera. Close other camera apps and try again.";
+/* CameraModel.swift:236 */
+"Could not prepare tracking to resume after update. {0}" = "Could not prepare tracking to resume after update. {0}";
+/* DailyProgress.swift:197 */
+"Could not save daily progress: {0}" = "Could not save daily progress: {0}";
+/* CameraModel.swift:594 */
+"Could not save settings on this Mac. {0}" = "Could not save settings on this Mac. {0}";
+/* HeightThermometer.swift:50 */
+"Current height" = "Current height";
+/* LiveScore.swift:44 */
+"Current score {0} out of 100." = "Current score {0} out of 100.";
+/* Preferences.swift:33 */
+"D · Corners" = "D · Corners";
+/* DailyProgress.swift:217 */
+"Daily progress could not be read and will not be overwritten: {0}" = "Daily progress could not be read and will not be overwritten: {0}";
+/* DailyProgress.swift:216 */
+"Daily progress was unreadable and was set aside at {0}. Starting a new history." = "Daily progress was unreadable and was set aside at {0}. Starting a new history.";
+/* ProgressViews.swift:79 */
+"Daily score" = "Daily score";
+/* ProgressViews.swift:81 */
+"Daily score {0} out of 100" = "Daily score {0} out of 100";
+/* Preferences.swift:26 */
+"Darker layers gather at the edge and fade gently inward. Smoke retreats as soon as your posture improves." = "Darker layers gather at the edge and fade gently inward. Smoke retreats as soon as your posture improves.";
+/* PostureZoneApp.swift:297 */
+"Default" = "Default";
+/* PostureZoneApp.swift:312 */
+"Default: {0} seconds" = "Default: {0} seconds";
+/* PostureZoneApp.swift:271 */
+"Default: {0}×" = "Default: {0}×";
+/* PostureZoneApp.swift:310 */
+"Delay" = "Delay";
+/* VisualStyles.swift:341, VisualStyles.swift:351 */
+"Dismiss preview" = "Dismiss preview";
+/* HeightThermometer.swift:70 */
+"Drag the levels ↕" = "Drag the levels ↕";
+/* HeightThermometer.swift:102 */
+"Drag this boundary up to be stricter or down to allow more sinking. When focused, use the arrow keys. Your chosen height stays fixed." = "Drag this boundary up to be stricter or down to allow more sinking. When focused, use the arrow keys. Your chosen height stays fixed.";
+/* Preferences.swift:33 */
+"E · Side tide" = "E · Side tide";
+/* VisualStyles.swift:15 */
+"Ease back toward the comfortable position you chose." = "Ease back toward the comfortable position you chose.";
+/* PostureZoneApp.swift:264, PostureZoneApp.swift:270 */
+"Effect strength" = "Effect strength";
+/* Preferences.swift:33 */
+"F · Horizon" = "F · Horizon";
+/* HeightThermometer.swift:27, PostureZoneApp.swift:215 */
+"Finding your height" = "Finding your height";
+/* MenuBarController.swift:198 */
+"Finding your position" = "Finding your position";
+/* MenuBarController.swift:189 */
+"Finishing height setup" = "Finishing height setup";
+/* CameraModel.swift:444 */
+"Finishing your height setup…" = "Finishing your height setup…";
+/* VisualStyles.swift:21 */
+"Floating glass" = "Floating glass";
+/* VisualStyles.swift:24 */
+"Fluid mist along every edge. Color and depth follow your posture, retreating as you improve." = "Fluid mist along every edge. Color and depth follow your posture, retreating as you improve.";
+/* VisualStyles.swift:21 */
+"Focus card" = "Focus card";
+/* PostureZoneApp.swift:292 */
+"Forgiveness" = "Forgiveness";
+/* PostureZoneApp.swift:298 */
+"Forgiving" = "Forgiving";
+/* Preferences.swift:34 */
+"Four warm brackets that lengthen as you sink." = "Four warm brackets that lengthen as you sink.";
+/* PostureZoneApp.swift:203 */
+"Go back" = "Go back";
+/* Persisted display enum; translate label only, HeightThermometer.swift:51, ProgressViews.swift:156 */
+"Green" = "Green";
+/* ProgressViews.swift:82 */
+"Green earns full credit, yellow half credit. Only valid tracked time counts." = "Green earns full credit, yellow half credit. Only valid tracked time counts.";
+/* MenuBarController.swift:195 */
+"Green: in your zone" = "Green: in your zone";
+/* MenuBarController.swift:189 */
+"Height not saved" = "Height not saved";
+/* PostureZoneApp.swift:122 */
+"Height saved." = "Height saved.";
+/* MenuBarController.swift:272 */
+"Hide Controls" = "Hide Controls";
+/* PostureZoneApp.swift:219 */
+"Hold still…" = "Hold still…";
+/* CameraModel.swift:421 */
+"Hold your comfortable position for three seconds." = "Hold your comfortable position for three seconds.";
+/* VisualStyles.swift:23 */
+"IMPOSSIBLE TO MISS" = "IMPOSSIBLE TO MISS";
+/* VisualStyles.swift:13 */
+"In your zone." = "In your zone.";
+/* SeatedPose.swift:149 */
+"Keep the person setting their height centered. Waiting for a clear match." = "Keep the person setting their height centered. Waiting for a clear match.";
+/* SeatedPose.swift:173 */
+"Keep your eyes, nose and chin visible to the camera. A little more light may help." = "Keep your eyes, nose and chin visible to the camera. A little more light may help.";
+/* PostureZoneApp.swift:315, PostureZoneApp.swift:319, PostureZoneApp.swift:326 */
+"Language" = "Language";
+/* LiveScore.swift:114 */
+"Last 5 minutes" = "Last 5 minutes";
+/* Preferences.swift:23 */
+"Layered smoke" = "Layered smoke";
+/* Preferences.swift:34 */
+"Layered, softly moving mist around every edge." = "Layered, softly moving mist around every edge.";
+/* HeightThermometer.swift:104 */
+"Level {0} of 100" = "Level {0} of 100";
+/* VisualStyles.swift:21 */
+"Liquid smoke" = "Liquid smoke";
+/* LiveScore.swift:58, Preferences.swift:14 */
+"Live score" = "Live score";
+/* LiveScore.swift:110 */
+"Live score chart, last five minutes" = "Live score chart, last five minutes";
+/* LiveScore.swift:121 */
+"Live score: 100 at your chosen height, 85 at yellow and 50 at red. Dotted links span untracked time between measured readings; they do not count toward your score. Your daily score separately measures time in each zone." = "Live score: 100 at your chosen height, 85 at yellow and 50 at red. Dotted links span untracked time between measured readings; they do not count toward your score. Your daily score separately measures time in each zone.";
+/* PostureZoneApp.swift:214 */
+"Looking for you" = "Looking for you";
+/* CameraModel.swift:59 */
+"Looking for your face. Keep your eyes and nose visible." = "Looking for your face. Keep your eyes and nose visible.";
+/* SeatedPose.swift:150 */
+"Looking for your face. Keep your eyes, nose and chin visible." = "Looking for your face. Keep your eyes, nose and chin visible.";
+/* Preferences.swift:23 */
+"Menu bar glow" = "Menu bar glow";
+/* SeatedPose.swift:176 */
+"Move a little closer and face the camera." = "Move a little closer and face the camera.";
+/* HeightThermometer.swift:105 */
+"Move up for a closer boundary or down to allow more sinking." = "Move up for a closer boundary or down to allow more sinking.";
+/* PostureZoneApp.swift:295 */
+"Moves both yellow and red boundaries while keeping your chosen height. Left is stricter; right gives more room to move." = "Moves both yellow and red boundaries while keeping your chosen height. Left is stricter; right gives more room to move.";
+/* VisualStyles.swift:383 */
+"NEAR THE EDGE" = "NEAR THE EDGE";
+/* ProgressViews.swift:89 */
+"Next week" = "Next week";
+/* ProgressViews.swift:81 */
+"No tracked daily score yet" = "No tracked daily score yet";
+/* ProgressViews.swift:135 */
+"No tracked time" = "No tracked time";
+/* ProgressViews.swift:197 */
+"No tracked time yet" = "No tracked time yet";
+/* LiveScore.swift:116 */
+"Now" = "Now";
+/* MenuBarController.swift:173, MenuBarController.swift:266 */
+"Open Zone" = "Open Zone";
+/* PostureZoneApp.swift:122 */
+"Opening your camera…" = "Opening your camera…";
+/* CameraModel.swift:168 */
+"Opening {0}…" = "Opening {0}…";
+/* Preferences.swift:7 */
+"Original" = "Original";
+/* VisualStyles.swift:13 */
+"Out of your zone." = "Out of your zone.";
+/* VisualStyles.swift:378 */
+"POSTURE ZONE · NATIVE MAC VISUAL PREVIEWS" = "POSTURE ZONE · NATIVE MAC VISUAL PREVIEWS";
+/* VisualStyles.swift:355 */
+"PREVIEW ONLY · CLOSES IN 5 SECONDS" = "PREVIEW ONLY · CLOSES IN 5 SECONDS";
+/* VisualStyles.swift:316 */
+"PREVIEW · " = "PREVIEW · ";
+/* VisualStyles.swift:329 */
+"PREVIEW · {0} HALO · 5 SECONDS" = "PREVIEW · {0} HALO · 5 SECONDS";
+/* VisualStyles.swift:391 */
+"PRIVATE · ON YOUR MAC" = "PRIVATE · ON YOUR MAC";
+/* PostureZoneApp.swift:230 */
+"Pause" = "Pause";
+/* VisualStyles.swift:357 */
+"Pause reminders" = "Pause reminders";
+/* PostureZoneApp.swift:177, PostureZoneApp.swift:210 */
+"Paused" = "Paused";
+/* Persisted display enum; translate label only */
+"Posture" = "Posture";
+/* PostureZoneApp.swift:294 */
+"Posture forgiveness" = "Posture forgiveness";
+/* VisualStyles.swift:302 */
+"Preview" = "Preview";
+/* VisualStyles.swift:259 */
+"Preview a zone" = "Preview a zone";
+/* VisualStyles.swift:282 */
+"Preview only. Each appearance lasts 5 seconds. This never starts the camera or changes monitoring or your current alert style." = "Preview only. Each appearance lasts 5 seconds. This never starts the camera or changes monitoring or your current alert style.";
+/* VisualStyles.swift:260 */
+"Preview zone" = "Preview zone";
+/* ProgressViews.swift:87 */
+"Previous week" = "Previous week";
+/* PostureZoneApp.swift:104 */
+"Private on this Mac" = "Private on this Mac";
+/* Persisted display enum; translate label only, ProgressViews.swift:69 */
+"Progress" = "Progress";
+/* VisualStyles.swift:244 */
+"Progressive liquid smoke · Sustained red focus card" = "Progressive liquid smoke · Sustained red focus card";
+/* MenuBarController.swift:175, MenuBarController.swift:269, PostureZoneApp.swift:282 */
+"Quit app" = "Quit app";
+/* VisualStyles.swift:351 */
+"RED ZONE · A LITTLE REMINDER TO RESET" = "RED ZONE · A LITTLE REMINDER TO RESET";
+/* Persisted display enum; translate label only, HeightThermometer.swift:51, ProgressViews.swift:156 */
+"Red" = "Red";
+/* PostureZoneApp.swift:252, PostureZoneApp.swift:254 */
+"Red alert" = "Red alert";
+/* PostureZoneApp.swift:311 */
+"Red alert delay" = "Red alert delay";
+/* HeightThermometer.swift:46 */
+"Red starts here" = "Red starts here";
+/* MenuBarController.swift:197 */
+"Red: outside your zone" = "Red: outside your zone";
+/* PostureZoneApp.swift:170 */
+"Refresh available cameras" = "Refresh available cameras";
+/* PostureZoneApp.swift:170 */
+"Refresh cameras" = "Refresh cameras";
+/* MenuBarController.swift:182 */
+"Reminders paused" = "Reminders paused";
+/* PostureZoneApp.swift:231 */
+"Reset height" = "Reset height";
+/* Preferences.swift:7 */
+"Responsive" = "Responsive";
+/* PostureZoneApp.swift:329 */
+/* PostureZoneApp.swift:230 */
+"Resume" = "Resume";
+/* CameraModel.swift:199 */
+"Resumed your saved zones. Keep your camera and seating setup in the same position." = "Resumed your saved zones. Keep your camera and seating setup in the same position.";
+/* PostureZoneApp.swift:238 */
+"Resumes at {0}" = "Resumes at {0}";
+/* CameraModel.swift:644 */
+"Resuming your zones…" = "Resuming your zones…";
+/* Preferences.swift:95 */
+"Saved settings were invalid or from an incompatible tracking version. Set your zones again." = "Saved settings were invalid or from an incompatible tracking version. Set your zones again.";
+/* ProgressViews.swift:103 */
+"Score uses tracked time only. Pauses and time away are excluded." = "Score uses tracked time only. Pauses and time away are excluded.";
+/* CameraModel.swift:142 */
+"Selected camera disconnected. Choose a camera explicitly and start again." = "Selected camera disconnected. Choose a camera explicitly and start again.";
+/* CameraModel.swift:143 */
+"Selected camera unavailable" = "Selected camera unavailable";
+/* PostureZoneApp.swift:219 */
+"Set my height" = "Set my height";
+/* PostureZoneApp.swift:225 */
+"Set my height again" = "Set my height again";
+/* CameraModel.swift:473 */
+"Set your comfortable height again. Your saved height is kept until you finish." = "Set your comfortable height again. Your saved height is kept until you finish.";
+/* MenuBarController.swift:190 */
+"Setting up your zones" = "Setting up your zones";
+/* Persisted display enum; translate label only, PostureZoneApp.swift:246 */
+"Settings" = "Settings";
+/* MenuBarController.swift:267 */
+"Settings…" = "Settings…";
+/* MenuBarController.swift:186 */
+"Setup: comfortable height" = "Setup: comfortable height";
+/* MenuBarController.swift:188 */
+"Setup: red boundary" = "Setup: red boundary";
+/* MenuBarController.swift:187 */
+"Setup: yellow boundary" = "Setup: yellow boundary";
+/* PostureZoneApp.swift:257 */
+"Show the focus card when you stay in red. Edge effects remain on." = "Show the focus card when you stay in red. Edge effects remain on.";
+/* PostureZoneApp.swift:85 */
+"Show {0}" = "Show {0}";
+/* CameraModel.swift:200 */
+"Sit at a comfortable height. Set it once, then adjust the two levels on your meter." = "Sit at a comfortable height. Set it once, then adjust the two levels on your meter.";
+/* CameraModel.swift:451 */
+"Sit comfortably, then set your height. That’s the only capture." = "Sit comfortably, then set your height. That’s the only capture.";
+/* Preferences.swift:7 */
+"Smooth" = "Smooth";
+/* Preferences.swift:34 */
+"Soft color deepens from the sides, leaving the top and bottom clear." = "Soft color deepens from the sides, leaving the top and bottom clear.";
+/* MenuBarController.swift:180, PostureZoneApp.swift:211 */
+"Starting camera" = "Starting camera";
+/* VisualStyles.swift:284 */
+"Stop preview" = "Stop preview";
+/* PostureZoneApp.swift:285 */
+"Stop the camera and quit Zone (⌘Q)" = "Stop the camera and quit Zone (⌘Q)";
+/* PostureZoneApp.swift:298 */
+"Strict" = "Strict";
+/* PostureZoneApp.swift:322 */
+"System default" = "System default";
+/* ProgressViews.swift:199 */
+"TIME IN ZONE" = "TIME IN ZONE";
+/* VisualStyles.swift:383 */
+"TIME TO RESET" = "TIME TO RESET";
+/* PostureZoneApp.swift:122 */
+"The dotted line is your chosen height." = "The dotted line is your chosen height.";
+/* MenuBarController.swift:37 */
+"The previous Zone instance is still closing. Turn Camera on when ready." = "The previous Zone instance is still closing. Turn Camera on when ready.";
+/* UpdateResume.swift:82 */
+"The update handoff could not be consumed safely." = "The update handoff could not be consumed safely.";
+/* UpdateResume.swift:87 */
+"The update handoff was invalid or expired." = "The update handoff was invalid or expired.";
+/* Preferences.swift:25 */
+"The whole top menu bar shifts from green through yellow to red. The color grows stronger and pulses before the focus card appears." = "The whole top menu bar shifts from green through yellow to red. The color grows stronger and pulses before the focus card appears.";
+/* ProgressViews.swift:116 */
+"This week" = "This week";
+/* VisualStyles.swift:253 */
+"Three ways to feel your green, yellow and red. Try them over your actual desktop." = "Three ways to feel your green, yellow and red. Try them over your actual desktop.";
+/* VisualStyles.swift:378 */
+"Three ways your Mac can bring you back to yourself." = "Three ways your Mac can bring you back to yourself.";
+/* ProgressViews.swift:70, ProgressViews.swift:92 */
+"Today" = "Today";
+/* SeatedPose.swift:176 */
+"Tracking measures how far your face drops below your comfortable height." = "Tracking measures how far your face drops below your comfortable height.";
+/* MenuBarController.swift:183, MenuBarController.swift:193 */
+"Tracking paused" = "Tracking paused";
+/* CameraModel.swift:396 */
+"Tracking paused. Bring your face back into view." = "Tracking paused. Bring your face back into view.";
+/* LiveScore.swift:52, PostureZoneApp.swift:212 */
+"Tracking unavailable" = "Tracking unavailable";
+/* SeatedPose.swift:103 */
+"Tracking your height." = "Tracking your height.";
+/* VisualStyles.swift:274 */
+"Try on desktop" = "Try on desktop";
+/* PostureZoneApp.swift:223 */
+"Try saving again" = "Try saving again";
+/* PostureZoneApp.swift:186 */
+"Turn Camera on to resume." = "Turn Camera on to resume.";
+/* PostureZoneApp.swift:161 */
+"Turn the selected camera on or off. Your saved height is kept." = "Turn the selected camera on or off. Your saved height is kept.";
+/* CameraModel.swift:244 */
+"Update installed, but tracking could not be restored safely. Turn Camera on when ready." = "Update installed, but tracking could not be restored safely. Turn Camera on when ready.";
+/* CameraModel.swift:265 */
+"Update installed. Allow Camera access in System Settings, then turn Camera on." = "Update installed. Allow Camera access in System Settings, then turn Camera on.";
+/* CameraModel.swift:253 */
+"Update installed. Your saved camera setup could not be restored. Choose your camera and set your height." = "Update installed. Your saved camera setup could not be restored. Choose your camera and set your height.";
+/* CameraModel.swift:265 */
+"Update installed. Your selected camera is unavailable; reconnect it and turn Camera on." = "Update installed. Your selected camera is unavailable; reconnect it and turn Camera on.";
+/* CameraModel.swift:242 */
+"Update installed. {0} Turn Camera on when ready." = "Update installed. {0} Turn Camera on when ready.";
+/* VisualStyles.swift:256 */
+"VISUAL\nPLAYGROUND" = "VISUAL\nPLAYGROUND";
+/* VisualStyles.swift:391 */
+"Visual previews only. Try each appearance on your desktop from the app’s gallery." = "Visual previews only. Try each appearance on your desktop from the app’s gallery.";
+/* CameraModel.swift:163 */
+"Waiting for camera permission…" = "Waiting for camera permission…";
+/* MenuBarController.swift:271 */
+"Window" = "Window";
+/* Persisted display enum; translate label only, HeightThermometer.swift:51, ProgressViews.swift:156 */
+"Yellow" = "Yellow";
+/* HeightThermometer.swift:45 */
+"Yellow starts here" = "Yellow starts here";
+/* MenuBarController.swift:196 */
+"Yellow: near your edge" = "Yellow: near your edge";
+/* CameraModel.swift:379 */
+"You moved below the camera. Come back up to your comfortable height." = "You moved below the camera. Come back up to your comfortable height.";
+/* VisualStyles.swift:302 */
+"Your desktop" = "Your desktop";
+/* CameraModel.swift:92 */
+"Your height and levels are saved." = "Your height and levels are saved.";
+/* CameraModel.swift:444, CameraModel.swift:502 */
+"Your height could not be saved. Try saving again to start." = "Your height could not be saved. Try saving again to start.";
+/* CameraModel.swift:483 */
+"Your previous height and levels are restored." = "Your previous height and levels are restored.";
+/* CameraModel.swift:251 */
+"Your saved setup is kept. Turn Camera on to finish setting your height." = "Your saved setup is kept. Turn Camera on to finish setting your height.";
+/* UpdateResume.swift:89 */
+"Your settings changed after the update was prepared." = "Your settings changed after the update was prepared.";
+/* PostureZoneApp.swift:122 */
+"Your video stays on this Mac." = "Your video stays on this Mac.";
+/* CameraModel.swift:111 */
+"Your zones are saved. Start the camera to resume with this setup." = "Your zones are saved. Start the camera to resume with this setup.";
+/* CameraModel.swift:506 */
+"Your zones are set. Monitoring continues while you use other apps." = "Your zones are set. Monitoring continues while you use other apps.";
+/* HeightThermometer.swift:65 */
+"You’re in green" = "You’re in green";
+/* HeightThermometer.swift:65 */
+"You’re in red" = "You’re in red";
+/* HeightThermometer.swift:65 */
+"You’re in yellow" = "You’re in yellow";
+/* VisualStyles.swift:15 */
+"You’re nearing your edge. A small adjustment is enough." = "You’re nearing your edge. A small adjustment is enough.";
+/* CameraModel.swift:436 */
+"You’ve sunk below your red level. Come back up when you’re ready." = "You’ve sunk below your red level. Come back up when you’re ready.";
+/* VisualStyles.swift:251 */
+"ZONE · NATIVE MAC POSSIBILITIES" = "ZONE · NATIVE MAC POSSIBILITIES";
+/* MenuBarController.swift:251 */
+"Zone · {0}\nClick to open Zone. Right-click to quit." = "Zone · {0}\nClick to open Zone. Right-click to quit.";
+/* MenuBarController.swift:252 */
+"Zone: {0}" = "Zone: {0}";
+/* ProgressViews.swift:133 */
+"no tracked time" = "no tracked time";
+/* ProgressViews.swift:133 */
+"score {0}" = "score {0}";
+/* ProgressViews.swift:193 */
+"tracked" = "tracked";
+/* LiveScore.swift:46 */
+"{0} Available readings in the last five minutes ranged from {1} to {2}." = "{0} Available readings in the last five minutes ranged from {1} to {2}.";
+/* LiveScore.swift:45 */
+"{0} No readings in the last five minutes." = "{0} No readings in the last five minutes.";
+/* VisualStyles.swift:319 */
+"{0} in {1} on an illustrated desktop" = "{0} in {1} on an illustrated desktop";
+/* ProgressViews.swift:197 */
+"{0} total tracked time" = "{0} total tracked time";
+/* ProgressViews.swift:135 */
+"{0} tracked" = "{0} tracked";
+/* VisualStyles.swift:339 */
+"{0} · PREVIEW" = "{0} · PREVIEW";
+/* VisualStyles.swift:351 */
+"{0} · VISUAL PREVIEW" = "{0} · VISUAL PREVIEW";
+/* ProgressViews.swift:214 */
+"{0}, no tracked time" = "{0}, no tracked time";
+/* ProgressViews.swift:133 */
+"{0}, {1}" = "{0}, {1}";
+/* ProgressViews.swift:43 */
+"{0}h" = "{0}h";
+/* ProgressViews.swift:43 */
+"{0}h {1}m" = "{0}h {1}m";
+/* ProgressViews.swift:42, ProgressViews.swift:167 */
+"{0}m" = "{0}m";
+/* ProgressViews.swift:167 */
+"{0}m {1}s" = "{0}m {1}s";
+/* ProgressViews.swift:40, ProgressViews.swift:164 */
+"{0}s" = "{0}s";
+/* PostureZoneApp.swift:36 */
+"© {0} Gramercy Systems Inc" = "© {0} Gramercy Systems Inc";

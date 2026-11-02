@@ -1,0 +1,21 @@
+{
+  "ui": {
+    "Language": "언어",
+    "System default": "시스템 기본값",
+    "Restart Zone to apply the language.": "언어를 적용하려면 Zone을 다시 시작하세요."
+  },
+  "installer": {
+    "DesktopShortcut": "바탕 화면 바로 가기 만들기",
+    "ReleaseCameraFailed": "Zone에 카메라 해제를 요청하지 못했어요. Zone을 닫고 다시 시도하세요.",
+    "SafeUpdateFailed": "Zone이 안전한 업데이트를 확인하지 못했어요. 파일은 교체되지 않았어요. Zone을 닫고 다시 시도하세요.",
+    "OpenAfterUpdate": "Zone을 업데이트했어요. 계속하려면 시작 메뉴에서 여세요. 설정은 저장돼 있어요.",
+    "CloseBeforeUninstall": "카메라와 기록을 안전하게 해제하려면 제거하기 전에 Zone을 닫으세요."
+  },
+  "web_ui": {
+    "language_label": "언어",
+    "system_default": "시스템 기본값",
+    "media_language_note": "녹화 영상의 인터페이스는 영어로 표시돼요.",
+    "english_video_label": "영어 영상",
+    "captions_label": "자막"
+  }
+}

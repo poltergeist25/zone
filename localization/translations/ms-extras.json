@@ -1,0 +1,21 @@
+{
+  "ui": {
+    "Language": "Bahasa",
+    "System default": "Lalai sistem"
+  },
+  "web_ui": {
+    "language_label": "Bahasa",
+    "system_default": "Lalai sistem",
+    "media_language_note": "Video yang dirakam adalah dalam bahasa Inggeris, dengan kapsyen terjemahan.",
+    "english_video_label": "Video bahasa Inggeris",
+    "captions_label": "Kapsyen"
+  },
+  "installer": {
+    "DesktopShortcut": "Cipta pintasan desktop",
+    "ReleaseCameraFailed": "Zone tidak dapat diminta melepaskan kameranya. Tutup Zone dan cuba lagi.",
+    "SafeUpdateFailed": "Zone tidak mengesahkan kemas kini selamat. Failnya belum diganti. Tutup Zone dan cuba lagi.",
+    "OpenAfterUpdate": "Zone telah dikemas kini. Bukanya daripada Start untuk meneruskan; tetapan anda disimpan.",
+    "CloseBeforeUninstall": "Tutup Zone sebelum menyahpasang supaya kamera dan sejarahnya dapat dilepaskan dengan selamat."
+  },
+  "film_caption": "Walaupun kerja menarik perhatian anda."
+}

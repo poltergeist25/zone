@@ -1,0 +1,1692 @@
+{
+  "alternatives.content.001": {
+    "raw": "Compare Zone’s facial-height reminder with a timer, wearable sensor and workspace adjustments. A fair guide to mechanisms, not a ranking of results.",
+    "english": "Compare Zone’s facial-height reminder with a timer, wearable sensor and workspace adjustments. A fair guide to mechanisms, not a ranking of results.",
+    "kind": "attribute"
+  },
+  "alternatives.title.002": {
+    "raw": "Zone · Find the reminder that fits",
+    "english": "Zone · Find the reminder that fits",
+    "kind": "text"
+  },
+  "alternatives.a.003": {
+    "raw": "Skip to content",
+    "english": "Skip to content",
+    "kind": "text"
+  },
+  "alternatives.aria_label.004": {
+    "raw": "Zone home",
+    "english": "Zone home",
+    "kind": "attribute"
+  },
+  "alternatives.aria_label.005": {
+    "raw": "Main navigation",
+    "english": "Main navigation",
+    "kind": "attribute"
+  },
+  "alternatives.a.006": {
+    "raw": "Your workday",
+    "english": "Your workday",
+    "kind": "text"
+  },
+  "alternatives.a.007": {
+    "raw": "Get started",
+    "english": "Get started",
+    "kind": "text"
+  },
+  "alternatives.a.008": {
+    "raw": "Alternatives",
+    "english": "Alternatives",
+    "kind": "text"
+  },
+  "alternatives.a.009": {
+    "raw": "Privacy",
+    "english": "Privacy",
+    "kind": "text"
+  },
+  "alternatives.a.010": {
+    "raw": "Questions",
+    "english": "Questions",
+    "kind": "text"
+  },
+  "alternatives.span.011": {
+    "raw": "Private preview",
+    "english": "Private preview",
+    "kind": "text"
+  },
+  "alternatives.h1.012": {
+    "raw": "Stand tall.",
+    "english": "Stand tall.",
+    "kind": "text"
+  },
+  "alternatives.h1.013": {
+    "raw": "Find what fits your day.",
+    "english": "Find what fits your day.",
+    "kind": "text"
+  },
+  "alternatives.p.014": {
+    "raw": "A cue tied to your position. A break on a timer. A change to your desk. These approaches address different parts of your working day.",
+    "english": "A cue tied to your position. A break on a timer. A change to your desk. These approaches address different parts of your working day.",
+    "kind": "text"
+  },
+  "alternatives.p.015": {
+    "raw": "We make Zone. This guide compares mechanisms, not product performance or medical outcomes.",
+    "english": "We make Zone. This guide compares mechanisms, not product performance or medical outcomes.",
+    "kind": "text"
+  },
+  "alternatives.h2.016": {
+    "raw": "When you want to notice",
+    "english": "When you want to notice",
+    "kind": "text"
+  },
+  "alternatives.h2.017": {
+    "raw": "that you’ve sunk lower.",
+    "english": "that you’ve sunk lower.",
+    "kind": "text"
+  },
+  "alternatives.h3.018": {
+    "raw": "Zone’s facial-height reminder",
+    "english": "Zone’s facial-height reminder",
+    "kind": "text"
+  },
+  "alternatives.p.019": {
+    "raw": "You choose a reference. The Mac preview compares your face’s height in the camera image with it, then gives a visual cue when you drop below it.",
+    "english": "You choose a reference. The Mac preview compares your face’s height in the camera image with it, then gives a visual cue when you drop below it.",
+    "kind": "text"
+  },
+  "alternatives.p.020": {
+    "raw": "That makes it a specific kind of desk reminder: it needs your face visible and the camera fixed. Looking down can also lower your face in the frame. It doesn’t assess your spine or shoulders.",
+    "english": "That makes it a specific kind of desk reminder: it needs your face visible and the camera fixed. Looking down can also lower your face in the frame. It doesn’t assess your spine or shoulders.",
+    "kind": "text"
+  },
+  "alternatives.p.021": {
+    "raw": "Mac preview. Windows is in development. Public access and pricing are not announced here.",
+    "english": "Mac preview. Windows is in development. Public access and pricing are not announced here.",
+    "kind": "text"
+  },
+  "alternatives.a.022": {
+    "raw": "See how to set your reference",
+    "english": "See how to set your reference",
+    "kind": "text"
+  },
+  "alternatives.h2.023": {
+    "raw": "When you want a prompt",
+    "english": "When you want a prompt",
+    "kind": "text"
+  },
+  "alternatives.h2.024": {
+    "raw": "after some time.",
+    "english": "after some time.",
+    "kind": "text"
+  },
+  "alternatives.h3.025": {
+    "raw": "A break timer",
+    "english": "A break timer",
+    "kind": "text"
+  },
+  "alternatives.p.026": {
+    "raw": "A timer alerts you after an interval, regardless of your sitting position. It can be a straightforward choice if elapsed time is what you want to notice.",
+    "english": "A timer alerts you after an interval, regardless of your sitting position. It can be a straightforward choice if elapsed time is what you want to notice.",
+    "kind": "text"
+  },
+  "alternatives.p.027": {
+    "raw": "You choose an interval and decide how to respond. It doesn’t need to know whether you’ve moved lower.",
+    "english": "You choose an interval and decide how to respond. It doesn’t need to know whether you’ve moved lower.",
+    "kind": "text"
+  },
+  "alternatives.h2.028": {
+    "raw": "When you want the sensor",
+    "english": "When you want the sensor",
+    "kind": "text"
+  },
+  "alternatives.h2.029": {
+    "raw": "on your body.",
+    "english": "on your body.",
+    "kind": "text"
+  },
+  "alternatives.h3.030": {
+    "raw": "A wearable sensor",
+    "english": "A wearable sensor",
+    "kind": "text"
+  },
+  "alternatives.p.031": {
+    "raw": "A wearable responds to movement or orientation where the sensor is worn. Setup and behavior depend on the device.",
+    "english": "A wearable responds to movement or orientation where the sensor is worn. Setup and behavior depend on the device.",
+    "kind": "text"
+  },
+  "alternatives.p.032": {
+    "raw": "The tradeoff is something to wear and maintain, including fit, placement and charging. Check the individual device’s capabilities; this guide does not rank or test wearable products.",
+    "english": "The tradeoff is something to wear and maintain, including fit, placement and charging. Check the individual device’s capabilities; this guide does not rank or test wearable products.",
+    "kind": "text"
+  },
+  "alternatives.h2.033": {
+    "raw": "When you want to change",
+    "english": "When you want to change",
+    "kind": "text"
+  },
+  "alternatives.h2.034": {
+    "raw": "the workspace itself.",
+    "english": "the workspace itself.",
+    "kind": "text"
+  },
+  "alternatives.h3.035": {
+    "raw": "Chair and monitor adjustments",
+    "english": "Chair and monitor adjustments",
+    "kind": "text"
+  },
+  "alternatives.p.036": {
+    "raw": "Changing a chair or monitor changes the physical setup. A reminder, by comparison, prompts you to notice something while you work.",
+    "english": "Changing a chair or monitor changes the physical setup. A reminder, by comparison, prompts you to notice something while you work.",
+    "kind": "text"
+  },
+  "alternatives.p.037": {
+    "raw": "Those are different jobs. If you change your setup while using Zone, capture a fresh facial-height reference.",
+    "english": "Those are different jobs. If you change your setup while using Zone, capture a fresh facial-height reference.",
+    "kind": "text"
+  },
+  "alternatives.h2.038": {
+    "raw": "Your day.",
+    "english": "Your day.",
+    "kind": "text"
+  },
+  "alternatives.h2.039": {
+    "raw": "Your choice.",
+    "english": "Your choice.",
+    "kind": "text"
+  },
+  "alternatives.p.040": {
+    "raw": "Choose the mechanism that matches what you want to notice. No approach in this guide is presented as proof of height gain, lasting correction or medical benefit.",
+    "english": "Choose the mechanism that matches what you want to notice. No approach in this guide is presented as proof of height gain, lasting correction or medical benefit.",
+    "kind": "text"
+  },
+  "alternatives.a.041": {
+    "raw": "Explore Zone for your workday",
+    "english": "Explore Zone for your workday",
+    "kind": "text"
+  },
+  "alternatives.a.042": {
+    "raw": "Read the practical questions and limits",
+    "english": "Read the practical questions and limits",
+    "kind": "text"
+  },
+  "alternatives.p.043": {
+    "raw": "Stand tall. Stay in your Zone.",
+    "english": "Stand tall. Stay in your Zone.",
+    "kind": "text"
+  },
+  "alternatives.p.044": {
+    "raw": "Mac preview. Windows in development.",
+    "english": "Mac preview. Windows in development.",
+    "kind": "text"
+  },
+  "alternatives.p.045": {
+    "raw": "Private preview · October 2026",
+    "english": "Private preview · October 2026",
+    "kind": "text"
+  },
+  "alternatives.a.046": {
+    "raw": "Back to top",
+    "english": "Back to top",
+    "kind": "text"
+  },
+  "audiences.content.001": {
+    "raw": "Zone for developers, designers and considered workspaces. A facial-height reference you choose, and a visual reminder. Mac preview. Windows in development.",
+    "english": "Zone for developers, designers and considered workspaces. A facial-height reference you choose, and a visual reminder. Mac preview. Windows in development.",
+    "kind": "attribute"
+  },
+  "audiences.title.002": {
+    "raw": "Zone · A small reminder for your workday",
+    "english": "Zone · A small reminder for your workday",
+    "kind": "text"
+  },
+  "audiences.a.003": {
+    "raw": "Skip to content",
+    "english": "Skip to content",
+    "kind": "text"
+  },
+  "audiences.aria_label.004": {
+    "raw": "Zone home",
+    "english": "Zone home",
+    "kind": "attribute"
+  },
+  "audiences.aria_label.005": {
+    "raw": "Main navigation",
+    "english": "Main navigation",
+    "kind": "attribute"
+  },
+  "audiences.a.006": {
+    "raw": "Your workday",
+    "english": "Your workday",
+    "kind": "text"
+  },
+  "audiences.a.007": {
+    "raw": "Get started",
+    "english": "Get started",
+    "kind": "text"
+  },
+  "audiences.a.008": {
+    "raw": "Alternatives",
+    "english": "Alternatives",
+    "kind": "text"
+  },
+  "audiences.a.009": {
+    "raw": "How it works",
+    "english": "How it works",
+    "kind": "text"
+  },
+  "audiences.a.010": {
+    "raw": "Privacy",
+    "english": "Privacy",
+    "kind": "text"
+  },
+  "audiences.a.011": {
+    "raw": "Questions",
+    "english": "Questions",
+    "kind": "text"
+  },
+  "audiences.span.012": {
+    "raw": "Private preview",
+    "english": "Private preview",
+    "kind": "text"
+  },
+  "audiences.h1.013": {
+    "raw": "Deep in the work.",
+    "english": "Deep in the work.",
+    "kind": "text"
+  },
+  "audiences.h1.014": {
+    "raw": "A moment for you.",
+    "english": "A moment for you.",
+    "kind": "text"
+  },
+  "audiences.p.015": {
+    "raw": "One more line. One more pixel. Somewhere along the way, you’ve sunk toward the screen. Zone brings your sitting position back to mind with a visual cue tied to the facial height you choose.",
+    "english": "One more line. One more pixel. Somewhere along the way, you’ve sunk toward the screen. Zone brings your sitting position back to mind with a visual cue tied to the facial height you choose.",
+    "kind": "text"
+  },
+  "audiences.p.016": {
+    "raw": "Mac preview. Windows in development.",
+    "english": "Mac preview. Windows in development.",
+    "kind": "text"
+  },
+  "audiences.aria_label.017": {
+    "raw": "Find your workday",
+    "english": "Find your workday",
+    "kind": "attribute"
+  },
+  "audiences.a.018": {
+    "raw": "For developers",
+    "english": "For developers",
+    "kind": "text"
+  },
+  "audiences.a.019": {
+    "raw": "For designers",
+    "english": "For designers",
+    "kind": "text"
+  },
+  "audiences.a.020": {
+    "raw": "For a considered workspace",
+    "english": "For a considered workspace",
+    "kind": "text"
+  },
+  "audiences.h2.021": {
+    "raw": "For the developer",
+    "english": "For the developer",
+    "kind": "text"
+  },
+  "audiences.h2.022": {
+    "raw": "on one more line.",
+    "english": "on one more line.",
+    "kind": "text"
+  },
+  "audiences.p.023": {
+    "raw": "You sit down to fix one bug. A few edits later, you’re closer to the terminal than you meant to be. Zone gives you a way to notice.",
+    "english": "You sit down to fix one bug. A few edits later, you’re closer to the terminal than you meant to be. Zone gives you a way to notice.",
+    "kind": "text"
+  },
+  "audiences.p.024": {
+    "raw": "Choose your facial-height reference before settling in. When Zone detects that you’ve dropped below it, color at the screen edges provides a reminder. Return to your chosen height and the ordinary cue clears.",
+    "english": "Choose your facial-height reference before settling in. When Zone detects that you’ve dropped below it, color at the screen edges provides a reminder. Return to your chosen height and the ordinary cue clears.",
+    "kind": "text"
+  },
+  "audiences.p.025": {
+    "raw": "The reference is yours. So is the choice to adjust, keep working or pause Zone.",
+    "english": "The reference is yours. So is the choice to adjust, keep working or pause Zone.",
+    "kind": "text"
+  },
+  "audiences.aria_label.026": {
+    "raw": "Open full-size One more line graphic",
+    "english": "Open full-size One more line graphic",
+    "kind": "attribute"
+  },
+  "audiences.alt.027": {
+    "raw": "One more line. One small reset. A quiet cue can bring your sitting position back to mind.",
+    "english": "One more line. One small reset. A quiet cue can bring your sitting position back to mind.",
+    "kind": "attribute"
+  },
+  "audiences.figcaption.028": {
+    "raw": "For the moment one more line becomes one more hour.",
+    "english": "For the moment one more line becomes one more hour.",
+    "kind": "text"
+  },
+  "audiences.aria_label.029": {
+    "raw": "Open full-size developer reminder graphic",
+    "english": "Open full-size developer reminder graphic",
+    "kind": "attribute"
+  },
+  "audiences.alt.030": {
+    "raw": "A reference. A quiet cue. Your choice. Set a facial-height reference, notice the cue, choose your reset.",
+    "english": "A reference. A quiet cue. Your choice. Set a facial-height reference, notice the cue, choose your reset.",
+    "kind": "attribute"
+  },
+  "audiences.figcaption.031": {
+    "raw": "A reference you set. A response you choose.",
+    "english": "A reference you set. A response you choose.",
+    "kind": "text"
+  },
+  "audiences.aria_label.032": {
+    "raw": "Developer campaign film",
+    "english": "Developer campaign film",
+    "kind": "attribute"
+  },
+  "audiences.video.033": {
+    "raw": "Your browser cannot play this film.",
+    "english": "Your browser cannot play this film.",
+    "kind": "text"
+  },
+  "audiences.a.034": {
+    "raw": "Open the developer film.",
+    "english": "Open the developer film.",
+    "kind": "text"
+  },
+  "audiences.figcaption.035": {
+    "raw": "One more line · 16 seconds. Silent illustration, not app footage.",
+    "english": "One more line · 16 seconds. Silent illustration, not app footage.",
+    "kind": "text"
+  },
+  "audiences.summary.036": {
+    "raw": "Read the film",
+    "english": "Read the film",
+    "kind": "text"
+  },
+  "audiences.p.037": {
+    "raw": "“One more line.” Code-like lines appear as the Zone mark drifts lower. “Deep in the work.” A marker lowers beneath a chosen facial-height reference, and a cue appears. “Stop shrinking into your screen.” “Explore the preview.”",
+    "english": "“One more line.” Code-like lines appear as the Zone mark drifts lower. “Deep in the work.” A marker lowers beneath a chosen facial-height reference, and a cue appears. “Stop shrinking into your screen.” “Explore the preview.”",
+    "kind": "text"
+  },
+  "audiences.h2.038": {
+    "raw": "For the designer",
+    "english": "For the designer",
+    "kind": "text"
+  },
+  "audiences.h2.039": {
+    "raw": "in the details.",
+    "english": "in the details.",
+    "kind": "text"
+  },
+  "audiences.p.040": {
+    "raw": "The spacing. The alignment. That last pixel. Detail work pulls you in, and your sitting position can slip out of mind.",
+    "english": "The spacing. The alignment. That last pixel. Detail work pulls you in, and your sitting position can slip out of mind.",
+    "kind": "text"
+  },
+  "audiences.p.041": {
+    "raw": "Zone compares your facial height with a reference you choose. A visual cue can help you notice when you’ve settled lower, without giving you a posture score or prescribing an ideal position.",
+    "english": "Zone compares your facial height with a reference you choose. A visual cue can help you notice when you’ve settled lower, without giving you a posture score or prescribing an ideal position.",
+    "kind": "text"
+  },
+  "audiences.p.042": {
+    "raw": "Leaning in or looking down can also lower your face in the camera frame. Zone sees that change; it doesn’t know why you moved.",
+    "english": "Leaning in or looking down can also lower your face in the camera frame. Zone sees that change; it doesn’t know why you moved.",
+    "kind": "text"
+  },
+  "audiences.aria_label.043": {
+    "raw": "Open full-size One more pixel graphic",
+    "english": "Open full-size One more pixel graphic",
+    "kind": "attribute"
+  },
+  "audiences.alt.044": {
+    "raw": "One more pixel. One small reset. Alignment guides surround the Zone mark.",
+    "english": "One more pixel. One small reset. Alignment guides surround the Zone mark.",
+    "kind": "attribute"
+  },
+  "audiences.figcaption.045": {
+    "raw": "You noticed the alignment. Notice your position, too.",
+    "english": "You noticed the alignment. Notice your position, too.",
+    "kind": "text"
+  },
+  "audiences.aria_label.046": {
+    "raw": "Open full-size designer reference graphic",
+    "english": "Open full-size designer reference graphic",
+    "kind": "attribute"
+  },
+  "audiences.alt.047": {
+    "raw": "You set the baseline. Two diagrams show a chosen reference and a lower facial position being noticed.",
+    "english": "You set the baseline. Two diagrams show a chosen reference and a lower facial position being noticed.",
+    "kind": "attribute"
+  },
+  "audiences.figcaption.048": {
+    "raw": "Your chosen height is the reference.",
+    "english": "Your chosen height is the reference.",
+    "kind": "text"
+  },
+  "audiences.aria_label.049": {
+    "raw": "Designer campaign film",
+    "english": "Designer campaign film",
+    "kind": "attribute"
+  },
+  "audiences.video.050": {
+    "raw": "Your browser cannot play this film.",
+    "english": "Your browser cannot play this film.",
+    "kind": "text"
+  },
+  "audiences.a.051": {
+    "raw": "Open the designer film.",
+    "english": "Open the designer film.",
+    "kind": "text"
+  },
+  "audiences.figcaption.052": {
+    "raw": "One more pixel · 15 seconds. Silent illustration, not app footage.",
+    "english": "One more pixel · 15 seconds. Silent illustration, not app footage.",
+    "kind": "text"
+  },
+  "audiences.summary.053": {
+    "raw": "Read the film",
+    "english": "Read the film",
+    "kind": "text"
+  },
+  "audiences.p.054": {
+    "raw": "“One more pixel.” Alignment guides frame the Zone mark. “Then a moment for you.” A marker lowers beneath a chosen facial-height reference, and a cue appears. “Stand tall. Stay in your Zone.” “Explore the preview.”",
+    "english": "“One more pixel.” Alignment guides frame the Zone mark. “Then a moment for you.” A marker lowers beneath a chosen facial-height reference, and a cue appears. “Stand tall. Stay in your Zone.” “Explore the preview.”",
+    "kind": "text"
+  },
+  "audiences.h2.055": {
+    "raw": "For a desk",
+    "english": "For a desk",
+    "kind": "text"
+  },
+  "audiences.h2.056": {
+    "raw": "you’ve made your own.",
+    "english": "you’ve made your own.",
+    "kind": "text"
+  },
+  "audiences.p.057": {
+    "raw": "You chose the chair, the light and the keyboard with care. Make a little room for a check-in with yourself.",
+    "english": "You chose the chair, the light and the keyboard with care. Make a little room for a check-in with yourself.",
+    "kind": "text"
+  },
+  "audiences.p.058": {
+    "raw": "Sit the way you want to work, then capture your facial-height reference. Zone uses the camera view to notice when you drop below it and gives you a visual reminder.",
+    "english": "Sit the way you want to work, then capture your facial-height reference. Zone uses the camera view to notice when you drop below it and gives you a visual reminder.",
+    "kind": "text"
+  },
+  "audiences.p.059": {
+    "raw": "Keep the camera fixed and your face visible. If you move the camera or change your chair or desk, set your height again.",
+    "english": "Keep the camera fixed and your face visible. If you move the camera or change your chair or desk, set your height again.",
+    "kind": "text"
+  },
+  "audiences.aria_label.060": {
+    "raw": "Open full-size considered workspace graphic",
+    "english": "Open full-size considered workspace graphic",
+    "kind": "attribute"
+  },
+  "audiences.alt.061": {
+    "raw": "The desk. The chair. Your height. A workspace that makes room for you.",
+    "english": "The desk. The chair. Your height. A workspace that makes room for you.",
+    "kind": "attribute"
+  },
+  "audiences.figcaption.062": {
+    "raw": "A considered workspace starts with you.",
+    "english": "A considered workspace starts with you.",
+    "kind": "text"
+  },
+  "audiences.aria_label.063": {
+    "raw": "Open full-size workspace reference graphic",
+    "english": "Open full-size workspace reference graphic",
+    "kind": "attribute"
+  },
+  "audiences.alt.064": {
+    "raw": "A small cue. A considered workspace. The reference you choose is shown as a horizontal line through the Zone mark.",
+    "english": "A small cue. A considered workspace. The reference you choose is shown as a horizontal line through the Zone mark.",
+    "kind": "attribute"
+  },
+  "audiences.figcaption.065": {
+    "raw": "A small reminder in a space that’s yours.",
+    "english": "A small reminder in a space that’s yours.",
+    "kind": "text"
+  },
+  "audiences.aria_label.066": {
+    "raw": "Considered workspace campaign film",
+    "english": "Considered workspace campaign film",
+    "kind": "attribute"
+  },
+  "audiences.video.067": {
+    "raw": "Your browser cannot play this film.",
+    "english": "Your browser cannot play this film.",
+    "kind": "text"
+  },
+  "audiences.a.068": {
+    "raw": "Open the workspace film.",
+    "english": "Open the workspace film.",
+    "kind": "text"
+  },
+  "audiences.figcaption.069": {
+    "raw": "A considered workspace · 15 seconds. Silent illustration, not app footage.",
+    "english": "A considered workspace · 15 seconds. Silent illustration, not app footage.",
+    "kind": "text"
+  },
+  "audiences.summary.070": {
+    "raw": "Read the film",
+    "english": "Read the film",
+    "kind": "text"
+  },
+  "audiences.p.071": {
+    "raw": "“The desk. The chair.” Furniture geometry settles into place. “A considered workspace.” “Now choose your reference.” A marker lowers beneath the reference, and a cue appears. “Take up your space.” “Explore the preview.”",
+    "english": "“The desk. The chair.” Furniture geometry settles into place. “A considered workspace.” “Now choose your reference.” A marker lowers beneath the reference, and a cue appears. “Take up your space.” “Explore the preview.”",
+    "kind": "text"
+  },
+  "audiences.h2.072": {
+    "raw": "Your reference.",
+    "english": "Your reference.",
+    "kind": "text"
+  },
+  "audiences.h2.073": {
+    "raw": "Your next move.",
+    "english": "Your next move.",
+    "kind": "text"
+  },
+  "audiences.a.074": {
+    "raw": "Explore the Mac preview",
+    "english": "Explore the Mac preview",
+    "kind": "text"
+  },
+  "audiences.p.075": {
+    "raw": "The Mac preview needs an Apple Silicon Mac, macOS 14 or later, and a camera with your face in view. Windows is in development. A public download and pricing are not available yet.",
+    "english": "The Mac preview needs an Apple Silicon Mac, macOS 14 or later, and a camera with your face in view. Windows is in development. A public download and pricing are not available yet.",
+    "kind": "text"
+  },
+  "audiences.p.076": {
+    "raw": "Zone notices camera-relative facial height. It doesn’t assess your spine or shoulders, or establish height gain, lasting posture improvement or medical benefits.",
+    "english": "Zone notices camera-relative facial height. It doesn’t assess your spine or shoulders, or establish height gain, lasting posture improvement or medical benefits.",
+    "kind": "text"
+  },
+  "audiences.p.077": {
+    "raw": "These graphics and films illustrate the idea. They aren’t app footage, customer stories or measured results.",
+    "english": "These graphics and films illustrate the idea. They aren’t app footage, customer stories or measured results.",
+    "kind": "text"
+  },
+  "audiences.a.078": {
+    "raw": "Read the practical questions",
+    "english": "Read the practical questions",
+    "kind": "text"
+  },
+  "audiences.a.079": {
+    "raw": "Camera and privacy details",
+    "english": "Camera and privacy details",
+    "kind": "text"
+  },
+  "audiences.p.080": {
+    "raw": "Stand tall. Stay in your Zone.",
+    "english": "Stand tall. Stay in your Zone.",
+    "kind": "text"
+  },
+  "audiences.p.081": {
+    "raw": "Mac preview. Windows in development.",
+    "english": "Mac preview. Windows in development.",
+    "kind": "text"
+  },
+  "audiences.p.082": {
+    "raw": "Private preview · October 2026",
+    "english": "Private preview · October 2026",
+    "kind": "text"
+  },
+  "audiences.a.083": {
+    "raw": "Back to top",
+    "english": "Back to top",
+    "kind": "text"
+  },
+  "getting_started.content.001": {
+    "raw": "How the Zone Mac preview works: choose a camera, capture your facial-height reference and notice the visual cue. Private preview. Windows in development.",
+    "english": "How the Zone Mac preview works: choose a camera, capture your facial-height reference and notice the visual cue. Private preview. Windows in development.",
+    "kind": "attribute"
+  },
+  "getting_started.title.002": {
+    "raw": "Zone · Getting started",
+    "english": "Zone · Getting started",
+    "kind": "text"
+  },
+  "getting_started.a.003": {
+    "raw": "Skip to content",
+    "english": "Skip to content",
+    "kind": "text"
+  },
+  "getting_started.aria_label.004": {
+    "raw": "Zone home",
+    "english": "Zone home",
+    "kind": "attribute"
+  },
+  "getting_started.aria_label.005": {
+    "raw": "Main navigation",
+    "english": "Main navigation",
+    "kind": "attribute"
+  },
+  "getting_started.a.006": {
+    "raw": "Your workday",
+    "english": "Your workday",
+    "kind": "text"
+  },
+  "getting_started.a.007": {
+    "raw": "Get started",
+    "english": "Get started",
+    "kind": "text"
+  },
+  "getting_started.a.008": {
+    "raw": "Alternatives",
+    "english": "Alternatives",
+    "kind": "text"
+  },
+  "getting_started.a.009": {
+    "raw": "Privacy",
+    "english": "Privacy",
+    "kind": "text"
+  },
+  "getting_started.a.010": {
+    "raw": "Questions",
+    "english": "Questions",
+    "kind": "text"
+  },
+  "getting_started.span.011": {
+    "raw": "Private preview",
+    "english": "Private preview",
+    "kind": "text"
+  },
+  "getting_started.h1.012": {
+    "raw": "Stand tall.",
+    "english": "Stand tall.",
+    "kind": "text"
+  },
+  "getting_started.h1.013": {
+    "raw": "Start with your reference.",
+    "english": "Start with your reference.",
+    "kind": "text"
+  },
+  "getting_started.p.014": {
+    "raw": "Choose the sitting height you want to return to. Zone’s Mac preview compares your face’s height in the camera frame with that reference and gives you a visual cue when you drift lower.",
+    "english": "Choose the sitting height you want to return to. Zone’s Mac preview compares your face’s height in the camera frame with that reference and gives you a visual cue when you drift lower.",
+    "kind": "text"
+  },
+  "getting_started.p.015": {
+    "raw": "Mac preview. Windows in development.",
+    "english": "Mac preview. Windows in development.",
+    "kind": "text"
+  },
+  "getting_started.h2.016": {
+    "raw": "Before you begin.",
+    "english": "Before you begin.",
+    "kind": "text"
+  },
+  "getting_started.p.017": {
+    "raw": "The current preview needs an Apple Silicon Mac running macOS 14 or later, and an available camera checked with your setup. Keep the camera fixed, with your eyes, nose and chin in view.",
+    "english": "The current preview needs an Apple Silicon Mac running macOS 14 or later, and an available camera checked with your setup. Keep the camera fixed, with your eyes, nose and chin in view.",
+    "kind": "text"
+  },
+  "getting_started.p.018": {
+    "raw": "This is a guide to the private preview. There is no public download or pricing announcement here.",
+    "english": "This is a guide to the private preview. There is no public download or pricing announcement here.",
+    "kind": "text"
+  },
+  "getting_started.p.019": {
+    "raw": "Camera sharing and screen-share behavior have not been confirmed. For now, plan to pause Zone during calls.",
+    "english": "Camera sharing and screen-share behavior have not been confirmed. For now, plan to pause Zone during calls.",
+    "kind": "text"
+  },
+  "getting_started.h2.020": {
+    "raw": "A small check-in.",
+    "english": "A small check-in.",
+    "kind": "text"
+  },
+  "getting_started.h2.021": {
+    "raw": "Then back to work.",
+    "english": "Then back to work.",
+    "kind": "text"
+  },
+  "getting_started.p.022": {
+    "raw": "Your reference is a camera-relative facial height, not an assessment of your spine or shoulders.",
+    "english": "Your reference is a camera-relative facial height, not an assessment of your spine or shoulders.",
+    "kind": "text"
+  },
+  "getting_started.h3.023": {
+    "raw": "Choose your camera.",
+    "english": "Choose your camera.",
+    "kind": "text"
+  },
+  "getting_started.p.024": {
+    "raw": "Select an available camera in Zone. Keep it steady and use lighting that gives it a clear view of your face.",
+    "english": "Select an available camera in Zone. Keep it steady and use lighting that gives it a clear view of your face.",
+    "kind": "text"
+  },
+  "getting_started.h3.025": {
+    "raw": "Turn the camera on.",
+    "english": "Turn the camera on.",
+    "kind": "text"
+  },
+  "getting_started.p.026": {
+    "raw": "On a normal launch, it stays off until you turn it on. macOS asks for camera permission the first time.",
+    "english": "On a normal launch, it stays off until you turn it on. macOS asks for camera permission the first time.",
+    "kind": "text"
+  },
+  "getting_started.h3.027": {
+    "raw": "Set your height.",
+    "english": "Set your height.",
+    "kind": "text"
+  },
+  "getting_started.p.028": {
+    "raw": "Sit comfortably in the position you choose. Select",
+    "english": "Sit comfortably in the position you choose. Select",
+    "kind": "text"
+  },
+  "getting_started.strong.029": {
+    "raw": "Set my height",
+    "english": "Set my height",
+    "kind": "text"
+  },
+  "getting_started.p.030": {
+    "raw": "and hold still for three seconds. Once the reference saves, monitoring begins.",
+    "english": "and hold still for three seconds. Once the reference saves, monitoring begins.",
+    "kind": "text"
+  },
+  "getting_started.h3.031": {
+    "raw": "Notice the cue.",
+    "english": "Notice the cue.",
+    "kind": "text"
+  },
+  "getting_started.p.032": {
+    "raw": "Drift lower and color appears at the screen edges. Return to your chosen height and the ordinary cue clears. Adjust the reminders or pause when you want.",
+    "english": "Drift lower and color appears at the screen edges. Return to your chosen height and the ordinary cue clears. Adjust the reminders or pause when you want.",
+    "kind": "text"
+  },
+  "getting_started.h2.033": {
+    "raw": "Keep the reference",
+    "english": "Keep the reference",
+    "kind": "text"
+  },
+  "getting_started.h2.034": {
+    "raw": "useful to you.",
+    "english": "useful to you.",
+    "kind": "text"
+  },
+  "getting_started.h3.035": {
+    "raw": "Moved your setup?",
+    "english": "Moved your setup?",
+    "kind": "text"
+  },
+  "getting_started.p.036": {
+    "raw": "Set your height again after moving the camera or changing your chair or desk. Turn off automatic camera reframing for Zone. Each camera has its own saved height.",
+    "english": "Set your height again after moving the camera or changing your chair or desk. Turn off automatic camera reframing for Zone. Each camera has its own saved height.",
+    "kind": "text"
+  },
+  "getting_started.h3.037": {
+    "raw": "Looking down or away?",
+    "english": "Looking down or away?",
+    "kind": "text"
+  },
+  "getting_started.p.038": {
+    "raw": "Looking down can lower your face in the frame and trigger a cue. Losing face tracking can pause reminders.",
+    "english": "Looking down can lower your face in the frame and trigger a cue. Losing face tracking can pause reminders.",
+    "kind": "text"
+  },
+  "getting_started.a.039": {
+    "raw": "Read the detailed FAQ for recovery behavior.",
+    "english": "Read the detailed FAQ for recovery behavior.",
+    "kind": "text"
+  },
+  "getting_started.h3.040": {
+    "raw": "Finished for now?",
+    "english": "Finished for now?",
+    "kind": "text"
+  },
+  "getting_started.p.041": {
+    "raw": "Use Pause, Camera off or Quit. Closing the window leaves Zone running in the menu bar; sleeping your Mac stops the camera.",
+    "english": "Use Pause, Camera off or Quit. Closing the window leaves Zone running in the menu bar; sleeping your Mac stops the camera.",
+    "kind": "text"
+  },
+  "getting_started.h2.042": {
+    "raw": "A reminder.",
+    "english": "A reminder.",
+    "kind": "text"
+  },
+  "getting_started.h2.043": {
+    "raw": "Your choice.",
+    "english": "Your choice.",
+    "kind": "text"
+  },
+  "getting_started.p.044": {
+    "raw": "The Mac preview processes camera frames on your Mac without recording or uploading camera video. That statement describes the current Mac camera path.",
+    "english": "The Mac preview processes camera frames on your Mac without recording or uploading camera video. That statement describes the current Mac camera path.",
+    "kind": "text"
+  },
+  "getting_started.p.045": {
+    "raw": "“Stand tall” is the aspiration. Zone does not establish height gain, lasting posture improvement or medical benefits.",
+    "english": "“Stand tall” is the aspiration. Zone does not establish height gain, lasting posture improvement or medical benefits.",
+    "kind": "text"
+  },
+  "getting_started.a.046": {
+    "raw": "Read the camera and privacy details",
+    "english": "Read the camera and privacy details",
+    "kind": "text"
+  },
+  "getting_started.a.047": {
+    "raw": "Compare different kinds of reminder",
+    "english": "Compare different kinds of reminder",
+    "kind": "text"
+  },
+  "getting_started.p.048": {
+    "raw": "Stand tall. Stay in your Zone.",
+    "english": "Stand tall. Stay in your Zone.",
+    "kind": "text"
+  },
+  "getting_started.p.049": {
+    "raw": "Mac preview. Windows in development.",
+    "english": "Mac preview. Windows in development.",
+    "kind": "text"
+  },
+  "getting_started.p.050": {
+    "raw": "Private preview · October 2026",
+    "english": "Private preview · October 2026",
+    "kind": "text"
+  },
+  "getting_started.a.051": {
+    "raw": "Back to top",
+    "english": "Back to top",
+    "kind": "text"
+  },
+  "index.content.001": {
+    "raw": "Stand tall. A quiet cue when you slouch at your desk. Zone for Mac and Windows. Free to download.",
+    "english": "Stand tall. A quiet cue when you slouch at your desk. Zone for Mac and Windows. Free to download.",
+    "kind": "attribute"
+  },
+  "index.title.002": {
+    "raw": "Zone · Stand tall.",
+    "english": "Zone · Stand tall.",
+    "kind": "text"
+  },
+  "index.content.003": {
+    "raw": "Zone · Stand tall.",
+    "english": "Zone · Stand tall.",
+    "kind": "attribute"
+  },
+  "index.content.004": {
+    "raw": "A quiet cue when you slouch at your desk. Zone for Mac and Windows. Free to download.",
+    "english": "A quiet cue when you slouch at your desk. Zone for Mac and Windows. Free to download.",
+    "kind": "attribute"
+  },
+  "index.content.005": {
+    "raw": "A fictional scene of Mateo at his laptop, annotated: good at pixels. bad at posture.",
+    "english": "A fictional scene of Mateo at his laptop, annotated: good at pixels. bad at posture.",
+    "kind": "attribute"
+  },
+  "index.content.006": {
+    "raw": "Zone · Stand tall.",
+    "english": "Zone · Stand tall.",
+    "kind": "attribute"
+  },
+  "index.content.007": {
+    "raw": "A quiet cue when you slouch at your desk. Zone for Mac and Windows. Free to download.",
+    "english": "A quiet cue when you slouch at your desk. Zone for Mac and Windows. Free to download.",
+    "kind": "attribute"
+  },
+  "index.content.008": {
+    "raw": "A fictional scene of Mateo at his laptop, annotated: good at pixels. bad at posture.",
+    "english": "A fictional scene of Mateo at his laptop, annotated: good at pixels. bad at posture.",
+    "kind": "attribute"
+  },
+  "index.structured_description.009": {
+    "raw": "A camera-relative posture reminder for Mac and Windows. Zone compares your face height against a reference you choose and gives a visual cue. Camera processing happens on your computer.",
+    "english": "A camera-relative posture reminder for Mac and Windows. Zone compares your face height against a reference you choose and gives a visual cue. Camera processing happens on your computer.",
+    "kind": "json"
+  },
+  "index.structured_os.010": {
+    "raw": "macOS 14 or later on Apple silicon",
+    "english": "macOS 14 or later on Apple silicon",
+    "kind": "json"
+  },
+  "index.structured_os.011": {
+    "raw": "Windows 11 on x64",
+    "english": "Windows 11 on x64",
+    "kind": "json"
+  },
+  "index.a.012": {
+    "raw": "Skip to content",
+    "english": "Skip to content",
+    "kind": "text"
+  },
+  "index.aria_label.013": {
+    "raw": "Zone, back to top",
+    "english": "Zone, back to top",
+    "kind": "attribute"
+  },
+  "index.aria_label.014": {
+    "raw": "Main navigation",
+    "english": "Main navigation",
+    "kind": "attribute"
+  },
+  "index.a.015": {
+    "raw": "How it works",
+    "english": "How it works",
+    "kind": "text"
+  },
+  "index.a.016": {
+    "raw": "Privacy",
+    "english": "Privacy",
+    "kind": "text"
+  },
+  "index.h1.017": {
+    "raw": "Stand tall.",
+    "english": "Stand tall.",
+    "kind": "text"
+  },
+  "index.p.018": {
+    "raw": "A quiet cue when you slouch at your desk.",
+    "english": "A quiet cue when you slouch at your desk.",
+    "kind": "text"
+  },
+  "index.aria_label.019": {
+    "raw": "Download Zone",
+    "english": "Download Zone",
+    "kind": "attribute"
+  },
+  "index.span.020": {
+    "raw": "Download for Mac",
+    "english": "Download for Mac",
+    "kind": "text"
+  },
+  "index.span.021": {
+    "raw": "Download for Windows",
+    "english": "Download for Windows",
+    "kind": "text"
+  },
+  "index.p.022": {
+    "raw": "Free to download.",
+    "english": "Free to download.",
+    "kind": "text"
+  },
+  "index.p.023": {
+    "raw": "Mac beta · Apple silicon · macOS 14+",
+    "english": "Mac beta · Apple silicon · macOS 14+",
+    "kind": "text"
+  },
+  "index.p.024": {
+    "raw": "Apple signing is pending.",
+    "english": "Apple signing is pending.",
+    "kind": "text"
+  },
+  "index.a.025": {
+    "raw": "Installation help",
+    "english": "Installation help",
+    "kind": "text"
+  },
+  "index.p.026": {
+    "raw": "Windows beta · Windows 11 · x64",
+    "english": "Windows beta · Windows 11 · x64",
+    "kind": "text"
+  },
+  "index.p.027": {
+    "raw": "Unsigned beta.",
+    "english": "Unsigned beta.",
+    "kind": "text"
+  },
+  "index.a.028": {
+    "raw": "Installation help",
+    "english": "Installation help",
+    "kind": "text"
+  },
+  "index.aria_label.029": {
+    "raw": "Zone dashboard: Mateo gradually slouches from an upright position, holds just into red for about two seconds, then smoothly sits upright again. The tracking points, score, graph and height indicator follow the same measured movement.",
+    "english": "Zone dashboard: Mateo gradually slouches from an upright position, holds just into red for about two seconds, then smoothly sits upright again. The tracking points, score, graph and height indicator follow the same measured movement.",
+    "kind": "attribute"
+  },
+  "index.video.030": {
+    "raw": "Your browser cannot play this demo.",
+    "english": "Your browser cannot play this demo.",
+    "kind": "text"
+  },
+  "index.a.031": {
+    "raw": "Open the Zone demonstration.",
+    "english": "Open the Zone demonstration.",
+    "kind": "text"
+  },
+  "index.aria_label.032": {
+    "raw": "Your live Zone demo",
+    "english": "Your live Zone demo",
+    "kind": "attribute"
+  },
+  "index.h2.033": {
+    "raw": "Live score",
+    "english": "Live score",
+    "kind": "text"
+  },
+  "index.aria_label.034": {
+    "raw": "Your face-height score over the last minute",
+    "english": "Your face-height score over the last minute",
+    "kind": "attribute"
+  },
+  "index.span.035": {
+    "raw": "Last minute",
+    "english": "Last minute",
+    "kind": "text"
+  },
+  "index.span.036": {
+    "raw": "Now",
+    "english": "Now",
+    "kind": "text"
+  },
+  "index.strong.037": {
+    "raw": "A little room to reset.",
+    "english": "A little room to reset.",
+    "kind": "text"
+  },
+  "index.span.038": {
+    "raw": "Come back to your chosen height.",
+    "english": "Come back to your chosen height.",
+    "kind": "text"
+  },
+  "index.aria_label.039": {
+    "raw": "Height relative to your chosen position",
+    "english": "Height relative to your chosen position",
+    "kind": "attribute"
+  },
+  "index.span.040": {
+    "raw": "Chosen height",
+    "english": "Chosen height",
+    "kind": "text"
+  },
+  "index.span.041": {
+    "raw": "Yellow",
+    "english": "Yellow",
+    "kind": "text"
+  },
+  "index.span.042": {
+    "raw": "Red",
+    "english": "Red",
+    "kind": "text"
+  },
+  "index.p.043": {
+    "raw": "Camera off",
+    "english": "Camera off",
+    "kind": "text"
+  },
+  "index.aria_label.044": {
+    "raw": "Your camera preview",
+    "english": "Your camera preview",
+    "kind": "attribute"
+  },
+  "index.p.045": {
+    "raw": "Starting your camera…",
+    "english": "Starting your camera…",
+    "kind": "text"
+  },
+  "index.button.046": {
+    "raw": "Set my height",
+    "english": "Set my height",
+    "kind": "text"
+  },
+  "index.button.047": {
+    "raw": "Try in the browser",
+    "english": "Try in the browser",
+    "kind": "text"
+  },
+  "index.p.048": {
+    "raw": "Live demo available on desktop.",
+    "english": "Live demo available on desktop.",
+    "kind": "text"
+  },
+  "index.aria_label.049": {
+    "raw": "Play demo",
+    "english": "Play demo",
+    "kind": "attribute"
+  },
+  "index.h2.050": {
+    "raw": "Stop shrinking into your screen.",
+    "english": "Stop shrinking into your screen.",
+    "kind": "text"
+  },
+  "index.p.051": {
+    "raw": "One more line of code. One more design detail. Somewhere along the way, you’ve sunk a little lower in your chair.",
+    "english": "One more line of code. One more design detail. Somewhere along the way, you’ve sunk a little lower in your chair.",
+    "kind": "text"
+  },
+  "index.h2.052": {
+    "raw": "I’m Mateo,",
+    "english": "I’m Mateo,",
+    "kind": "text"
+  },
+  "index.h2.053": {
+    "raw": "I’m a designer.",
+    "english": "I’m a designer.",
+    "kind": "text"
+  },
+  "index.p.054": {
+    "raw": "I notice a two-pixel misalignment before I notice I’ve spent the afternoon folded over my laptop.",
+    "english": "I notice a two-pixel misalignment before I notice I’ve spent the afternoon folded over my laptop.",
+    "kind": "text"
+  },
+  "index.p.055": {
+    "raw": "I love making things. I’m tired of bad posture. Let’s stand tall.",
+    "english": "I love making things. I’m tired of bad posture. Let’s stand tall.",
+    "kind": "text"
+  },
+  "index.alt.056": {
+    "raw": "A fictional scene of Mateo at his laptop in an ordinary kitchen, annotated in white handwriting: good at pixels. bad at posture. An arrow points to his hunched shoulders.",
+    "english": "A fictional scene of Mateo at his laptop in an ordinary kitchen, annotated in white handwriting: good at pixels. bad at posture. An arrow points to his hunched shoulders.",
+    "kind": "attribute"
+  },
+  "index.aria_label.057": {
+    "raw": "Stand tall. Zone brand film",
+    "english": "Stand tall. Zone brand film",
+    "kind": "attribute"
+  },
+  "index.video.058": {
+    "raw": "Your browser cannot play this video.",
+    "english": "Your browser cannot play this video.",
+    "kind": "text"
+  },
+  "index.a.059": {
+    "raw": "Open the Stand tall film.",
+    "english": "Open the Stand tall film.",
+    "kind": "text"
+  },
+  "index.aria_label.060": {
+    "raw": "Play film",
+    "english": "Play film",
+    "kind": "attribute"
+  },
+  "index.h2.061": {
+    "raw": "Your webcam is on, but Zone isn’t recording or broadcasting.",
+    "english": "Your webcam is on, but Zone isn’t recording or broadcasting.",
+    "kind": "text"
+  },
+  "index.p.062": {
+    "raw": "All camera processing is done on your computer.",
+    "english": "All camera processing is done on your computer.",
+    "kind": "text"
+  },
+  "index.a.063": {
+    "raw": "View the code on GitHub",
+    "english": "View the code on GitHub",
+    "kind": "text"
+  },
+  "index.h2.064": {
+    "raw": "Practical details.",
+    "english": "Practical details.",
+    "kind": "text"
+  },
+  "index.summary.065": {
+    "raw": "What does Zone measure?",
+    "english": "What does Zone measure?",
+    "kind": "text"
+  },
+  "index.p.066": {
+    "raw": "Your face’s height in the camera frame against a reference you choose. Keep the camera fixed and your face visible. Looking down can also trigger a cue; Zone doesn’t measure your spine or shoulders.",
+    "english": "Your face’s height in the camera frame against a reference you choose. Keep the camera fixed and your face visible. Looking down can also trigger a cue; Zone doesn’t measure your spine or shoulders.",
+    "kind": "text"
+  },
+  "index.summary.067": {
+    "raw": "How does the cue work?",
+    "english": "How does the cue work?",
+    "kind": "text"
+  },
+  "index.p.068": {
+    "raw": "Zone notices when your face sits lower in the camera frame and gives you a cue. It’s a reminder to check how you’re sitting, not a measurement of your spine or shoulders.",
+    "english": "Zone notices when your face sits lower in the camera frame and gives you a cue. It’s a reminder to check how you’re sitting, not a measurement of your spine or shoulders.",
+    "kind": "text"
+  },
+  "index.summary.069": {
+    "raw": "What do I need?",
+    "english": "What do I need?",
+    "kind": "text"
+  },
+  "index.p.070": {
+    "raw": "A camera with a clear view of your face, and a desk where it can stay in place. Mac requires Apple Silicon and macOS 14 or later. Windows requires Windows 11 on an x64 PC.",
+    "english": "A camera with a clear view of your face, and a desk where it can stay in place. Mac requires Apple Silicon and macOS 14 or later. Windows requires Windows 11 on an x64 PC.",
+    "kind": "text"
+  },
+  "index.summary.071": {
+    "raw": "Can I change the reminders?",
+    "english": "Can I change the reminders?",
+    "kind": "text"
+  },
+  "index.p.072": {
+    "raw": "Yes. Adjust how far you can drift, change the edge-color strength, or turn off the reminder card and keep only edge color.",
+    "english": "Yes. Adjust how far you can drift, change the edge-color strength, or turn off the reminder card and keep only edge color.",
+    "kind": "text"
+  },
+  "index.summary.073": {
+    "raw": "What if I look away or leave my desk?",
+    "english": "What if I look away or leave my desk?",
+    "kind": "text"
+  },
+  "index.p.074": {
+    "raw": "Time out of view doesn’t count toward your score. Face the camera again to resume tracking. If you drop out of view while already in red, the red reminder can stay until you return.",
+    "english": "Time out of view doesn’t count toward your score. Face the camera again to resume tracking. If you drop out of view while already in red, the red reminder can stay until you return.",
+    "kind": "text"
+  },
+  "index.summary.075": {
+    "raw": "What if I move my camera?",
+    "english": "What if I move my camera?",
+    "kind": "text"
+  },
+  "index.p.076": {
+    "raw": "Set your height again after moving the camera or changing your chair or desk. Zone needs a fixed view to compare against the reference you chose.",
+    "english": "Set your height again after moving the camera or changing your chair or desk. Zone needs a fixed view to compare against the reference you chose.",
+    "kind": "text"
+  },
+  "index.summary.077": {
+    "raw": "Can I use Zone during a video call?",
+    "english": "Can I use Zone during a video call?",
+    "kind": "text"
+  },
+  "index.p.078": {
+    "raw": "It depends on your camera and its driver. Some cameras can’t be shared between apps. If your call needs the camera, turn Camera off in Zone or choose a different camera.",
+    "english": "It depends on your camera and its driver. Some cameras can’t be shared between apps. If your call needs the camera, turn Camera off in Zone or choose a different camera.",
+    "kind": "text"
+  },
+  "index.summary.079": {
+    "raw": "Does closing the window stop Zone?",
+    "english": "Does closing the window stop Zone?",
+    "kind": "text"
+  },
+  "index.p.080": {
+    "raw": "No. Zone stays in your Mac’s menu bar or Windows tray. Use Pause, Camera off or Quit when you want it to stop.",
+    "english": "No. Zone stays in your Mac’s menu bar or Windows tray. Use Pause, Camera off or Quit when you want it to stop.",
+    "kind": "text"
+  },
+  "index.summary.081": {
+    "raw": "Does time away count against my progress?",
+    "english": "Does time away count against my progress?",
+    "kind": "text"
+  },
+  "index.p.082": {
+    "raw": "No. Progress uses tracked time only. Pauses, camera-off time and time when Zone can’t see your face are excluded.",
+    "english": "No. Progress uses tracked time only. Pauses, camera-off time and time when Zone can’t see your face are excluded.",
+    "kind": "text"
+  },
+  "index.summary.083": {
+    "raw": "Is any camera footage saved or sent anywhere?",
+    "english": "Is any camera footage saved or sent anywhere?",
+    "kind": "text"
+  },
+  "index.p.084": {
+    "raw": "No. All camera processing is done on your computer. Zone doesn’t record or save camera images or video, capture microphone audio, or upload face data. Your settings and progress history stay on your computer too.",
+    "english": "No. All camera processing is done on your computer. Zone doesn’t record or save camera images or video, capture microphone audio, or upload face data. Your settings and progress history stay on your computer too.",
+    "kind": "text"
+  },
+  "index.summary.085": {
+    "raw": "What does Zone cost?",
+    "english": "What does Zone cost?",
+    "kind": "text"
+  },
+  "index.p.086": {
+    "raw": "The Mac and Windows betas are free to download and use. No payment, account or subscription.",
+    "english": "The Mac and Windows betas are free to download and use. No payment, account or subscription.",
+    "kind": "text"
+  },
+  "index.p.087": {
+    "raw": "© 2026 Gramercy Systems Inc.",
+    "english": "© 2026 Gramercy Systems Inc.",
+    "kind": "text"
+  },
+  "index.a.088": {
+    "raw": "Back to top",
+    "english": "Back to top",
+    "kind": "text"
+  },
+  "not_found.title.001": {
+    "raw": "Page not found · Zone",
+    "english": "Page not found · Zone",
+    "kind": "text"
+  },
+  "not_found.a.002": {
+    "raw": "Skip to content",
+    "english": "Skip to content",
+    "kind": "text"
+  },
+  "not_found.aria_label.003": {
+    "raw": "Zone home",
+    "english": "Zone home",
+    "kind": "attribute"
+  },
+  "not_found.h1.004": {
+    "raw": "Page not found.",
+    "english": "Page not found.",
+    "kind": "text"
+  },
+  "not_found.p.005": {
+    "raw": "This address doesn’t lead to a page. You can return to the Zone home page.",
+    "english": "This address doesn’t lead to a page. You can return to the Zone home page.",
+    "kind": "text"
+  },
+  "not_found.a.006": {
+    "raw": "Go to Zone home",
+    "english": "Go to Zone home",
+    "kind": "text"
+  },
+  "not_found.footer.007": {
+    "raw": "Zone · Private preview",
+    "english": "Zone · Private preview",
+    "kind": "text"
+  },
+  "downloads_beta.content.001": {
+    "raw": "Download the free Zone beta for Mac and Windows. Camera processing stays on your computer.",
+    "english": "Download the free Zone beta for Mac and Windows. Camera processing stays on your computer.",
+    "kind": "attribute"
+  },
+  "downloads_beta.title.002": {
+    "raw": "Zone for Mac and Windows · Free beta",
+    "english": "Zone for Mac and Windows · Free beta",
+    "kind": "text"
+  },
+  "downloads_beta.a.003": {
+    "raw": "Skip to content",
+    "english": "Skip to content",
+    "kind": "text"
+  },
+  "downloads_beta.span.004": {
+    "raw": "zone.",
+    "english": "zone.",
+    "kind": "text"
+  },
+  "downloads_beta.span.005": {
+    "raw": "By Gramercy Systems",
+    "english": "By Gramercy Systems",
+    "kind": "text"
+  },
+  "downloads_beta.h1.006": {
+    "raw": "Download Zone.",
+    "english": "Download Zone.",
+    "kind": "text"
+  },
+  "downloads_beta.p.007": {
+    "raw": "A gentle reminder when you drift below your chosen sitting height.",
+    "english": "A gentle reminder when you drift below your chosen sitting height.",
+    "kind": "text"
+  },
+  "downloads_beta.p.008": {
+    "raw": "Free beta · Mac and Windows",
+    "english": "Free beta · Mac and Windows",
+    "kind": "text"
+  },
+  "downloads_beta.a.009": {
+    "raw": "Download for Mac",
+    "english": "Download for Mac",
+    "kind": "text"
+  },
+  "downloads_beta.a.010": {
+    "raw": "Download for Windows",
+    "english": "Download for Windows",
+    "kind": "text"
+  },
+  "downloads_beta.a.011": {
+    "raw": "Mac ZIP instead",
+    "english": "Mac ZIP instead",
+    "kind": "text"
+  },
+  "downloads_beta.p.012": {
+    "raw": "Mac: Apple silicon, macOS 14 or later",
+    "english": "Mac: Apple silicon, macOS 14 or later",
+    "kind": "text"
+  },
+  "downloads_beta.p.013": {
+    "raw": "Windows: x64 PC, Windows 11 or later",
+    "english": "Windows: x64 PC, Windows 11 or later",
+    "kind": "text"
+  },
+  "downloads_beta.p.014": {
+    "raw": "Camera required. No payment, account or subscription.",
+    "english": "Camera required. No payment, account or subscription.",
+    "kind": "text"
+  },
+  "downloads_beta.h2.015": {
+    "raw": "Before you download",
+    "english": "Before you download",
+    "kind": "text"
+  },
+  "downloads_beta.p.016": {
+    "raw": "Apple Developer ID signing and notarization are pending. This beta has a development signature, so macOS may block its first launch.",
+    "english": "Apple Developer ID signing and notarization are pending. This beta has a development signature, so macOS may block its first launch.",
+    "kind": "text"
+  },
+  "downloads_beta.p.017": {
+    "raw": "The Windows beta is unsigned, so Windows may show an unknown publisher or block the installer. Keep your system protections enabled.",
+    "english": "The Windows beta is unsigned, so Windows may show an unknown publisher or block the installer. Keep your system protections enabled.",
+    "kind": "text"
+  },
+  "downloads_beta.a.018": {
+    "raw": "Mac installation",
+    "english": "Mac installation",
+    "kind": "text"
+  },
+  "downloads_beta.a.019": {
+    "raw": "Windows installation",
+    "english": "Windows installation",
+    "kind": "text"
+  },
+  "downloads_beta.aria_label.020": {
+    "raw": "Zone reminders",
+    "english": "Zone reminders",
+    "kind": "attribute"
+  },
+  "downloads_beta.span.021": {
+    "raw": "Green: your screen stays clear",
+    "english": "Green: your screen stays clear",
+    "kind": "text"
+  },
+  "downloads_beta.span.022": {
+    "raw": "Yellow: a gentle edge effect",
+    "english": "Yellow: a gentle edge effect",
+    "kind": "text"
+  },
+  "downloads_beta.span.023": {
+    "raw": "Red: a reminder to reset",
+    "english": "Red: a reminder to reset",
+    "kind": "text"
+  },
+  "downloads_beta.h2.024": {
+    "raw": "Install on Mac",
+    "english": "Install on Mac",
+    "kind": "text"
+  },
+  "downloads_beta.strong.025": {
+    "raw": "Drag Zone into Applications.",
+    "english": "Drag Zone into Applications.",
+    "kind": "text"
+  },
+  "downloads_beta.p.026": {
+    "raw": "Open the disk image. With the ZIP, extract the folder first, then drag Zone.app into Applications.",
+    "english": "Open the disk image. With the ZIP, extract the folder first, then drag Zone.app into Applications.",
+    "kind": "text"
+  },
+  "downloads_beta.strong.027": {
+    "raw": "Try opening Zone.",
+    "english": "Try opening Zone.",
+    "kind": "text"
+  },
+  "downloads_beta.p.028": {
+    "raw": "If macOS cannot verify the developer and you choose to proceed, go to System Settings → Privacy",
+    "english": "If macOS cannot verify the developer and you choose to proceed, go to System Settings → Privacy",
+    "kind": "text"
+  },
+  "downloads_beta.p.029": {
+    "raw": "Security → Open Anyway. This is a per-app exception.",
+    "english": "Security → Open Anyway. This is a per-app exception.",
+    "kind": "text"
+  },
+  "downloads_beta.strong.030": {
+    "raw": "Keep system protections on.",
+    "english": "Keep system protections on.",
+    "kind": "text"
+  },
+  "downloads_beta.p.031": {
+    "raw": "If macOS reports malware or a damaged app, stop and",
+    "english": "If macOS reports malware or a damaged app, stop and",
+    "kind": "text"
+  },
+  "downloads_beta.a.032": {
+    "raw": "contact us",
+    "english": "contact us",
+    "kind": "text"
+  },
+  "downloads_beta.p.033": {
+    "raw": ". See",
+    "english": ". See",
+    "kind": "text"
+  },
+  "downloads_beta.a.034": {
+    "raw": "Apple’s explanation",
+    "english": "Apple’s explanation",
+    "kind": "text"
+  },
+  "downloads_beta.p.035": {
+    "raw": "of these messages.",
+    "english": "of these messages.",
+    "kind": "text"
+  },
+  "downloads_beta.h2.036": {
+    "raw": "Set your height",
+    "english": "Set your height",
+    "kind": "text"
+  },
+  "downloads_beta.strong.037": {
+    "raw": "Turn Camera on in Posture.",
+    "english": "Turn Camera on in Posture.",
+    "kind": "text"
+  },
+  "downloads_beta.p.038": {
+    "raw": "Allow camera access, select your camera and keep it fixed.",
+    "english": "Allow camera access, select your camera and keep it fixed.",
+    "kind": "text"
+  },
+  "downloads_beta.strong.039": {
+    "raw": "Sit comfortably. Set your height.",
+    "english": "Sit comfortably. Set your height.",
+    "kind": "text"
+  },
+  "downloads_beta.p.040": {
+    "raw": "Keep your eyes, nose and chin visible. Hold still during capture; tracking starts when your height is saved.",
+    "english": "Keep your eyes, nose and chin visible. Hold still during capture; tracking starts when your height is saved.",
+    "kind": "text"
+  },
+  "downloads_beta.strong.041": {
+    "raw": "Close the controls and get on with your day.",
+    "english": "Close the controls and get on with your day.",
+    "kind": "text"
+  },
+  "downloads_beta.p.042": {
+    "raw": "Zone keeps tracking in the menu bar. Click its icon to return, or choose Quit app to stop.",
+    "english": "Zone keeps tracking in the menu bar. Click its icon to return, or choose Quit app to stop.",
+    "kind": "text"
+  },
+  "downloads_beta.h2.043": {
+    "raw": "Install on Windows",
+    "english": "Install on Windows",
+    "kind": "text"
+  },
+  "downloads_beta.p.044": {
+    "raw": "Beta 1 · Version 1.0.0 · Windows 11 x64. This is an early beta; real webcam compatibility and performance are still being tested.",
+    "english": "Beta 1 · Version 1.0.0 · Windows 11 x64. This is an early beta; real webcam compatibility and performance are still being tested.",
+    "kind": "text"
+  },
+  "downloads_beta.strong.045": {
+    "raw": "Download the Windows installer.",
+    "english": "Download the Windows installer.",
+    "kind": "text"
+  },
+  "downloads_beta.p.046": {
+    "raw": "Check that it came from downloads.zoneatwork.com. Signing is pending, so an unknown-publisher warning is expected. If Windows blocks installation, keep security protections enabled and",
+    "english": "Check that it came from downloads.zoneatwork.com. Signing is pending, so an unknown-publisher warning is expected. If Windows blocks installation, keep security protections enabled and",
+    "kind": "text"
+  },
+  "downloads_beta.a.047": {
+    "raw": "contact us",
+    "english": "contact us",
+    "kind": "text"
+  },
+  "downloads_beta.strong.048": {
+    "raw": "Install for your Windows account.",
+    "english": "Install for your Windows account.",
+    "kind": "text"
+  },
+  "downloads_beta.p.049": {
+    "raw": "The installer includes the runtime libraries and shows their license terms. It does not need administrator access, start Zone automatically or enable your camera.",
+    "english": "The installer includes the runtime libraries and shows their license terms. It does not need administrator access, start Zone automatically or enable your camera.",
+    "kind": "text"
+  },
+  "downloads_beta.strong.050": {
+    "raw": "Open Zone from Start.",
+    "english": "Open Zone from Start.",
+    "kind": "text"
+  },
+  "downloads_beta.p.051": {
+    "raw": "Turn Camera on, select your webcam and set your height while sitting comfortably. Closing the controls leaves Zone in the system tray. Use Camera off or Quit app to release your camera.",
+    "english": "Turn Camera on, select your webcam and set your height while sitting comfortably. Closing the controls leaves Zone in the system tray. Use Camera off or Quit app to release your camera.",
+    "kind": "text"
+  },
+  "downloads_beta.a.052": {
+    "raw": "Windows installation guide",
+    "english": "Windows installation guide",
+    "kind": "text"
+  },
+  "downloads_beta.a.053": {
+    "raw": "Windows checksums",
+    "english": "Windows checksums",
+    "kind": "text"
+  },
+  "downloads_beta.a.054": {
+    "raw": "Matching library sources",
+    "english": "Matching library sources",
+    "kind": "text"
+  },
+  "downloads_beta.h2.055": {
+    "raw": "Camera processing stays on your computer.",
+    "english": "Camera processing stays on your computer.",
+    "kind": "text"
+  },
+  "downloads_beta.p.056": {
+    "raw": "Zone does not record camera video, use the microphone, upload face data or send app analytics. Your settings and progress stay local. Turn Camera off or quit Zone to release the camera.",
+    "english": "Zone does not record camera video, use the microphone, upload face data or send app analytics. Your settings and progress stay local. Turn Camera off or quit Zone to release the camera.",
+    "kind": "text"
+  },
+  "downloads_beta.p.057": {
+    "raw": "These betas follow camera-relative facial height; they do not measure your spine or provide a medical assessment. Daily Progress currently uses New York time. Updates are manual. Intel Macs and Windows ARM are not included.",
+    "english": "These betas follow camera-relative facial height; they do not measure your spine or provide a medical assessment. Daily Progress currently uses New York time. Updates are manual. Intel Macs and Windows ARM are not included.",
+    "kind": "text"
+  },
+  "downloads_beta.a.058": {
+    "raw": "Privacy details",
+    "english": "Privacy details",
+    "kind": "text"
+  },
+  "downloads_beta.a.059": {
+    "raw": "Installation guide",
+    "english": "Installation guide",
+    "kind": "text"
+  },
+  "downloads_beta.a.060": {
+    "raw": "File checksums",
+    "english": "File checksums",
+    "kind": "text"
+  },
+  "downloads_beta.a.061": {
+    "raw": "Send beta feedback",
+    "english": "Send beta feedback",
+    "kind": "text"
+  },
+  "downloads_beta.span.062": {
+    "raw": "© 2026 Gramercy Systems 212 Inc",
+    "english": "© 2026 Gramercy Systems 212 Inc",
+    "kind": "text"
+  },
+  "downloads_beta.span.063": {
+    "raw": "Free Mac and Windows betas · Signing pending",
+    "english": "Free Mac and Windows betas · Signing pending",
+    "kind": "text"
+  }
+}

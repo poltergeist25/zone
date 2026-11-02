@@ -1,0 +1,21 @@
+{
+  "ui": {
+    "Language": "Lingua",
+    "System default": "Predefinita di sistema"
+  },
+  "web_ui": {
+    "language_label": "Lingua",
+    "system_default": "Predefinita di sistema",
+    "media_language_note": "I video registrati sono in inglese, con sottotitoli tradotti.",
+    "english_video_label": "Video in inglese",
+    "captions_label": "Sottotitoli"
+  },
+  "installer": {
+    "DesktopShortcut": "Crea un collegamento sul desktop",
+    "ReleaseCameraFailed": "Impossibile chiedere a Zone di rilasciare la fotocamera. Chiudi Zone e riprova.",
+    "SafeUpdateFailed": "Zone non ha confermato un aggiornamento sicuro. I suoi file non sono stati sostituiti. Chiudi Zone e riprova.",
+    "OpenAfterUpdate": "Zone è stato aggiornato. Aprilo da Start per continuare; le impostazioni sono salvate.",
+    "CloseBeforeUninstall": "Chiudi Zone prima di disinstallarlo, così la fotocamera e la cronologia possono essere rilasciate in sicurezza."
+  },
+  "film_caption": "Anche quando il lavoro ti assorbe."
+}

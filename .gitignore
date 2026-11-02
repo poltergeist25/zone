@@ -16,6 +16,7 @@ windows/packaging/generated-notices/
 windows/packaging/zone.ico
 windows/packaging/version.iss
 windows/packaging/version_info.txt
+windows/packaging/installer-languages.iss
 .env
 .env.*
 *.p12
@@ -24,3 +25,7 @@ windows/packaging/version_info.txt
 *.key
 *.mobileprovision
 *.provisionprofile
+website/site/demo/vendor/
+website/site/assets/
+website/site/sprint-20261026/
+node_modules/

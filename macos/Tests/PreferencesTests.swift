@@ -2,6 +2,12 @@ import Foundation
 
 @main struct PreferencesTests {
     static var checks=0
+    static var fixtureWrites=false
+    static func save(_ preferences:PosturePreferences,_ store:PreferencesStore)throws {
+        guard fixtureWrites else{return try store.save(preferences)}
+        guard preferences.valid else{throw PreferencesError.invalid}
+        try JSONEncoder().encode(preferences).write(to:store.url)
+    }
     static func check(_ condition:@autoclosure ()->Bool,_ name:String) {
         guard condition()else{fatalError("FAIL: \(name)")};checks += 1;print("PASS: \(name)")
     }
@@ -11,10 +17,21 @@ import Foundation
             guard let saved,let calibration=saved.calibration(for:"camera-A"),saved.selectedCameraID=="camera-A",saved.delay==3.5,calibration.baseline==[0,-0.6,0,0.4,0.5,0.5]else{exit(2)}
             print("Independent process restored saved geometry and settings");return
         }
-        let directory=FileManager.default.temporaryDirectory.appendingPathComponent("posture-preferences-tests-\(UUID().uuidString)",isDirectory:true)
+        // Honor an explicit TMPDIR (sandboxed runs); Foundation may otherwise pick the per-user folder.
+        let temporary=ProcessInfo.processInfo.environment["TMPDIR"].map{URL(fileURLWithPath:$0,isDirectory:true)} ?? FileManager.default.temporaryDirectory
+        let directory=temporary.appendingPathComponent("posture-preferences-tests-\(UUID().uuidString)",isDirectory:true)
         defer{try? FileManager.default.removeItem(at:directory)}
         let url=directory.appendingPathComponent("preferences.json")
         let store=PreferencesStore(url:url)
+        if CommandLine.arguments.contains("--language-only") {
+            // Sandboxes that deny Foundation's atomic replacement can still verify the
+            // language field with plain fixture writes; the full suite uses store.save.
+            fixtureWrites=true
+            try FileManager.default.createDirectory(at:directory,withIntermediateDirectories:true)
+            var preferences=PosturePreferences();preferences.selectedCameraID="camera-A";preferences.delay=3.5
+            try languageChecks(store:store,preferences:preferences,url:url)
+            print("\(checks) language persistence checks passed");return
+        }
         let missing=try store.load()
         check(missing==nil,"Missing file has no invented calibration")
         var preferences=PosturePreferences()
@@ -132,8 +149,46 @@ import Foundation
         let invalidated=try PreferencesStore(url:url).load()
         check(invalidated?.calibration(for:"camera-A")==nil,"Explicit calibration invalidation survives reload")
         check(invalidated?.delay==3.5,"Invalidation preserves other settings")
+        try languageChecks(store:store,preferences:preferences,url:url)
         let blocked=directory.appendingPathComponent("blocked");try Data("file".utf8).write(to:blocked)
         do{try PreferencesStore(url:blocked.appendingPathComponent("preferences.json")).save(preferences);fatalError("Write failure not thrown")}catch{checks += 1;print("PASS: Save failure is surfaced")}
         print("\(checks) persistence checks passed")
+    }
+    /// Language override persistence: additive, optional and never a reason to drop heights.
+    static func languageChecks(store:PreferencesStore,preferences base:PosturePreferences,url:URL)throws {
+        var preferences=base
+        preferences.calibrations["camera-A"]=SavedCalibration(cameraID:"camera-A",baseline:[0,-0.6,0,0.4,0.5,0.5],yellow:0.8,red:1.3)
+        try save(preferences,store)
+        let baseline=try store.load()!.calibration(for:"camera-A")!.baseline
+        // A profile written before the language field existed (no "language" key).
+        var legacy=try JSONSerialization.jsonObject(with:Data(contentsOf:url)) as! [String:Any]
+        legacy.removeValue(forKey:"language")
+        try JSONSerialization.data(withJSONObject:legacy).write(to:url)
+        let old=try store.load()!
+        check(old.language==nil && old.resolvedLanguageOverride(approved:["en"])==nil,"Legacy profile without language follows system default")
+        check(store.loadLanguageSelection()==nil && old.calibration(for:"camera-A")?.baseline==baseline && old.delay==3.5,"Legacy profile keeps calibration and settings")
+        check(ZoneCatalog.resolve(override:old.language,preferences:["de-AT"],approved:["en","de"])=="de","Default selection negotiates macOS language")
+        for (saved,approved,expected,name) in [("es",["en","es"],"es","Valid approved override"),("pt_BR",["en","pt-BR"],"pt-BR","Underscore override normalizes"),
+                                               ("fr",["en"],nil,"Removed language"),("tlh",["en","es"],nil,"Unknown language"),("../../x",["en"],nil,"Malformed tag"),("",["en"],nil,"Empty tag")] as [(String,[String],String?,String)] {
+            preferences.language=saved;try save(preferences,store)
+            let loaded=try PreferencesStore(url:url).load()!
+            check(loaded.language==saved && store.loadLanguageSelection()==saved,"\(name) persists verbatim")
+            check(loaded.resolvedLanguageOverride(approved:approved)==expected,"\(name) resolves to \(expected ?? "system default")")
+            check(loaded.calibration(for:"camera-A")?.baseline==baseline && loaded.yellow==preferences.yellow && loaded.red==preferences.red && loaded.delay==3.5,"\(name) keeps calibration, thresholds and delay")
+            let effective=ZoneCatalog.resolve(override:loaded.language,preferences:["ja-JP"],approved:approved)
+            check(expected.map{effective==$0} ?? (effective=="en"),"\(name) launches in \(expected ?? "en") without approved system language")
+        }
+        preferences.language=nil;try save(preferences,store)
+        let cleared=try store.load()!
+        check(cleared.language==nil && store.loadLanguageSelection()==nil,"Return to system default clears override")
+        let raw=try JSONSerialization.jsonObject(with:Data(contentsOf:url)) as! [String:Any]
+        check(raw["version"] as? Int==1 && raw["language"]==nil,"Schema version unchanged; default omits language key")
+        // The startup read tolerates a profile that the full loader rejects.
+        var invalid=raw;invalid["delay"]=99;invalid["language"]="es"
+        try JSONSerialization.data(withJSONObject:invalid).write(to:url)
+        check(store.loadLanguageSelection()=="es","Startup language read is independent of other validation")
+        try Data("not json".utf8).write(to:url)
+        check(store.loadLanguageSelection()==nil,"Unreadable profile follows system default")
+        try save(base,store)
     }
 }

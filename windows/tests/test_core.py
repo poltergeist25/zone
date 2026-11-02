@@ -239,7 +239,8 @@ class PersistenceTests(unittest.TestCase):
             store.save(settings)
             self.assertEqual(store.load(), settings)
             data = json.loads(store.path.read_text())
-            self.assertEqual(set(data), {"schema", "camera", "calibration", "forgiveness", "delay", "strength", "red_alert", "yellow", "red", "calibrations"})
+            self.assertEqual(set(data), {"schema", "camera", "calibration", "forgiveness", "delay", "strength", "red_alert", "yellow", "red", "calibrations", "language"})
+            self.assertEqual(data["language"], "system")
             self.assertEqual(list(Path(tmp).iterdir()), [store.path])
 
     def test_corrupt_and_future_settings_fail_closed(self):

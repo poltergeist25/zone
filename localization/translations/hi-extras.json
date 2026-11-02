@@ -1,0 +1,21 @@
+{
+  "ui": {
+    "Language": "भाषा",
+    "System default": "सिस्टम डिफ़ॉल्ट"
+  },
+  "web_ui": {
+    "language_label": "भाषा",
+    "system_default": "सिस्टम डिफ़ॉल्ट",
+    "media_language_note": "रिकॉर्ड किए गए वीडियो अंग्रेज़ी में हैं, अनूदित कैप्शन के साथ।",
+    "english_video_label": "अंग्रेज़ी वीडियो",
+    "captions_label": "कैप्शन"
+  },
+  "installer": {
+    "DesktopShortcut": "डेस्कटॉप शॉर्टकट बनाएँ",
+    "ReleaseCameraFailed": "Zone को कैमरा छोड़ने के लिए नहीं कहा जा सका। Zone बंद करें और फिर कोशिश करें।",
+    "SafeUpdateFailed": "Zone ने सुरक्षित अपडेट की पुष्टि नहीं की। उसकी फ़ाइलें बदली नहीं गई हैं। Zone बंद करें और फिर कोशिश करें।",
+    "OpenAfterUpdate": "Zone अपडेट हो गया। जारी रखने के लिए Start से खोलें; आपकी सेटिंग सहेजी गई हैं।",
+    "CloseBeforeUninstall": "अनइंस्टॉल करने से पहले Zone बंद करें ताकि कैमरा और इतिहास सुरक्षित रूप से छोड़े जा सकें।"
+  },
+  "film_caption": "तब भी जब काम आपको अपने में खींच ले।"
+}

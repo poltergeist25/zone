@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict><key>%.1f seconds</key><dict><key>NSStringLocalizedFormatKey</key><string>%#@seconds@</string><key>seconds</key><dict><key>NSStringFormatSpecTypeKey</key><string>NSStringPluralRuleType</string><key>NSStringFormatValueTypeKey</key><string>f</string><key>zero</key><string>%.1f ثانية</string><key>one</key><string>%.1f ثانية</string><key>two</key><string>%.1f ثانيتان</string><key>few</key><string>%.1f ثوانٍ</string><key>many</key><string>%.1f ثانية</string><key>other</key><string>%.1f ثانية</string></dict></dict></dict></plist>
+

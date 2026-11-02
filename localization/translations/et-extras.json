@@ -1,0 +1,21 @@
+{
+  "ui": {
+    "Language": "Keel",
+    "System default": "Süsteemi vaikeseade"
+  },
+  "web_ui": {
+    "language_label": "Keel",
+    "system_default": "Süsteemi vaikeseade",
+    "media_language_note": "Salvestatud videod on inglise keeles, tõlgitud subtiitritega.",
+    "english_video_label": "Ingliskeelne video",
+    "captions_label": "Subtiitrid"
+  },
+  "installer": {
+    "DesktopShortcut": "Loo töölaua otsetee",
+    "ReleaseCameraFailed": "Zone’il ei saanud paluda kaamerat vabastada. Sulge Zone ja proovi uuesti.",
+    "SafeUpdateFailed": "Zone ei kinnitanud turvalist värskendust. Selle faile pole asendatud. Sulge Zone ja proovi uuesti.",
+    "OpenAfterUpdate": "Zone on värskendatud. Jätkamiseks ava see menüüst Start; sinu seaded on salvestatud.",
+    "CloseBeforeUninstall": "Sulge Zone enne eemaldamist, et selle kaamera ja ajalugu saaks turvaliselt vabastada."
+  },
+  "film_caption": "Ka siis, kui töö sind endasse haarab."
+}

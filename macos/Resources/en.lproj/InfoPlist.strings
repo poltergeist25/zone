@@ -1,0 +1,2 @@
+/* macOS camera permission prompt. Keep the local-processing/privacy meaning. */
+"NSCameraUsageDescription" = "Zone uses your selected camera to calibrate your posture zones and remind you when you leave them. Video is processed on this Mac and is not recorded or uploaded.";

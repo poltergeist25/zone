@@ -1,0 +1,21 @@
+{
+  "ui": {
+    "Language": "Limbă",
+    "System default": "Implicit în sistem"
+  },
+  "web_ui": {
+    "language_label": "Limbă",
+    "system_default": "Implicit în sistem",
+    "media_language_note": "Videoclipurile înregistrate sunt în engleză, cu subtitrări traduse.",
+    "english_video_label": "Video în engleză",
+    "captions_label": "Subtitrări"
+  },
+  "installer": {
+    "DesktopShortcut": "Creează o comandă rapidă pe desktop",
+    "ReleaseCameraFailed": "Zone nu a putut fi rugată să elibereze camera. Închide Zone și încearcă din nou.",
+    "SafeUpdateFailed": "Zone nu a confirmat o actualizare sigură. Fișierele sale nu au fost înlocuite. Închide Zone și încearcă din nou.",
+    "OpenAfterUpdate": "Zone a fost actualizată. Deschide-o din Start pentru a continua; setările sunt salvate.",
+    "CloseBeforeUninstall": "Închide Zone înainte de dezinstalare pentru a elibera în siguranță camera și istoricul."
+  },
+  "film_caption": "Chiar și când munca te absoarbe."
+}

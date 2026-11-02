@@ -1,0 +1,21 @@
+{
+  "ui": {
+    "Language": "Idioma",
+    "System default": "Predeterminado del sistema",
+    "Restart Zone to apply the language.": "Reinicia Zone para aplicar el idioma."
+  },
+  "installer": {
+    "DesktopShortcut": "Crear un acceso directo en el escritorio",
+    "ReleaseCameraFailed": "No se pudo pedir a Zone que liberara la cámara. Cierra Zone e inténtalo de nuevo.",
+    "SafeUpdateFailed": "Zone no confirmó una actualización segura. Sus archivos no se han reemplazado. Cierra Zone e inténtalo de nuevo.",
+    "OpenAfterUpdate": "Zone se ha actualizado. Ábrelo desde Inicio para continuar; tus ajustes están guardados.",
+    "CloseBeforeUninstall": "Cierra Zone antes de desinstalar para que pueda liberar la cámara y el historial de forma segura."
+  },
+  "web_ui": {
+    "language_label": "Idioma",
+    "system_default": "Predeterminado del sistema",
+    "media_language_note": "El vídeo de demostración está en inglés.",
+    "english_video_label": "Vídeo en inglés",
+    "captions_label": "Subtítulos"
+  }
+}

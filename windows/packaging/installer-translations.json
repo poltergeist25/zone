@@ -1,0 +1,284 @@
+{
+  "translations": {
+    "es": {
+      "DesktopShortcut": "Crear un acceso directo en el escritorio",
+      "ReleaseCameraFailed": "No se pudo pedir a Zone que liberara la cámara. Cierra Zone e inténtalo de nuevo.",
+      "SafeUpdateFailed": "Zone no confirmó una actualización segura. Sus archivos no se han reemplazado. Cierra Zone e inténtalo de nuevo.",
+      "OpenAfterUpdate": "Zone se ha actualizado. Ábrelo desde Inicio para continuar; tus ajustes están guardados.",
+      "CloseBeforeUninstall": "Cierra Zone antes de desinstalar para que pueda liberar la cámara y el historial de forma segura."
+    },
+    "fr": {
+      "DesktopShortcut": "Créer un raccourci sur le bureau",
+      "ReleaseCameraFailed": "Impossible de demander à Zone de libérer sa caméra. Fermez Zone et réessayez.",
+      "SafeUpdateFailed": "Zone n’a pas confirmé une mise à jour sûre. Ses fichiers n’ont pas été remplacés. Fermez Zone et réessayez.",
+      "OpenAfterUpdate": "Zone a été mis à jour. Ouvrez-le depuis Démarrer pour continuer ; vos réglages sont enregistrés.",
+      "CloseBeforeUninstall": "Fermez Zone avant la désinstallation pour libérer correctement sa caméra et son historique."
+    },
+    "de": {
+      "DesktopShortcut": "Desktop-Verknüpfung erstellen",
+      "ReleaseCameraFailed": "Zone konnte nicht aufgefordert werden, die Kamera freizugeben. Schließe Zone und versuche es erneut.",
+      "SafeUpdateFailed": "Zone hat kein sicheres Update bestätigt. Seine Dateien wurden nicht ersetzt. Schließe Zone und versuche es erneut.",
+      "OpenAfterUpdate": "Zone wurde aktualisiert. Öffne es über Start, um fortzufahren. Deine Einstellungen sind gespeichert.",
+      "CloseBeforeUninstall": "Schließe Zone vor der Deinstallation, damit Kamera und Verlauf sicher freigegeben werden können."
+    },
+    "pt-BR": {
+      "DesktopShortcut": "Criar um atalho na área de trabalho",
+      "ReleaseCameraFailed": "Não foi possível pedir ao Zone para liberar a câmera. Feche o Zone e tente novamente.",
+      "SafeUpdateFailed": "O Zone não confirmou uma atualização segura. Seus arquivos não foram substituídos. Feche o Zone e tente novamente.",
+      "OpenAfterUpdate": "O Zone foi atualizado. Abra-o pelo menu Iniciar para continuar; suas configurações foram salvas.",
+      "CloseBeforeUninstall": "Feche o Zone antes de desinstalar para liberar sua câmera e o histórico com segurança."
+    },
+    "ja": {
+      "DesktopShortcut": "デスクトップにショートカットを作成",
+      "ReleaseCameraFailed": "Zoneにカメラの解放を要求できませんでした。Zoneを終了して再試行してください。",
+      "SafeUpdateFailed": "Zoneが安全なアップデートを確認できませんでした。ファイルは置き換えていません。Zoneを終了して再試行してください。",
+      "OpenAfterUpdate": "Zoneを更新しました。続けるにはスタートから開いてください。設定は保存されています。",
+      "CloseBeforeUninstall": "カメラと履歴を安全に解放するため、アンインストール前にZoneを終了してください。"
+    },
+    "ko": {
+      "DesktopShortcut": "바탕 화면 바로 가기 만들기",
+      "ReleaseCameraFailed": "Zone에 카메라 해제를 요청하지 못했어요. Zone을 닫고 다시 시도하세요.",
+      "SafeUpdateFailed": "Zone이 안전한 업데이트를 확인하지 못했어요. 파일은 교체되지 않았어요. Zone을 닫고 다시 시도하세요.",
+      "OpenAfterUpdate": "Zone을 업데이트했어요. 계속하려면 시작 메뉴에서 여세요. 설정은 저장돼 있어요.",
+      "CloseBeforeUninstall": "카메라와 기록을 안전하게 해제하려면 제거하기 전에 Zone을 닫으세요."
+    },
+    "zh-Hans": {
+      "DesktopShortcut": "创建桌面快捷方式",
+      "ReleaseCameraFailed": "无法请求 Zone 释放摄像头，请关闭 Zone 后重试。",
+      "SafeUpdateFailed": "Zone 未确认可安全更新，文件尚未替换。请关闭 Zone 后重试。",
+      "OpenAfterUpdate": "Zone 已更新。请从“开始”菜单打开以继续，您的设置已保存。",
+      "CloseBeforeUninstall": "请在卸载前关闭 Zone，以安全释放摄像头和历史记录。"
+    },
+    "ar": {
+      "DesktopShortcut": "إنشاء اختصار على سطح المكتب",
+      "ReleaseCameraFailed": "تعذّر مطالبة Zone بتحرير الكاميرا. أغلق Zone وأعد المحاولة.",
+      "SafeUpdateFailed": "لم يؤكد Zone تحديثًا آمنًا، ولم تُستبدل ملفاته. أغلق Zone وأعد المحاولة.",
+      "OpenAfterUpdate": "تم تحديث Zone. افتحه من قائمة ابدأ للمتابعة؛ إعداداتك محفوظة.",
+      "CloseBeforeUninstall": "أغلق Zone قبل إلغاء تثبيته لتحرير الكاميرا والسجل بأمان."
+    },
+    "he": {
+      "DesktopShortcut": "יצירת קיצור דרך בשולחן העבודה",
+      "ReleaseCameraFailed": "לא ניתן לבקש מ-Zone לשחרר את המצלמה. יש לסגור את Zone ולנסות שוב.",
+      "SafeUpdateFailed": "Zone לא אישר עדכון בטוח. הקבצים לא הוחלפו. יש לסגור את Zone ולנסות שוב.",
+      "OpenAfterUpdate": "Zone עודכן. יש לפתוח אותו מתפריט התחל כדי להמשיך; ההגדרות נשמרו.",
+      "CloseBeforeUninstall": "יש לסגור את Zone לפני הסרתו כדי לשחרר בבטחה את המצלמה וההיסטוריה."
+    },
+    "it": {
+      "DesktopShortcut": "Crea un collegamento sul desktop",
+      "ReleaseCameraFailed": "Impossibile chiedere a Zone di rilasciare la fotocamera. Chiudi Zone e riprova.",
+      "SafeUpdateFailed": "Zone non ha confermato un aggiornamento sicuro. I suoi file non sono stati sostituiti. Chiudi Zone e riprova.",
+      "OpenAfterUpdate": "Zone è stato aggiornato. Aprilo da Start per continuare; le impostazioni sono salvate.",
+      "CloseBeforeUninstall": "Chiudi Zone prima di disinstallarlo, così la fotocamera e la cronologia possono essere rilasciate in sicurezza."
+    },
+    "zh-Hant": {
+      "DesktopShortcut": "建立桌面捷徑",
+      "ReleaseCameraFailed": "無法要求 Zone 釋放相機。請關閉 Zone 後再試一次。",
+      "SafeUpdateFailed": "Zone 未確認可安全更新。其檔案尚未替換。請關閉 Zone 後再試一次。",
+      "OpenAfterUpdate": "Zone 已更新。請從「開始」開啟以繼續；你的設定已儲存。",
+      "CloseBeforeUninstall": "解除安裝前請先關閉 Zone，以安全釋放相機與歷史紀錄。"
+    },
+    "pl": {
+      "DesktopShortcut": "Utwórz skrót na pulpicie",
+      "ReleaseCameraFailed": "Nie udało się poprosić Zone o zwolnienie kamery. Zamknij Zone i spróbuj ponownie.",
+      "SafeUpdateFailed": "Zone nie potwierdził bezpiecznej aktualizacji. Jego pliki nie zostały zastąpione. Zamknij Zone i spróbuj ponownie.",
+      "OpenAfterUpdate": "Zone został zaktualizowany. Otwórz go z menu Start, aby kontynuować; Twoje ustawienia są zapisane.",
+      "CloseBeforeUninstall": "Zamknij Zone przed odinstalowaniem, aby jego kamera i historia mogły zostać bezpiecznie zwolnione."
+    },
+    "id": {
+      "DesktopShortcut": "Buat pintasan desktop",
+      "ReleaseCameraFailed": "Tidak dapat meminta Zone melepas kameranya. Tutup Zone, lalu coba lagi.",
+      "SafeUpdateFailed": "Zone tidak mengonfirmasi pembaruan yang aman. Berkasnya belum diganti. Tutup Zone, lalu coba lagi.",
+      "OpenAfterUpdate": "Zone telah diperbarui. Buka dari Mulai untuk melanjutkan; pengaturan Anda tersimpan.",
+      "CloseBeforeUninstall": "Tutup Zone sebelum mencopot pemasangan agar kamera dan riwayatnya dapat dilepas dengan aman."
+    },
+    "tr": {
+      "DesktopShortcut": "Masaüstü kısayolu oluştur",
+      "ReleaseCameraFailed": "Zone'dan kamerayı serbest bırakması istenemedi. Zone'u kapatıp yeniden deneyin.",
+      "SafeUpdateFailed": "Zone güvenli güncellemeyi onaylamadı. Dosyaları değiştirilmedi. Zone'u kapatıp yeniden deneyin.",
+      "OpenAfterUpdate": "Zone güncellendi. Devam etmek için Başlat'tan açın; ayarlarınız kaydedildi.",
+      "CloseBeforeUninstall": "Kamera ve geçmişin güvenli biçimde serbest bırakılması için kaldırmadan önce Zone'u kapatın."
+    },
+    "ru": {
+      "DesktopShortcut": "Создать ярлык на рабочем столе",
+      "ReleaseCameraFailed": "Не удалось попросить Zone освободить камеру. Закройте Zone и повторите попытку.",
+      "SafeUpdateFailed": "Zone не подтвердил безопасное обновление. Его файлы не заменены. Закройте Zone и повторите попытку.",
+      "OpenAfterUpdate": "Zone обновлён. Для продолжения откройте его через Пуск; настройки сохранены.",
+      "CloseBeforeUninstall": "Закройте Zone перед удалением, чтобы безопасно освободить камеру и историю."
+    },
+    "nl": {
+      "DesktopShortcut": "Maak een snelkoppeling op het bureaublad",
+      "ReleaseCameraFailed": "Kan Zone niet vragen de camera vrij te geven. Sluit Zone en probeer het opnieuw.",
+      "SafeUpdateFailed": "Zone heeft geen veilige update bevestigd. De bestanden zijn niet vervangen. Sluit Zone en probeer het opnieuw.",
+      "OpenAfterUpdate": "Zone is bijgewerkt. Open het vanuit Start om verder te gaan; je instellingen zijn bewaard.",
+      "CloseBeforeUninstall": "Sluit Zone voordat je het verwijdert, zodat de camera en geschiedenis veilig kunnen worden vrijgegeven."
+    },
+    "vi": {
+      "DesktopShortcut": "Tạo lối tắt trên màn hình nền",
+      "ReleaseCameraFailed": "Không thể yêu cầu Zone giải phóng camera. Đóng Zone rồi thử lại.",
+      "SafeUpdateFailed": "Zone chưa xác nhận cập nhật an toàn. Các tệp chưa được thay thế. Đóng Zone rồi thử lại.",
+      "OpenAfterUpdate": "Đã cập nhật Zone. Mở từ Bắt đầu để tiếp tục; cài đặt của bạn đã lưu.",
+      "CloseBeforeUninstall": "Đóng Zone trước khi gỡ cài đặt để giải phóng camera và lịch sử an toàn."
+    },
+    "hi": {
+      "DesktopShortcut": "डेस्कटॉप शॉर्टकट बनाएँ",
+      "ReleaseCameraFailed": "Zone को कैमरा छोड़ने के लिए नहीं कहा जा सका। Zone बंद करें और फिर कोशिश करें।",
+      "SafeUpdateFailed": "Zone ने सुरक्षित अपडेट की पुष्टि नहीं की। उसकी फ़ाइलें बदली नहीं गई हैं। Zone बंद करें और फिर कोशिश करें।",
+      "OpenAfterUpdate": "Zone अपडेट हो गया। जारी रखने के लिए Start से खोलें; आपकी सेटिंग सहेजी गई हैं।",
+      "CloseBeforeUninstall": "अनइंस्टॉल करने से पहले Zone बंद करें ताकि कैमरा और इतिहास सुरक्षित रूप से छोड़े जा सकें।"
+    },
+    "sv": {
+      "DesktopShortcut": "Skapa en skrivbordsgenväg",
+      "ReleaseCameraFailed": "Zone kunde inte ombes att frigöra kameran. Stäng Zone och försök igen.",
+      "SafeUpdateFailed": "Zone bekräftade inte en säker uppdatering. Filerna har inte ersatts. Stäng Zone och försök igen.",
+      "OpenAfterUpdate": "Zone har uppdaterats. Öppna appen från Start för att fortsätta. Dina inställningar är sparade.",
+      "CloseBeforeUninstall": "Stäng Zone före avinstallation så att kamera och historik kan frigöras säkert."
+    },
+    "uk": {
+      "DesktopShortcut": "Створити ярлик на робочому столі",
+      "ReleaseCameraFailed": "Не вдалося попросити Zone звільнити камеру. Закрийте Zone й повторіть спробу.",
+      "SafeUpdateFailed": "Zone не підтвердила безпечне оновлення. Файли не замінено. Закрийте Zone й повторіть спробу.",
+      "OpenAfterUpdate": "Zone оновлено. Відкрийте її з меню «Пуск», щоб продовжити; налаштування збережено.",
+      "CloseBeforeUninstall": "Закрийте Zone перед видаленням, щоб безпечно звільнити камеру й історію."
+    },
+    "cs": {
+      "DesktopShortcut": "Vytvořit zástupce na ploše",
+      "ReleaseCameraFailed": "Zone se nepodařilo požádat o uvolnění kamery. Zavřete Zone a zkuste to znovu.",
+      "SafeUpdateFailed": "Zone nepotvrdila bezpečnou aktualizaci. Její soubory nebyly nahrazeny. Zavřete Zone a zkuste to znovu.",
+      "OpenAfterUpdate": "Zone byla aktualizována. Otevřete ji z nabídky Start a pokračujte; nastavení jsou uložená.",
+      "CloseBeforeUninstall": "Před odinstalací zavřete Zone, aby mohla bezpečně uvolnit kameru a historii."
+    },
+    "th": {
+      "DesktopShortcut": "สร้างทางลัดบนเดสก์ท็อป",
+      "ReleaseCameraFailed": "ขอให้ Zone คืนการใช้งานกล้องไม่ได้ ปิด Zone แล้วลองใหม่",
+      "SafeUpdateFailed": "Zone ไม่ได้ยืนยันว่าอัปเดตอย่างปลอดภัย ยังไม่ได้เปลี่ยนไฟล์ ปิด Zone แล้วลองใหม่",
+      "OpenAfterUpdate": "อัปเดต Zone แล้ว เปิดจากเมนูเริ่มเพื่อทำงานต่อ บันทึกการตั้งค่าของคุณไว้แล้ว",
+      "CloseBeforeUninstall": "ปิด Zone ก่อนถอนการติดตั้งเพื่อให้คืนการใช้งานกล้องและประวัติได้อย่างปลอดภัย"
+    },
+    "ro": {
+      "DesktopShortcut": "Creează o comandă rapidă pe desktop",
+      "ReleaseCameraFailed": "Zone nu a putut fi rugată să elibereze camera. Închide Zone și încearcă din nou.",
+      "SafeUpdateFailed": "Zone nu a confirmat o actualizare sigură. Fișierele sale nu au fost înlocuite. Închide Zone și încearcă din nou.",
+      "OpenAfterUpdate": "Zone a fost actualizată. Deschide-o din Start pentru a continua; setările sunt salvate.",
+      "CloseBeforeUninstall": "Închide Zone înainte de dezinstalare pentru a elibera în siguranță camera și istoricul."
+    },
+    "fi": {
+      "DesktopShortcut": "Luo työpöydän pikakuvake",
+      "ReleaseCameraFailed": "Zonea ei voitu pyytää vapauttamaan kameraansa. Sulje Zone ja yritä uudelleen.",
+      "SafeUpdateFailed": "Zone ei vahvistanut turvallista päivitystä. Sen tiedostoja ei ole korvattu. Sulje Zone ja yritä uudelleen.",
+      "OpenAfterUpdate": "Zone päivitettiin. Jatka avaamalla se Käynnistä-valikosta. Asetuksesi on tallennettu.",
+      "CloseBeforeUninstall": "Sulje Zone ennen asennuksen poistamista, jotta sen kamera ja historia voidaan vapauttaa turvallisesti."
+    },
+    "da": {
+      "DesktopShortcut": "Opret en skrivebordsgenvej",
+      "ReleaseCameraFailed": "Kunne ikke bede Zone om at frigive kameraet. Luk Zone, og prøv igen.",
+      "SafeUpdateFailed": "Zone bekræftede ikke en sikker opdatering. Dets filer er ikke erstattet. Luk Zone, og prøv igen.",
+      "OpenAfterUpdate": "Zone blev opdateret. Åbn det fra Start for at fortsætte; dine indstillinger er gemt.",
+      "CloseBeforeUninstall": "Luk Zone før afinstallation, så kamera og historik kan frigives sikkert."
+    },
+    "nb": {
+      "DesktopShortcut": "Opprett en snarvei på skrivebordet",
+      "ReleaseCameraFailed": "Kunne ikke be Zone om å frigi kameraet. Lukk Zone, og prøv igjen.",
+      "SafeUpdateFailed": "Zone bekreftet ikke en trygg oppdatering. Filene er ikke erstattet. Lukk Zone, og prøv igjen.",
+      "OpenAfterUpdate": "Zone ble oppdatert. Åpne den fra Start for å fortsette; innstillingene dine er lagret.",
+      "CloseBeforeUninstall": "Lukk Zone før avinstallasjon, slik at kamera og historikk kan frigis trygt."
+    },
+    "hu": {
+      "DesktopShortcut": "Asztali parancsikon létrehozása",
+      "ReleaseCameraFailed": "Nem sikerült kérni a Zone-tól a kamera felszabadítását. Zárd be a Zone-t, és próbáld újra.",
+      "SafeUpdateFailed": "A Zone nem igazolta vissza a biztonságos frissítést. A fájljait nem cseréltük le. Zárd be a Zone-t, és próbáld újra.",
+      "OpenAfterUpdate": "A Zone frissült. A folytatáshoz nyisd meg a Start menüből; a beállításaid mentve vannak.",
+      "CloseBeforeUninstall": "Eltávolítás előtt zárd be a Zone-t, hogy a kamera és az előzmények biztonságosan felszabadíthatók legyenek."
+    },
+    "el": {
+      "DesktopShortcut": "Δημιουργία συντόμευσης στην επιφάνεια εργασίας",
+      "ReleaseCameraFailed": "Δεν ήταν δυνατό το αίτημα στο Zone να αποδεσμεύσει την κάμερα. Κλείσε το Zone και δοκίμασε ξανά.",
+      "SafeUpdateFailed": "Το Zone δεν επιβεβαίωσε ασφαλή ενημέρωση. Τα αρχεία του δεν αντικαταστάθηκαν. Κλείσε το Zone και δοκίμασε ξανά.",
+      "OpenAfterUpdate": "Το Zone ενημερώθηκε. Άνοιξέ το από την Έναρξη για συνέχεια· οι ρυθμίσεις σου αποθηκεύτηκαν.",
+      "CloseBeforeUninstall": "Κλείσε το Zone πριν από την απεγκατάσταση ώστε να αποδεσμευτούν με ασφάλεια η κάμερα και το ιστορικό του."
+    },
+    "pt-PT": {
+      "DesktopShortcut": "Criar um atalho no ambiente de trabalho",
+      "ReleaseCameraFailed": "Não foi possível pedir ao Zone para libertar a câmara. Feche o Zone e tente novamente.",
+      "SafeUpdateFailed": "O Zone não confirmou uma atualização segura. Os ficheiros não foram substituídos. Feche o Zone e tente novamente.",
+      "OpenAfterUpdate": "O Zone foi atualizado. Abra-o a partir de Iniciar para continuar; as definições foram guardadas.",
+      "CloseBeforeUninstall": "Feche o Zone antes de desinstalar para que a câmara e o histórico possam ser libertados em segurança."
+    },
+    "bg": {
+      "DesktopShortcut": "Създаване на пряк път на работния плот",
+      "ReleaseCameraFailed": "Zone не можа да бъде помолено да освободи камерата. Затворете Zone и опитайте отново.",
+      "SafeUpdateFailed": "Zone не потвърди безопасна актуализация. Файловете му не са заменени. Затворете Zone и опитайте отново.",
+      "OpenAfterUpdate": "Zone е актуализирано. Отворете го от Старт, за да продължите; настройките ви са запазени.",
+      "CloseBeforeUninstall": "Затворете Zone преди деинсталиране, за да се освободят безопасно камерата и историята."
+    },
+    "sk": {
+      "DesktopShortcut": "Vytvoriť odkaz na ploche",
+      "ReleaseCameraFailed": "Nepodarilo sa požiadať Zone o uvoľnenie kamery. Zatvorte Zone a skúste to znova.",
+      "SafeUpdateFailed": "Zone nepotvrdil bezpečnú aktualizáciu. Jeho súbory neboli nahradené. Zatvorte Zone a skúste to znova.",
+      "OpenAfterUpdate": "Zone bol aktualizovaný. Otvorte ho z ponuky Štart a pokračujte; nastavenia sú uložené.",
+      "CloseBeforeUninstall": "Pred odinštalovaním zatvorte Zone, aby sa kamera a história mohli bezpečne uvoľniť."
+    },
+    "hr": {
+      "DesktopShortcut": "Stvori prečac na radnoj površini",
+      "ReleaseCameraFailed": "Nije moguće zatražiti da Zone oslobodi kameru. Zatvorite Zone i pokušajte ponovno.",
+      "SafeUpdateFailed": "Zone nije potvrdio sigurno ažuriranje. Njegove datoteke nisu zamijenjene. Zatvorite Zone i pokušajte ponovno.",
+      "OpenAfterUpdate": "Zone je ažuriran. Otvorite ga iz izbornika Start za nastavak; postavke su spremljene.",
+      "CloseBeforeUninstall": "Zatvorite Zone prije deinstalacije kako bi se kamera i povijest mogli sigurno osloboditi."
+    },
+    "lt": {
+      "DesktopShortcut": "Sukurti darbalaukio nuorodą",
+      "ReleaseCameraFailed": "Nepavyko paprašyti Zone atlaisvinti kamerą. Uždarykite Zone ir bandykite dar kartą.",
+      "SafeUpdateFailed": "Zone nepatvirtino saugaus naujinimo. Failai nepakeisti. Uždarykite Zone ir bandykite dar kartą.",
+      "OpenAfterUpdate": "Zone atnaujinta. Atverkite ją iš Pradžios meniu, kad tęstumėte; nustatymai išsaugoti.",
+      "CloseBeforeUninstall": "Prieš šalindami uždarykite Zone, kad kamerą ir istoriją būtų galima saugiai atlaisvinti."
+    },
+    "sr-Latn": {
+      "DesktopShortcut": "Napravi prečicu na radnoj površini",
+      "ReleaseCameraFailed": "Nije bilo moguće zatražiti da Zone oslobodi kameru. Zatvorite Zone i pokušajte ponovo.",
+      "SafeUpdateFailed": "Zone nije potvrdio bezbedno ažuriranje. Njegove datoteke nisu zamenjene. Zatvorite Zone i pokušajte ponovo.",
+      "OpenAfterUpdate": "Zone je ažuriran. Otvorite ga iz menija Start da nastavite; podešavanja su sačuvana.",
+      "CloseBeforeUninstall": "Zatvorite Zone pre deinstalacije da bi kamera i istorija mogli bezbedno da se oslobode."
+    },
+    "sr-Cyrl": {
+      "DesktopShortcut": "Направи пречицу на радној површини",
+      "ReleaseCameraFailed": "Није било могуће затражити да Zone ослободи камеру. Затворите Zone и покушајте поново.",
+      "SafeUpdateFailed": "Zone није потврдио безбедно ажурирање. Његове датотеке нису замењене. Затворите Zone и покушајте поново.",
+      "OpenAfterUpdate": "Zone је ажуриран. Отворите га из менија Start да наставите; подешавања су сачувана.",
+      "CloseBeforeUninstall": "Затворите Zone пре деинсталације да би камера и историја могли безбедно да се ослободе."
+    },
+    "sl": {
+      "DesktopShortcut": "Ustvari bližnjico na namizju",
+      "ReleaseCameraFailed": "Zone ni bilo mogoče zaprositi za sprostitev kamere. Zaprite Zone in poskusite znova.",
+      "SafeUpdateFailed": "Zone ni potrdil varne posodobitve. Njegove datoteke niso bile zamenjane. Zaprite Zone in poskusite znova.",
+      "OpenAfterUpdate": "Zone je posodobljen. Za nadaljevanje ga odprite iz menija Start; vaše nastavitve so shranjene.",
+      "CloseBeforeUninstall": "Pred odstranitvijo zaprite Zone, da se kamera in zgodovina varno sprostita."
+    },
+    "et": {
+      "DesktopShortcut": "Loo töölaua otsetee",
+      "ReleaseCameraFailed": "Zone’il ei saanud paluda kaamerat vabastada. Sulge Zone ja proovi uuesti.",
+      "SafeUpdateFailed": "Zone ei kinnitanud turvalist värskendust. Selle faile pole asendatud. Sulge Zone ja proovi uuesti.",
+      "OpenAfterUpdate": "Zone on värskendatud. Jätkamiseks ava see menüüst Start; sinu seaded on salvestatud.",
+      "CloseBeforeUninstall": "Sulge Zone enne eemaldamist, et selle kaamera ja ajalugu saaks turvaliselt vabastada."
+    },
+    "ms": {
+      "DesktopShortcut": "Cipta pintasan desktop",
+      "ReleaseCameraFailed": "Zone tidak dapat diminta melepaskan kameranya. Tutup Zone dan cuba lagi.",
+      "SafeUpdateFailed": "Zone tidak mengesahkan kemas kini selamat. Failnya belum diganti. Tutup Zone dan cuba lagi.",
+      "OpenAfterUpdate": "Zone telah dikemas kini. Bukanya daripada Start untuk meneruskan; tetapan anda disimpan.",
+      "CloseBeforeUninstall": "Tutup Zone sebelum menyahpasang supaya kamera dan sejarahnya dapat dilepaskan dengan selamat."
+    },
+    "lv": {
+      "DesktopShortcut": "Izveidot darbvirsmas saīsni",
+      "ReleaseCameraFailed": "Neizdevās lūgt Zone atbrīvot kameru. Aizveriet Zone un mēģiniet vēlreiz.",
+      "SafeUpdateFailed": "Zone neapstiprināja drošu atjauninājumu. Tās faili nav aizstāti. Aizveriet Zone un mēģiniet vēlreiz.",
+      "OpenAfterUpdate": "Zone ir atjaunināta. Atveriet to no izvēlnes Sākt, lai turpinātu; jūsu iestatījumi ir saglabāti.",
+      "CloseBeforeUninstall": "Pirms atinstalēšanas aizveriet Zone, lai tās kameru un vēsturi varētu droši atbrīvot."
+    },
+    "fil": {
+      "DesktopShortcut": "Gumawa ng desktop shortcut",
+      "ReleaseCameraFailed": "Hindi maipahiling sa Zone na bitawan ang camera nito. Isara ang Zone at subukang muli.",
+      "SafeUpdateFailed": "Hindi kinumpirma ng Zone ang ligtas na update. Hindi napalitan ang mga file nito. Isara ang Zone at subukang muli.",
+      "OpenAfterUpdate": "Na-update ang Zone. Buksan ito mula sa Start para magpatuloy; naka-save ang mga setting mo.",
+      "CloseBeforeUninstall": "Isara ang Zone bago mag-uninstall para ligtas na mabitawan ang camera at history nito."
+    }
+  }
+}

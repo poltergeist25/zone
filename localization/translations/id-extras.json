@@ -1,0 +1,21 @@
+{
+  "ui": {
+    "Language": "Bahasa",
+    "System default": "Bawaan sistem"
+  },
+  "web_ui": {
+    "language_label": "Bahasa",
+    "system_default": "Bawaan sistem",
+    "media_language_note": "Video rekaman berbahasa Inggris, dengan takarir terjemahan.",
+    "english_video_label": "Video bahasa Inggris",
+    "captions_label": "Takarir"
+  },
+  "installer": {
+    "DesktopShortcut": "Buat pintasan desktop",
+    "ReleaseCameraFailed": "Tidak dapat meminta Zone melepas kameranya. Tutup Zone, lalu coba lagi.",
+    "SafeUpdateFailed": "Zone tidak mengonfirmasi pembaruan yang aman. Berkasnya belum diganti. Tutup Zone, lalu coba lagi.",
+    "OpenAfterUpdate": "Zone telah diperbarui. Buka dari Mulai untuk melanjutkan; pengaturan Anda tersimpan.",
+    "CloseBeforeUninstall": "Tutup Zone sebelum mencopot pemasangan agar kamera dan riwayatnya dapat dilepas dengan aman."
+  },
+  "film_caption": "Bahkan saat pekerjaan menyita perhatian Anda."
+}

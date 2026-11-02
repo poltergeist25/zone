@@ -1,4 +1,6 @@
 """One camera and one inference owner; no frame recording or networking."""
+
+from .i18n import t
 import hashlib
 import os
 import platform
@@ -16,7 +18,7 @@ MODEL_SHA256 = "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff
 
 def verify_model(path):
     if hashlib.sha256(Path(path).read_bytes()).hexdigest() != MODEL_SHA256:
-        raise ValueError("Face model is missing or changed. Run bootstrap again.")
+        raise ValueError(t("Face model is missing or changed. Run bootstrap again."))
 
 
 def make_landmarker(model_path):
@@ -61,7 +63,7 @@ def decode_faces(result):
 
 def cameras():
     if platform.system() != "Windows":
-        raise RuntimeError("Camera access for this target is Windows-only.")
+        raise RuntimeError(t("Camera access for this target is Windows-only."))
     import cv2
     from cv2_enumerate_cameras import enumerate_cameras
     return list(enumerate_cameras(cv2.CAP_DSHOW))
@@ -81,7 +83,7 @@ class CameraWorker(QThread):
         detector = None
         try:
             if platform.system() != "Windows":
-                raise RuntimeError("This camera target runs on Windows only.")
+                raise RuntimeError(t("This camera target runs on Windows only."))
             import cv2
             cv2.setNumThreads(1)
             detector = make_landmarker(self.model_path)
@@ -89,14 +91,14 @@ class CameraWorker(QThread):
                 return
             matches = [item for item in cameras() if item.path == self.camera_path]
             if len(matches) != 1:
-                raise RuntimeError("Your selected camera is unavailable. Choose it again; no other camera was opened.")
+                raise RuntimeError(t("Your selected camera is unavailable. Choose it again; no other camera was opened."))
             camera_index = matches[0].index
             capture = cv2.VideoCapture(camera_index, cv2.CAP_DSHOW)
             if not capture.isOpened():
-                raise RuntimeError("Couldn’t open this camera. Check Windows camera privacy settings and try again.")
+                raise RuntimeError(t("Couldn’t open this camera. Check Windows camera privacy settings and try again."))
             current = [item for item in cameras() if item.path == self.camera_path]
             if len(current) != 1 or current[0].index != camera_index:
-                raise RuntimeError("Camera devices changed while opening. Camera off; select your camera again.")
+                raise RuntimeError(t("Camera devices changed while opening. Camera off; select your camera again."))
             capture.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
             capture.set(cv2.CAP_PROP_FRAME_HEIGHT, 360)
             capture.set(cv2.CAP_PROP_FPS, 6)
@@ -108,7 +110,7 @@ class CameraWorker(QThread):
                 if self.isInterruptionRequested():
                     break
                 if not ok:
-                    raise RuntimeError("Camera disconnected. Turn Camera on to retry.")
+                    raise RuntimeError(t("Camera disconnected. Turn Camera on to retry."))
                 observed_at = time.monotonic()
                 timestamp = max(last_ms+1, int(observed_at*1000))
                 last_ms = timestamp

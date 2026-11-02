@@ -1,0 +1,2265 @@
+{
+  "demo.basic_functionality_only": {
+    "source": "demo/demo.js",
+    "kind": "runtime",
+    "note": "Complete browser-demo status, action, guide or recovery message. Do not alter camera semantics."
+  },
+  "demo.live_demo_unavailable_in_this_browser": {
+    "source": "demo/demo.js",
+    "kind": "runtime",
+    "note": "Complete browser-demo status, action, guide or recovery message. Do not alter camera semantics."
+  },
+  "demo.camera_off": {
+    "source": "demo/demo.js",
+    "kind": "runtime",
+    "note": "Complete browser-demo status, action, guide or recovery message. Do not alter camera semantics."
+  },
+  "demo.try_in_the_browser": {
+    "source": "demo/demo.js",
+    "kind": "runtime",
+    "note": "Complete browser-demo status, action, guide or recovery message. Do not alter camera semantics."
+  },
+  "demo.keep_your_face_in_view_to_set_your_height": {
+    "source": "demo/demo.js",
+    "kind": "runtime",
+    "note": "Complete browser-demo status, action, guide or recovery message. Do not alter camera semantics."
+  },
+  "demo.come_back_into_view_to_continue": {
+    "source": "demo/demo.js",
+    "kind": "runtime",
+    "note": "Complete browser-demo status, action, guide or recovery message. Do not alter camera semantics."
+  },
+  "demo.finding_you": {
+    "source": "demo/demo.js",
+    "kind": "runtime",
+    "note": "Complete browser-demo status, action, guide or recovery message. Do not alter camera semantics."
+  },
+  "demo.sit_upright_then_set_your_height": {
+    "source": "demo/demo.js",
+    "kind": "runtime",
+    "note": "Complete browser-demo status, action, guide or recovery message. Do not alter camera semantics."
+  },
+  "demo.hold_still_for_two_seconds": {
+    "source": "demo/demo.js",
+    "kind": "runtime",
+    "note": "Complete browser-demo status, action, guide or recovery message. Do not alter camera semantics."
+  },
+  "demo.hold_still_a_moment_we_re_setting_your_height": {
+    "source": "demo/demo.js",
+    "kind": "runtime",
+    "note": "Complete browser-demo status, action, guide or recovery message. Do not alter camera semantics."
+  },
+  "demo.reset_height": {
+    "source": "demo/demo.js",
+    "kind": "runtime",
+    "note": "Complete browser-demo status, action, guide or recovery message. Do not alter camera semantics."
+  },
+  "demo.in_green": {
+    "source": "demo/demo.js",
+    "kind": "runtime",
+    "note": "Complete browser-demo status, action, guide or recovery message. Do not alter camera semantics."
+  },
+  "demo.in_yellow": {
+    "source": "demo/demo.js",
+    "kind": "runtime",
+    "note": "Complete browser-demo status, action, guide or recovery message. Do not alter camera semantics."
+  },
+  "demo.in_red": {
+    "source": "demo/demo.js",
+    "kind": "runtime",
+    "note": "Complete browser-demo status, action, guide or recovery message. Do not alter camera semantics."
+  },
+  "demo.back_in_green_the_cue_is_gone": {
+    "source": "demo/demo.js",
+    "kind": "runtime",
+    "note": "Complete browser-demo status, action, guide or recovery message. Do not alter camera semantics."
+  },
+  "demo.try_slouching_a_little": {
+    "source": "demo/demo.js",
+    "kind": "runtime",
+    "note": "Complete browser-demo status, action, guide or recovery message. Do not alter camera semantics."
+  },
+  "demo.that_s_yellow_now_sit_upright": {
+    "source": "demo/demo.js",
+    "kind": "runtime",
+    "note": "Complete browser-demo status, action, guide or recovery message. Do not alter camera semantics."
+  },
+  "demo.that_s_red_now_sit_upright": {
+    "source": "demo/demo.js",
+    "kind": "runtime",
+    "note": "Complete browser-demo status, action, guide or recovery message. Do not alter camera semantics."
+  },
+  "demo.tracking_stalled_try_the_demo_again": {
+    "source": "demo/demo.js",
+    "kind": "runtime",
+    "note": "Complete browser-demo status, action, guide or recovery message. Do not alter camera semantics."
+  },
+  "demo.your_camera_couldn_t_be_read_try_the_demo_again": {
+    "source": "demo/demo.js",
+    "kind": "runtime",
+    "note": "Complete browser-demo status, action, guide or recovery message. Do not alter camera semantics."
+  },
+  "demo.this_demo_needs_a_current_browser_with_camera_support_try_chrome": {
+    "source": "demo/demo.js",
+    "kind": "runtime",
+    "note": "Complete browser-demo status, action, guide or recovery message. Do not alter camera semantics."
+  },
+  "demo.stop_demo": {
+    "source": "demo/demo.js",
+    "kind": "runtime",
+    "note": "Complete browser-demo status, action, guide or recovery message. Do not alter camera semantics."
+  },
+  "demo.getting_ready": {
+    "source": "demo/demo.js",
+    "kind": "runtime",
+    "note": "Complete browser-demo status, action, guide or recovery message. Do not alter camera semantics."
+  },
+  "demo.allow_camera_access_to_try_zone": {
+    "source": "demo/demo.js",
+    "kind": "runtime",
+    "note": "Complete browser-demo status, action, guide or recovery message. Do not alter camera semantics."
+  },
+  "demo.setup_took_too_long_check_camera_access_and_try_again": {
+    "source": "demo/demo.js",
+    "kind": "runtime",
+    "note": "Complete browser-demo status, action, guide or recovery message. Do not alter camera semantics."
+  },
+  "demo.your_camera_disconnected_reconnect_it_and_try_again": {
+    "source": "demo/demo.js",
+    "kind": "runtime",
+    "note": "Complete browser-demo status, action, guide or recovery message. Do not alter camera semantics."
+  },
+  "demo.loading_the_on_device_tracker": {
+    "source": "demo/demo.js",
+    "kind": "runtime",
+    "note": "Complete browser-demo status, action, guide or recovery message. Do not alter camera semantics."
+  },
+  "demo.the_tracker_couldn_t_load_refresh_the_page_and_try_again": {
+    "source": "demo/demo.js",
+    "kind": "runtime",
+    "note": "Complete browser-demo status, action, guide or recovery message. Do not alter camera semantics."
+  },
+  "demo.the_tracker_couldn_t_run_in_this_browser_try_a_current_chrome_ed": {
+    "source": "demo/demo.js",
+    "kind": "runtime",
+    "note": "Complete browser-demo status, action, guide or recovery message. Do not alter camera semantics."
+  },
+  "demo.set_my_height": {
+    "source": "demo/demo.js",
+    "kind": "runtime",
+    "note": "Complete browser-demo status, action, guide or recovery message. Do not alter camera semantics."
+  },
+  "demo.pause_live_demo": {
+    "source": "demo/demo.js",
+    "kind": "runtime",
+    "note": "Complete browser-demo status, action, guide or recovery message. Do not alter camera semantics."
+  },
+  "demo.camera_access_was_declined_allow_this_site_s_camera_in_your_brow": {
+    "source": "demo/demo.js",
+    "kind": "runtime",
+    "note": "Complete browser-demo status, action, guide or recovery message. Do not alter camera semantics."
+  },
+  "demo.no_camera_was_found_connect_one_and_try_again": {
+    "source": "demo/demo.js",
+    "kind": "runtime",
+    "note": "Complete browser-demo status, action, guide or recovery message. Do not alter camera semantics."
+  },
+  "demo.your_camera_is_busy_or_unavailable_close_other_camera_apps_and_t": {
+    "source": "demo/demo.js",
+    "kind": "runtime",
+    "note": "Complete browser-demo status, action, guide or recovery message. Do not alter camera semantics."
+  },
+  "demo.your_camera_couldn_t_start_check_camera_access_and_try_again": {
+    "source": "demo/demo.js",
+    "kind": "runtime",
+    "note": "Complete browser-demo status, action, guide or recovery message. Do not alter camera semantics."
+  },
+  "demo.resume_live_demo": {
+    "source": "demo/demo.js",
+    "kind": "runtime",
+    "note": "Complete browser-demo status, action, guide or recovery message. Do not alter camera semantics."
+  },
+  "demo.demo_paused": {
+    "source": "demo/demo.js",
+    "kind": "runtime",
+    "note": "Complete browser-demo status, action, guide or recovery message. Do not alter camera semantics."
+  },
+  "demo.tracking_resumed": {
+    "source": "demo/demo.js",
+    "kind": "runtime",
+    "note": "Complete browser-demo status, action, guide or recovery message. Do not alter camera semantics."
+  },
+  "demo.your_camera_couldn_t_resume_try_the_demo_again": {
+    "source": "demo/demo.js",
+    "kind": "runtime",
+    "note": "Complete browser-demo status, action, guide or recovery message. Do not alter camera semantics."
+  },
+  "demo.setting_height": {
+    "source": "demo/demo.js",
+    "kind": "runtime",
+    "note": "Complete browser-demo status, action, guide or recovery message. Do not alter camera semantics."
+  },
+  "playback.play_demo": {
+    "source": "app.js",
+    "kind": "runtime",
+    "note": "Accessible video playback action or unavailable-video recovery. Keep demo and film meanings distinct."
+  },
+  "playback.pause_demo": {
+    "source": "app.js",
+    "kind": "runtime",
+    "note": "Accessible video playback action or unavailable-video recovery. Keep demo and film meanings distinct."
+  },
+  "playback.play_film": {
+    "source": "app.js",
+    "kind": "runtime",
+    "note": "Accessible video playback action or unavailable-video recovery. Keep demo and film meanings distinct."
+  },
+  "playback.pause_film": {
+    "source": "app.js",
+    "kind": "runtime",
+    "note": "Accessible video playback action or unavailable-video recovery. Keep demo and film meanings distinct."
+  },
+  "playback.missing_demo": {
+    "source": "app.js",
+    "kind": "runtime",
+    "note": "Accessible video playback action or unavailable-video recovery. Keep demo and film meanings distinct."
+  },
+  "playback.missing_film": {
+    "source": "app.js",
+    "kind": "runtime",
+    "note": "Accessible video playback action or unavailable-video recovery. Keep demo and film meanings distinct."
+  },
+  "alternatives.content.001": {
+    "source": "alternatives.html",
+    "kind": "attribute",
+    "element": "html/head",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "alternatives.title.002": {
+    "source": "alternatives.html",
+    "kind": "text",
+    "element": "html/head/title",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "alternatives.a.003": {
+    "source": "alternatives.html",
+    "kind": "text",
+    "element": "html/body/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "alternatives.aria_label.004": {
+    "source": "alternatives.html",
+    "kind": "attribute",
+    "element": "html/body/div/header",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "alternatives.aria_label.005": {
+    "source": "alternatives.html",
+    "kind": "attribute",
+    "element": "html/body/div/header",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "alternatives.a.006": {
+    "source": "alternatives.html",
+    "kind": "text",
+    "element": "div/header/nav/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "alternatives.a.007": {
+    "source": "alternatives.html",
+    "kind": "text",
+    "element": "div/header/nav/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "alternatives.a.008": {
+    "source": "alternatives.html",
+    "kind": "text",
+    "element": "div/header/nav/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "alternatives.a.009": {
+    "source": "alternatives.html",
+    "kind": "text",
+    "element": "div/header/nav/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "alternatives.a.010": {
+    "source": "alternatives.html",
+    "kind": "text",
+    "element": "div/header/nav/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "alternatives.span.011": {
+    "source": "alternatives.html",
+    "kind": "text",
+    "element": "body/div/header/span",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "alternatives.h1.012": {
+    "source": "alternatives.html",
+    "kind": "text",
+    "element": "main/section/div/h1",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "alternatives.h1.013": {
+    "source": "alternatives.html",
+    "kind": "text",
+    "element": "main/section/div/h1",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "alternatives.p.014": {
+    "source": "alternatives.html",
+    "kind": "text",
+    "element": "main/section/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "alternatives.p.015": {
+    "source": "alternatives.html",
+    "kind": "text",
+    "element": "main/section/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "alternatives.h2.016": {
+    "source": "alternatives.html",
+    "kind": "text",
+    "element": "body/main/section/h2",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "alternatives.h2.017": {
+    "source": "alternatives.html",
+    "kind": "text",
+    "element": "body/main/section/h2",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "alternatives.h3.018": {
+    "source": "alternatives.html",
+    "kind": "text",
+    "element": "main/section/div/h3",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "alternatives.p.019": {
+    "source": "alternatives.html",
+    "kind": "text",
+    "element": "main/section/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "alternatives.p.020": {
+    "source": "alternatives.html",
+    "kind": "text",
+    "element": "main/section/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "alternatives.p.021": {
+    "source": "alternatives.html",
+    "kind": "text",
+    "element": "main/section/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "alternatives.a.022": {
+    "source": "alternatives.html",
+    "kind": "text",
+    "element": "section/div/p/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "alternatives.h2.023": {
+    "source": "alternatives.html",
+    "kind": "text",
+    "element": "body/main/section/h2",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "alternatives.h2.024": {
+    "source": "alternatives.html",
+    "kind": "text",
+    "element": "body/main/section/h2",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "alternatives.h3.025": {
+    "source": "alternatives.html",
+    "kind": "text",
+    "element": "main/section/div/h3",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "alternatives.p.026": {
+    "source": "alternatives.html",
+    "kind": "text",
+    "element": "main/section/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "alternatives.p.027": {
+    "source": "alternatives.html",
+    "kind": "text",
+    "element": "main/section/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "alternatives.h2.028": {
+    "source": "alternatives.html",
+    "kind": "text",
+    "element": "body/main/section/h2",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "alternatives.h2.029": {
+    "source": "alternatives.html",
+    "kind": "text",
+    "element": "body/main/section/h2",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "alternatives.h3.030": {
+    "source": "alternatives.html",
+    "kind": "text",
+    "element": "main/section/div/h3",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "alternatives.p.031": {
+    "source": "alternatives.html",
+    "kind": "text",
+    "element": "main/section/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "alternatives.p.032": {
+    "source": "alternatives.html",
+    "kind": "text",
+    "element": "main/section/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "alternatives.h2.033": {
+    "source": "alternatives.html",
+    "kind": "text",
+    "element": "body/main/section/h2",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "alternatives.h2.034": {
+    "source": "alternatives.html",
+    "kind": "text",
+    "element": "body/main/section/h2",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "alternatives.h3.035": {
+    "source": "alternatives.html",
+    "kind": "text",
+    "element": "main/section/div/h3",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "alternatives.p.036": {
+    "source": "alternatives.html",
+    "kind": "text",
+    "element": "main/section/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "alternatives.p.037": {
+    "source": "alternatives.html",
+    "kind": "text",
+    "element": "main/section/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "alternatives.h2.038": {
+    "source": "alternatives.html",
+    "kind": "text",
+    "element": "main/section/div/h2",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "alternatives.h2.039": {
+    "source": "alternatives.html",
+    "kind": "text",
+    "element": "main/section/div/h2",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "alternatives.p.040": {
+    "source": "alternatives.html",
+    "kind": "text",
+    "element": "section/div/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "alternatives.a.041": {
+    "source": "alternatives.html",
+    "kind": "text",
+    "element": "div/div/p/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "alternatives.a.042": {
+    "source": "alternatives.html",
+    "kind": "text",
+    "element": "div/div/p/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "alternatives.p.043": {
+    "source": "alternatives.html",
+    "kind": "text",
+    "element": "footer/div/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "alternatives.p.044": {
+    "source": "alternatives.html",
+    "kind": "text",
+    "element": "footer/div/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "alternatives.p.045": {
+    "source": "alternatives.html",
+    "kind": "text",
+    "element": "footer/div/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "alternatives.a.046": {
+    "source": "alternatives.html",
+    "kind": "text",
+    "element": "footer/div/div/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.content.001": {
+    "source": "audiences.html",
+    "kind": "attribute",
+    "element": "html/head",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.title.002": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "html/head/title",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.a.003": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "html/body/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.aria_label.004": {
+    "source": "audiences.html",
+    "kind": "attribute",
+    "element": "html/body/div/header",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.aria_label.005": {
+    "source": "audiences.html",
+    "kind": "attribute",
+    "element": "html/body/div/header",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.a.006": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "div/header/nav/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.a.007": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "div/header/nav/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.a.008": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "div/header/nav/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.a.009": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "div/header/nav/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.a.010": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "div/header/nav/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.a.011": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "div/header/nav/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.span.012": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "body/div/header/span",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.h1.013": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "main/section/div/h1",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.h1.014": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "main/section/div/h1",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.p.015": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "section/div/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.p.016": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "section/div/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.aria_label.017": {
+    "source": "audiences.html",
+    "kind": "attribute",
+    "element": "body/main/section/div",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.a.018": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "section/div/nav/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.a.019": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "section/div/nav/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.a.020": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "section/div/nav/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.h2.021": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "main/section/div/h2",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.h2.022": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "main/section/div/h2",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.p.023": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "section/div/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.p.024": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "section/div/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.p.025": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "section/div/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.aria_label.026": {
+    "source": "audiences.html",
+    "kind": "attribute",
+    "element": "main/section/div/figure",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.alt.027": {
+    "source": "audiences.html",
+    "kind": "attribute",
+    "element": "section/div/figure/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.figcaption.028": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "section/div/figure/figcaption",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.aria_label.029": {
+    "source": "audiences.html",
+    "kind": "attribute",
+    "element": "main/section/div/figure",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.alt.030": {
+    "source": "audiences.html",
+    "kind": "attribute",
+    "element": "section/div/figure/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.figcaption.031": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "section/div/figure/figcaption",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.aria_label.032": {
+    "source": "audiences.html",
+    "kind": "attribute",
+    "element": "main/section/div/figure",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.video.033": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "section/div/figure/video",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.a.034": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "div/figure/video/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.figcaption.035": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "section/div/figure/figcaption",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.summary.036": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "div/figure/details/summary",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.p.037": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "figure/details/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.h2.038": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "main/section/div/h2",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.h2.039": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "main/section/div/h2",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.p.040": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "section/div/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.p.041": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "section/div/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.p.042": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "section/div/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.aria_label.043": {
+    "source": "audiences.html",
+    "kind": "attribute",
+    "element": "main/section/div/figure",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.alt.044": {
+    "source": "audiences.html",
+    "kind": "attribute",
+    "element": "section/div/figure/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.figcaption.045": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "section/div/figure/figcaption",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.aria_label.046": {
+    "source": "audiences.html",
+    "kind": "attribute",
+    "element": "main/section/div/figure",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.alt.047": {
+    "source": "audiences.html",
+    "kind": "attribute",
+    "element": "section/div/figure/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.figcaption.048": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "section/div/figure/figcaption",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.aria_label.049": {
+    "source": "audiences.html",
+    "kind": "attribute",
+    "element": "main/section/div/figure",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.video.050": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "section/div/figure/video",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.a.051": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "div/figure/video/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.figcaption.052": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "section/div/figure/figcaption",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.summary.053": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "div/figure/details/summary",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.p.054": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "figure/details/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.h2.055": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "main/section/div/h2",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.h2.056": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "main/section/div/h2",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.p.057": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "section/div/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.p.058": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "section/div/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.p.059": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "section/div/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.aria_label.060": {
+    "source": "audiences.html",
+    "kind": "attribute",
+    "element": "main/section/div/figure",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.alt.061": {
+    "source": "audiences.html",
+    "kind": "attribute",
+    "element": "section/div/figure/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.figcaption.062": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "section/div/figure/figcaption",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.aria_label.063": {
+    "source": "audiences.html",
+    "kind": "attribute",
+    "element": "main/section/div/figure",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.alt.064": {
+    "source": "audiences.html",
+    "kind": "attribute",
+    "element": "section/div/figure/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.figcaption.065": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "section/div/figure/figcaption",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.aria_label.066": {
+    "source": "audiences.html",
+    "kind": "attribute",
+    "element": "main/section/div/figure",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.video.067": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "section/div/figure/video",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.a.068": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "div/figure/video/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.figcaption.069": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "section/div/figure/figcaption",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.summary.070": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "div/figure/details/summary",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.p.071": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "figure/details/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.h2.072": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "section/div/div/h2",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.h2.073": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "section/div/div/h2",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.a.074": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "section/div/div/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.p.075": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "section/div/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.p.076": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "section/div/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.p.077": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "section/div/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.a.078": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "div/div/p/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.a.079": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "div/div/p/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.p.080": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "footer/div/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.p.081": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "footer/div/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.p.082": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "footer/div/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "audiences.a.083": {
+    "source": "audiences.html",
+    "kind": "text",
+    "element": "footer/div/div/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "getting_started.content.001": {
+    "source": "getting-started.html",
+    "kind": "attribute",
+    "element": "html/head",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "getting_started.title.002": {
+    "source": "getting-started.html",
+    "kind": "text",
+    "element": "html/head/title",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "getting_started.a.003": {
+    "source": "getting-started.html",
+    "kind": "text",
+    "element": "html/body/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "getting_started.aria_label.004": {
+    "source": "getting-started.html",
+    "kind": "attribute",
+    "element": "html/body/div/header",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "getting_started.aria_label.005": {
+    "source": "getting-started.html",
+    "kind": "attribute",
+    "element": "html/body/div/header",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "getting_started.a.006": {
+    "source": "getting-started.html",
+    "kind": "text",
+    "element": "div/header/nav/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "getting_started.a.007": {
+    "source": "getting-started.html",
+    "kind": "text",
+    "element": "div/header/nav/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "getting_started.a.008": {
+    "source": "getting-started.html",
+    "kind": "text",
+    "element": "div/header/nav/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "getting_started.a.009": {
+    "source": "getting-started.html",
+    "kind": "text",
+    "element": "div/header/nav/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "getting_started.a.010": {
+    "source": "getting-started.html",
+    "kind": "text",
+    "element": "div/header/nav/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "getting_started.span.011": {
+    "source": "getting-started.html",
+    "kind": "text",
+    "element": "body/div/header/span",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "getting_started.h1.012": {
+    "source": "getting-started.html",
+    "kind": "text",
+    "element": "main/section/div/h1",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "getting_started.h1.013": {
+    "source": "getting-started.html",
+    "kind": "text",
+    "element": "main/section/div/h1",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "getting_started.p.014": {
+    "source": "getting-started.html",
+    "kind": "text",
+    "element": "main/section/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "getting_started.p.015": {
+    "source": "getting-started.html",
+    "kind": "text",
+    "element": "main/section/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "getting_started.h2.016": {
+    "source": "getting-started.html",
+    "kind": "text",
+    "element": "main/section/div/h2",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "getting_started.p.017": {
+    "source": "getting-started.html",
+    "kind": "text",
+    "element": "main/section/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "getting_started.p.018": {
+    "source": "getting-started.html",
+    "kind": "text",
+    "element": "main/section/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "getting_started.p.019": {
+    "source": "getting-started.html",
+    "kind": "text",
+    "element": "main/section/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "getting_started.h2.020": {
+    "source": "getting-started.html",
+    "kind": "text",
+    "element": "main/section/div/h2",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "getting_started.h2.021": {
+    "source": "getting-started.html",
+    "kind": "text",
+    "element": "main/section/div/h2",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "getting_started.p.022": {
+    "source": "getting-started.html",
+    "kind": "text",
+    "element": "main/section/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "getting_started.h3.023": {
+    "source": "getting-started.html",
+    "kind": "text",
+    "element": "ol/li/div/h3",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "getting_started.p.024": {
+    "source": "getting-started.html",
+    "kind": "text",
+    "element": "ol/li/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "getting_started.h3.025": {
+    "source": "getting-started.html",
+    "kind": "text",
+    "element": "ol/li/div/h3",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "getting_started.p.026": {
+    "source": "getting-started.html",
+    "kind": "text",
+    "element": "ol/li/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "getting_started.h3.027": {
+    "source": "getting-started.html",
+    "kind": "text",
+    "element": "ol/li/div/h3",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "getting_started.p.028": {
+    "source": "getting-started.html",
+    "kind": "text",
+    "element": "ol/li/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "getting_started.strong.029": {
+    "source": "getting-started.html",
+    "kind": "text",
+    "element": "li/div/p/strong",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "getting_started.p.030": {
+    "source": "getting-started.html",
+    "kind": "text",
+    "element": "ol/li/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "getting_started.h3.031": {
+    "source": "getting-started.html",
+    "kind": "text",
+    "element": "ol/li/div/h3",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "getting_started.p.032": {
+    "source": "getting-started.html",
+    "kind": "text",
+    "element": "ol/li/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "getting_started.h2.033": {
+    "source": "getting-started.html",
+    "kind": "text",
+    "element": "body/main/section/h2",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "getting_started.h2.034": {
+    "source": "getting-started.html",
+    "kind": "text",
+    "element": "body/main/section/h2",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "getting_started.h3.035": {
+    "source": "getting-started.html",
+    "kind": "text",
+    "element": "main/section/div/h3",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "getting_started.p.036": {
+    "source": "getting-started.html",
+    "kind": "text",
+    "element": "main/section/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "getting_started.h3.037": {
+    "source": "getting-started.html",
+    "kind": "text",
+    "element": "main/section/div/h3",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "getting_started.p.038": {
+    "source": "getting-started.html",
+    "kind": "text",
+    "element": "main/section/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "getting_started.a.039": {
+    "source": "getting-started.html",
+    "kind": "text",
+    "element": "section/div/p/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "getting_started.h3.040": {
+    "source": "getting-started.html",
+    "kind": "text",
+    "element": "main/section/div/h3",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "getting_started.p.041": {
+    "source": "getting-started.html",
+    "kind": "text",
+    "element": "main/section/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "getting_started.h2.042": {
+    "source": "getting-started.html",
+    "kind": "text",
+    "element": "main/section/div/h2",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "getting_started.h2.043": {
+    "source": "getting-started.html",
+    "kind": "text",
+    "element": "main/section/div/h2",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "getting_started.p.044": {
+    "source": "getting-started.html",
+    "kind": "text",
+    "element": "section/div/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "getting_started.p.045": {
+    "source": "getting-started.html",
+    "kind": "text",
+    "element": "section/div/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "getting_started.a.046": {
+    "source": "getting-started.html",
+    "kind": "text",
+    "element": "div/div/p/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "getting_started.a.047": {
+    "source": "getting-started.html",
+    "kind": "text",
+    "element": "div/div/p/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "getting_started.p.048": {
+    "source": "getting-started.html",
+    "kind": "text",
+    "element": "footer/div/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "getting_started.p.049": {
+    "source": "getting-started.html",
+    "kind": "text",
+    "element": "footer/div/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "getting_started.p.050": {
+    "source": "getting-started.html",
+    "kind": "text",
+    "element": "footer/div/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "getting_started.a.051": {
+    "source": "getting-started.html",
+    "kind": "text",
+    "element": "footer/div/div/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.content.001": {
+    "source": "index.html",
+    "kind": "attribute",
+    "element": "html/head",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.title.002": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "html/head/title",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.content.003": {
+    "source": "index.html",
+    "kind": "attribute",
+    "element": "html/head",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.content.004": {
+    "source": "index.html",
+    "kind": "attribute",
+    "element": "html/head",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.content.005": {
+    "source": "index.html",
+    "kind": "attribute",
+    "element": "html/head",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.content.006": {
+    "source": "index.html",
+    "kind": "attribute",
+    "element": "html/head",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.content.007": {
+    "source": "index.html",
+    "kind": "attribute",
+    "element": "html/head",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.content.008": {
+    "source": "index.html",
+    "kind": "attribute",
+    "element": "html/head",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.structured_description.009": {
+    "source": "index.html",
+    "kind": "json",
+    "element": "html/head/script",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.structured_os.010": {
+    "source": "index.html",
+    "kind": "json",
+    "element": "html/head/script",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.structured_os.011": {
+    "source": "index.html",
+    "kind": "json",
+    "element": "html/head/script",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.a.012": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "html/body/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.aria_label.013": {
+    "source": "index.html",
+    "kind": "attribute",
+    "element": "html/body/div/header",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.aria_label.014": {
+    "source": "index.html",
+    "kind": "attribute",
+    "element": "html/body/div/header",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.a.015": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "div/header/nav/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.a.016": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "div/header/nav/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.h1.017": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "section/div/div/h1",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.p.018": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "section/div/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.aria_label.019": {
+    "source": "index.html",
+    "kind": "attribute",
+    "element": "main/section/div/div",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.span.020": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "div/div/a/span",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.span.021": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "div/div/a/span",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.p.022": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "section/div/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.p.023": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "section/div/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.p.024": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "section/div/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.a.025": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "div/div/p/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.p.026": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "section/div/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.p.027": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "section/div/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.a.028": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "div/div/p/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.aria_label.029": {
+    "source": "index.html",
+    "kind": "attribute",
+    "element": "section/div/figure/div",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.video.030": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "div/figure/div/video",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.a.031": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "figure/div/video/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.aria_label.032": {
+    "source": "index.html",
+    "kind": "attribute",
+    "element": "section/div/figure/div",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.h2.033": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "section/div/div/h2",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.aria_label.034": {
+    "source": "index.html",
+    "kind": "attribute",
+    "element": "div/section/div/div",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.span.035": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "div/div/div/span",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.span.036": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "div/div/div/span",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.strong.037": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "div/div/div/strong",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.span.038": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "div/div/div/span",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.aria_label.039": {
+    "source": "index.html",
+    "kind": "attribute",
+    "element": "figure/div/section/div",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.span.040": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "section/div/div/span",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.span.041": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "section/div/div/span",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.span.042": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "section/div/div/span",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.p.043": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "div/section/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.aria_label.044": {
+    "source": "index.html",
+    "kind": "attribute",
+    "element": "div/section/div/div",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.p.045": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "section/div/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.button.046": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "div/section/div/button",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.button.047": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "div/figure/figcaption/button",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.p.048": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "div/figure/figcaption/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.aria_label.049": {
+    "source": "index.html",
+    "kind": "attribute",
+    "element": "div/figure/figcaption/div",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.h2.050": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "body/main/section/h2",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.p.051": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "main/section/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.h2.052": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "main/section/div/h2",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.h2.053": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "main/section/div/h2",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.p.054": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "main/section/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.p.055": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "main/section/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.alt.056": {
+    "source": "index.html",
+    "kind": "attribute",
+    "element": "main/section/div/figure",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.aria_label.057": {
+    "source": "index.html",
+    "kind": "attribute",
+    "element": "body/main/section/figure",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.video.058": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "main/section/figure/video",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.a.059": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "section/figure/video/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.aria_label.060": {
+    "source": "index.html",
+    "kind": "attribute",
+    "element": "body/main/section/figure",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.h2.061": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "section/div/div/h2",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.p.062": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "section/div/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.a.063": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "div/div/p/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.h2.064": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "main/section/div/h2",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.summary.065": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "section/div/details/summary",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.p.066": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "div/details/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.summary.067": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "section/div/details/summary",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.p.068": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "div/details/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.summary.069": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "section/div/details/summary",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.p.070": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "div/details/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.summary.071": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "section/div/details/summary",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.p.072": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "div/details/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.summary.073": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "section/div/details/summary",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.p.074": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "div/details/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.summary.075": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "section/div/details/summary",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.p.076": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "div/details/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.summary.077": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "section/div/details/summary",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.p.078": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "div/details/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.summary.079": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "section/div/details/summary",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.p.080": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "div/details/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.summary.081": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "section/div/details/summary",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.p.082": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "div/details/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.summary.083": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "section/div/details/summary",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.p.084": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "div/details/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.summary.085": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "section/div/details/summary",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.p.086": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "div/details/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.p.087": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "body/footer/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "index.a.088": {
+    "source": "index.html",
+    "kind": "text",
+    "element": "footer/div/div/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "demo.paused": {
+    "source": "demo/demo.js",
+    "kind": "runtime",
+    "note": "Tracking temporarily paused; distinct from camera off."
+  },
+  "not_found.title.001": {
+    "source": "not_found",
+    "kind": "text",
+    "element": "html/head/title",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "not_found.a.002": {
+    "source": "not_found",
+    "kind": "text",
+    "element": "html/body/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "not_found.aria_label.003": {
+    "source": "not_found",
+    "kind": "attribute",
+    "element": "html/body/header",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "not_found.h1.004": {
+    "source": "not_found",
+    "kind": "text",
+    "element": "html/body/main/h1",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "not_found.p.005": {
+    "source": "not_found",
+    "kind": "text",
+    "element": "html/body/main/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "not_found.a.006": {
+    "source": "not_found",
+    "kind": "text",
+    "element": "html/body/main/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "not_found.footer.007": {
+    "source": "not_found",
+    "kind": "text",
+    "element": "html/body/footer",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.content.001": {
+    "source": "downloads_beta",
+    "kind": "attribute",
+    "element": "html/head",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.title.002": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "html/head/title",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.a.003": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "html/body/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.span.004": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "body/div/header/span",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.span.005": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "body/div/header/span",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.h1.006": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "main/section/div/h1",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.p.007": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "main/section/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.p.008": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "main/section/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.a.009": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "section/div/div/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.a.010": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "section/div/div/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.a.011": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "main/section/div/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.p.012": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "main/section/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.p.013": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "main/section/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.p.014": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "main/section/div/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.h2.015": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "main/section/aside/h2",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.p.016": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "main/section/aside/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.p.017": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "main/section/aside/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.a.018": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "section/aside/p/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.a.019": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "section/aside/p/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.aria_label.020": {
+    "source": "downloads_beta",
+    "kind": "attribute",
+    "element": "html/body/div/main",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.span.021": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "div/main/div/span",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.span.022": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "div/main/div/span",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.span.023": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "div/main/div/span",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.h2.024": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "main/div/section/h2",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.strong.025": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "section/ol/li/strong",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.p.026": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "section/ol/li/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.strong.027": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "section/ol/li/strong",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.p.028": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "section/ol/li/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.p.029": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "section/ol/li/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.strong.030": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "section/ol/li/strong",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.p.031": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "section/ol/li/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.a.032": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "ol/li/p/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.p.033": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "section/ol/li/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.a.034": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "ol/li/p/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.p.035": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "section/ol/li/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.h2.036": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "main/div/section/h2",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.strong.037": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "section/ol/li/strong",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.p.038": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "section/ol/li/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.strong.039": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "section/ol/li/strong",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.p.040": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "section/ol/li/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.strong.041": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "section/ol/li/strong",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.p.042": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "section/ol/li/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.h2.043": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "div/main/section/h2",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.p.044": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "div/main/section/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.strong.045": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "section/ol/li/strong",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.p.046": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "section/ol/li/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.a.047": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "ol/li/p/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.strong.048": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "section/ol/li/strong",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.p.049": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "section/ol/li/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.strong.050": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "section/ol/li/strong",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.p.051": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "section/ol/li/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.a.052": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "main/section/div/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.a.053": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "main/section/div/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.a.054": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "main/section/div/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.h2.055": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "div/main/section/h2",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.p.056": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "div/main/section/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.p.057": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "div/main/section/p",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.a.058": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "main/section/div/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.a.059": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "main/section/div/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.a.060": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "main/section/div/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.a.061": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "main/section/div/a",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.span.062": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "body/div/footer/span",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "downloads_beta.span.063": {
+    "source": "downloads_beta",
+    "kind": "text",
+    "element": "body/div/footer/span",
+    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  }
+}

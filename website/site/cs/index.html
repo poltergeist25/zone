@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="cs" dir="ltr">
+<head>
+  <meta charset="utf-8">
+<script data-zone-language-routing>
+// Inlined before page content by build.py; no request, cookie or translation service.
+(() => {
+  const supported = ["en", "es", "fr", "de", "pt-BR", "ja", "ko", "zh-Hans", "ar", "he", "it", "zh-Hant", "pl", "id", "tr", "ru", "nl", "vi", "hi", "sv", "uk", "cs", "th", "ro", "fi", "da", "nb", "hu", "el", "pt-PT", "bg", "sk", "hr", "lt", "sr-Latn", "sr-Cyrl", "sl", "et", "ms", "lv", "fil"];
+  const key = 'zone.website.language';
+  const url = new URL(window.location.href);
+  const pageLanguage = document.documentElement.lang;
+  const selected = url.searchParams.get('lang');
+  const read = () => { try { return localStorage.getItem(key); } catch { return null; } };
+  const save = value => { try { localStorage.setItem(key, value); } catch { /* Private storage may be unavailable. */ } };
+
+  // Picker links carry their choice even when opened in another tab or when
+  // storage is blocked. Direct locale links otherwise keep their own language.
+  if (supported.includes(selected) && selected === pageLanguage) {
+    save(selected);
+    url.searchParams.delete('lang');
+    try { history.replaceState(null, '', url.pathname + url.search + url.hash); } catch { /* Keep the usable URL. */ }
+    return;
+  }
+  if (url.pathname !== '/' && url.pathname !== '/index.html') return;
+
+  const match = candidate => {
+    if (typeof candidate !== 'string') return null;
+    const tag = candidate.replaceAll('_', '-').toLowerCase();
+    const exact = supported.find(value => value.toLowerCase() === tag);
+    if (exact) return exact;
+    const parts = tag.split('-');
+    if (parts[0] === 'sr' || parts[0] === 'sh') {
+      // An explicit Serbian script wins over region and Unicode extensions.
+      const extension = parts.findIndex((part, index) => index > 0 && /^[a-z0-9]$/.test(part));
+      const core = extension < 0 ? parts : parts.slice(0, extension);
+      const script = core.slice(1).find(part => /^[a-z]{4}$/.test(part));
+      const wanted = script === 'latn' || (!script && parts[0] === 'sh') ? 'sr-Latn'
+        : script === 'cyrl' || !script ? 'sr-Cyrl' : null;
+      return supported.includes(wanted) ? wanted : null;
+    }
+    if (parts[0] === 'tl') return supported.includes('fil') ? 'fil' : null;
+    if (parts[0] === 'zh') {
+      const script = parts.find(part => part === 'hans' || part === 'hant');
+      const wanted = script === 'hant' || (!script && parts.some(part => ['tw','hk','mo'].includes(part))) ? 'zh-Hant'
+        : script === 'hans' || tag === 'zh' || parts.some(part => ['cn','sg'].includes(part)) ? 'zh-Hans' : null;
+      return supported.includes(wanted) ? wanted : null;
+    }
+    const alias = ({pt: 'pt-BR', iw: 'he', in: 'id', no: 'nb', 'no-no': 'nb'})[tag];
+    if (alias && supported.includes(alias)) return alias;
+    const base = tag.split('-')[0];
+    if (tag.startsWith('pt-pt-') && supported.includes('pt-PT')) return 'pt-PT';
+    if (base === 'no' && supported.includes('nb')) return 'nb';
+    if (base === 'pt' && supported.includes('pt-BR')) return 'pt-BR';
+    if (base === 'iw' && supported.includes('he')) return 'he';
+    if (base === 'in' && supported.includes('id')) return 'id';
+    return supported.includes(base) ? base : null;
+  };
+  const saved = read();
+  const preferences = navigator.languages?.length ? navigator.languages : [navigator.language];
+  const chosen = supported.includes(selected) ? selected
+    : supported.includes(saved) ? saved : preferences.map(match).find(Boolean) || 'en';
+  if (supported.includes(selected)) save(selected);
+  if (chosen === 'en') return;
+  url.pathname = '/' + chosen + '/';
+  // Preserve campaign parameters, anchors and an explicit choice if storage fails.
+  window.location.replace(url.href);
+})();
+</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Narovnejte se. Tichý signál, když se hrbíte u stolu. Zone pro Mac a Windows. Ke stažení zdarma.">
+  <meta name="theme-color" content="#1f4033">
+  <title>Zone · Narovnejte se.</title>
+  <link rel="canonical" href="https://zoneatwork.com/cs/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Zone">
+  <meta property="og:title" content="Zone · Narovnejte se.">
+  <meta property="og:description" content="Tichý signál, když se hrbíte u stolu. Zone pro Mac a Windows. Ke stažení zdarma.">
+  <meta property="og:url" content="https://zoneatwork.com/cs/">
+  <meta property="og:image" content="https://zoneatwork.com/assets/mateo-morning-good-pixels.webp">
+  <meta property="og:image:width" content="1536">
+  <meta property="og:image:height" content="1024">
+  <meta property="og:image:alt" content="Smyšlená scéna Matea u notebooku s popiskem: dobrý v pixelech. špatný v držení těla.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Zone · Narovnejte se.">
+  <meta name="twitter:description" content="Tichý signál, když se hrbíte u stolu. Zone pro Mac a Windows. Ke stažení zdarma.">
+  <meta name="twitter:image" content="https://zoneatwork.com/assets/mateo-morning-good-pixels.webp">
+  <meta name="twitter:image:alt" content="Smyšlená scéna Matea u notebooku s popiskem: dobrý v pixelech. špatný v držení těla.">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://zoneatwork.com/#software",
+  "name": "Zone",
+  "url": "https://zoneatwork.com/",
+  "description": "Připomínka polohy vzhledem ke kameře pro Mac a Windows. Zone porovnává výšku obličeje se zvolenou referencí a vizuálně vás upozorňuje. Obraz kamery se zpracovává na vašem počítači.",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": [
+    "macOS 14 nebo novější na Apple silicon",
+    "Windows 11 na x64"
+  ],
+  "image": "https://zoneatwork.com/assets/mateo-morning-good-pixels.webp",
+  "sameAs": "https://github.com/poltergeist25/zone"
+}
+  </script>
+  <link rel="stylesheet" href="/styles.css?v=20261101-languages40">
+  <link rel="stylesheet" href="/demo/demo.css?v=20261101-languages40-fit1">
+  <link rel="stylesheet" href="/dashboard-viewer.css?v=20261030-expand1">
+  <script type="module" src="/app.js?v=20261101-languages40"></script>
+  <script type="module" src="/demo/demo.js?v=20261101-languages40"></script>
+  <script type="module" src="/dashboard-viewer.js?v=20261101-languages40"></script>
+  <link rel="alternate" hreflang="en" href="https://zoneatwork.com/">
+  <link rel="alternate" hreflang="es" href="https://zoneatwork.com/es/">
+  <link rel="alternate" hreflang="fr" href="https://zoneatwork.com/fr/">
+  <link rel="alternate" hreflang="de" href="https://zoneatwork.com/de/">
+  <link rel="alternate" hreflang="pt-BR" href="https://zoneatwork.com/pt-BR/">
+  <link rel="alternate" hreflang="ja" href="https://zoneatwork.com/ja/">
+  <link rel="alternate" hreflang="ko" href="https://zoneatwork.com/ko/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://zoneatwork.com/zh-Hans/">
+  <link rel="alternate" hreflang="ar" href="https://zoneatwork.com/ar/">
+  <link rel="alternate" hreflang="he" href="https://zoneatwork.com/he/">
+  <link rel="alternate" hreflang="it" href="https://zoneatwork.com/it/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://zoneatwork.com/zh-Hant/">
+  <link rel="alternate" hreflang="pl" href="https://zoneatwork.com/pl/">
+  <link rel="alternate" hreflang="id" href="https://zoneatwork.com/id/">
+  <link rel="alternate" hreflang="tr" href="https://zoneatwork.com/tr/">
+  <link rel="alternate" hreflang="ru" href="https://zoneatwork.com/ru/">
+  <link rel="alternate" hreflang="nl" href="https://zoneatwork.com/nl/">
+  <link rel="alternate" hreflang="vi" href="https://zoneatwork.com/vi/">
+  <link rel="alternate" hreflang="hi" href="https://zoneatwork.com/hi/">
+  <link rel="alternate" hreflang="sv" href="https://zoneatwork.com/sv/">
+  <link rel="alternate" hreflang="uk" href="https://zoneatwork.com/uk/">
+  <link rel="alternate" hreflang="cs" href="https://zoneatwork.com/cs/">
+  <link rel="alternate" hreflang="th" href="https://zoneatwork.com/th/">
+  <link rel="alternate" hreflang="ro" href="https://zoneatwork.com/ro/">
+  <link rel="alternate" hreflang="fi" href="https://zoneatwork.com/fi/">
+  <link rel="alternate" hreflang="da" href="https://zoneatwork.com/da/">
+  <link rel="alternate" hreflang="nb" href="https://zoneatwork.com/nb/">
+  <link rel="alternate" hreflang="hu" href="https://zoneatwork.com/hu/">
+  <link rel="alternate" hreflang="el" href="https://zoneatwork.com/el/">
+  <link rel="alternate" hreflang="pt-PT" href="https://zoneatwork.com/pt-PT/">
+  <link rel="alternate" hreflang="bg" href="https://zoneatwork.com/bg/">
+  <link rel="alternate" hreflang="sk" href="https://zoneatwork.com/sk/">
+  <link rel="alternate" hreflang="hr" href="https://zoneatwork.com/hr/">
+  <link rel="alternate" hreflang="lt" href="https://zoneatwork.com/lt/">
+  <link rel="alternate" hreflang="sr-Latn" href="https://zoneatwork.com/sr-Latn/">
+  <link rel="alternate" hreflang="sr-Cyrl" href="https://zoneatwork.com/sr-Cyrl/">
+  <link rel="alternate" hreflang="sl" href="https://zoneatwork.com/sl/">
+  <link rel="alternate" hreflang="et" href="https://zoneatwork.com/et/">
+  <link rel="alternate" hreflang="ms" href="https://zoneatwork.com/ms/">
+  <link rel="alternate" hreflang="lv" href="https://zoneatwork.com/lv/">
+  <link rel="alternate" hreflang="fil" href="https://zoneatwork.com/fil/">
+  <link rel="alternate" hreflang="x-default" href="https://zoneatwork.com/">
+</head>
+<body class="landing-page download-page restored-page">
+  <a class="skip-link" href="#main">Přejít k obsahu</a>
+  <svg class="symbol-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><symbol id="zone-mark" viewBox="0 0 1024 1024"><g transform="translate(512 512)" fill="currentColor"><rect x="244.5" y="-40" width="151" height="80" rx="14.4"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(30)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(60)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(90)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(120)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(150)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(180)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(210)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(240)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(270)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(300)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(330)"/></g></symbol></defs></svg>
+  <div class="forest" id="top">
+    <header class="site-header wrap">
+      <a class="brand" href="#top" aria-label="Zone, zpět nahoru"><svg class="brand-mark" aria-hidden="true"><use href="#zone-mark"/></svg><span>zone</span></a>
+      <nav aria-label="Hlavní navigace"><a href="#how-it-works">Jak to funguje</a><a href="#privacy">Soukromí</a></nav>
+    </header>
+  </div>
+  <main id="main">
+    <section class="forest download-hero" aria-labelledby="hero-title">
+      <div class="wrap download-layout">
+        <div class="download-copy">
+          <h1 id="hero-title">Narovnejte se.</h1>
+          <p class="download-intro">Tichý signál, když se hrbíte u stolu.</p>
+          <div class="download-choices" role="group" aria-label="Stáhnout Zone" aria-describedby="download-note download-help">
+            <a class="download-button" href="https://downloads.zoneatwork.com/beta/1.0-b88/Zone-1.0-beta.6-b88-macOS-arm64.dmg" aria-describedby="download-help"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span>Stáhnout pro Mac</span></a>
+            <a class="download-button" href="https://downloads.zoneatwork.com/beta/windows-1.0.0-beta.6/Zone-1.0.0-beta.6-Windows-x64-Setup.exe" aria-describedby="windows-download-note"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg><span>Stáhnout pro Windows</span></a>
+          </div>
+          <p id="download-note" class="download-note">Ke stažení zdarma.</p>
+          <p id="download-help" class="download-help">Mac beta · Apple silicon · macOS 14+<br>Podpis Apple čeká na vyřízení. <a href="https://downloads.zoneatwork.com/cs/#install">Pomoc s instalací</a></p>
+          <p id="windows-download-note" class="download-help">Windows beta · Windows 11 · x64<br>Nepodepsaná beta. <a href="https://downloads.zoneatwork.com/cs/#windows">Pomoc s instalací</a></p>
+        </div>
+        <figure class="app-preview">
+          <div class="app-frame" id="hero-demo-frame">
+            <div class="demo-window-bar"><span class="demo-window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="demo-window-title">Zone</span></div>
+            <video id="zone-dashboard-demo" data-media-name="demo" muted loop playsinline preload="metadata" width="1280" height="960" poster="/sprint-20261026/mateo/slouch-demo-v1/mateo-measured-dashboard-loop-v5-poster.jpg" aria-label="Přehled Zone: Mateo se postupně hrbí ze vzpřímené polohy, zůstane asi dvě sekundy těsně v červené a pak se plynule narovná. Body sledování, skóre, graf i ukazatel výšky sledují stejný změřený pohyb."><source src="/sprint-20261026/mateo/slouch-demo-v1/mateo-measured-dashboard-loop-v5.mp4" type="video/mp4">Váš prohlížeč toto demo nedokáže přehrát. <a href="/sprint-20261026/mateo/slouch-demo-v1/mateo-measured-dashboard-loop-v5.mp4">Otevřít ukázku Zone.</a><track kind="captions" src="/captions/cs/dashboard.vtt" srclang="cs" label="Čeština" default></video>
+            <section class="camera-demo" id="camera-demo" aria-label="Vaše živé demo Zone" hidden>
+              <div class="demo-chart-panel"><div class="demo-top"><h2>Aktuální skóre</h2><div class="demo-score"><span id="demo-score">—</span><small>/ 100</small></div></div>
+                <div class="demo-plot"><svg id="demo-chart" viewBox="0 0 520 240" preserveAspectRatio="none" role="img" aria-label="Skóre výšky obličeje za poslední minutu"><path class="demo-grid" d="M0 24H520 M0 120H520 M0 216H520"/><path id="demo-line" d=""/><circle id="demo-dot" r="4" cx="0" cy="0" visibility="hidden"/></svg><div class="demo-axis"><span>Poslední minuta</span><span>Teď</span></div><div id="demo-red-card" class="demo-red-card" hidden><strong>Trocha prostoru k narovnání.</strong><span>Vraťte se do zvolené výšky.</span></div></div>
+              </div>
+              <div class="demo-meter-panel"><div class="demo-meter" aria-label="Výška vzhledem ke zvolené poloze"><span class="demo-reference">Zvolená výška</span><div class="demo-track"><span id="demo-height-dot"></span></div><span class="demo-meter-yellow">Žlutá</span><span class="demo-meter-red">Červená</span></div><p class="demo-state" id="demo-zone">Kamera vypnutá</p></div>
+              <div class="demo-bottom"><div class="demo-camera"><video id="demo-camera" muted playsinline aria-label="Náhled vaší kamery"></video></div><div class="demo-guidance"><p id="demo-status" role="status">Spouští se vaše kamera…</p></div><button id="demo-calibrate" type="button" hidden>Nastavit mou výšku</button></div>
+            </section>
+            <p id="demo-notice" class="demo-notice" role="status" hidden></p>
+          </div>
+          <figcaption class="demo-controls"><button id="demo-start" class="demo-start" type="button" aria-controls="camera-demo" hidden>Vyzkoušet v prohlížeči</button><p class="demo-limit">Živé demo je dostupné na počítači.</p><div class="demo-caption"><button class="film-toggle" type="button" aria-controls="zone-dashboard-demo" aria-label="Přehrát demo" hidden><svg class="film-play" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 9 6-9 6Z"/></svg><svg class="film-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6v12M16 6v12"/></svg></button></div></figcaption>
+          <p class="media-language-note">Nahraná videa jsou v angličtině s přeloženými titulky.</p><p class="video-status" role="status" hidden></p>
+        </figure>
+      </div>
+    </section>
+    <section class="intro wrap section" id="how-it-works" aria-labelledby="intro-title">
+      <h2 id="intro-title">Přestaňte se krčit k obrazovce.</h2>
+      <div class="intro-copy"><p>Ještě jeden řádek kódu. Ještě jeden detail návrhu. Někde mezitím jste v židli klesli trochu níž.</p></div>
+    </section>
+    <section class="section wrap landing-film-section mateo-section" id="mateo" aria-labelledby="film-title">
+      <div class="landing-film-copy">
+        <h2 id="film-title">Jsem Mateo,<br> jsem designér.</h2>
+        <p>Všimnu si nesrovnalosti o dva pixely dřív než toho, že jsem celé odpoledne strávil shrbený nad notebookem.</p>
+        <p>Rád tvořím. Špatné držení těla už mě unavuje. Pojďme se narovnat.</p>
+        <figure class="mateo-scene"><img src="/assets/mateo-morning-good-pixels.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Smyšlená scéna Matea u notebooku v obyčejné kuchyni s bílým ručně psaným popiskem: dobrý v pixelech. špatný v držení těla. Šipka ukazuje na jeho shrbená ramena."></figure>
+      </div>
+      <figure class="landing-film">
+        <video id="stand-tall-film" muted loop playsinline preload="metadata" width="1080" height="1920" poster="/sprint-20261026/stand-tall-site-v4/stand-tall-site-v4-poster.jpg" aria-label="Narovnejte se. Značkový film Zone"><source src="/sprint-20261026/stand-tall-site-v4/stand-tall-site-v4.mp4" type="video/mp4">Váš prohlížeč toto video nedokáže přehrát. <a href="/sprint-20261026/stand-tall-site-v4/stand-tall-site-v4.mp4">Otevřít film Narovnejte se.</a><track kind="captions" src="/captions/cs/film.vtt" srclang="cs" label="Čeština" default></video>
+        <button class="film-toggle" type="button" aria-controls="stand-tall-film" aria-label="Přehrát film" hidden><svg class="film-play" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 9 6-9 6Z"/></svg><svg class="film-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6v12M16 6v12"/></svg></button>
+        <p class="video-status" role="status" hidden></p>
+      </figure>
+    </section>
+    <section class="forest section privacy" id="privacy" aria-labelledby="privacy-title">
+      <div class="wrap privacy-layout">
+        <div><h2 id="privacy-title">Webkamera je zapnutá, ale Zone nenahrává ani nevysílá.</h2><p class="privacy-intro">Veškeré zpracování kamery probíhá na vašem počítači.</p><p class="privacy-intro"><a href="https://github.com/poltergeist25/zone"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" style="display:inline-block;vertical-align:-.12em;margin-right:.45em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 15v2"/></svg>Zobrazit kód na GitHubu</a></p></div>
+      </div>
+    </section>
+    <section class="faq section wrap restored-faq" id="questions" aria-labelledby="faq-title">
+      <div class="section-lead"><h2 id="faq-title">Praktické podrobnosti.</h2></div>
+      <div class="questions">
+        <details><summary>Co Zone měří?</summary><div><p>Výšku vašeho obličeje v záběru kamery vůči zvolené referenci. Kamera musí stát pevně a obličej musí být vidět. I pohled dolů může spustit signál; Zone neměří páteř ani ramena.</p></div></details>
+        <details><summary>Jak signál funguje?</summary><div><p>Zone zaznamená, že je váš obličej v záběru kamery níže, a upozorní vás. Je to připomínka, abyste si všimli, jak sedíte, nikoli měření páteře nebo ramen.</p></div></details>
+        <details><summary>Co potřebuji?</summary><div><p>Kameru s jasným výhledem na obličej a stůl, kde může zůstat na místě. Mac vyžaduje Apple Silicon a macOS 14 nebo novější. Windows vyžaduje Windows 11 na počítači x64.</p></div></details>
+        <details><summary>Mohu připomínky změnit?</summary><div><p>Ano. Upravte povolený pokles, změňte sílu barvy na okrajích nebo vypněte kartu připomínky a ponechte jen barvu na okrajích.</p></div></details>
+        <details><summary>Co když se podívám jinam nebo odejdu od stolu?</summary><div><p>Čas mimo záběr se do skóre nezapočítává. Otočte se znovu ke kameře a sledování se obnoví. Pokud zmizíte ze záběru už v červené, červená připomínka může zůstat až do návratu.</p></div></details>
+        <details><summary>Co když přesunu kameru?</summary><div><p>Po přesunutí kamery nebo změně židle či stolu nastavte výšku znovu. Zone potřebuje pevný záběr pro porovnání se zvolenou referencí.</p></div></details>
+        <details><summary>Mohu Zone používat při videohovoru?</summary><div><p>Záleží na kameře a jejím ovladači. Některé kamery nelze sdílet mezi aplikacemi. Pokud hovor kameru potřebuje, v Zone ji vypněte nebo vyberte jinou.</p></div></details>
+        <details><summary>Zastaví zavření okna Zone?</summary><div><p>Ne. Zone zůstává v řádku nabídek Macu nebo v oznamovací oblasti Windows. Chcete-li ji zastavit, použijte Pozastavit, Kamera vypnutá nebo Ukončit.</p></div></details>
+        <details><summary>Zhoršuje čas mimo záběr mé statistiky?</summary><div><p>Ne. Statistiky využívají jen sledovaný čas. Pauzy, čas s vypnutou kamerou a čas, kdy Zone nevidí váš obličej, se nezapočítávají.</p></div></details>
+        <details><summary>Ukládá nebo odesílá se někam obraz z kamery?</summary><div><p>Ne. Veškeré zpracování probíhá na vašem počítači. Zone nenahrává ani neukládá snímky či video z kamery, nezachycuje zvuk mikrofonu ani neodesílá údaje o obličeji. Nastavení a historie statistik zůstávají také na počítači.</p></div></details>
+        <details><summary>Kolik Zone stojí?</summary><div><p>Beta verze pro Mac a Windows jsou ke stažení i používání zdarma. Bez platby, účtu či předplatného.</p></div></details>
+      </div>
+    </section>
+  </main>
+  <footer class="forest site-footer">
+    <div class="wrap footer-inner"><p>© 2026 Gramercy Systems Inc.</p><div class="footer-details"><details class="language-picker"><summary aria-label="Jazyk"><bdi>Čeština</bdi><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></summary><nav aria-label="Jazyk"><a href="/?lang=en" lang="en" hreflang="en"><bdi>English</bdi></a><a href="/es/?lang=es" lang="es" hreflang="es"><bdi>Español</bdi></a><a href="/fr/?lang=fr" lang="fr" hreflang="fr"><bdi>Français</bdi></a><a href="/de/?lang=de" lang="de" hreflang="de"><bdi>Deutsch</bdi></a><a href="/pt-BR/?lang=pt-BR" lang="pt-BR" hreflang="pt-BR"><bdi>Português (Brasil)</bdi></a><a href="/ja/?lang=ja" lang="ja" hreflang="ja"><bdi>日本語</bdi></a><a href="/ko/?lang=ko" lang="ko" hreflang="ko"><bdi>한국어</bdi></a><a href="/zh-Hans/?lang=zh-Hans" lang="zh-Hans" hreflang="zh-Hans"><bdi>简体中文</bdi></a><a href="/ar/?lang=ar" lang="ar" hreflang="ar"><bdi>العربية</bdi></a><a href="/he/?lang=he" lang="he" hreflang="he"><bdi>עברית</bdi></a><a href="/it/?lang=it" lang="it" hreflang="it"><bdi>Italiano</bdi></a><a href="/zh-Hant/?lang=zh-Hant" lang="zh-Hant" hreflang="zh-Hant"><bdi>繁體中文</bdi></a><a href="/pl/?lang=pl" lang="pl" hreflang="pl"><bdi>Polski</bdi></a><a href="/id/?lang=id" lang="id" hreflang="id"><bdi>Bahasa Indonesia</bdi></a><a href="/tr/?lang=tr" lang="tr" hreflang="tr"><bdi>Türkçe</bdi></a><a href="/ru/?lang=ru" lang="ru" hreflang="ru"><bdi>Русский</bdi></a><a href="/nl/?lang=nl" lang="nl" hreflang="nl"><bdi>Nederlands</bdi></a><a href="/vi/?lang=vi" lang="vi" hreflang="vi"><bdi>Tiếng Việt</bdi></a><a href="/hi/?lang=hi" lang="hi" hreflang="hi"><bdi>हिन्दी</bdi></a><a href="/sv/?lang=sv" lang="sv" hreflang="sv"><bdi>Svenska</bdi></a><a href="/uk/?lang=uk" lang="uk" hreflang="uk"><bdi>Українська</bdi></a><a href="/cs/?lang=cs" lang="cs" hreflang="cs" aria-current="page"><bdi>Čeština</bdi></a><a href="/th/?lang=th" lang="th" hreflang="th"><bdi>ไทย</bdi></a><a href="/ro/?lang=ro" lang="ro" hreflang="ro"><bdi>Română</bdi></a><a href="/fi/?lang=fi" lang="fi" hreflang="fi"><bdi>Suomi</bdi></a><a href="/da/?lang=da" lang="da" hreflang="da"><bdi>Dansk</bdi></a><a href="/nb/?lang=nb" lang="nb" hreflang="nb"><bdi>Norsk bokmål</bdi></a><a href="/hu/?lang=hu" lang="hu" hreflang="hu"><bdi>Magyar</bdi></a><a href="/el/?lang=el" lang="el" hreflang="el"><bdi>Ελληνικά</bdi></a><a href="/pt-PT/?lang=pt-PT" lang="pt-PT" hreflang="pt-PT"><bdi>Português (Portugal)</bdi></a><a href="/bg/?lang=bg" lang="bg" hreflang="bg"><bdi>Български</bdi></a><a href="/sk/?lang=sk" lang="sk" hreflang="sk"><bdi>Slovenčina</bdi></a><a href="/hr/?lang=hr" lang="hr" hreflang="hr"><bdi>Hrvatski</bdi></a><a href="/lt/?lang=lt" lang="lt" hreflang="lt"><bdi>Lietuvių</bdi></a><a href="/sr-Latn/?lang=sr-Latn" lang="sr-Latn" hreflang="sr-Latn"><bdi>Srpski (latinica)</bdi></a><a href="/sr-Cyrl/?lang=sr-Cyrl" lang="sr-Cyrl" hreflang="sr-Cyrl"><bdi>Српски (ћирилица)</bdi></a><a href="/sl/?lang=sl" lang="sl" hreflang="sl"><bdi>Slovenščina</bdi></a><a href="/et/?lang=et" lang="et" hreflang="et"><bdi>Eesti</bdi></a><a href="/ms/?lang=ms" lang="ms" hreflang="ms"><bdi>Bahasa Melayu</bdi></a><a href="/lv/?lang=lv" lang="lv" hreflang="lv"><bdi>Latviešu</bdi></a><a href="/fil/?lang=fil" lang="fil" hreflang="fil"><bdi>Filipino</bdi></a></nav></details><a href="mailto:help@zoneatwork.com">help@zoneatwork.com</a><a href="#top">Zpět nahoru</a></div></div>
+  </footer>
+</body>
+</html>

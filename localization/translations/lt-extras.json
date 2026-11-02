@@ -1,0 +1,21 @@
+{
+  "ui": {
+    "Language": "Kalba",
+    "System default": "Sistemos numatytoji"
+  },
+  "web_ui": {
+    "language_label": "Kalba",
+    "system_default": "Sistemos numatytoji",
+    "media_language_note": "Įrašyti vaizdo įrašai yra anglų kalba su išverstais subtitrais.",
+    "english_video_label": "Vaizdo įrašas anglų kalba",
+    "captions_label": "Subtitrai"
+  },
+  "installer": {
+    "DesktopShortcut": "Sukurti darbalaukio nuorodą",
+    "ReleaseCameraFailed": "Nepavyko paprašyti Zone atlaisvinti kamerą. Uždarykite Zone ir bandykite dar kartą.",
+    "SafeUpdateFailed": "Zone nepatvirtino saugaus naujinimo. Failai nepakeisti. Uždarykite Zone ir bandykite dar kartą.",
+    "OpenAfterUpdate": "Zone atnaujinta. Atverkite ją iš Pradžios meniu, kad tęstumėte; nustatymai išsaugoti.",
+    "CloseBeforeUninstall": "Prieš šalindami uždarykite Zone, kad kamerą ir istoriją būtų galima saugiai atlaisvinti."
+  },
+  "film_caption": "Net kai darbas jus įtraukia."
+}

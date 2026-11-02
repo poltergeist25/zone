@@ -1,0 +1,21 @@
+{
+  "ui": {
+    "Language": "Språk",
+    "System default": "Systemets standard"
+  },
+  "web_ui": {
+    "language_label": "Språk",
+    "system_default": "Systemets standard",
+    "media_language_note": "De inspelade videorna är på engelska, med översatta undertexter.",
+    "english_video_label": "Video på engelska",
+    "captions_label": "Undertexter"
+  },
+  "installer": {
+    "DesktopShortcut": "Skapa en skrivbordsgenväg",
+    "ReleaseCameraFailed": "Zone kunde inte ombes att frigöra kameran. Stäng Zone och försök igen.",
+    "SafeUpdateFailed": "Zone bekräftade inte en säker uppdatering. Filerna har inte ersatts. Stäng Zone och försök igen.",
+    "OpenAfterUpdate": "Zone har uppdaterats. Öppna appen från Start för att fortsätta. Dina inställningar är sparade.",
+    "CloseBeforeUninstall": "Stäng Zone före avinstallation så att kamera och historik kan frigöras säkert."
+  },
+  "film_caption": "Även när arbetet fångar dig."
+}

@@ -10,18 +10,18 @@ private enum VisualZone:String,CaseIterable,Identifiable {
     var softColor:Color {
         switch self {case .green:return Color(red:0.83,green:0.93,blue:0.85);case .yellow:return Color(red:0.98,green:0.89,blue:0.66);case .red:return Color(red:0.98,green:0.78,blue:0.72)}
     }
-    var title:String {switch self{case .green:return "In your zone.";case .yellow:return "A gentle reset.";case .red:return "Out of your zone."}}
-    var short:String {switch self{case .green:return "Comfortably in your zone";case .yellow:return "A little room to reset";case .red:return "Come back to your position"}}
-    var detail:String {switch self{case .green:return "A quiet signal that you’re right where you want to be.";case .yellow:return "You’re nearing your edge. A small adjustment is enough.";case .red:return "Ease back toward the comfortable position you chose."}}
+    var title:String {switch self{case .green:return L("In your zone.");case .yellow:return L("A gentle reset.");case .red:return L("Out of your zone.")}}
+    var short:String {switch self{case .green:return L("Comfortably in your zone");case .yellow:return L("A little room to reset");case .red:return L("Come back to your position")}}
+    var detail:String {switch self{case .green:return L("A quiet signal that you’re right where you want to be.");case .yellow:return L("You’re nearing your edge. A small adjustment is enough.");case .red:return L("Ease back toward the comfortable position you chose.")}}
     var symbol:String {switch self{case .green:return "checkmark";case .yellow:return "arrow.up.right";case .red:return "arrow.up"}}
 }
 private enum VisualStyle:Int,CaseIterable,Identifiable {
     case halo,pill,card
     var id:Int{rawValue}
-    var name:String{switch self{case .halo:return "Liquid smoke";case .pill:return "Floating glass";case .card:return "Focus card"}}
+    var name:String{switch self{case .halo:return L("Liquid smoke");case .pill:return L("Floating glass");case .card:return L("Focus card")}}
     var number:String{String(format:"%02d",rawValue+1)}
-    var category:String{switch self{case .halo:return "AT THE EDGE OF YOUR ATTENTION";case .pill:return "A QUIET COMPANION";case .card:return "IMPOSSIBLE TO MISS"}}
-    var explanation:String{switch self{case .halo:return "Fluid mist along every edge. Color and depth follow your posture, retreating as you improve.";case .pill:return "A small glass capsule above your work. Color, words and a little reassurance.";case .card:return "A generous reminder for sustained red, while the quiet edge mist remains."}}
+    var category:String{switch self{case .halo:return L("AT THE EDGE OF YOUR ATTENTION");case .pill:return L("A QUIET COMPANION");case .card:return L("IMPOSSIBLE TO MISS")}}
+    var explanation:String{switch self{case .halo:return L("Fluid mist along every edge. Color and depth follow your posture, retreating as you improve.");case .pill:return L("A small glass capsule above your work. Color, words and a little reassurance.");case .card:return L("A generous reminder for sustained red, while the quiet edge mist remains.")}}
 }
 private enum VisualPalette {
     static let paper=Color(red:0.965,green:0.955,blue:0.93)
@@ -56,7 +56,7 @@ final class VisualStylesController:NSObject,NSWindowDelegate {
     func showGallery() {
         if gallery==nil {
             let window=NSWindow(contentRect:NSRect(origin:.zero,size:ZoneWindowLayout.size),styleMask:[.titled,.closable,.miniaturizable],backing:.buffered,defer:false)
-            window.title="Choose your atmosphere"
+            window.title=L("Choose your atmosphere")
             window.identifier=NSUserInterfaceItemIdentifier("PostureZone.VisualGallery")
             window.titlebarAppearsTransparent=true
             window.isReleasedWhenClosed=false
@@ -238,26 +238,26 @@ private struct VisualGalleryView:View {
             VStack(spacing:0) {
                 HStack {
                     Button(action:controller.backToPosture) {
-                        Label("Back to Zone",systemImage:"chevron.left").font(.system(size:14,weight:.semibold)).padding(.horizontal,15).padding(.vertical,10)
+                        Label(L("Back to Zone"),systemImage:"chevron.left").font(.system(size:14,weight:.semibold)).padding(.horizontal,15).padding(.vertical,10)
                     }.buttonStyle(.plain).background(VisualPalette.ink.opacity(0.08),in:RoundedRectangle(cornerRadius:10)).keyboardShortcut(.cancelAction)
                     Spacer()
-                    Text("Progressive liquid smoke · Sustained red focus card").font(.system(size:12)).foregroundStyle(VisualPalette.ink.opacity(0.65))
+                    Text(L("Progressive liquid smoke · Sustained red focus card")).font(.system(size:12)).foregroundStyle(VisualPalette.ink.opacity(0.65))
                 }.padding(.horizontal,30).padding(.vertical,16)
                 Divider().overlay(VisualPalette.ink.opacity(0.1))
                 ScrollView {
             VStack(alignment:.leading,spacing:18) {
                 HStack(alignment:.top) {
                     VStack(alignment:.leading,spacing:9) {
-                        Text("ZONE · NATIVE MAC POSSIBILITIES").font(.system(size:9,weight:.bold)).tracking(1.8)
-                        Text("Choose your atmosphere.").font(.system(size:32*scale,design:.serif))
-                        Text("Three ways to feel your green, yellow and red. Try them over your actual desktop.").font(.system(size:12)).foregroundStyle(VisualPalette.ink.opacity(0.7))
+                        Text(L("ZONE · NATIVE MAC POSSIBILITIES")).font(.system(size:9,weight:.bold)).tracking(1.8)
+                        Text(L("Choose your atmosphere.")).font(.system(size:32*scale,design:.serif))
+                        Text(L("Three ways to feel your green, yellow and red. Try them over your actual desktop.")).font(.system(size:12)).foregroundStyle(VisualPalette.ink.opacity(0.7))
                     }
                     Spacer()
-                    Text("VISUAL\nPLAYGROUND").font(.system(size:9,weight:.medium)).tracking(1.5).multilineTextAlignment(.trailing).lineSpacing(5).foregroundStyle(VisualPalette.ink.opacity(0.55)).padding(.top,5)
+                    Text(L("VISUAL\nPLAYGROUND")).font(.system(size:9,weight:.medium)).tracking(1.5).multilineTextAlignment(.trailing).lineSpacing(5).foregroundStyle(VisualPalette.ink.opacity(0.55)).padding(.top,5)
                 }
                 HStack(spacing:16) {
-                    Text("Preview a zone").font(.system(size:12,weight:.semibold))
-                    Picker("Preview zone",selection:$zone) {ForEach(VisualZone.allCases){item in Text(item.rawValue).tag(item)}}.pickerStyle(.segmented).labelsHidden().frame(width:280)
+                    Text(L("Preview a zone")).font(.system(size:12,weight:.semibold))
+                    Picker(L("Preview zone"),selection:$zone) {ForEach(VisualZone.allCases){item in Text(localizedLabel(item.rawValue)).tag(item)}}.pickerStyle(.segmented).labelsHidden().frame(width:280)
                     Spacer()
                     Circle().fill(zone.color).frame(width:8,height:8)
                     Text(zone.short).font(.system(size:11)).foregroundStyle(VisualPalette.ink.opacity(0.75))
@@ -271,7 +271,7 @@ private struct VisualGalleryView:View {
                                 Text(style.name).font(.system(size:26*scale,design:.serif))
                                 Text(style.explanation).font(.system(size:12*scale)).lineSpacing(4).frame(height:76*scale,alignment:.top)
                                 Button(action:{controller.tryStyle(style,zone:zone)}) {
-                                    HStack{Text("Try on desktop");Spacer();Image(systemName:"arrow.up.right")}.font(.system(size:12,weight:.medium)).padding(.horizontal,14).padding(.vertical,13).contentShape(Rectangle())
+                                    HStack{Text(L("Try on desktop"));Spacer();Image(systemName:"arrow.up.right")}.font(.system(size:12,weight:.medium)).padding(.horizontal,14).padding(.vertical,13).contentShape(Rectangle())
                                 }.buttonStyle(.plain).foregroundStyle(.white).background(VisualPalette.ink,in:RoundedRectangle(cornerRadius:10))
                             }.padding(19)
                         }.background(Color.white.opacity(0.6),in:RoundedRectangle(cornerRadius:19)).overlay(RoundedRectangle(cornerRadius:19).stroke(VisualPalette.ink.opacity(0.12))).frame(maxWidth:.infinity)
@@ -279,9 +279,9 @@ private struct VisualGalleryView:View {
                 }
                 HStack(alignment:.center,spacing:12) {
                     Image(systemName:"sparkles").font(.system(size:17))
-                    Text("Preview only. Each appearance lasts 5 seconds. This never starts the camera or changes monitoring or your current alert style.").font(.system(size:11)).lineSpacing(4)
+                    Text(L("Preview only. Each appearance lasts 5 seconds. This never starts the camera or changes monitoring or your current alert style.")).font(.system(size:11)).lineSpacing(4)
                     Spacer()
-                    Button("Stop preview",action:controller.dismissPreview).font(.system(size:11)).buttonStyle(.bordered)
+                    Button(L("Stop preview"),action:controller.dismissPreview).font(.system(size:11)).buttonStyle(.bordered)
                 }.foregroundStyle(VisualPalette.ink.opacity(0.7)).padding(.top,1)
             }.padding(24)
                 }
@@ -299,7 +299,7 @@ private struct MiniDesktop:View {
                 LinearGradient(colors:[Color(red:0.52,green:0.63,blue:0.58),Color(red:0.79,green:0.80,blue:0.67),Color(red:0.37,green:0.49,blue:0.45)],startPoint:.topLeading,endPoint:.bottomTrailing)
                     .overlay { Ellipse().fill(Color.white.opacity(0.12)).frame(width:320,height:180).rotationEffect(.degrees(-28)).offset(x:90,y:90) }
                 VStack(spacing:0) {
-                    HStack(spacing:7){Image(systemName:"apple.logo");Text("Your desktop");Spacer();Text("Preview")}.font(.system(size:7,weight:.medium)).padding(.horizontal,12).frame(height:18).background(.ultraThinMaterial)
+                    HStack(spacing:7){Image(systemName:"apple.logo");Text(L("Your desktop"));Spacer();Text(L("Preview"))}.font(.system(size:7,weight:.medium)).padding(.horizontal,12).frame(height:18).background(.ultraThinMaterial)
                     Spacer()
                 }
                 VStack(alignment:.leading,spacing:9) {
@@ -311,12 +311,12 @@ private struct MiniDesktop:View {
                 if style == .halo {
                     SmokeHaloSurface(severity:zone == .green ? 0:zone == .yellow ? 1:2,time:2)
                 } else if style == .pill {
-                    HStack(spacing:6){Circle().fill(zone.color).frame(width:6,height:6);Text(zone.rawValue.uppercased()).font(.system(size:8,weight:.bold));Text("·  "+zone.title).font(.system(size:8))}.padding(.horizontal,11).padding(.vertical,9).background(.regularMaterial,in:Capsule()).overlay(Capsule().stroke(Color.white.opacity(0.6))).shadow(color:.black.opacity(0.15),radius:7,y:3).offset(y:-50)
+                    HStack(spacing:6){Circle().fill(zone.color).frame(width:6,height:6);Text(localizedLabel(zone.rawValue).uppercased()).font(.system(size:8,weight:.bold));Text("·  "+zone.title).font(.system(size:8))}.padding(.horizontal,11).padding(.vertical,9).background(.regularMaterial,in:Capsule()).overlay(Capsule().stroke(Color.white.opacity(0.6))).shadow(color:.black.opacity(0.15),radius:7,y:3).offset(y:-50)
                 } else {
-                    VStack(spacing:8){Text("PREVIEW · "+zone.rawValue.uppercased()).font(.system(size:7,weight:.bold)).tracking(1);Image(systemName:zone.symbol).font(.system(size:19,weight:.light));Text(zone.title).font(.system(size:21,design:.serif));Text("A little moment to reset.").font(.system(size:7))}.padding(15).frame(width:geometry.size.width*0.8,height:132).background(zone.softColor.opacity(0.95),in:RoundedRectangle(cornerRadius:12)).overlay(RoundedRectangle(cornerRadius:12).stroke(.white.opacity(0.5))).shadow(color:.black.opacity(0.15),radius:10,y:5).offset(y:6)
+                    VStack(spacing:8){Text(L("PREVIEW · ")+localizedLabel(zone.rawValue).uppercased()).font(.system(size:7,weight:.bold)).tracking(1);Image(systemName:zone.symbol).font(.system(size:19,weight:.light));Text(zone.title).font(.system(size:21,design:.serif));Text(L("A little moment to reset.")).font(.system(size:7))}.padding(15).frame(width:geometry.size.width*0.8,height:132).background(zone.softColor.opacity(0.95),in:RoundedRectangle(cornerRadius:12)).overlay(RoundedRectangle(cornerRadius:12).stroke(.white.opacity(0.5))).shadow(color:.black.opacity(0.15),radius:10,y:5).offset(y:6)
                 }
             }.frame(width:geometry.size.width,height:geometry.size.height).clipped()
-        }.accessibilityElement(children:.ignore).accessibilityLabel("\(style.name) in \(zone.rawValue) on an illustrated desktop")
+        }.accessibilityElement(children:.ignore).accessibilityLabel(L("\(style.name) in \(localizedLabel(zone.rawValue)) on an illustrated desktop"))
     }
 }
 
@@ -326,7 +326,7 @@ private struct DesktopHalo:View {
     var body:some View {
         ZStack {
             SmokeHaloSurface(severity:zone == .green ? 0:zone == .yellow ? 1:2)
-            if isPreview {VStack {HStack(spacing:7){Circle().fill(zone.color).frame(width:7,height:7);Text("PREVIEW · \(zone.rawValue.uppercased()) HALO · 5 SECONDS").font(.system(size:10,weight:.semibold)).tracking(0.6)}.padding(.horizontal,16).padding(.vertical,10).foregroundStyle(VisualPalette.ink).background(.regularMaterial,in:Capsule()).padding(.top,50);Spacer()}}
+            if isPreview {VStack {HStack(spacing:7){Circle().fill(zone.color).frame(width:7,height:7);Text(L("PREVIEW · \(localizedLabel(zone.rawValue).uppercased()) HALO · 5 SECONDS")).font(.system(size:10,weight:.semibold)).tracking(0.6)}.padding(.horizontal,16).padding(.vertical,10).foregroundStyle(VisualPalette.ink).background(.regularMaterial,in:Capsule()).padding(.top,50);Spacer()}}
         }.allowsHitTesting(false)
     }
 }
@@ -336,28 +336,31 @@ private struct DesktopPill:View {
     var body:some View {
         HStack(spacing:12) {
             ZStack{Circle().fill(zone.color.opacity(0.17)).frame(width:34,height:34);Circle().fill(zone.color).frame(width:11,height:11)}
-            VStack(alignment:.leading,spacing:4){Text("\(zone.rawValue.uppercased()) · PREVIEW").font(.system(size:9,weight:.bold)).tracking(1.4);Text(zone.short).font(.system(size:12,weight:.medium))}
+            VStack(alignment:.leading,spacing:4){Text(L("\(localizedLabel(zone.rawValue).uppercased()) · PREVIEW")).font(.system(size:9,weight:.bold)).tracking(1.4);Text(zone.short).font(.system(size:12,weight:.medium))}
             Spacer(minLength:4)
-            Button(action:close){Image(systemName:"xmark").font(.system(size:10,weight:.semibold)).frame(width:30,height:30).contentShape(Circle())}.buttonStyle(.plain).accessibilityLabel("Dismiss preview")
+            Button(action:close){Image(systemName:"xmark").font(.system(size:10,weight:.semibold)).frame(width:30,height:30).contentShape(Circle())}.buttonStyle(.plain).accessibilityLabel(L("Dismiss preview"))
         }.padding(.horizontal,19).padding(.vertical,16).background(.regularMaterial,in:Capsule()).overlay(Capsule().fill(zone.color.opacity(0.08)).allowsHitTesting(false)).overlay(Capsule().stroke(Color.white.opacity(0.5),lineWidth:1)).foregroundStyle(VisualPalette.ink).padding(6)
     }
 }
 private struct DesktopFocusCard:View {
+    @ObservedObject private var localization = ZoneLocalization.shared
     let zone:VisualZone
     let close:()->Void
     var isPreview=true
     var body:some View {
         VStack(spacing:16) {
-            HStack{Text(isPreview ? "\(zone.rawValue.uppercased()) · VISUAL PREVIEW":"RED ZONE · A LITTLE REMINDER TO RESET").font(.system(size:9,weight:.bold)).tracking(1.8);Spacer();if isPreview {Button(action:close){Image(systemName:"xmark").font(.system(size:11)).frame(width:28,height:28).contentShape(Circle())}.buttonStyle(.plain).accessibilityLabel("Dismiss preview")}}
+            HStack{Text(isPreview ? L("\(localizedLabel(zone.rawValue).uppercased()) · VISUAL PREVIEW"):L("RED ZONE · A LITTLE REMINDER TO RESET")).font(.system(size:9,weight:.bold)).tracking(1.8);Spacer();if isPreview {Button(action:close){Image(systemName:"xmark").font(.system(size:11)).frame(width:28,height:28).contentShape(Circle())}.buttonStyle(.plain).accessibilityLabel(L("Dismiss preview"))}}
             Image(systemName:zone.symbol).font(.system(size:33,weight:.ultraLight)).foregroundStyle(zone.color)
             Text(zone.title).font(.system(size:isPreview ? 45:58,design:.serif)).minimumScaleFactor(0.8).lineLimit(1)
             Text(zone.detail).font(.system(size:13)).multilineTextAlignment(.center).lineSpacing(4).frame(maxWidth:370)
-            if isPreview {Text("PREVIEW ONLY · CLOSES IN 5 SECONDS").font(.system(size:8,weight:.medium)).tracking(1).opacity(0.65).padding(.top,5)}
+            if isPreview {Text(L("PREVIEW ONLY · CLOSES IN 5 SECONDS")).font(.system(size:8,weight:.medium)).tracking(1).opacity(0.65).padding(.top,5)}
             else {
-                Button("Pause reminders",action:close).buttonStyle(.plain).font(.system(size:13,weight:.semibold)).foregroundStyle(.white).padding(.horizontal,26).padding(.vertical,13).background(VisualPalette.ink,in:RoundedRectangle(cornerRadius:10))
-                Text("Clears as soon as you return below your red boundary.").font(.system(size:10)).opacity(0.75)
+                Button(L("Pause reminders"),action:close).buttonStyle(.plain).font(.system(size:13,weight:.semibold)).foregroundStyle(.white).padding(.horizontal,26).padding(.vertical,13).background(VisualPalette.ink,in:RoundedRectangle(cornerRadius:10))
+                Text(L("Clears as soon as you return below your red boundary.")).font(.system(size:10)).opacity(0.75)
             }
         }.padding(28).frame(maxWidth:.infinity,maxHeight:.infinity).foregroundStyle(VisualPalette.ink).background {ZStack{RoundedRectangle(cornerRadius:26).fill(.regularMaterial);RoundedRectangle(cornerRadius:26).fill(zone.softColor.opacity(0.72))}}.overlay(RoundedRectangle(cornerRadius:26).stroke(.white.opacity(0.6))).padding(7)
+        .environment(\.locale,ZoneLocalization.locale)
+        .environment(\.layoutDirection,ZoneLocalization.isRightToLeft ? .rightToLeft:.leftToRight)
     }
 }
 
@@ -375,20 +378,20 @@ private struct VisualComparisonView:View {
     var body:some View {
         VStack(alignment:.leading,spacing:18) {
             HStack(alignment:.bottom) {
-                VStack(alignment:.leading,spacing:10){Text("POSTURE ZONE · NATIVE MAC VISUAL PREVIEWS").font(.system(size:10,weight:.bold)).tracking(2);Text("A feeling for every zone.").font(.system(size:43,design:.serif));Text("Three ways your Mac can bring you back to yourself.").font(.system(size:14)).foregroundStyle(VisualPalette.ink.opacity(0.7))}
+                VStack(alignment:.leading,spacing:10){Text(L("POSTURE ZONE · NATIVE MAC VISUAL PREVIEWS")).font(.system(size:10,weight:.bold)).tracking(2);Text(L("A feeling for every zone.")).font(.system(size:43,design:.serif));Text(L("Three ways your Mac can bring you back to yourself.")).font(.system(size:14)).foregroundStyle(VisualPalette.ink.opacity(0.7))}
                 Spacer();Text("3 STYLES\n3 ZONES").font(.system(size:10,weight:.semibold)).tracking(1.6).multilineTextAlignment(.trailing).lineSpacing(6).foregroundStyle(VisualPalette.ink.opacity(0.55)).padding(.bottom,5)
             }.padding(.bottom,4)
             HStack(spacing:14) {
                 Color.clear.frame(width:145,height:1)
-                ForEach(VisualZone.allCases){zone in HStack(spacing:8){Circle().fill(zone.color).frame(width:9,height:9);Text(zone.rawValue).font(.system(size:15,weight:.semibold));Spacer();Text(zone == .green ? "COMFORTABLE":zone == .yellow ? "NEAR THE EDGE":"TIME TO RESET").font(.system(size:8,weight:.medium)).tracking(0.5)}.padding(.horizontal,5).frame(maxWidth:.infinity)}
+                ForEach(VisualZone.allCases){zone in HStack(spacing:8){Circle().fill(zone.color).frame(width:9,height:9);Text(localizedLabel(zone.rawValue)).font(.system(size:15,weight:.semibold));Spacer();Text(zone == .green ? L("COMFORTABLE"):zone == .yellow ? L("NEAR THE EDGE"):L("TIME TO RESET")).font(.system(size:8,weight:.medium)).tracking(0.5)}.padding(.horizontal,5).frame(maxWidth:.infinity)}
             }
             ForEach(VisualStyle.allCases){style in
                 HStack(alignment:.center,spacing:14) {
-                    VStack(alignment:.leading,spacing:10){Text(style.number).font(.system(size:10,weight:.semibold)).foregroundStyle(VisualPalette.ink.opacity(0.5));Text(style.name).font(.system(size:25,design:.serif)).fixedSize(horizontal:false,vertical:true);Text(style == .halo ? "Color at the edge.\nYour work stays clear.":style == .pill ? "A small glass signal.\nAlways in view.":"A moment to notice.\nRoom to reset.").font(.system(size:11)).lineSpacing(4).foregroundStyle(VisualPalette.ink.opacity(0.7))}.frame(width:145,alignment:.leading)
+                    VStack(alignment:.leading,spacing:10){Text(style.number).font(.system(size:10,weight:.semibold)).foregroundStyle(VisualPalette.ink.opacity(0.5));Text(style.name).font(.system(size:25,design:.serif)).fixedSize(horizontal:false,vertical:true);Text(style == .halo ? L("Color at the edge.\nYour work stays clear."):style == .pill ? L("A small glass signal.\nAlways in view."):L("A moment to notice.\nRoom to reset.")).font(.system(size:11)).lineSpacing(4).foregroundStyle(VisualPalette.ink.opacity(0.7))}.frame(width:145,alignment:.leading)
                     ForEach(VisualZone.allCases){zone in MiniDesktop(style:style,zone:zone).frame(height:190).clipShape(RoundedRectangle(cornerRadius:15)).overlay(RoundedRectangle(cornerRadius:15).stroke(VisualPalette.ink.opacity(0.14))).frame(maxWidth:.infinity)}
                 }
             }
-            HStack(spacing:10){Image(systemName:"sparkles");Text("Visual previews only. Try each appearance on your desktop from the app’s gallery.");Spacer();Text("PRIVATE · ON YOUR MAC").font(.system(size:9,weight:.semibold)).tracking(1)}.font(.system(size:11)).foregroundStyle(VisualPalette.ink.opacity(0.65)).padding(.top,3)
+            HStack(spacing:10){Image(systemName:"sparkles");Text(L("Visual previews only. Try each appearance on your desktop from the app’s gallery."));Spacer();Text(L("PRIVATE · ON YOUR MAC")).font(.system(size:9,weight:.semibold)).tracking(1)}.font(.system(size:11)).foregroundStyle(VisualPalette.ink.opacity(0.65)).padding(.top,3)
             Spacer(minLength:0)
         }.padding(32).frame(maxWidth:.infinity,maxHeight:.infinity,alignment:.topLeading).background(VisualPalette.paper).foregroundStyle(VisualPalette.ink)
     }

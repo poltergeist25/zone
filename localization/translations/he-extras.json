@@ -1,0 +1,21 @@
+{
+  "ui": {
+    "Language": "שפה",
+    "System default": "ברירת המחדל של המערכת",
+    "Restart Zone to apply the language.": "יש להפעיל מחדש את Zone כדי להחיל את השפה."
+  },
+  "installer": {
+    "DesktopShortcut": "יצירת קיצור דרך בשולחן העבודה",
+    "ReleaseCameraFailed": "לא ניתן לבקש מ-Zone לשחרר את המצלמה. יש לסגור את Zone ולנסות שוב.",
+    "SafeUpdateFailed": "Zone לא אישר עדכון בטוח. הקבצים לא הוחלפו. יש לסגור את Zone ולנסות שוב.",
+    "OpenAfterUpdate": "Zone עודכן. יש לפתוח אותו מתפריט התחל כדי להמשיך; ההגדרות נשמרו.",
+    "CloseBeforeUninstall": "יש לסגור את Zone לפני הסרתו כדי לשחרר בבטחה את המצלמה וההיסטוריה."
+  },
+  "web_ui": {
+    "language_label": "שפה",
+    "system_default": "ברירת המחדל של המערכת",
+    "media_language_note": "הטקסט בסרטונים ובתמונות המוקלטים הוא באנגלית. ההדגמה החיה משתמשת בשפה שנבחרה.",
+    "english_video_label": "סרטון באנגלית",
+    "captions_label": "כתוביות"
+  }
+}

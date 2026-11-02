@@ -1,0 +1,21 @@
+{
+  "ui": {
+    "Language": "语言",
+    "System default": "跟随系统",
+    "Restart Zone to apply the language.": "重新启动 Zone 以应用语言。"
+  },
+  "installer": {
+    "DesktopShortcut": "创建桌面快捷方式",
+    "ReleaseCameraFailed": "无法请求 Zone 释放摄像头，请关闭 Zone 后重试。",
+    "SafeUpdateFailed": "Zone 未确认可安全更新，文件尚未替换。请关闭 Zone 后重试。",
+    "OpenAfterUpdate": "Zone 已更新。请从“开始”菜单打开以继续，您的设置已保存。",
+    "CloseBeforeUninstall": "请在卸载前关闭 Zone，以安全释放摄像头和历史记录。"
+  },
+  "web_ui": {
+    "language_label": "语言",
+    "system_default": "跟随系统",
+    "media_language_note": "录制的视频和图片中的文字为英语。实时演示使用您选择的语言。",
+    "english_video_label": "英语视频",
+    "captions_label": "字幕"
+  }
+}

@@ -79,14 +79,14 @@ final class UpdateResumeStore {
         }
         let claimed=directory.appendingPathComponent(".update-consumed-\(UUID().uuidString).json")
         do {try FileManager.default.moveItem(at:receiptURL,to:claimed)}
-        catch {rejection="The update handoff could not be consumed safely.";throw error}
+        catch {rejection=L("The update handoff could not be consumed safely.");throw error}
         defer {try? FileManager.default.removeItem(at:claimed);try? FileManager.default.removeItem(at:requestURL)}
         guard let requestData=try? Data(contentsOf:requestURL),let request=try? JSONDecoder().decode(UpdateResumeRequest.self,from:requestData),
               let data=try? Data(contentsOf:claimed),let receipt=try? JSONDecoder().decode(UpdateResumeReceipt.self,from:data),receipt.schema==1,
               receipt.request==request,request.valid(at:now().timeIntervalSince1970),request.toBuild==build,request.sourcePID != processID,
-              receipt.state.valid else{rejection="The update handoff was invalid or expired.";return nil}
+              receipt.state.valid else{rejection=L("The update handoff was invalid or expired.");return nil}
         guard receipt.state.preferencesDigest == (try currentDigest()) else {
-            rejection="Your settings changed after the update was prepared.";return nil
+            rejection=L("Your settings changed after the update was prepared.");return nil
         }
         return receipt
     }

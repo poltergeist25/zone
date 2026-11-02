@@ -3,6 +3,10 @@
 This ports Zone's nose/eye crossing rule, not its Apple Vision implementation.
 Face geometry is ephemeral association evidence, never biometric identity proof.
 """
+
+from __future__ import annotations
+
+from .i18n import t, language_preference
 from dataclasses import dataclass, asdict, field, replace
 import json
 import math
@@ -69,6 +73,7 @@ class Settings:
     yellow: float | None = None
     red: float | None = None
     calibrations: dict = field(default_factory=dict)
+    language: str = "system"
 
     @property
     def yellow_threshold(self):
@@ -110,22 +115,24 @@ class Settings:
         return candidate
 
     def validate(self):
+        # A corrupt/obsolete language preference must not discard camera heights.
+        self.language = language_preference(self.language)
         if not isinstance(self.camera, str) or not isinstance(self.red_alert, bool):
-            raise ValueError("Invalid camera or alert preference")
+            raise ValueError(t("Invalid camera or alert preference"))
         for v, low, high in [(self.forgiveness, .5, 2), (self.delay, 1, 5),
                              (self.strength, 0, 10)]:
             if isinstance(v, bool) or not isinstance(v, (float, int)) or not math.isfinite(v) or not low <= v <= high:
-                raise ValueError("Invalid preference range")
+                raise ValueError(t("Invalid preference range"))
         if self.calibration is not None and not self.calibration.valid:
-            raise ValueError("Invalid saved height")
+            raise ValueError(t("Invalid saved height"))
         y, r = self.yellow_threshold, self.red_threshold
         if not all(isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) for v in (y, r)) or not (.15 <= y and r >= max(y*1.25, y+.15) and r <= 3):
-            raise ValueError("Invalid yellow or red boundary")
+            raise ValueError(t("Invalid yellow or red boundary"))
         if not isinstance(self.calibrations, dict):
-            raise ValueError("Invalid camera heights")
+            raise ValueError(t("Invalid camera heights"))
         for key, record in self.calibrations.items():
             if not isinstance(key, str) or not key or not isinstance(record, dict):
-                raise ValueError("Invalid camera height")
+                raise ValueError(t("Invalid camera height"))
             baseline = record.get("calibration")
             Settings(camera=key, calibration=Calibration(**baseline) if baseline else None,
                      forgiveness=record.get("forgiveness", 1), yellow=record.get("yellow"),
@@ -150,9 +157,9 @@ class Store:
             return Settings()
         data = json.loads(self.path.read_text(encoding="utf-8"))
         if not isinstance(data, dict):
-            raise ValueError("Saved settings must contain an object")
+            raise ValueError(t("Saved settings must contain an object"))
         if data.pop("schema", None) not in (1, 2):
-            raise ValueError("Unsupported settings version")
+            raise ValueError(t("Unsupported settings version"))
         if data.get("calibration") is not None:
             data["calibration"] = Calibration(**data["calibration"])
         result = Settings(**data)
@@ -161,7 +168,7 @@ class Store:
 
     def save(self, settings):
         if self.write_blocked:
-            raise OSError("Unreadable settings were preserved and cannot be overwritten")
+            raise OSError(t("Unreadable settings were preserved and cannot be overwritten"))
         settings.validate()
         self.path.parent.mkdir(parents=True, exist_ok=True)
         fd, name = tempfile.mkstemp(prefix=".zone-", dir=self.path.parent)

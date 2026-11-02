@@ -31,8 +31,24 @@ VersionInfoCompany=Gramercy Systems 212 Inc
 VersionInfoProductName=Zone
 VersionInfoCopyright=Copyright 2026 Gramercy Systems 212 Inc
 
+[Languages]
+Name: "english"; MessagesFile: "compiler:Default.isl"
+
+[CustomMessages]
+english.DesktopShortcut=Create a desktop shortcut
+english.ReleaseCameraFailed=Could not ask Zone to release its camera. Close Zone and try again.
+english.SafeUpdateFailed=Zone did not confirm a safe update. Its files have not been replaced. Close Zone and try again.
+english.OpenAfterUpdate=Zone was updated. Open it from Start to continue; your settings are saved.
+english.CloseBeforeUninstall=Close Zone before uninstalling so its camera and history can be released safely.
+
+; Generated only against the selected local compiler and complete supplied
+; CustomMessages. With no define, this installer offers English alone.
+#ifdef ZoneInstallerLanguages
+#include ZoneInstallerLanguages
+#endif
+
 [Tasks]
-Name: "desktopicon"; Description: "Create a desktop shortcut"; Flags: unchecked
+Name: "desktopicon"; Description: "{cm:DesktopShortcut}"; Flags: unchecked
 
 [Files]
 Source: "..\dist\Zone\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
@@ -58,11 +74,11 @@ begin
   Existing := ExpandConstant('{app}\Zone.exe');
   if FileExists(Existing) then begin
     if not Exec(Existing, '--prepare-update {#ZoneExeSHA256}', '', SW_HIDE, ewWaitUntilTerminated, Code) then
-      Result := 'Could not ask Zone to release its camera. Close Zone and try again.'
+      Result := CustomMessage('ReleaseCameraFailed')
     else if Code = 0 then
       PreparedUpdate := True
     else if Code <> 10 then
-      Result := 'Zone did not confirm a safe update. Its files have not been replaced. Close Zone and try again.';
+      Result := CustomMessage('SafeUpdateFailed');
   end;
 end;
 
@@ -72,7 +88,7 @@ var
 begin
   if (CurStep = ssPostInstall) and PreparedUpdate then begin
     if not Exec(ExpandConstant('{app}\Zone.exe'), '--resume-update', '', SW_SHOWNORMAL, ewNoWait, Code) then
-      MsgBox('Zone was updated. Open it from Start to continue; your settings are saved.', mbInformation, MB_OK);
+      MsgBox(CustomMessage('OpenAfterUpdate'), mbInformation, MB_OK);
   end;
 end;
 
@@ -82,5 +98,5 @@ var
 begin
   Result := Exec(ExpandConstant('{app}\Zone.exe'), '--prepare-update {#ZoneExeSHA256}', '', SW_HIDE, ewWaitUntilTerminated, Code);
   if Result then Result := (Code = 0) or (Code = 10);
-  if not Result then MsgBox('Close Zone before uninstalling so its camera and history can be released safely.', mbError, MB_OK);
+  if not Result then MsgBox(CustomMessage('CloseBeforeUninstall'), mbError, MB_OK);
 end;

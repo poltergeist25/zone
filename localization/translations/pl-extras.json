@@ -1,0 +1,21 @@
+{
+  "ui": {
+    "Language": "Język",
+    "System default": "Domyślny systemowy"
+  },
+  "web_ui": {
+    "language_label": "Język",
+    "system_default": "Domyślny systemowy",
+    "media_language_note": "Nagrane filmy są w języku angielskim, z przetłumaczonymi napisami.",
+    "english_video_label": "Wideo po angielsku",
+    "captions_label": "Napisy"
+  },
+  "installer": {
+    "DesktopShortcut": "Utwórz skrót na pulpicie",
+    "ReleaseCameraFailed": "Nie udało się poprosić Zone o zwolnienie kamery. Zamknij Zone i spróbuj ponownie.",
+    "SafeUpdateFailed": "Zone nie potwierdził bezpiecznej aktualizacji. Jego pliki nie zostały zastąpione. Zamknij Zone i spróbuj ponownie.",
+    "OpenAfterUpdate": "Zone został zaktualizowany. Otwórz go z menu Start, aby kontynuować; Twoje ustawienia są zapisane.",
+    "CloseBeforeUninstall": "Zamknij Zone przed odinstalowaniem, aby jego kamera i historia mogły zostać bezpiecznie zwolnione."
+  },
+  "film_caption": "Nawet gdy praca Cię wciąga."
+}

@@ -1,0 +1,21 @@
+{
+  "ui": {
+    "Language": "Språk",
+    "System default": "Systemstandard"
+  },
+  "web_ui": {
+    "language_label": "Språk",
+    "system_default": "Systemstandard",
+    "media_language_note": "De innspilte videoene er på engelsk med oversatte undertekster.",
+    "english_video_label": "Engelsk video",
+    "captions_label": "Undertekster"
+  },
+  "installer": {
+    "DesktopShortcut": "Opprett en snarvei på skrivebordet",
+    "ReleaseCameraFailed": "Kunne ikke be Zone om å frigi kameraet. Lukk Zone, og prøv igjen.",
+    "SafeUpdateFailed": "Zone bekreftet ikke en trygg oppdatering. Filene er ikke erstattet. Lukk Zone, og prøv igjen.",
+    "OpenAfterUpdate": "Zone ble oppdatert. Åpne den fra Start for å fortsette; innstillingene dine er lagret.",
+    "CloseBeforeUninstall": "Lukk Zone før avinstallasjon, slik at kamera og historikk kan frigis trygt."
+  },
+  "film_caption": "Selv når arbeidet oppsluker deg."
+}

@@ -2,12 +2,213 @@
 import argparse
 import hashlib
 import importlib.metadata as metadata
+import importlib.util
 import json
 import math
 from pathlib import Path
 import re
 import struct
 import zlib
+
+
+# Expected vendor filenames under the selected ISCC.exe's Languages directory.
+# A name here is a candidate, never evidence that the compiler ships that file.
+INSTALLER_LANGUAGES = {
+    "es": ("spanish", "Spanish.isl"), "fr": ("french", "French.isl"),
+    "de": ("german", "German.isl"),
+    "pt-BR": ("brazilianportuguese", "BrazilianPortuguese.isl"),
+    "ja": ("japanese", "Japanese.isl"), "ko": ("korean", "Korean.isl"),
+    "zh-Hans": ("chinesesimplified", "ChineseSimplified.isl"),
+    "ar": ("arabic", "Arabic.isl"), "he": ("hebrew", "Hebrew.isl"),
+    "it": ("italian", "Italian.isl"), "zh-Hant": ("chinesetraditional", "ChineseTraditional.isl"),
+    "pl": ("polish", "Polish.isl"), "id": ("indonesian", "Indonesian.isl"),
+    "tr": ("turkish", "Turkish.isl"), "ru": ("russian", "Russian.isl"),
+    "nl": ("dutch", "Dutch.isl"), "vi": ("vietnamese", "Vietnamese.isl"),
+    "hi": ("hindi", "Hindi.islu"), "sv": ("swedish", "Swedish.isl"),
+    "uk": ("ukrainian", "Ukrainian.isl"), "cs": ("czech", "Czech.isl"),
+    "th": ("thai", "Thai.isl"), "ro": ("romanian", "Romanian.isl"),
+    "fi": ("finnish", "Finnish.isl"), "da": ("danish", "Danish.isl"),
+    "nb": ("norwegian", "Norwegian.isl"), "hu": ("hungarian", "Hungarian.isl"),
+    "el": ("greek", "Greek.isl"), "pt-PT": ("portuguese", "Portuguese.isl"),
+    "bg": ("bulgarian", "Bulgarian.isl"), "sk": ("slovak", "Slovak.isl"),
+    "hr": ("croatian", "Croatian.isl"), "lt": ("lithuanian", "Lithuanian.isl"),
+    "sr-Latn": ("serbianlatin", "SerbianLatin.isl"),
+    "sr-Cyrl": ("serbiancyrillic", "SerbianCyrillic.isl"),
+    "sl": ("slovenian", "Slovenian.isl"), "et": ("estonian", "Estonian.isl"),
+    "ms": ("malay", "Malaysian.isl"), "lv": ("latvian", "Latvian.isl"),
+    "fil": ("filipino", "Filipino.isl"),
+}
+VENDOR_UNOFFICIAL = {"Indonesian.isl", "Vietnamese.isl", "Hindi.islu", "Greek.isl", "Romanian.isl"}
+# Upstream classification of the new candidates belongs to the parent's pinned
+# manifest lookup. Either upstream directory is accepted only behind that exact
+# manifest hash; existing languages keep their previously verified source path.
+VENDOR_SOURCE_LOOKUP = {"Bulgarian.isl", "Slovak.isl", "Croatian.isl", "Lithuanian.isl",
+                        "SerbianLatin.isl", "SerbianCyrillic.isl", "Slovenian.isl",
+                        "Estonian.isl", "Malaysian.isl", "Latvian.isl"}
+INSTALLER_MESSAGES = {"DesktopShortcut", "ReleaseCameraFailed", "SafeUpdateFailed",
+                      "OpenAfterUpdate", "CloseBeforeUninstall"}
+VENDOR_LANGUAGE_COMMIT = "2527da77ff7983514f535d19391a748c5d898336"
+VENDOR_LANGUAGE_MANIFEST_SHA256 = '5d99998b5838ea6dad5944e0b0179b652e3f448112d5974e4efe63449e1a0223'
+HINDI_INSTALLER_BASELINE_SHA256 = "3b09d04f44064198f91483d8bc16f69d97d1351de42abaf6c83608512887dd8b"
+ROMANIAN_INSTALLER_BASELINE_SHA256 = '09cc3048922e40026a402305075d3e45a08bc1cdc675be183e5b6d4ee41f6fe3'
+
+_compat_spec = importlib.util.spec_from_file_location("zone_installer_compat", Path(__file__).with_name("installer_compat.py"))
+installer_compat = importlib.util.module_from_spec(_compat_spec)
+_compat_spec.loader.exec_module(installer_compat)
+
+
+def hindi_installer_overrides(directory=None):
+    """Product-owned Inno 6 messages absent from the unchanged upstream Hindi file."""
+    directory = Path(directory) if directory is not None else Path(__file__).resolve().parent
+    baseline = directory / "hindi-installer-baseline.json"
+    catalog = directory / "hindi-installer-overrides.json"
+    if (baseline.is_symlink() or catalog.is_symlink() or not baseline.is_file() or not catalog.is_file()
+            or digest(baseline) != HINDI_INSTALLER_BASELINE_SHA256):
+        raise ValueError("Hindi installer compatibility resources are missing or changed")
+    english = json.loads(baseline.read_text(encoding="utf-8"))["messages"]
+    translated = json.loads(catalog.read_text(encoding="utf-8"))
+    if (not isinstance(translated, dict) or set(translated) != set(english)):
+        raise ValueError("Hindi installer compatibility catalog must contain every source message")
+    # Inno messages use %1/%2/%n and [name]/[gb], not Python interpolation.
+    tokens = lambda value: sorted(re.findall(r"%(?:[1-9][0-9]*|n)|\[[A-Za-z][A-Za-z0-9]*\]", value))
+    for key, value in translated.items():
+        original = english[key]
+        if (not re.fullmatch(r"[A-Za-z][A-Za-z0-9]*", key) or not isinstance(value, str)
+                or (bool(original.strip()) and not value.strip()) or any(ord(char) < 32 for char in value)
+                or "{cm:" in value.lower() or "{#" in value or tokens(value) != tokens(original)):
+            raise ValueError("Hindi installer compatibility message is invalid: " + key)
+    return translated, {"file": str(catalog), "sha256": digest(catalog),
+                        "source_baseline_sha256": digest(baseline), "authorship": "Zone translation"}
+
+
+def romanian_installer_overrides(directory=None):
+    """Product-owned modern messages absent from the unchanged Romanian original."""
+    directory = Path(directory) if directory is not None else Path(__file__).resolve().parent
+    baseline = directory / "romanian-installer-baseline.json"
+    catalog = directory / "romanian-installer-overrides.json"
+    if (baseline.is_symlink() or catalog.is_symlink() or not baseline.is_file() or not catalog.is_file()
+            or digest(baseline) != ROMANIAN_INSTALLER_BASELINE_SHA256):
+        raise ValueError("Romanian installer compatibility resources are missing or changed")
+    english = json.loads(baseline.read_text(encoding="utf-8"))["messages"]
+    translated = json.loads(catalog.read_text(encoding="utf-8"))
+    if not isinstance(translated, dict) or set(translated) != set(english):
+        raise ValueError("Romanian installer compatibility catalog must contain every source message")
+    tokens = lambda value: sorted(re.findall(r"%(?:[1-9][0-9]*|n)|\[[A-Za-z][A-Za-z0-9]*\]", value))
+    for key, value in translated.items():
+        original = english[key]
+        if (not re.fullmatch(r"[A-Za-z][A-Za-z0-9]*", key) or not isinstance(value, str)
+                or (bool(original.strip()) and not value.strip()) or any(ord(char) < 32 for char in value)
+                or "{cm:" in value.lower() or "{#" in value or tokens(value) != tokens(original)):
+            raise ValueError("Romanian installer compatibility message is invalid: " + key)
+    return translated, {"file": str(catalog), "sha256": digest(catalog),
+                        "source_baseline_sha256": digest(baseline), "authorship": "Zone translation"}
+
+
+def verified_vendor_languages(directory):
+    """Verify the immutable official-source snapshot without network access."""
+    directory = Path(directory)
+    if directory.is_symlink() or not directory.is_dir():
+        raise ValueError("Vendor language directory is missing or symlinked")
+    directory = directory.resolve()
+    manifest = directory / "manifest.json"
+    if manifest.is_symlink() or not manifest.is_file() or digest(manifest) != VENDOR_LANGUAGE_MANIFEST_SHA256:
+        raise ValueError("Vendor language manifest does not match the pinned official snapshot")
+    provenance = json.loads(manifest.read_text(encoding="utf-8"))
+    # Filipino is a separately validated Zone-authored resource, not upstream.
+    expected = {filename for tag, (_, filename) in INSTALLER_LANGUAGES.items() if tag != "fil"}
+    if (provenance.get("schema") != 1 or provenance.get("source_commit") != VENDOR_LANGUAGE_COMMIT or
+            provenance.get("source_repository") != "https://github.com/jrsoftware/issrc" or
+            {entry.get("file") for entry in provenance.get("files", [])} != expected or
+            len(provenance.get("files", [])) != len(expected)):
+        raise ValueError("Vendor language provenance is incomplete or unexpected")
+    for entry in provenance["files"]:
+        name = entry["file"]
+        path = directory / name
+        source_path = "Unofficial/" + name if name in VENDOR_UNOFFICIAL else name
+        url = f"https://raw.githubusercontent.com/jrsoftware/issrc/{VENDOR_LANGUAGE_COMMIT}/Files/Languages/{source_path}"
+        urls = {url}
+        if name in VENDOR_SOURCE_LOOKUP or name == "Malaysian.isl":
+            urls.add(f"https://raw.githubusercontent.com/jrsoftware/issrc/{VENDOR_LANGUAGE_COMMIT}/Files/Languages/Unofficial/{name}")
+        if (entry.get("url") not in urls or path.is_symlink() or not path.is_file() or
+                path.stat().st_size != entry.get("bytes") or digest(path) != entry.get("sha256")):
+            raise ValueError("Vendor language file failed pinned hash verification: " + name)
+    return directory, provenance
+
+
+def installer_languages(compiler, translations, requested, output, vendor_languages=None):
+    """Offline availability gate; never download, invent, or copy vendor files.
+
+    Parent supplies reviewed strings. Hashes record the selected toolchain
+    inputs; they are provenance evidence, not an authenticity/review verdict.
+    Missing requested language files fail closed unless an explicit verified
+    official snapshot supplies them. No compiler or installer is executed.
+    """
+    compiler, output = Path(compiler).resolve(), Path(output)
+    if compiler.name.lower() != "iscc.exe" or not compiler.is_file():
+        raise ValueError("Select an existing official ISCC.exe compiler")
+    if not isinstance(translations, dict) or set(translations) != {"translations"} or not isinstance(translations["translations"], dict):
+        raise ValueError("Installer input needs a translations object")
+    if len(requested) != len(set(requested)):
+        raise ValueError("Duplicate requested installer language")
+    lines, evidence = ["; Generated from verified local compiler/vendor language files."], []
+    vendor = None
+    for tag in requested:
+        if tag not in INSTALLER_LANGUAGES:
+            raise ValueError("Unsupported installer language: " + str(tag))
+        name, filename = INSTALLER_LANGUAGES[tag]
+        if tag == "fil":
+            source, _ = installer_compat.filipino_language()
+            origin, messages_file = "product-owned", str(source.resolve())
+        else:
+            source = compiler.parent / "Languages" / filename
+            origin, messages_file = "compiler", "compiler:Languages\\" + filename
+        if source.is_symlink():
+            raise ValueError("Requested compiler language file is symlinked: " + filename)
+        if not source.is_file():
+            if vendor_languages is None:
+                raise ValueError("Requested compiler language file is missing: " + filename)
+            if vendor is None:
+                vendor = verified_vendor_languages(vendor_languages)
+            source = vendor[0] / filename
+            origin, messages_file = "pinned-vendor", str(source)
+            if any(char in messages_file for char in ('"', '\r', '\n')):
+                raise ValueError("Vendor language path cannot be quoted safely")
+        messages = translations["translations"].get(tag)
+        if not isinstance(messages, dict) or set(messages) != INSTALLER_MESSAGES:
+            raise ValueError("Supply all five reviewed CustomMessages for " + tag)
+        for value in messages.values():
+            if (not isinstance(value, str) or not value.strip()
+                    or any(ord(char) < 32 for char in value)
+                    or "{cm:" in value.lower() or "{#" in value):
+                raise ValueError("CustomMessages must be nonempty single-line strings")
+        lines.extend(["[Languages]", f'Name: "{name}"; MessagesFile: "{messages_file}"', "[CustomMessages]"])
+        lines.extend(f"{name}.{key}={messages[key]}" for key in sorted(messages))
+        compatibility = None
+        if tag == "hi":
+            overrides, compatibility = hindi_installer_overrides()
+            lines.append("[Messages]")
+            lines.extend(f"{name}.{key}={overrides[key]}" for key in sorted(overrides))
+        elif tag == "ro":
+            overrides, compatibility = romanian_installer_overrides()
+            lines.append("[Messages]")
+            lines.extend(f"{name}.{key}={overrides[key]}" for key in sorted(overrides))
+        elif tag in ("et", "ms", "lv"):
+            overrides, compatibility = installer_compat.messages(tag)
+            lines.append("[Messages]")
+            lines.extend(f"{name}.{key}={overrides[key]}" for key in sorted(overrides))
+        elif tag == "fil":
+            _, compatibility = installer_compat.filipino_language()
+        evidence.append({"tag": tag, "inno_name": name, "file": str(source), "sha256": digest(source),
+                         "origin": origin, "source_commit": VENDOR_LANGUAGE_COMMIT if origin == "pinned-vendor" else None,
+                         "compatibility_overrides": compatibility})
+    # Only write after every requested locale passed; stale/partial support is
+    # never compiled by build.ps1 when validation exits unsuccessfully.
+    output.write_text("\n".join(lines) + "\n", encoding="utf-8-sig")
+    receipt = {"compiler": str(compiler), "compiler_sha256": digest(compiler),
+               "languages": evidence, "english_default": True,
+               "compiled": False, "device_accepted": False}
+    write_json(output.with_suffix(".json"), receipt)
+    return receipt
 
 
 def digest(path):
@@ -141,7 +342,18 @@ def main():
     parser.add_argument("--prepare", action="store_true")
     parser.add_argument("--notices", type=Path)
     parser.add_argument("--manifest", type=Path)
+    parser.add_argument("--installer-languages", type=Path, help="Generated optional Inno include")
+    parser.add_argument("--compiler", type=Path)
+    parser.add_argument("--installer-translations", type=Path)
+    parser.add_argument("--requested-languages", nargs="*", default=[])
+    parser.add_argument("--vendor-languages", type=Path, help="Explicit pinned official-source fallback directory")
     args = parser.parse_args()
+    if args.installer_languages:
+        if not args.compiler or not args.installer_translations:
+            parser.error("--installer-languages requires --compiler and --installer-translations")
+        installer_languages(args.compiler, json.loads(args.installer_translations.read_text(encoding="utf-8-sig")),
+                            args.requested_languages, args.installer_languages, args.vendor_languages)
+        return
     info = version(args.root)
     if args.prepare:
         icon(args.root / "packaging/zone.ico")

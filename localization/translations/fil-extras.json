@@ -1,0 +1,21 @@
+{
+  "ui": {
+    "Language": "Wika",
+    "System default": "Default ng system"
+  },
+  "web_ui": {
+    "language_label": "Wika",
+    "system_default": "Default ng system",
+    "media_language_note": "Nasa Ingles ang mga naka-record na video, na may isinaling caption.",
+    "english_video_label": "Video sa Ingles",
+    "captions_label": "Mga Caption"
+  },
+  "installer": {
+    "DesktopShortcut": "Gumawa ng desktop shortcut",
+    "ReleaseCameraFailed": "Hindi maipahiling sa Zone na bitawan ang camera nito. Isara ang Zone at subukang muli.",
+    "SafeUpdateFailed": "Hindi kinumpirma ng Zone ang ligtas na update. Hindi napalitan ang mga file nito. Isara ang Zone at subukang muli.",
+    "OpenAfterUpdate": "Na-update ang Zone. Buksan ito mula sa Start para magpatuloy; naka-save ang mga setting mo.",
+    "CloseBeforeUninstall": "Isara ang Zone bago mag-uninstall para ligtas na mabitawan ang camera at history nito."
+  },
+  "film_caption": "Kahit hinihigop ka ng trabaho."
+}

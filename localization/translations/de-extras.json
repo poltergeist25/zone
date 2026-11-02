@@ -1,0 +1,21 @@
+{
+  "ui": {
+    "Language": "Sprache",
+    "System default": "Systemstandard",
+    "Restart Zone to apply the language.": "Starte Zone neu, um die Sprache anzuwenden."
+  },
+  "installer": {
+    "DesktopShortcut": "Desktop-Verknüpfung erstellen",
+    "ReleaseCameraFailed": "Zone konnte nicht aufgefordert werden, die Kamera freizugeben. Schließe Zone und versuche es erneut.",
+    "SafeUpdateFailed": "Zone hat kein sicheres Update bestätigt. Seine Dateien wurden nicht ersetzt. Schließe Zone und versuche es erneut.",
+    "OpenAfterUpdate": "Zone wurde aktualisiert. Öffne es über Start, um fortzufahren. Deine Einstellungen sind gespeichert.",
+    "CloseBeforeUninstall": "Schließe Zone vor der Deinstallation, damit Kamera und Verlauf sicher freigegeben werden können."
+  },
+  "web_ui": {
+    "language_label": "Sprache",
+    "system_default": "Systemstandard",
+    "media_language_note": "Das Demovideo ist auf Englisch.",
+    "english_video_label": "Video auf Englisch",
+    "captions_label": "Untertitel"
+  }
+}

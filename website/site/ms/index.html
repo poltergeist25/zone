@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ms" dir="ltr">
+<head>
+  <meta charset="utf-8">
+<script data-zone-language-routing>
+// Inlined before page content by build.py; no request, cookie or translation service.
+(() => {
+  const supported = ["en", "es", "fr", "de", "pt-BR", "ja", "ko", "zh-Hans", "ar", "he", "it", "zh-Hant", "pl", "id", "tr", "ru", "nl", "vi", "hi", "sv", "uk", "cs", "th", "ro", "fi", "da", "nb", "hu", "el", "pt-PT", "bg", "sk", "hr", "lt", "sr-Latn", "sr-Cyrl", "sl", "et", "ms", "lv", "fil"];
+  const key = 'zone.website.language';
+  const url = new URL(window.location.href);
+  const pageLanguage = document.documentElement.lang;
+  const selected = url.searchParams.get('lang');
+  const read = () => { try { return localStorage.getItem(key); } catch { return null; } };
+  const save = value => { try { localStorage.setItem(key, value); } catch { /* Private storage may be unavailable. */ } };
+
+  // Picker links carry their choice even when opened in another tab or when
+  // storage is blocked. Direct locale links otherwise keep their own language.
+  if (supported.includes(selected) && selected === pageLanguage) {
+    save(selected);
+    url.searchParams.delete('lang');
+    try { history.replaceState(null, '', url.pathname + url.search + url.hash); } catch { /* Keep the usable URL. */ }
+    return;
+  }
+  if (url.pathname !== '/' && url.pathname !== '/index.html') return;
+
+  const match = candidate => {
+    if (typeof candidate !== 'string') return null;
+    const tag = candidate.replaceAll('_', '-').toLowerCase();
+    const exact = supported.find(value => value.toLowerCase() === tag);
+    if (exact) return exact;
+    const parts = tag.split('-');
+    if (parts[0] === 'sr' || parts[0] === 'sh') {
+      // An explicit Serbian script wins over region and Unicode extensions.
+      const extension = parts.findIndex((part, index) => index > 0 && /^[a-z0-9]$/.test(part));
+      const core = extension < 0 ? parts : parts.slice(0, extension);
+      const script = core.slice(1).find(part => /^[a-z]{4}$/.test(part));
+      const wanted = script === 'latn' || (!script && parts[0] === 'sh') ? 'sr-Latn'
+        : script === 'cyrl' || !script ? 'sr-Cyrl' : null;
+      return supported.includes(wanted) ? wanted : null;
+    }
+    if (parts[0] === 'tl') return supported.includes('fil') ? 'fil' : null;
+    if (parts[0] === 'zh') {
+      const script = parts.find(part => part === 'hans' || part === 'hant');
+      const wanted = script === 'hant' || (!script && parts.some(part => ['tw','hk','mo'].includes(part))) ? 'zh-Hant'
+        : script === 'hans' || tag === 'zh' || parts.some(part => ['cn','sg'].includes(part)) ? 'zh-Hans' : null;
+      return supported.includes(wanted) ? wanted : null;
+    }
+    const alias = ({pt: 'pt-BR', iw: 'he', in: 'id', no: 'nb', 'no-no': 'nb'})[tag];
+    if (alias && supported.includes(alias)) return alias;
+    const base = tag.split('-')[0];
+    if (tag.startsWith('pt-pt-') && supported.includes('pt-PT')) return 'pt-PT';
+    if (base === 'no' && supported.includes('nb')) return 'nb';
+    if (base === 'pt' && supported.includes('pt-BR')) return 'pt-BR';
+    if (base === 'iw' && supported.includes('he')) return 'he';
+    if (base === 'in' && supported.includes('id')) return 'id';
+    return supported.includes(base) ? base : null;
+  };
+  const saved = read();
+  const preferences = navigator.languages?.length ? navigator.languages : [navigator.language];
+  const chosen = supported.includes(selected) ? selected
+    : supported.includes(saved) ? saved : preferences.map(match).find(Boolean) || 'en';
+  if (supported.includes(selected)) save(selected);
+  if (chosen === 'en') return;
+  url.pathname = '/' + chosen + '/';
+  // Preserve campaign parameters, anchors and an explicit choice if storage fails.
+  window.location.replace(url.href);
+})();
+</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Duduk tegak. Isyarat tenang apabila anda membongkok di meja. Zone untuk Mac dan Windows. Percuma untuk dimuat turun.">
+  <meta name="theme-color" content="#1f4033">
+  <title>Zone · Duduk tegak.</title>
+  <link rel="canonical" href="https://zoneatwork.com/ms/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Zone">
+  <meta property="og:title" content="Zone · Duduk tegak.">
+  <meta property="og:description" content="Isyarat tenang apabila anda membongkok di meja. Zone untuk Mac dan Windows. Percuma untuk dimuat turun.">
+  <meta property="og:url" content="https://zoneatwork.com/ms/">
+  <meta property="og:image" content="https://zoneatwork.com/assets/mateo-morning-good-pixels.webp">
+  <meta property="og:image:width" content="1536">
+  <meta property="og:image:height" content="1024">
+  <meta property="og:image:alt" content="Adegan rekaan Mateo di komputer ribanya, beranotasi: mahir piksel. lemah postur.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Zone · Duduk tegak.">
+  <meta name="twitter:description" content="Isyarat tenang apabila anda membongkok di meja. Zone untuk Mac dan Windows. Percuma untuk dimuat turun.">
+  <meta name="twitter:image" content="https://zoneatwork.com/assets/mateo-morning-good-pixels.webp">
+  <meta name="twitter:image:alt" content="Adegan rekaan Mateo di komputer ribanya, beranotasi: mahir piksel. lemah postur.">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://zoneatwork.com/#software",
+  "name": "Zone",
+  "url": "https://zoneatwork.com/",
+  "description": "Peringatan postur relatif kepada kamera untuk Mac dan Windows. Zone membandingkan ketinggian wajah dengan rujukan pilihan anda dan memberi isyarat visual. Pemprosesan kamera berlaku pada komputer anda.",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": [
+    "macOS 14 atau lebih baharu pada Apple silicon",
+    "Windows 11 pada x64"
+  ],
+  "image": "https://zoneatwork.com/assets/mateo-morning-good-pixels.webp",
+  "sameAs": "https://github.com/poltergeist25/zone"
+}
+  </script>
+  <link rel="stylesheet" href="/styles.css?v=20261101-languages40">
+  <link rel="stylesheet" href="/demo/demo.css?v=20261101-languages40-fit1">
+  <link rel="stylesheet" href="/dashboard-viewer.css?v=20261030-expand1">
+  <script type="module" src="/app.js?v=20261101-languages40"></script>
+  <script type="module" src="/demo/demo.js?v=20261101-languages40"></script>
+  <script type="module" src="/dashboard-viewer.js?v=20261101-languages40"></script>
+  <link rel="alternate" hreflang="en" href="https://zoneatwork.com/">
+  <link rel="alternate" hreflang="es" href="https://zoneatwork.com/es/">
+  <link rel="alternate" hreflang="fr" href="https://zoneatwork.com/fr/">
+  <link rel="alternate" hreflang="de" href="https://zoneatwork.com/de/">
+  <link rel="alternate" hreflang="pt-BR" href="https://zoneatwork.com/pt-BR/">
+  <link rel="alternate" hreflang="ja" href="https://zoneatwork.com/ja/">
+  <link rel="alternate" hreflang="ko" href="https://zoneatwork.com/ko/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://zoneatwork.com/zh-Hans/">
+  <link rel="alternate" hreflang="ar" href="https://zoneatwork.com/ar/">
+  <link rel="alternate" hreflang="he" href="https://zoneatwork.com/he/">
+  <link rel="alternate" hreflang="it" href="https://zoneatwork.com/it/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://zoneatwork.com/zh-Hant/">
+  <link rel="alternate" hreflang="pl" href="https://zoneatwork.com/pl/">
+  <link rel="alternate" hreflang="id" href="https://zoneatwork.com/id/">
+  <link rel="alternate" hreflang="tr" href="https://zoneatwork.com/tr/">
+  <link rel="alternate" hreflang="ru" href="https://zoneatwork.com/ru/">
+  <link rel="alternate" hreflang="nl" href="https://zoneatwork.com/nl/">
+  <link rel="alternate" hreflang="vi" href="https://zoneatwork.com/vi/">
+  <link rel="alternate" hreflang="hi" href="https://zoneatwork.com/hi/">
+  <link rel="alternate" hreflang="sv" href="https://zoneatwork.com/sv/">
+  <link rel="alternate" hreflang="uk" href="https://zoneatwork.com/uk/">
+  <link rel="alternate" hreflang="cs" href="https://zoneatwork.com/cs/">
+  <link rel="alternate" hreflang="th" href="https://zoneatwork.com/th/">
+  <link rel="alternate" hreflang="ro" href="https://zoneatwork.com/ro/">
+  <link rel="alternate" hreflang="fi" href="https://zoneatwork.com/fi/">
+  <link rel="alternate" hreflang="da" href="https://zoneatwork.com/da/">
+  <link rel="alternate" hreflang="nb" href="https://zoneatwork.com/nb/">
+  <link rel="alternate" hreflang="hu" href="https://zoneatwork.com/hu/">
+  <link rel="alternate" hreflang="el" href="https://zoneatwork.com/el/">
+  <link rel="alternate" hreflang="pt-PT" href="https://zoneatwork.com/pt-PT/">
+  <link rel="alternate" hreflang="bg" href="https://zoneatwork.com/bg/">
+  <link rel="alternate" hreflang="sk" href="https://zoneatwork.com/sk/">
+  <link rel="alternate" hreflang="hr" href="https://zoneatwork.com/hr/">
+  <link rel="alternate" hreflang="lt" href="https://zoneatwork.com/lt/">
+  <link rel="alternate" hreflang="sr-Latn" href="https://zoneatwork.com/sr-Latn/">
+  <link rel="alternate" hreflang="sr-Cyrl" href="https://zoneatwork.com/sr-Cyrl/">
+  <link rel="alternate" hreflang="sl" href="https://zoneatwork.com/sl/">
+  <link rel="alternate" hreflang="et" href="https://zoneatwork.com/et/">
+  <link rel="alternate" hreflang="ms" href="https://zoneatwork.com/ms/">
+  <link rel="alternate" hreflang="lv" href="https://zoneatwork.com/lv/">
+  <link rel="alternate" hreflang="fil" href="https://zoneatwork.com/fil/">
+  <link rel="alternate" hreflang="x-default" href="https://zoneatwork.com/">
+</head>
+<body class="landing-page download-page restored-page">
+  <a class="skip-link" href="#main">Langkau ke kandungan</a>
+  <svg class="symbol-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><symbol id="zone-mark" viewBox="0 0 1024 1024"><g transform="translate(512 512)" fill="currentColor"><rect x="244.5" y="-40" width="151" height="80" rx="14.4"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(30)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(60)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(90)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(120)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(150)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(180)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(210)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(240)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(270)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(300)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(330)"/></g></symbol></defs></svg>
+  <div class="forest" id="top">
+    <header class="site-header wrap">
+      <a class="brand" href="#top" aria-label="Zone, kembali ke atas"><svg class="brand-mark" aria-hidden="true"><use href="#zone-mark"/></svg><span>zone</span></a>
+      <nav aria-label="Navigasi utama"><a href="#how-it-works">Cara ia berfungsi</a><a href="#privacy">Privasi</a></nav>
+    </header>
+  </div>
+  <main id="main">
+    <section class="forest download-hero" aria-labelledby="hero-title">
+      <div class="wrap download-layout">
+        <div class="download-copy">
+          <h1 id="hero-title">Duduk tegak.</h1>
+          <p class="download-intro">Isyarat tenang apabila anda membongkok di meja.</p>
+          <div class="download-choices" role="group" aria-label="Muat turun Zone" aria-describedby="download-note download-help">
+            <a class="download-button" href="https://downloads.zoneatwork.com/beta/1.0-b88/Zone-1.0-beta.6-b88-macOS-arm64.dmg" aria-describedby="download-help"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span>Muat turun untuk Mac</span></a>
+            <a class="download-button" href="https://downloads.zoneatwork.com/beta/windows-1.0.0-beta.6/Zone-1.0.0-beta.6-Windows-x64-Setup.exe" aria-describedby="windows-download-note"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg><span>Muat turun untuk Windows</span></a>
+          </div>
+          <p id="download-note" class="download-note">Percuma untuk dimuat turun.</p>
+          <p id="download-help" class="download-help">Beta Mac · Apple silicon · macOS 14+<br>Penandatanganan Apple masih belum selesai. <a href="https://downloads.zoneatwork.com/ms/#install">Bantuan pemasangan</a></p>
+          <p id="windows-download-note" class="download-help">Beta Windows · Windows 11 · x64<br>Beta tanpa tandatangan. <a href="https://downloads.zoneatwork.com/ms/#windows">Bantuan pemasangan</a></p>
+        </div>
+        <figure class="app-preview">
+          <div class="app-frame" id="hero-demo-frame">
+            <div class="demo-window-bar"><span class="demo-window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="demo-window-title">Zone</span></div>
+            <video id="zone-dashboard-demo" data-media-name="demo" muted loop playsinline preload="metadata" width="1280" height="960" poster="/sprint-20261026/mateo/slouch-demo-v1/mateo-measured-dashboard-loop-v5-poster.jpg" aria-label="Papan pemuka Zone: Mateo beransur membongkok daripada posisi tegak, kekal sedikit dalam merah selama kira-kira dua saat, kemudian duduk tegak semula dengan lancar. Titik penjejakan, skor, graf dan penunjuk ketinggian mengikut pergerakan terukur yang sama."><source src="/sprint-20261026/mateo/slouch-demo-v1/mateo-measured-dashboard-loop-v5.mp4" type="video/mp4">Pelayar anda tidak boleh memainkan demo ini. <a href="/sprint-20261026/mateo/slouch-demo-v1/mateo-measured-dashboard-loop-v5.mp4">Buka demonstrasi Zone.</a><track kind="captions" src="/captions/ms/dashboard.vtt" srclang="ms" label="Bahasa Melayu" default></video>
+            <section class="camera-demo" id="camera-demo" aria-label="Demo Zone langsung anda" hidden>
+              <div class="demo-chart-panel"><div class="demo-top"><h2>Skor langsung</h2><div class="demo-score"><span id="demo-score">—</span><small>/ 100</small></div></div>
+                <div class="demo-plot"><svg id="demo-chart" viewBox="0 0 520 240" preserveAspectRatio="none" role="img" aria-label="Skor ketinggian wajah anda sepanjang minit terakhir"><path class="demo-grid" d="M0 24H520 M0 120H520 M0 216H520"/><path id="demo-line" d=""/><circle id="demo-dot" r="4" cx="0" cy="0" visibility="hidden"/></svg><div class="demo-axis"><span>Minit terakhir</span><span>Sekarang</span></div><div id="demo-red-card" class="demo-red-card" hidden><strong>Sedikit ruang untuk melaras semula.</strong><span>Kembali ke ketinggian pilihan anda.</span></div></div>
+              </div>
+              <div class="demo-meter-panel"><div class="demo-meter" aria-label="Ketinggian relatif kepada posisi pilihan anda"><span class="demo-reference">Ketinggian pilihan</span><div class="demo-track"><span id="demo-height-dot"></span></div><span class="demo-meter-yellow">Kuning</span><span class="demo-meter-red">Merah</span></div><p class="demo-state" id="demo-zone">Kamera dimatikan</p></div>
+              <div class="demo-bottom"><div class="demo-camera"><video id="demo-camera" muted playsinline aria-label="Pratonton kamera anda"></video></div><div class="demo-guidance"><p id="demo-status" role="status">Memulakan kamera anda…</p></div><button id="demo-calibrate" type="button" hidden>Tetapkan ketinggian saya</button></div>
+            </section>
+            <p id="demo-notice" class="demo-notice" role="status" hidden></p>
+          </div>
+          <figcaption class="demo-controls"><button id="demo-start" class="demo-start" type="button" aria-controls="camera-demo" hidden>Cuba dalam pelayar</button><p class="demo-limit">Demo langsung tersedia pada desktop.</p><div class="demo-caption"><button class="film-toggle" type="button" aria-controls="zone-dashboard-demo" aria-label="Mainkan demo" hidden><svg class="film-play" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 9 6-9 6Z"/></svg><svg class="film-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6v12M16 6v12"/></svg></button></div></figcaption>
+          <p class="media-language-note">Video yang dirakam adalah dalam bahasa Inggeris, dengan kapsyen terjemahan.</p><p class="video-status" role="status" hidden></p>
+        </figure>
+      </div>
+    </section>
+    <section class="intro wrap section" id="how-it-works" aria-labelledby="intro-title">
+      <h2 id="intro-title">Berhenti merendah ke arah skrin.</h2>
+      <div class="intro-copy"><p>Satu lagi baris kod. Satu lagi butiran reka bentuk. Tanpa disedari, anda semakin merendah di kerusi.</p></div>
+    </section>
+    <section class="section wrap landing-film-section mateo-section" id="mateo" aria-labelledby="film-title">
+      <div class="landing-film-copy">
+        <h2 id="film-title">Saya Mateo,<br> saya pereka.</h2>
+        <p>Saya menyedari penjajaran tersasar dua piksel sebelum menyedari saya menghabiskan petang membongkok di atas komputer riba.</p>
+        <p>Saya suka mencipta. Saya bosan dengan postur buruk. Mari duduk tegak.</p>
+        <figure class="mateo-scene"><img src="/assets/mateo-morning-good-pixels.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Adegan rekaan Mateo di komputer ribanya dalam dapur biasa, beranotasi tulisan tangan putih: mahir piksel. lemah postur. Anak panah menunjuk ke bahunya yang membongkok."></figure>
+      </div>
+      <figure class="landing-film">
+        <video id="stand-tall-film" muted loop playsinline preload="metadata" width="1080" height="1920" poster="/sprint-20261026/stand-tall-site-v4/stand-tall-site-v4-poster.jpg" aria-label="Duduk tegak. Filem jenama Zone"><source src="/sprint-20261026/stand-tall-site-v4/stand-tall-site-v4.mp4" type="video/mp4">Pelayar anda tidak boleh memainkan video ini. <a href="/sprint-20261026/stand-tall-site-v4/stand-tall-site-v4.mp4">Buka filem Duduk tegak.</a><track kind="captions" src="/captions/ms/film.vtt" srclang="ms" label="Bahasa Melayu" default></video>
+        <button class="film-toggle" type="button" aria-controls="stand-tall-film" aria-label="Mainkan filem" hidden><svg class="film-play" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 9 6-9 6Z"/></svg><svg class="film-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6v12M16 6v12"/></svg></button>
+        <p class="video-status" role="status" hidden></p>
+      </figure>
+    </section>
+    <section class="forest section privacy" id="privacy" aria-labelledby="privacy-title">
+      <div class="wrap privacy-layout">
+        <div><h2 id="privacy-title">Kamera web anda dihidupkan, tetapi Zone tidak merakam atau menyiarkan.</h2><p class="privacy-intro">Semua pemprosesan kamera dilakukan pada komputer anda.</p><p class="privacy-intro"><a href="https://github.com/poltergeist25/zone"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" style="display:inline-block;vertical-align:-.12em;margin-right:.45em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 15v2"/></svg>Lihat kod di GitHub</a></p></div>
+      </div>
+    </section>
+    <section class="faq section wrap restored-faq" id="questions" aria-labelledby="faq-title">
+      <div class="section-lead"><h2 id="faq-title">Butiran praktikal.</h2></div>
+      <div class="questions">
+        <details><summary>Apakah yang Zone ukur?</summary><div><p>Ketinggian wajah dalam bingkai kamera berbanding rujukan pilihan anda. Kekalkan kamera dan pastikan wajah kelihatan. Menunduk juga boleh mencetuskan isyarat; Zone tidak mengukur tulang belakang atau bahu.</p></div></details>
+        <details><summary>Bagaimanakah isyarat berfungsi?</summary><div><p>Zone menyedari apabila wajah anda lebih rendah dalam bingkai kamera dan memberi isyarat. Ia peringatan untuk memeriksa cara duduk, bukan ukuran tulang belakang atau bahu.</p></div></details>
+        <details><summary>Apakah yang saya perlukan?</summary><div><p>Kamera dengan pandangan wajah yang jelas dan meja tempat ia boleh kekal tetap. Mac memerlukan Apple Silicon dan macOS 14 atau lebih baharu. Windows memerlukan Windows 11 pada PC x64.</p></div></details>
+        <details><summary>Bolehkah saya mengubah peringatan?</summary><div><p>Ya. Laraskan sejauh mana anda boleh merendah, ubah kekuatan warna tepi, atau matikan kad peringatan dan kekalkan warna tepi sahaja.</p></div></details>
+        <details><summary>Bagaimana jika saya memandang ke arah lain atau meninggalkan meja?</summary><div><p>Masa di luar pandangan tidak dikira dalam skor. Hadap kamera semula untuk menyambung penjejakan. Jika anda keluar dari pandangan semasa dalam merah, peringatan merah boleh kekal sehingga anda kembali.</p></div></details>
+        <details><summary>Bagaimana jika saya mengalihkan kamera?</summary><div><p>Tetapkan ketinggian semula selepas mengalihkan kamera atau mengubah kerusi atau meja. Zone memerlukan pandangan tetap untuk dibandingkan dengan rujukan pilihan anda.</p></div></details>
+        <details><summary>Bolehkah saya menggunakan Zone semasa panggilan video?</summary><div><p>Ia bergantung pada kamera dan pemacunya. Sesetengah kamera tidak boleh dikongsi antara aplikasi. Jika panggilan memerlukan kamera, matikan Kamera dalam Zone atau pilih kamera lain.</p></div></details>
+        <details><summary>Adakah menutup tetingkap menghentikan Zone?</summary><div><p>Tidak. Zone kekal dalam bar menu Mac atau dulang Windows. Gunakan Jeda, Kamera dimatikan atau Keluar apabila mahu menghentikannya.</p></div></details>
+        <details><summary>Adakah masa saya tiada menjejaskan kemajuan?</summary><div><p>Tidak. Kemajuan hanya menggunakan masa dijejak. Jeda, masa kamera dimatikan dan masa Zone tidak dapat melihat wajah anda dikecualikan.</p></div></details>
+        <details><summary>Adakah sebarang rakaman kamera disimpan atau dihantar ke mana-mana?</summary><div><p>Tidak. Semua pemprosesan kamera dilakukan pada komputer anda. Zone tidak merakam atau menyimpan imej atau video kamera, menangkap audio mikrofon atau memuat naik data wajah. Tetapan dan sejarah kemajuan anda juga kekal pada komputer anda.</p></div></details>
+        <details><summary>Berapakah kos Zone?</summary><div><p>Beta Mac dan Windows percuma untuk dimuat turun dan digunakan. Tiada bayaran, akaun atau langganan.</p></div></details>
+      </div>
+    </section>
+  </main>
+  <footer class="forest site-footer">
+    <div class="wrap footer-inner"><p>© 2026 Gramercy Systems Inc.</p><div class="footer-details"><details class="language-picker"><summary aria-label="Bahasa"><bdi>Bahasa Melayu</bdi><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></summary><nav aria-label="Bahasa"><a href="/?lang=en" lang="en" hreflang="en"><bdi>English</bdi></a><a href="/es/?lang=es" lang="es" hreflang="es"><bdi>Español</bdi></a><a href="/fr/?lang=fr" lang="fr" hreflang="fr"><bdi>Français</bdi></a><a href="/de/?lang=de" lang="de" hreflang="de"><bdi>Deutsch</bdi></a><a href="/pt-BR/?lang=pt-BR" lang="pt-BR" hreflang="pt-BR"><bdi>Português (Brasil)</bdi></a><a href="/ja/?lang=ja" lang="ja" hreflang="ja"><bdi>日本語</bdi></a><a href="/ko/?lang=ko" lang="ko" hreflang="ko"><bdi>한국어</bdi></a><a href="/zh-Hans/?lang=zh-Hans" lang="zh-Hans" hreflang="zh-Hans"><bdi>简体中文</bdi></a><a href="/ar/?lang=ar" lang="ar" hreflang="ar"><bdi>العربية</bdi></a><a href="/he/?lang=he" lang="he" hreflang="he"><bdi>עברית</bdi></a><a href="/it/?lang=it" lang="it" hreflang="it"><bdi>Italiano</bdi></a><a href="/zh-Hant/?lang=zh-Hant" lang="zh-Hant" hreflang="zh-Hant"><bdi>繁體中文</bdi></a><a href="/pl/?lang=pl" lang="pl" hreflang="pl"><bdi>Polski</bdi></a><a href="/id/?lang=id" lang="id" hreflang="id"><bdi>Bahasa Indonesia</bdi></a><a href="/tr/?lang=tr" lang="tr" hreflang="tr"><bdi>Türkçe</bdi></a><a href="/ru/?lang=ru" lang="ru" hreflang="ru"><bdi>Русский</bdi></a><a href="/nl/?lang=nl" lang="nl" hreflang="nl"><bdi>Nederlands</bdi></a><a href="/vi/?lang=vi" lang="vi" hreflang="vi"><bdi>Tiếng Việt</bdi></a><a href="/hi/?lang=hi" lang="hi" hreflang="hi"><bdi>हिन्दी</bdi></a><a href="/sv/?lang=sv" lang="sv" hreflang="sv"><bdi>Svenska</bdi></a><a href="/uk/?lang=uk" lang="uk" hreflang="uk"><bdi>Українська</bdi></a><a href="/cs/?lang=cs" lang="cs" hreflang="cs"><bdi>Čeština</bdi></a><a href="/th/?lang=th" lang="th" hreflang="th"><bdi>ไทย</bdi></a><a href="/ro/?lang=ro" lang="ro" hreflang="ro"><bdi>Română</bdi></a><a href="/fi/?lang=fi" lang="fi" hreflang="fi"><bdi>Suomi</bdi></a><a href="/da/?lang=da" lang="da" hreflang="da"><bdi>Dansk</bdi></a><a href="/nb/?lang=nb" lang="nb" hreflang="nb"><bdi>Norsk bokmål</bdi></a><a href="/hu/?lang=hu" lang="hu" hreflang="hu"><bdi>Magyar</bdi></a><a href="/el/?lang=el" lang="el" hreflang="el"><bdi>Ελληνικά</bdi></a><a href="/pt-PT/?lang=pt-PT" lang="pt-PT" hreflang="pt-PT"><bdi>Português (Portugal)</bdi></a><a href="/bg/?lang=bg" lang="bg" hreflang="bg"><bdi>Български</bdi></a><a href="/sk/?lang=sk" lang="sk" hreflang="sk"><bdi>Slovenčina</bdi></a><a href="/hr/?lang=hr" lang="hr" hreflang="hr"><bdi>Hrvatski</bdi></a><a href="/lt/?lang=lt" lang="lt" hreflang="lt"><bdi>Lietuvių</bdi></a><a href="/sr-Latn/?lang=sr-Latn" lang="sr-Latn" hreflang="sr-Latn"><bdi>Srpski (latinica)</bdi></a><a href="/sr-Cyrl/?lang=sr-Cyrl" lang="sr-Cyrl" hreflang="sr-Cyrl"><bdi>Српски (ћирилица)</bdi></a><a href="/sl/?lang=sl" lang="sl" hreflang="sl"><bdi>Slovenščina</bdi></a><a href="/et/?lang=et" lang="et" hreflang="et"><bdi>Eesti</bdi></a><a href="/ms/?lang=ms" lang="ms" hreflang="ms" aria-current="page"><bdi>Bahasa Melayu</bdi></a><a href="/lv/?lang=lv" lang="lv" hreflang="lv"><bdi>Latviešu</bdi></a><a href="/fil/?lang=fil" lang="fil" hreflang="fil"><bdi>Filipino</bdi></a></nav></details><a href="mailto:help@zoneatwork.com">help@zoneatwork.com</a><a href="#top">Kembali ke atas</a></div></div>
+  </footer>
+</body>
+</html>

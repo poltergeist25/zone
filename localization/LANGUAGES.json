@@ -1,0 +1,413 @@
+{
+  "source": "en",
+  "languages": [
+    {
+      "tag": "en",
+      "name": "English",
+      "direction": "ltr",
+      "aliases": [
+        "en-US",
+        "en-GB"
+      ],
+      "plural": "english"
+    },
+    {
+      "tag": "es",
+      "name": "Español",
+      "direction": "ltr",
+      "aliases": [
+        "es-ES",
+        "es-MX",
+        "es-419"
+      ],
+      "plural": "english"
+    },
+    {
+      "tag": "fr",
+      "name": "Français",
+      "direction": "ltr",
+      "aliases": [
+        "fr-FR",
+        "fr-CA"
+      ],
+      "plural": "french"
+    },
+    {
+      "tag": "de",
+      "name": "Deutsch",
+      "direction": "ltr",
+      "aliases": [
+        "de-DE",
+        "de-AT",
+        "de-CH"
+      ],
+      "plural": "english"
+    },
+    {
+      "tag": "pt-BR",
+      "name": "Português (Brasil)",
+      "direction": "ltr",
+      "aliases": [
+        "pt",
+        "pt-BR"
+      ],
+      "plural": "portuguese"
+    },
+    {
+      "tag": "ja",
+      "name": "日本語",
+      "direction": "ltr",
+      "aliases": [
+        "ja-JP"
+      ],
+      "plural": "other"
+    },
+    {
+      "tag": "ko",
+      "name": "한국어",
+      "direction": "ltr",
+      "aliases": [
+        "ko-KR"
+      ],
+      "plural": "other"
+    },
+    {
+      "tag": "zh-Hans",
+      "name": "简体中文",
+      "direction": "ltr",
+      "aliases": [
+        "zh",
+        "zh-CN",
+        "zh-SG",
+        "zh-Hans-CN"
+      ],
+      "plural": "other"
+    },
+    {
+      "tag": "ar",
+      "name": "العربية",
+      "direction": "rtl",
+      "aliases": [
+        "ar-SA",
+        "ar-EG"
+      ],
+      "plural": "arabic"
+    },
+    {
+      "tag": "he",
+      "name": "עברית",
+      "direction": "rtl",
+      "aliases": [
+        "he-IL",
+        "iw",
+        "iw-IL"
+      ],
+      "plural": "hebrew"
+    },
+    {
+      "tag": "it",
+      "name": "Italiano",
+      "direction": "ltr",
+      "aliases": [
+        "it-IT",
+        "it-CH"
+      ],
+      "plural": "italian"
+    },
+    {
+      "tag": "zh-Hant",
+      "name": "繁體中文",
+      "direction": "ltr",
+      "aliases": [
+        "zh-TW",
+        "zh-HK",
+        "zh-MO",
+        "zh-Hant-TW",
+        "zh-Hant-HK"
+      ],
+      "plural": "other"
+    },
+    {
+      "tag": "pl",
+      "name": "Polski",
+      "direction": "ltr",
+      "aliases": [
+        "pl-PL"
+      ],
+      "plural": "polish"
+    },
+    {
+      "tag": "id",
+      "name": "Bahasa Indonesia",
+      "direction": "ltr",
+      "aliases": [
+        "id-ID",
+        "in",
+        "in-ID"
+      ],
+      "plural": "other"
+    },
+    {
+      "tag": "tr",
+      "name": "Türkçe",
+      "direction": "ltr",
+      "aliases": [
+        "tr-TR"
+      ],
+      "plural": "turkish"
+    },
+    {
+      "tag": "ru",
+      "name": "Русский",
+      "direction": "ltr",
+      "aliases": [
+        "ru-RU"
+      ],
+      "plural": "russian"
+    },
+    {
+      "tag": "nl",
+      "name": "Nederlands",
+      "direction": "ltr",
+      "aliases": [
+        "nl-NL",
+        "nl-BE"
+      ],
+      "plural": "english"
+    },
+    {
+      "tag": "vi",
+      "name": "Tiếng Việt",
+      "direction": "ltr",
+      "aliases": [
+        "vi-VN"
+      ],
+      "plural": "other"
+    },
+    {
+      "tag": "hi",
+      "name": "हिन्दी",
+      "direction": "ltr",
+      "aliases": [
+        "hi-IN"
+      ],
+      "plural": "hindi"
+    },
+    {
+      "tag": "sv",
+      "name": "Svenska",
+      "direction": "ltr",
+      "aliases": [
+        "sv-SE",
+        "sv-FI"
+      ],
+      "plural": "english"
+    },
+    {
+      "tag": "uk",
+      "name": "Українська",
+      "direction": "ltr",
+      "aliases": [
+        "uk-UA"
+      ],
+      "plural": "ukrainian"
+    },
+    {
+      "tag": "cs",
+      "name": "Čeština",
+      "direction": "ltr",
+      "aliases": [
+        "cs-CZ"
+      ],
+      "plural": "czech"
+    },
+    {
+      "tag": "th",
+      "name": "ไทย",
+      "direction": "ltr",
+      "aliases": [
+        "th-TH"
+      ],
+      "plural": "other"
+    },
+    {
+      "tag": "ro",
+      "name": "Română",
+      "direction": "ltr",
+      "aliases": [
+        "ro-RO",
+        "ro-MD"
+      ],
+      "plural": "romanian"
+    },
+    {
+      "tag": "fi",
+      "name": "Suomi",
+      "direction": "ltr",
+      "aliases": [
+        "fi-FI"
+      ],
+      "plural": "english"
+    },
+    {
+      "tag": "da",
+      "name": "Dansk",
+      "direction": "ltr",
+      "aliases": [
+        "da-DK"
+      ],
+      "plural": "danish"
+    },
+    {
+      "tag": "nb",
+      "name": "Norsk bokmål",
+      "direction": "ltr",
+      "aliases": [
+        "nb-NO",
+        "no",
+        "no-NO"
+      ],
+      "plural": "one-number"
+    },
+    {
+      "tag": "hu",
+      "name": "Magyar",
+      "direction": "ltr",
+      "aliases": [
+        "hu-HU"
+      ],
+      "plural": "one-number"
+    },
+    {
+      "tag": "el",
+      "name": "Ελληνικά",
+      "direction": "ltr",
+      "aliases": [
+        "el-GR",
+        "el-CY"
+      ],
+      "plural": "one-number"
+    },
+    {
+      "tag": "pt-PT",
+      "name": "Português (Portugal)",
+      "direction": "ltr",
+      "aliases": [
+        "pt-PT"
+      ],
+      "plural": "portuguese-pt"
+    },
+    {
+      "tag": "bg",
+      "name": "Български",
+      "direction": "ltr",
+      "aliases": [
+        "bg-BG"
+      ],
+      "plural": "one-number"
+    },
+    {
+      "tag": "sk",
+      "name": "Slovenčina",
+      "direction": "ltr",
+      "aliases": [
+        "sk-SK"
+      ],
+      "plural": "czech"
+    },
+    {
+      "tag": "hr",
+      "name": "Hrvatski",
+      "direction": "ltr",
+      "aliases": [
+        "hr-HR",
+        "hr-BA"
+      ],
+      "plural": "serbo-croatian"
+    },
+    {
+      "tag": "lt",
+      "name": "Lietuvių",
+      "direction": "ltr",
+      "aliases": [
+        "lt-LT"
+      ],
+      "plural": "lithuanian"
+    },
+    {
+      "tag": "sr-Latn",
+      "name": "Srpski (latinica)",
+      "direction": "ltr",
+      "aliases": [
+        "sr-Latn-RS",
+        "sr-Latn-BA",
+        "sr-Latn-ME",
+        "sh",
+        "sh-BA"
+      ],
+      "plural": "serbo-croatian"
+    },
+    {
+      "tag": "sr-Cyrl",
+      "name": "Српски (ћирилица)",
+      "direction": "ltr",
+      "aliases": [
+        "sr",
+        "sr-RS",
+        "sr-BA",
+        "sr-ME",
+        "sr-Cyrl-RS"
+      ],
+      "plural": "serbo-croatian"
+    },
+    {
+      "tag": "sl",
+      "name": "Slovenščina",
+      "direction": "ltr",
+      "aliases": [
+        "sl-SI"
+      ],
+      "plural": "slovenian"
+    },
+    {
+      "tag": "et",
+      "name": "Eesti",
+      "direction": "ltr",
+      "aliases": [
+        "et-EE"
+      ],
+      "plural": "english"
+    },
+    {
+      "tag": "ms",
+      "name": "Bahasa Melayu",
+      "direction": "ltr",
+      "aliases": [
+        "ms-MY",
+        "ms-SG",
+        "ms-BN"
+      ],
+      "plural": "other"
+    },
+    {
+      "tag": "lv",
+      "name": "Latviešu",
+      "direction": "ltr",
+      "aliases": [
+        "lv-LV"
+      ],
+      "plural": "latvian"
+    },
+    {
+      "tag": "fil",
+      "name": "Filipino",
+      "direction": "ltr",
+      "aliases": [
+        "fil-PH",
+        "tl",
+        "tl-PH"
+      ],
+      "plural": "filipino"
+    }
+  ]
+}

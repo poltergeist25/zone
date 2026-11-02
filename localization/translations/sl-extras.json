@@ -1,0 +1,21 @@
+{
+  "ui": {
+    "Language": "Jezik",
+    "System default": "Sistemsko privzeto"
+  },
+  "web_ui": {
+    "language_label": "Jezik",
+    "system_default": "Sistemsko privzeto",
+    "media_language_note": "Posneti videi so v angleščini s prevedenimi podnapisi.",
+    "english_video_label": "Video v angleščini",
+    "captions_label": "Podnapisi"
+  },
+  "installer": {
+    "DesktopShortcut": "Ustvari bližnjico na namizju",
+    "ReleaseCameraFailed": "Zone ni bilo mogoče zaprositi za sprostitev kamere. Zaprite Zone in poskusite znova.",
+    "SafeUpdateFailed": "Zone ni potrdil varne posodobitve. Njegove datoteke niso bile zamenjane. Zaprite Zone in poskusite znova.",
+    "OpenAfterUpdate": "Zone je posodobljen. Za nadaljevanje ga odprite iz menija Start; vaše nastavitve so shranjene.",
+    "CloseBeforeUninstall": "Pred odstranitvijo zaprite Zone, da se kamera in zgodovina varno sprostita."
+  },
+  "film_caption": "Tudi ko vas delo posrka vase."
+}

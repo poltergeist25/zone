@@ -1,0 +1,21 @@
+{
+  "ui": {
+    "Language": "Ngôn ngữ",
+    "System default": "Mặc định hệ thống"
+  },
+  "web_ui": {
+    "language_label": "Ngôn ngữ",
+    "system_default": "Mặc định hệ thống",
+    "media_language_note": "Các video đã ghi bằng tiếng Anh, có phụ đề dịch.",
+    "english_video_label": "Video tiếng Anh",
+    "captions_label": "Phụ đề"
+  },
+  "installer": {
+    "DesktopShortcut": "Tạo lối tắt trên màn hình nền",
+    "ReleaseCameraFailed": "Không thể yêu cầu Zone giải phóng camera. Đóng Zone rồi thử lại.",
+    "SafeUpdateFailed": "Zone chưa xác nhận cập nhật an toàn. Các tệp chưa được thay thế. Đóng Zone rồi thử lại.",
+    "OpenAfterUpdate": "Đã cập nhật Zone. Mở từ Bắt đầu để tiếp tục; cài đặt của bạn đã lưu.",
+    "CloseBeforeUninstall": "Đóng Zone trước khi gỡ cài đặt để giải phóng camera và lịch sử an toàn."
+  },
+  "film_caption": "Ngay cả khi công việc cuốn bạn vào."
+}

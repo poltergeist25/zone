@@ -4,9 +4,10 @@ import time
 
 from PySide6.QtCore import Qt, QRectF
 from PySide6.QtGui import QColor, QPainter, QPen
-from PySide6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QLabel, QPushButton, QFrame
+from PySide6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QBoxLayout, QLabel, QPushButton, QFrame
 
 from .progress import date_id, week_dates
+from .i18n import t, number, date_text, bind_text
 
 FOREST = "#203f32"
 MUTED = "#5b7062"
@@ -15,15 +16,15 @@ COLORS = ["#408d66", "#c9851b", "#c8493d"]
 
 def duration(seconds):
     if 0 < seconds < 1:
-        return "<1s"
+        return t("<1s")
     seconds = int(max(0, seconds))
     if seconds < 60:
-        return f"{seconds}s"
+        return t("{value}s", value=number(seconds))
     if seconds < 3600:
         minutes, remainder = divmod(seconds, 60)
-        return f"{minutes}m" + (f" {remainder}s" if remainder else "")
+        return t("{minutes}m {seconds}s", minutes=number(minutes), seconds=number(remainder)) if remainder else t("{value}m", value=number(minutes))
     hours, minutes = seconds//3600, seconds%3600//60
-    return f"{hours}h" + (f" {minutes}m" if minutes else "")
+    return t("{hours}h {minutes}m", hours=number(hours), minutes=number(minutes)) if minutes else t("{value}h", value=number(hours))
 
 
 class BalanceRing(QWidget):
@@ -55,7 +56,7 @@ class BalanceRing(QWidget):
         font.setPointSize(10)
         p.setFont(font)
         p.setPen(QColor(MUTED))
-        p.drawText(QRectF(20, 96, 130, 24), Qt.AlignmentFlag.AlignCenter, "tracked")
+        p.drawText(QRectF(20, 96, 130, 24), Qt.AlignmentFlag.AlignCenter, t("tracked"))
 
 
 class ProgressPage(QWidget):
@@ -69,19 +70,19 @@ class ProgressPage(QWidget):
         layout.setSpacing(16)
         head = QHBoxLayout()
         titles = QVBoxLayout()
-        heading = QLabel("Progress")
+        heading = bind_text(QLabel(), "Progress")
         heading.setObjectName("heading")
         titles.addWidget(heading)
-        self.date_label = QLabel("Today")
+        self.date_label = QLabel(t("Today"))
         titles.addWidget(self.date_label)
         head.addLayout(titles)
         head.addStretch()
         numbers = QVBoxLayout()
-        self.score = QLabel("— / 100")
+        self.score = QLabel(t("— / 100"))
         self.score.setObjectName("score")
         self.score.setStyleSheet("font-size: 42px; font-weight: 500;")
         numbers.addWidget(self.score, alignment=Qt.AlignmentFlag.AlignRight)
-        numbers.addWidget(QLabel("Daily score"), alignment=Qt.AlignmentFlag.AlignRight)
+        numbers.addWidget(bind_text(QLabel(), "Daily score"), alignment=Qt.AlignmentFlag.AlignRight)
         head.addLayout(numbers)
         layout.addLayout(head)
         panel = QFrame()
@@ -98,7 +99,7 @@ class ProgressPage(QWidget):
         for label, color in zip(["Green", "Yellow", "Red"], COLORS):
             row = QHBoxLayout()
             row.setSpacing(14)
-            name = QLabel(label)
+            name = bind_text(QLabel(), label)
             name.setStyleSheet(f"color: {color}; font-weight: 600;")
             name.setMinimumWidth(66)
             row.addWidget(name)
@@ -115,20 +116,21 @@ class ProgressPage(QWidget):
         balance.addStretch()
         layout.addWidget(panel)
         weeks = QHBoxLayout()
-        previous = QPushButton("Previous week")
+        previous = bind_text(QPushButton(), "Previous week")
         previous.clicked.connect(lambda: self.move_week(-1))
         weeks.addWidget(previous)
         self.week_label = QLabel()
         weeks.addWidget(self.week_label)
-        self.next = QPushButton("Next week")
+        self.next = bind_text(QPushButton(), "Next week")
         self.next.clicked.connect(lambda: self.move_week(1))
         weeks.addWidget(self.next)
         weeks.addStretch()
-        self.today = QPushButton("Today")
+        self.today = bind_text(QPushButton(), "Today")
         self.today.clicked.connect(self.select_today)
         weeks.addWidget(self.today)
         layout.addLayout(weeks)
         days = QHBoxLayout()
+        days.setDirection(QBoxLayout.Direction.LeftToRight)
         days.setSpacing(10)
         self.days = []
         for i in range(7):
@@ -138,12 +140,17 @@ class ProgressPage(QWidget):
             button.clicked.connect(lambda checked=False, index=i: self.select_day(index))
             self.days.append(button)
             days.addWidget(button, 1)
-        layout.addLayout(days)
+        # A dedicated LTR host prevents Qt's inherited RTL mirroring from
+        # reversing the actual date order when the UI language changes.
+        self.days_host = QWidget()
+        self.days_host.setLayoutDirection(Qt.LayoutDirection.LeftToRight)
+        self.days_host.setLayout(days)
+        layout.addWidget(self.days_host)
         self.error = QLabel()
         self.error.setWordWrap(True)
         layout.addWidget(self.error)
         layout.addStretch()
-        footer = QLabel("Score uses tracked time only. Pauses and time away are excluded.")
+        footer = bind_text(QLabel(), "Score uses tracked time only. Pauses and time away are excluded.")
         footer.setObjectName("footer")
         layout.addWidget(footer)
         self.refresh()
@@ -153,27 +160,27 @@ class ProgressPage(QWidget):
         today = date_id(now)
         selected = self.selected or today
         day = self.store.day(selected)
-        self.date_label.setText("Today" if selected == today else date.fromisoformat(selected).strftime("%A, %b %d"))
-        self.score.setText((str(round(day.score)) if day.score is not None else "—") + " / 100")
-        self.score.setAccessibleName("Daily score " + self.score.text())
+        self.date_label.setText(t("Today") if selected == today else date_text(date.fromisoformat(selected), "dddd, MMM dd"))
+        self.score.setText(t("{score} / 100", score=number(round(day.score)) if day.score is not None else "—"))
+        self.score.setAccessibleName(t("Daily score {score}", score=self.score.text()))
         self.ring.day = day
-        self.ring.setAccessibleName(duration(day.tracked_seconds) + " total tracked time" if day.tracked_seconds else "No tracked time yet")
+        self.ring.setAccessibleName(t("{duration} total tracked time", duration=duration(day.tracked_seconds)) if day.tracked_seconds else t("No tracked time yet"))
         self.ring.update()
         for (minutes, percent), seconds in zip(self.rows, [day.green_seconds, day.yellow_seconds, day.red_seconds]):
             minutes.setText(duration(seconds) if day.tracked_seconds else "—")
-            percent.setText(f"{round(seconds/day.tracked_seconds*100)}%" if day.tracked_seconds else "—")
+            percent.setText(t("{value}%", value=number(round(seconds/day.tracked_seconds*100))) if day.tracked_seconds else "—")
         week = week_dates(now, self.offset)
         first, last = date.fromisoformat(week[0]), date.fromisoformat(week[-1])
-        self.week_label.setText(first.strftime("%b %d")+" – "+last.strftime("%b %d, %Y"))
+        self.week_label.setText(t("{first} – {last}", first=date_text(first, "MMM dd"), last=date_text(last, "MMM dd, yyyy")))
         for button, day_id in zip(self.days, week):
             summary = self.store.day(day_id)
-            caption = date.fromisoformat(day_id).strftime("%a")
-            score = str(round(summary.score)) if summary.score is not None else "—"
+            caption = date_text(date.fromisoformat(day_id), "ddd")
+            score = number(round(summary.score)) if summary.score is not None else "—"
             button.setText(caption+"\n"+score)
             button.setChecked(day_id == selected)
             button.setEnabled(day_id <= today)
-            button.setAccessibleName(f"{day_id}, score {score}")
-            button.setToolTip(duration(summary.tracked_seconds)+" tracked" if summary.tracked_seconds else "No tracked time")
+            button.setAccessibleName(t("{date}, score {score}", date=date_text(date.fromisoformat(day_id), "dddd, MMM dd"), score=score))
+            button.setToolTip(t("{duration} tracked", duration=duration(summary.tracked_seconds)) if summary.tracked_seconds else t("No tracked time"))
         self.next.setEnabled(self.offset < 0)
         self.today.setEnabled(self.offset != 0 or self.selected is not None)
         self.error.setText(self.store.error_message or "")

@@ -1,0 +1,21 @@
+{
+  "ui": {
+    "Language": "Taal",
+    "System default": "Systeemstandaard"
+  },
+  "web_ui": {
+    "language_label": "Taal",
+    "system_default": "Systeemstandaard",
+    "media_language_note": "De opgenomen video’s zijn in het Engels, met vertaalde ondertitels.",
+    "english_video_label": "Engelse video",
+    "captions_label": "Ondertitels"
+  },
+  "installer": {
+    "DesktopShortcut": "Maak een snelkoppeling op het bureaublad",
+    "ReleaseCameraFailed": "Kan Zone niet vragen de camera vrij te geven. Sluit Zone en probeer het opnieuw.",
+    "SafeUpdateFailed": "Zone heeft geen veilige update bevestigd. De bestanden zijn niet vervangen. Sluit Zone en probeer het opnieuw.",
+    "OpenAfterUpdate": "Zone is bijgewerkt. Open het vanuit Start om verder te gaan; je instellingen zijn bewaard.",
+    "CloseBeforeUninstall": "Sluit Zone voordat je het verwijdert, zodat de camera en geschiedenis veilig kunnen worden vrijgegeven."
+  },
+  "film_caption": "Ook als het werk je meesleept."
+}

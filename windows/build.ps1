@@ -1,10 +1,14 @@
-param([switch]$Qualify, [switch]$Installer, [string]$CertificateThumbprint, [string]$OfficialRuntimeDirectory)
+param([switch]$Qualify, [switch]$Installer, [string]$CertificateThumbprint, [string]$OfficialRuntimeDirectory,
+    [string[]]$InstallerLanguages = @('es', 'fr', 'de', 'pt-BR', 'ja', 'ko', 'zh-Hans', 'ar', 'he', 'it', 'zh-Hant', 'pl', 'id', 'tr', 'ru', 'nl', 'vi', 'hi', 'sv', 'uk', 'cs', 'th', 'ro', 'fi', 'da', 'nb', 'hu', 'el', 'pt-PT', 'bg', 'sk', 'hr', 'lt', 'sr-Latn', 'sr-Cyrl', 'sl', 'et', 'ms', 'lv', 'fil'),
+    [string]$InstallerTranslations = 'packaging/installer-translations.json')
 $ErrorActionPreference = 'Stop'
 if ($env:OS -ne 'Windows_NT') { throw 'Build this target on Windows.' }
 Set-Location $PSScriptRoot
 py -3.12 -m venv .venv
 if ($LASTEXITCODE -ne 0) { throw 'Install Python 3.12 x64 first.' }
 $python = Join-Path $PSScriptRoot '.venv\Scripts\python.exe'
+& $python -m zone.i18n --check
+if ($LASTEXITCODE -ne 0) { throw 'Released localization catalogs are incomplete or invalid.' }
 & $python -m pip install -r requirements.txt pyinstaller==6.22.3
 if ($LASTEXITCODE -ne 0) { throw 'Dependency installation failed.' }
 & $python bootstrap.py
@@ -21,8 +25,24 @@ if ($Qualify) {
     & $python -m zone.qualification --video ci-fixture/posture-motion.avi --manifest ci-fixture/manifest.json --output ci-evidence/python --widgets
     if ($LASTEXITCODE -ne 0) { throw 'Windows source/video qualification failed.' }
 }
-& $python -m PyInstaller --noconfirm --clean --windowed --onedir --name Zone --icon packaging/zone.ico --version-file packaging/version_info.txt --collect-all mediapipe --copy-metadata tzdata --collect-data tzdata --add-data 'assets;assets' --add-data 'THIRD-PARTY.md;.' --add-data 'packaging/generated-notices;licenses' --add-data 'packaging/modelnotices;licenses/model' --add-data 'packaging/installer-license.txt;licenses/runtime' --add-data 'packaging/runtime-notices/Microsoft-Visual-C-Runtime-2015-2022.txt;licenses/runtime' --add-data 'packaging/licensing.md;licenses' run_zone.py
+& $python -m PyInstaller --noconfirm --clean --windowed --onedir --name Zone --icon packaging/zone.ico --version-file packaging/version_info.txt --collect-all mediapipe --copy-metadata tzdata --collect-data tzdata --add-data 'assets;assets' --add-data 'zone/locales;zone/locales' --add-data 'THIRD-PARTY.md;.' --add-data 'packaging/generated-notices;licenses' --add-data 'packaging/modelnotices;licenses/model' --add-data 'packaging/installer-license.txt;licenses/runtime' --add-data 'packaging/runtime-notices/Microsoft-Visual-C-Runtime-2015-2022.txt;licenses/runtime' --add-data 'packaging/licensing.md;licenses' run_zone.py
 if ($LASTEXITCODE -ne 0) { throw 'Windows packaging failed.' }
+$catalogRegistry = Get-Content 'zone/locales/languages.json' -Raw | ConvertFrom-Json
+$catalogNames = @('languages.json') + @($catalogRegistry.approved | ForEach-Object { $_ + '.json' })
+foreach ($catalog in $catalogNames) {
+    $packagedCatalog = Join-Path 'dist/Zone/_internal/zone/locales' $catalog
+    if (-not (Test-Path $packagedCatalog -PathType Leaf)) {
+        throw "Packaged localization resource is missing: $catalog"
+    }
+    if ((Get-FileHash $packagedCatalog -Algorithm SHA256).Hash -ne
+        (Get-FileHash (Join-Path 'zone/locales' $catalog) -Algorithm SHA256).Hash) {
+        throw "Packaged localization resource differs from accepted source: $catalog"
+    }
+}
+$packagedCatalogNames = @(Get-ChildItem 'dist/Zone/_internal/zone/locales' -File -Filter '*.json' | ForEach-Object { $_.Name })
+if (Compare-Object ($catalogNames | Sort-Object) ($packagedCatalogNames | Sort-Object)) {
+    throw 'Packaged localization resources differ from the approved registry.'
+}
 # Native QWidget controls use the raster paint engine. This optional 20+ MB
 # Mesa software-OpenGL fallback is not used; test the actual package without it.
 Get-ChildItem dist/Zone -Filter opengl32sw.dll -Recurse | Remove-Item
@@ -64,9 +84,23 @@ if ($Qualify) {
 if ($Installer) {
     $compiler = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'
     if (-not (Test-Path $compiler)) { throw 'Install official Inno Setup 6 before creating the installer.' }
+    # ISCC's PE FileVersion is not the compiler-engine version. Record both
+    # metadata fields for diagnosis; real compilation validates compatibility.
+    if ($Qualify) {
+        (Get-Item $compiler).VersionInfo | Select-Object FileVersion, ProductVersion, FileName |
+            ConvertTo-Json | Set-Content -Encoding utf8 ci-evidence/compiler-version.json
+    }
     $sha = (Get-FileHash dist/Zone/Zone.exe -Algorithm SHA256).Hash.ToLowerInvariant()
     Add-Content -Encoding utf8 packaging/version.iss ('#define ZoneExeSHA256 "' + $sha + '"')
-    & $compiler packaging/Zone.iss
+    $compilerArguments = @()
+    if ($InstallerLanguages.Count -gt 0) {
+        if (-not $InstallerTranslations) { throw 'Supply reviewed installer CustomMessages for every requested language.' }
+        & $python packaging/prepare.py --installer-languages packaging/installer-languages.iss --compiler $compiler --installer-translations $InstallerTranslations --vendor-languages packaging/vendor-languages --requested-languages @InstallerLanguages
+        if ($LASTEXITCODE -ne 0) { throw 'Requested installer translations or local vendor language files are missing or invalid.' }
+        $include = Join-Path $PSScriptRoot 'packaging/installer-languages.iss'
+        $compilerArguments += ('/DZoneInstallerLanguages=' + $include)
+    }
+    & $compiler @compilerArguments packaging/Zone.iss
     if ($LASTEXITCODE -ne 0) { throw 'Installer compilation failed.' }
     if ($CertificateThumbprint) {
         & ./packaging/sign-release.ps1 -CertificateThumbprint $CertificateThumbprint -Files dist/Zone-1.0.0-beta.1-Windows-x64-Setup.exe

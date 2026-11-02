@@ -1,0 +1,21 @@
+{
+  "ui": {
+    "Language": "言語",
+    "System default": "システム設定に従う",
+    "Restart Zone to apply the language.": "言語を適用するにはZoneを再起動してください。"
+  },
+  "installer": {
+    "DesktopShortcut": "デスクトップにショートカットを作成",
+    "ReleaseCameraFailed": "Zoneにカメラの解放を要求できませんでした。Zoneを終了して再試行してください。",
+    "SafeUpdateFailed": "Zoneが安全なアップデートを確認できませんでした。ファイルは置き換えていません。Zoneを終了して再試行してください。",
+    "OpenAfterUpdate": "Zoneを更新しました。続けるにはスタートから開いてください。設定は保存されています。",
+    "CloseBeforeUninstall": "カメラと履歴を安全に解放するため、アンインストール前にZoneを終了してください。"
+  },
+  "web_ui": {
+    "language_label": "言語",
+    "system_default": "システム設定に従う",
+    "media_language_note": "録画映像の画面表示は英語です。",
+    "english_video_label": "英語の動画",
+    "captions_label": "字幕"
+  }
+}

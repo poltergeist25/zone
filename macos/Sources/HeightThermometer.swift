@@ -13,6 +13,7 @@ struct HeightMeterScale {
 
 /// One downward scale, shared by the live marker and both adjustable boundaries.
 struct HeightThermometer:View {
+    @ObservedObject private var localization = ZoneLocalization.shared
     let score:Double?
     let yellow:Double
     let red:Double
@@ -24,7 +25,7 @@ struct HeightThermometer:View {
     private let range=3.0
     var travel=204.0
     var fillsAvailableHeight=false
-    var inactiveStatus="Finding your height"
+    var inactiveStatus=L("Finding your height")
     @FocusState private var focusedBoundary:Bool?
     private let top=HeightMeterScale.top
     private var color:Color {guard let score else{return .secondary};return score<yellow ? green:score<red ? amber:coral}
@@ -39,16 +40,16 @@ struct HeightThermometer:View {
                         amber.opacity(0.38).frame(height:actualTravel*(red-yellow)/range)
                         coral.opacity(0.38)
                     }.frame(width:18,height:actualTravel).clipShape(Capsule()).offset(x:14,y:top)
-                    Text("CHOSEN HEIGHT").font(.system(size:8,weight:.bold)).tracking(0.8).offset(x:48,y:top-6)
+                    Text(L("CHOSEN HEIGHT")).font(.system(size:8,weight:.bold)).tracking(0.8).offset(x:48,y:top-6)
                     Path {p in p.move(to:CGPoint(x:8,y:top));p.addLine(to:CGPoint(x:40,y:top))}
                         .stroke(green,style:StrokeStyle(lineWidth:1,dash:[3,3]))
-                    boundary("Yellow starts here",value:yellow,color:amber,isRed:false,width:geo.size.width,scale:scale)
-                    boundary("Red starts here",value:red,color:coral,isRed:true,width:geo.size.width,scale:scale)
+                    boundary(L("Yellow starts here"),value:yellow,color:amber,isRed:false,width:geo.size.width,scale:scale)
+                    boundary(L("Red starts here"),value:red,color:coral,isRed:true,width:geo.size.width,scale:scale)
                     if let score {
                         Circle().fill(color).frame(width:18,height:18).overlay(Circle().stroke(.white,lineWidth:3))
                             .shadow(color:color.opacity(0.2),radius:3,y:1).position(x:23,y:scale.y(score))
-                            .accessibilityLabel("Current height")
-                            .accessibilityValue(score<yellow ? "Green":score<red ? "Yellow":"Red")
+                            .accessibilityLabel(L("Current height"))
+                            .accessibilityValue(score<yellow ? L("Green"):score<red ? L("Yellow"):L("Red"))
                     }
                 }.coordinateSpace(name:"height-meter")
             }.frame(minHeight:top+travel+HeightMeterScale.bottom,
@@ -62,12 +63,12 @@ struct HeightThermometer:View {
     private var status:some View {
         HStack(spacing:6) {
             Circle().fill(color).frame(width:6,height:6)
-            Text(score == nil ? inactiveStatus:score!<yellow ? "You’re in green":score!<red ? "You’re in yellow":"You’re in red")
+            Text(score == nil ? inactiveStatus:score!<yellow ? L("You’re in green"):score!<red ? L("You’re in yellow"):L("You’re in red"))
                 .font(.system(size:11,weight:.semibold)).fixedSize()
         }
     }
     private var dragHint:some View {
-        Text("Drag the levels ↕").font(.system(size:10)).foregroundStyle(.secondary).fixedSize()
+        Text(L("Drag the levels ↕")).font(.system(size:10)).foregroundStyle(.secondary).fixedSize()
     }
     private func boundary(_ label:String,value:Double,color:Color,isRed:Bool,width:Double,scale:HeightMeterScale)->some View {
         // Keep the visible pill unchanged, and leave a point between targets.
@@ -99,10 +100,10 @@ struct HeightThermometer:View {
                 focusedBoundary=isRed
                 onChange(scale.value(at:event.location.y),isRed)
             })
-            .help("Drag this boundary up to be stricter or down to allow more sinking. When focused, use the arrow keys. Your chosen height stays fixed.")
+            .help(L("Drag this boundary up to be stricter or down to allow more sinking. When focused, use the arrow keys. Your chosen height stays fixed."))
             .accessibilityElement(children:.ignore).accessibilityLabel(label)
-            .accessibilityValue("Level \(Int((value/range)*100)) of 100")
-            .accessibilityHint("Move up for a closer boundary or down to allow more sinking.")
+            .accessibilityValue(L("Level \(Int((value/range)*100)) of 100"))
+            .accessibilityHint(L("Move up for a closer boundary or down to allow more sinking."))
             .accessibilityAdjustableAction {direction in
                 switch direction {case .increment:onChange(value+0.15,isRed);case .decrement:onChange(value-0.15,isRed);@unknown default:break}
             }
@@ -111,6 +112,7 @@ struct HeightThermometer:View {
 }
 
 struct FaceHeightGuide:View {
+    @ObservedObject private var localization = ZoneLocalization.shared
     let points:[CGPoint]
     let aspect:Double
     let baseline:Double?

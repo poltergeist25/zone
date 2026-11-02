@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="uk" dir="ltr">
+<head>
+  <meta charset="utf-8">
+<script data-zone-language-routing>
+// Inlined before page content by build.py; no request, cookie or translation service.
+(() => {
+  const supported = ["en", "es", "fr", "de", "pt-BR", "ja", "ko", "zh-Hans", "ar", "he", "it", "zh-Hant", "pl", "id", "tr", "ru", "nl", "vi", "hi", "sv", "uk", "cs", "th", "ro", "fi", "da", "nb", "hu", "el", "pt-PT", "bg", "sk", "hr", "lt", "sr-Latn", "sr-Cyrl", "sl", "et", "ms", "lv", "fil"];
+  const key = 'zone.website.language';
+  const url = new URL(window.location.href);
+  const pageLanguage = document.documentElement.lang;
+  const selected = url.searchParams.get('lang');
+  const read = () => { try { return localStorage.getItem(key); } catch { return null; } };
+  const save = value => { try { localStorage.setItem(key, value); } catch { /* Private storage may be unavailable. */ } };
+
+  // Picker links carry their choice even when opened in another tab or when
+  // storage is blocked. Direct locale links otherwise keep their own language.
+  if (supported.includes(selected) && selected === pageLanguage) {
+    save(selected);
+    url.searchParams.delete('lang');
+    try { history.replaceState(null, '', url.pathname + url.search + url.hash); } catch { /* Keep the usable URL. */ }
+    return;
+  }
+  if (url.pathname !== '/' && url.pathname !== '/index.html') return;
+
+  const match = candidate => {
+    if (typeof candidate !== 'string') return null;
+    const tag = candidate.replaceAll('_', '-').toLowerCase();
+    const exact = supported.find(value => value.toLowerCase() === tag);
+    if (exact) return exact;
+    const parts = tag.split('-');
+    if (parts[0] === 'sr' || parts[0] === 'sh') {
+      // An explicit Serbian script wins over region and Unicode extensions.
+      const extension = parts.findIndex((part, index) => index > 0 && /^[a-z0-9]$/.test(part));
+      const core = extension < 0 ? parts : parts.slice(0, extension);
+      const script = core.slice(1).find(part => /^[a-z]{4}$/.test(part));
+      const wanted = script === 'latn' || (!script && parts[0] === 'sh') ? 'sr-Latn'
+        : script === 'cyrl' || !script ? 'sr-Cyrl' : null;
+      return supported.includes(wanted) ? wanted : null;
+    }
+    if (parts[0] === 'tl') return supported.includes('fil') ? 'fil' : null;
+    if (parts[0] === 'zh') {
+      const script = parts.find(part => part === 'hans' || part === 'hant');
+      const wanted = script === 'hant' || (!script && parts.some(part => ['tw','hk','mo'].includes(part))) ? 'zh-Hant'
+        : script === 'hans' || tag === 'zh' || parts.some(part => ['cn','sg'].includes(part)) ? 'zh-Hans' : null;
+      return supported.includes(wanted) ? wanted : null;
+    }
+    const alias = ({pt: 'pt-BR', iw: 'he', in: 'id', no: 'nb', 'no-no': 'nb'})[tag];
+    if (alias && supported.includes(alias)) return alias;
+    const base = tag.split('-')[0];
+    if (tag.startsWith('pt-pt-') && supported.includes('pt-PT')) return 'pt-PT';
+    if (base === 'no' && supported.includes('nb')) return 'nb';
+    if (base === 'pt' && supported.includes('pt-BR')) return 'pt-BR';
+    if (base === 'iw' && supported.includes('he')) return 'he';
+    if (base === 'in' && supported.includes('id')) return 'id';
+    return supported.includes(base) ? base : null;
+  };
+  const saved = read();
+  const preferences = navigator.languages?.length ? navigator.languages : [navigator.language];
+  const chosen = supported.includes(selected) ? selected
+    : supported.includes(saved) ? saved : preferences.map(match).find(Boolean) || 'en';
+  if (supported.includes(selected)) save(selected);
+  if (chosen === 'en') return;
+  url.pathname = '/' + chosen + '/';
+  // Preserve campaign parameters, anchors and an explicit choice if storage fails.
+  window.location.replace(url.href);
+})();
+</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Zone для розробників, дизайнерів і продуманих робочих місць. Вибраний вами орієнтир висоти обличчя та візуальне нагадування. Попередня версія для Mac. Windows у розробці.">
+  <meta name="theme-color" content="#1f4033">
+  <title>Zone · Маленьке нагадування для робочого дня</title>
+  <link rel="stylesheet" href="/styles.css?v=20261101-languages40">
+  <script type="module" src="/app.js?v=20261101-languages40"></script>
+  <link rel="canonical" href="https://zoneatwork.com/uk/audiences.html">
+  <link rel="alternate" hreflang="en" href="https://zoneatwork.com/audiences.html">
+  <link rel="alternate" hreflang="es" href="https://zoneatwork.com/es/audiences.html">
+  <link rel="alternate" hreflang="fr" href="https://zoneatwork.com/fr/audiences.html">
+  <link rel="alternate" hreflang="de" href="https://zoneatwork.com/de/audiences.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://zoneatwork.com/pt-BR/audiences.html">
+  <link rel="alternate" hreflang="ja" href="https://zoneatwork.com/ja/audiences.html">
+  <link rel="alternate" hreflang="ko" href="https://zoneatwork.com/ko/audiences.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://zoneatwork.com/zh-Hans/audiences.html">
+  <link rel="alternate" hreflang="ar" href="https://zoneatwork.com/ar/audiences.html">
+  <link rel="alternate" hreflang="he" href="https://zoneatwork.com/he/audiences.html">
+  <link rel="alternate" hreflang="it" href="https://zoneatwork.com/it/audiences.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://zoneatwork.com/zh-Hant/audiences.html">
+  <link rel="alternate" hreflang="pl" href="https://zoneatwork.com/pl/audiences.html">
+  <link rel="alternate" hreflang="id" href="https://zoneatwork.com/id/audiences.html">
+  <link rel="alternate" hreflang="tr" href="https://zoneatwork.com/tr/audiences.html">
+  <link rel="alternate" hreflang="ru" href="https://zoneatwork.com/ru/audiences.html">
+  <link rel="alternate" hreflang="nl" href="https://zoneatwork.com/nl/audiences.html">
+  <link rel="alternate" hreflang="vi" href="https://zoneatwork.com/vi/audiences.html">
+  <link rel="alternate" hreflang="hi" href="https://zoneatwork.com/hi/audiences.html">
+  <link rel="alternate" hreflang="sv" href="https://zoneatwork.com/sv/audiences.html">
+  <link rel="alternate" hreflang="uk" href="https://zoneatwork.com/uk/audiences.html">
+  <link rel="alternate" hreflang="cs" href="https://zoneatwork.com/cs/audiences.html">
+  <link rel="alternate" hreflang="th" href="https://zoneatwork.com/th/audiences.html">
+  <link rel="alternate" hreflang="ro" href="https://zoneatwork.com/ro/audiences.html">
+  <link rel="alternate" hreflang="fi" href="https://zoneatwork.com/fi/audiences.html">
+  <link rel="alternate" hreflang="da" href="https://zoneatwork.com/da/audiences.html">
+  <link rel="alternate" hreflang="nb" href="https://zoneatwork.com/nb/audiences.html">
+  <link rel="alternate" hreflang="hu" href="https://zoneatwork.com/hu/audiences.html">
+  <link rel="alternate" hreflang="el" href="https://zoneatwork.com/el/audiences.html">
+  <link rel="alternate" hreflang="pt-PT" href="https://zoneatwork.com/pt-PT/audiences.html">
+  <link rel="alternate" hreflang="bg" href="https://zoneatwork.com/bg/audiences.html">
+  <link rel="alternate" hreflang="sk" href="https://zoneatwork.com/sk/audiences.html">
+  <link rel="alternate" hreflang="hr" href="https://zoneatwork.com/hr/audiences.html">
+  <link rel="alternate" hreflang="lt" href="https://zoneatwork.com/lt/audiences.html">
+  <link rel="alternate" hreflang="sr-Latn" href="https://zoneatwork.com/sr-Latn/audiences.html">
+  <link rel="alternate" hreflang="sr-Cyrl" href="https://zoneatwork.com/sr-Cyrl/audiences.html">
+  <link rel="alternate" hreflang="sl" href="https://zoneatwork.com/sl/audiences.html">
+  <link rel="alternate" hreflang="et" href="https://zoneatwork.com/et/audiences.html">
+  <link rel="alternate" hreflang="ms" href="https://zoneatwork.com/ms/audiences.html">
+  <link rel="alternate" hreflang="lv" href="https://zoneatwork.com/lv/audiences.html">
+  <link rel="alternate" hreflang="fil" href="https://zoneatwork.com/fil/audiences.html">
+  <link rel="alternate" hreflang="x-default" href="https://zoneatwork.com/audiences.html">
+</head>
+<body class="audience-page">
+  <a class="skip-link" href="#main">Перейти до вмісту</a>
+  <div class="forest" id="top">
+    <header class="site-header wrap">
+      <a class="brand" href="/uk/index.html" aria-label="Головна Zone">zone</a>
+      <nav aria-label="Основна навігація"><a href="/uk/audiences.html" aria-current="page">Ваш робочий день</a><a href="/uk/getting-started.html">Початок роботи</a><a href="/uk/alternatives.html">Альтернативи</a><a href="/uk/index.html#how-it-works">Як це працює</a><a href="/uk/index.html#privacy">Приватність</a><a href="/uk/index.html#questions">Запитання</a></nav>
+      <span class="preview-label">Приватний попередній доступ</span>
+    </header>
+  </div>
+  <main id="main">
+    <section class="forest audience-opening" aria-labelledby="audience-title">
+      <div class="wrap">
+        <h1 id="audience-title">З головою в роботі.<br>Мить для себе.</h1>
+        <div class="audience-opening-copy"><p>Ще один рядок. Ще один піксель. Десь між ними ви опустилися ближче до екрана. Zone нагадує про ваше положення за допомогою візуального сигналу, пов’язаного з вибраною висотою обличчя.</p><p class="audience-availability">Попередня версія для Mac. Windows у розробці.</p></div>
+        <nav class="audience-jumps" aria-label="Знайдіть свій робочий день"><a href="#developers">Для розробників</a><a href="#designers">Для дизайнерів</a><a href="#workspace">Для продуманого робочого місця</a></nav>
+      </div>
+    </section>
+
+    <section class="section wrap audience-chapter" id="developers" aria-labelledby="developers-title">
+      <div class="audience-story">
+        <h2 id="developers-title">Для розробника,<br>який пише ще один рядок.</h2>
+        <div><p>Ви сіли виправити одну помилку. Кілька правок — і термінал уже ближче, ніж ви хотіли. Zone допоможе це помітити.</p><p>Виберіть орієнтир висоти обличчя перед початком роботи. Коли Zone помітить, що ви опустилися нижче, колір по краях екрана нагадає про це. Поверніться до вибраної висоти — і звичайний сигнал зникне.</p><p>Орієнтир вибираєте ви. Як і рішення змінити положення, працювати далі чи призупинити Zone.</p></div>
+      </div>
+      <div class="audience-media">
+        <figure><a href="/sprint-20261026/graphics/01-developer-hook.png" aria-label="Відкрити ілюстрацію «Ще один рядок» у повному розмірі"><img src="/sprint-20261026/graphics/01-developer-hook.png" width="1200" height="1600" loading="lazy" alt="Ще один рядок. Маленьке повернення. Тихий сигнал може нагадати вам про положення тіла."></a><figcaption>Для миті, коли ще один рядок стає ще однією годиною.</figcaption></figure>
+        <figure><a href="/sprint-20261026/graphics/02-developer-mechanism.png" aria-label="Відкрити ілюстрацію нагадування для розробників у повному розмірі"><img src="/sprint-20261026/graphics/02-developer-mechanism.png" width="1200" height="1600" loading="lazy" alt="Орієнтир. Тихий сигнал. Ваш вибір. Задайте орієнтир висоти обличчя, помітьте сигнал, виберіть своє повернення."></a><figcaption>Орієнтир задаєте ви. Реакцію вибираєте ви.</figcaption></figure>
+        <figure class="audience-film"><video controls playsinline preload="none" width="1080" height="1920" poster="/sprint-20261026/motion/developers-poster.jpg" aria-label="Рекламний фільм для розробників" aria-describedby="developers-film-caption"><source src="/sprint-20261026/motion/developers.mp4" type="video/mp4">Ваш браузер не може відтворити цей фільм. <a href="/sprint-20261026/motion/developers.mp4">Відкрити фільм для розробників.</a></video><figcaption id="developers-film-caption">Ще один рядок · 16 секунд. Беззвучна ілюстрація, а не запис роботи програми.<p class="video-status" role="status" hidden></p></figcaption><details><summary>Прочитати опис фільму</summary><div><p>«Ще один рядок». З’являються рядки, схожі на код, а знак Zone опускається. «З головою в роботі». Позначка опускається нижче вибраного орієнтира висоти обличчя, і з’являється сигнал. «Досить стискатися перед екраном». «Спробуйте попередню версію».</p></div></details></figure>
+      </div>
+    </section>
+
+    <section class="section wrap audience-chapter" id="designers" aria-labelledby="designers-title">
+      <div class="audience-story">
+        <h2 id="designers-title">Для дизайнера,<br>зануреного в деталі.</h2>
+        <div><p>Відступи. Вирівнювання. Останній піксель. Деталі затягують, і про положення тіла легко забути.</p><p>Zone порівнює висоту обличчя з вибраним орієнтиром. Візуальний сигнал допоможе помітити опускання, не оцінюючи вашу поставу й не нав’язуючи ідеального положення.</p><p>Нахил уперед або погляд униз теж може опустити обличчя в кадрі. Zone бачить зміну, але не знає, чому ви рухалися.</p></div>
+      </div>
+      <div class="audience-media">
+        <figure><a href="/sprint-20261026/graphics/03-designer-hook.png" aria-label="Відкрити ілюстрацію «Ще один піксель» у повному розмірі"><img src="/sprint-20261026/graphics/03-designer-hook.png" width="1200" height="1600" loading="lazy" alt="Ще один піксель. Маленьке повернення. Напрямні вирівнювання оточують знак Zone."></a><figcaption>Ви помітили вирівнювання. Помітьте й своє положення.</figcaption></figure>
+        <figure><a href="/sprint-20261026/graphics/04-designer-mechanism.png" aria-label="Відкрити ілюстрацію орієнтира для дизайнерів у повному розмірі"><img src="/sprint-20261026/graphics/04-designer-mechanism.png" width="1200" height="1600" loading="lazy" alt="Ви задаєте базову лінію. Дві схеми показують вибраний орієнтир і виявлене нижче положення обличчя."></a><figcaption>Вибрана висота — ваш орієнтир.</figcaption></figure>
+        <figure class="audience-film"><video controls playsinline preload="none" width="1080" height="1920" poster="/sprint-20261026/motion/designers-poster.jpg" aria-label="Рекламний фільм для дизайнерів" aria-describedby="designers-film-caption"><source src="/sprint-20261026/motion/designers.mp4" type="video/mp4">Ваш браузер не може відтворити цей фільм. <a href="/sprint-20261026/motion/designers.mp4">Відкрити фільм для дизайнерів.</a></video><figcaption id="designers-film-caption">Ще один піксель · 15 секунд. Беззвучна ілюстрація, а не запис роботи програми.<p class="video-status" role="status" hidden></p></figcaption><details><summary>Прочитати опис фільму</summary><div><p>«Ще один піксель». Напрямні вирівнювання обрамляють знак Zone. «А потім мить для себе». Позначка опускається нижче вибраного орієнтира висоти обличчя, і з’являється сигнал. «Тримайтеся рівно. Залишайтеся у своїй Zone». «Спробуйте попередню версію».</p></div></details></figure>
+      </div>
+    </section>
+
+    <section class="section wrap audience-chapter" id="workspace" aria-labelledby="workspace-title">
+      <div class="audience-story">
+        <h2 id="workspace-title">Для столу,<br>який став вашим.</h2>
+        <div><p>Ви ретельно вибирали крісло, світло й клавіатуру. Залиште трохи місця для уваги до себе.</p><p>Сядьте так, як хочете працювати, і зафіксуйте орієнтир висоти обличчя. Zone помічає в кадрі, коли ви опускаєтеся нижче, і подає візуальне нагадування.</p><p>Камера має бути нерухомою, а обличчя — видимим. Якщо ви перемістили камеру або змінили крісло чи стіл, задайте висоту знову.</p></div>
+      </div>
+      <div class="audience-media">
+        <figure><a href="/sprint-20261026/graphics/05-workspace-hook.png" aria-label="Відкрити ілюстрацію продуманого робочого місця у повному розмірі"><img src="/sprint-20261026/graphics/05-workspace-hook.png" width="1200" height="1600" loading="lazy" alt="Стіл. Крісло. Ваша висота. Робоче місце, де є простір для вас."></a><figcaption>Продумане робоче місце починається з вас.</figcaption></figure>
+        <figure><a href="/sprint-20261026/graphics/06-workspace-mechanism.png" aria-label="Відкрити ілюстрацію орієнтира робочого місця у повному розмірі"><img src="/sprint-20261026/graphics/06-workspace-mechanism.png" width="1200" height="1600" loading="lazy" alt="Маленький сигнал. Продумане робоче місце. Вибраний орієнтир показано горизонтальною лінією через знак Zone."></a><figcaption>Маленьке нагадування у вашому просторі.</figcaption></figure>
+        <figure class="audience-film"><video controls playsinline preload="none" width="1080" height="1920" poster="/sprint-20261026/motion/workspace-poster.jpg" aria-label="Рекламний фільм про продумане робоче місце" aria-describedby="workspace-film-caption"><source src="/sprint-20261026/motion/workspace.mp4" type="video/mp4">Ваш браузер не може відтворити цей фільм. <a href="/sprint-20261026/motion/workspace.mp4">Відкрити фільм про робоче місце.</a></video><figcaption id="workspace-film-caption">Продумане робоче місце · 15 секунд. Беззвучна ілюстрація, а не запис роботи програми.<p class="video-status" role="status" hidden></p></figcaption><details><summary>Прочитати опис фільму</summary><div><p>«Стіл. Крісло». Геометрія меблів стає на місце. «Продумане робоче місце». «Тепер виберіть орієнтир». Позначка опускається нижче орієнтира, і з’являється сигнал. «Займіть свій простір». «Спробуйте попередню версію».</p></div></details></figure>
+      </div>
+    </section>
+
+    <section class="forest section audience-next" aria-labelledby="next-title">
+      <div class="wrap audience-story"><div><h2 id="next-title">Ваш орієнтир.<br>Ваш наступний рух.</h2><a class="action" href="/uk/index.html#how-it-works">Спробуйте попередню версію для Mac</a></div><div><p>Для попередньої версії потрібні Mac з Apple Silicon, macOS 14 або новіша та камера, у полі зору якої є ваше обличчя. Windows у розробці. Загальнодоступного завантаження й цін поки немає.</p><p>Zone помічає висоту обличчя відносно камери. Вона не оцінює хребет чи плечі й не доводить збільшення зросту, тривалого поліпшення постави чи медичної користі.</p><p>Ці ілюстрації й фільми пояснюють ідею. Це не записи роботи програми, історії клієнтів чи виміряні результати.</p><p><a href="/uk/index.html#questions">Практичні запитання</a> · <a href="/uk/index.html#privacy">Докладніше про камеру й приватність</a></p></div></div>
+    </section>
+  </main>
+  <footer class="forest site-footer"><div class="wrap footer-inner"><div><a class="footer-wordmark" href="/uk/index.html">zone</a><p>Тримайтеся рівно. Залишайтеся у своїй Zone.</p></div><div class="footer-details"><details class="language-picker"><summary aria-label="Мова"><bdi>Українська</bdi><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></summary><nav aria-label="Мова"><a href="/audiences.html?lang=en" lang="en" hreflang="en"><bdi>English</bdi></a><a href="/es/audiences.html?lang=es" lang="es" hreflang="es"><bdi>Español</bdi></a><a href="/fr/audiences.html?lang=fr" lang="fr" hreflang="fr"><bdi>Français</bdi></a><a href="/de/audiences.html?lang=de" lang="de" hreflang="de"><bdi>Deutsch</bdi></a><a href="/pt-BR/audiences.html?lang=pt-BR" lang="pt-BR" hreflang="pt-BR"><bdi>Português (Brasil)</bdi></a><a href="/ja/audiences.html?lang=ja" lang="ja" hreflang="ja"><bdi>日本語</bdi></a><a href="/ko/audiences.html?lang=ko" lang="ko" hreflang="ko"><bdi>한국어</bdi></a><a href="/zh-Hans/audiences.html?lang=zh-Hans" lang="zh-Hans" hreflang="zh-Hans"><bdi>简体中文</bdi></a><a href="/ar/audiences.html?lang=ar" lang="ar" hreflang="ar"><bdi>العربية</bdi></a><a href="/he/audiences.html?lang=he" lang="he" hreflang="he"><bdi>עברית</bdi></a><a href="/it/audiences.html?lang=it" lang="it" hreflang="it"><bdi>Italiano</bdi></a><a href="/zh-Hant/audiences.html?lang=zh-Hant" lang="zh-Hant" hreflang="zh-Hant"><bdi>繁體中文</bdi></a><a href="/pl/audiences.html?lang=pl" lang="pl" hreflang="pl"><bdi>Polski</bdi></a><a href="/id/audiences.html?lang=id" lang="id" hreflang="id"><bdi>Bahasa Indonesia</bdi></a><a href="/tr/audiences.html?lang=tr" lang="tr" hreflang="tr"><bdi>Türkçe</bdi></a><a href="/ru/audiences.html?lang=ru" lang="ru" hreflang="ru"><bdi>Русский</bdi></a><a href="/nl/audiences.html?lang=nl" lang="nl" hreflang="nl"><bdi>Nederlands</bdi></a><a href="/vi/audiences.html?lang=vi" lang="vi" hreflang="vi"><bdi>Tiếng Việt</bdi></a><a href="/hi/audiences.html?lang=hi" lang="hi" hreflang="hi"><bdi>हिन्दी</bdi></a><a href="/sv/audiences.html?lang=sv" lang="sv" hreflang="sv"><bdi>Svenska</bdi></a><a href="/uk/audiences.html?lang=uk" lang="uk" hreflang="uk" aria-current="page"><bdi>Українська</bdi></a><a href="/cs/audiences.html?lang=cs" lang="cs" hreflang="cs"><bdi>Čeština</bdi></a><a href="/th/audiences.html?lang=th" lang="th" hreflang="th"><bdi>ไทย</bdi></a><a href="/ro/audiences.html?lang=ro" lang="ro" hreflang="ro"><bdi>Română</bdi></a><a href="/fi/audiences.html?lang=fi" lang="fi" hreflang="fi"><bdi>Suomi</bdi></a><a href="/da/audiences.html?lang=da" lang="da" hreflang="da"><bdi>Dansk</bdi></a><a href="/nb/audiences.html?lang=nb" lang="nb" hreflang="nb"><bdi>Norsk bokmål</bdi></a><a href="/hu/audiences.html?lang=hu" lang="hu" hreflang="hu"><bdi>Magyar</bdi></a><a href="/el/audiences.html?lang=el" lang="el" hreflang="el"><bdi>Ελληνικά</bdi></a><a href="/pt-PT/audiences.html?lang=pt-PT" lang="pt-PT" hreflang="pt-PT"><bdi>Português (Portugal)</bdi></a><a href="/bg/audiences.html?lang=bg" lang="bg" hreflang="bg"><bdi>Български</bdi></a><a href="/sk/audiences.html?lang=sk" lang="sk" hreflang="sk"><bdi>Slovenčina</bdi></a><a href="/hr/audiences.html?lang=hr" lang="hr" hreflang="hr"><bdi>Hrvatski</bdi></a><a href="/lt/audiences.html?lang=lt" lang="lt" hreflang="lt"><bdi>Lietuvių</bdi></a><a href="/sr-Latn/audiences.html?lang=sr-Latn" lang="sr-Latn" hreflang="sr-Latn"><bdi>Srpski (latinica)</bdi></a><a href="/sr-Cyrl/audiences.html?lang=sr-Cyrl" lang="sr-Cyrl" hreflang="sr-Cyrl"><bdi>Српски (ћирилица)</bdi></a><a href="/sl/audiences.html?lang=sl" lang="sl" hreflang="sl"><bdi>Slovenščina</bdi></a><a href="/et/audiences.html?lang=et" lang="et" hreflang="et"><bdi>Eesti</bdi></a><a href="/ms/audiences.html?lang=ms" lang="ms" hreflang="ms"><bdi>Bahasa Melayu</bdi></a><a href="/lv/audiences.html?lang=lv" lang="lv" hreflang="lv"><bdi>Latviešu</bdi></a><a href="/fil/audiences.html?lang=fil" lang="fil" hreflang="fil"><bdi>Filipino</bdi></a></nav></details><p>Попередня версія для Mac. Windows у розробці.</p><p>Приватний попередній доступ · жовтень 2026</p><a href="#top">На початок</a></div></div></footer>
+</body>
+</html>

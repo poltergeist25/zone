@@ -1,0 +1,21 @@
+{
+  "ui": {
+    "Language": "Valoda",
+    "System default": "Sistēmas noklusējums"
+  },
+  "web_ui": {
+    "language_label": "Valoda",
+    "system_default": "Sistēmas noklusējums",
+    "media_language_note": "Ierakstītie video ir angļu valodā ar tulkotiem subtitriem.",
+    "english_video_label": "Video angļu valodā",
+    "captions_label": "Subtitri"
+  },
+  "installer": {
+    "DesktopShortcut": "Izveidot darbvirsmas saīsni",
+    "ReleaseCameraFailed": "Neizdevās lūgt Zone atbrīvot kameru. Aizveriet Zone un mēģiniet vēlreiz.",
+    "SafeUpdateFailed": "Zone neapstiprināja drošu atjauninājumu. Tās faili nav aizstāti. Aizveriet Zone un mēģiniet vēlreiz.",
+    "OpenAfterUpdate": "Zone ir atjaunināta. Atveriet to no izvēlnes Sākt, lai turpinātu; jūsu iestatījumi ir saglabāti.",
+    "CloseBeforeUninstall": "Pirms atinstalēšanas aizveriet Zone, lai tās kameru un vēsturi varētu droši atbrīvot."
+  },
+  "film_caption": "Pat tad, kad darbs jūs aizrauj."
+}

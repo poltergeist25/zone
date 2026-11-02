@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-Hans" dir="ltr">
+<head>
+  <meta charset="utf-8">
+<script data-zone-language-routing>
+// Inlined before page content by build.py; no request, cookie or translation service.
+(() => {
+  const supported = ["en", "es", "fr", "de", "pt-BR", "ja", "ko", "zh-Hans", "ar", "he", "it", "zh-Hant", "pl", "id", "tr", "ru", "nl", "vi", "hi", "sv", "uk", "cs", "th", "ro", "fi", "da", "nb", "hu", "el", "pt-PT", "bg", "sk", "hr", "lt", "sr-Latn", "sr-Cyrl", "sl", "et", "ms", "lv", "fil"];
+  const key = 'zone.website.language';
+  const url = new URL(window.location.href);
+  const pageLanguage = document.documentElement.lang;
+  const selected = url.searchParams.get('lang');
+  const read = () => { try { return localStorage.getItem(key); } catch { return null; } };
+  const save = value => { try { localStorage.setItem(key, value); } catch { /* Private storage may be unavailable. */ } };
+
+  // Picker links carry their choice even when opened in another tab or when
+  // storage is blocked. Direct locale links otherwise keep their own language.
+  if (supported.includes(selected) && selected === pageLanguage) {
+    save(selected);
+    url.searchParams.delete('lang');
+    try { history.replaceState(null, '', url.pathname + url.search + url.hash); } catch { /* Keep the usable URL. */ }
+    return;
+  }
+  if (url.pathname !== '/' && url.pathname !== '/index.html') return;
+
+  const match = candidate => {
+    if (typeof candidate !== 'string') return null;
+    const tag = candidate.replaceAll('_', '-').toLowerCase();
+    const exact = supported.find(value => value.toLowerCase() === tag);
+    if (exact) return exact;
+    const parts = tag.split('-');
+    if (parts[0] === 'sr' || parts[0] === 'sh') {
+      // An explicit Serbian script wins over region and Unicode extensions.
+      const extension = parts.findIndex((part, index) => index > 0 && /^[a-z0-9]$/.test(part));
+      const core = extension < 0 ? parts : parts.slice(0, extension);
+      const script = core.slice(1).find(part => /^[a-z]{4}$/.test(part));
+      const wanted = script === 'latn' || (!script && parts[0] === 'sh') ? 'sr-Latn'
+        : script === 'cyrl' || !script ? 'sr-Cyrl' : null;
+      return supported.includes(wanted) ? wanted : null;
+    }
+    if (parts[0] === 'tl') return supported.includes('fil') ? 'fil' : null;
+    if (parts[0] === 'zh') {
+      const script = parts.find(part => part === 'hans' || part === 'hant');
+      const wanted = script === 'hant' || (!script && parts.some(part => ['tw','hk','mo'].includes(part))) ? 'zh-Hant'
+        : script === 'hans' || tag === 'zh' || parts.some(part => ['cn','sg'].includes(part)) ? 'zh-Hans' : null;
+      return supported.includes(wanted) ? wanted : null;
+    }
+    const alias = ({pt: 'pt-BR', iw: 'he', in: 'id', no: 'nb', 'no-no': 'nb'})[tag];
+    if (alias && supported.includes(alias)) return alias;
+    const base = tag.split('-')[0];
+    if (tag.startsWith('pt-pt-') && supported.includes('pt-PT')) return 'pt-PT';
+    if (base === 'no' && supported.includes('nb')) return 'nb';
+    if (base === 'pt' && supported.includes('pt-BR')) return 'pt-BR';
+    if (base === 'iw' && supported.includes('he')) return 'he';
+    if (base === 'in' && supported.includes('id')) return 'id';
+    return supported.includes(base) ? base : null;
+  };
+  const saved = read();
+  const preferences = navigator.languages?.length ? navigator.languages : [navigator.language];
+  const chosen = supported.includes(selected) ? selected
+    : supported.includes(saved) ? saved : preferences.map(match).find(Boolean) || 'en';
+  if (supported.includes(selected)) save(selected);
+  if (chosen === 'en') return;
+  url.pathname = '/' + chosen + '/';
+  // Preserve campaign parameters, anchors and an explicit choice if storage fails.
+  window.location.replace(url.href);
+})();
+</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Zone Mac 预览版的使用方式：选择摄像头，采集面部参考高度，留意视觉提示。私密预览，Windows 正在开发。">
+  <meta name="theme-color" content="#1f4033">
+  <title>Zone · 开始使用</title>
+  <link rel="stylesheet" href="/styles.css?v=20261101-languages40">
+  <link rel="canonical" href="https://zoneatwork.com/zh-Hans/getting-started.html">
+  <link rel="alternate" hreflang="en" href="https://zoneatwork.com/getting-started.html">
+  <link rel="alternate" hreflang="es" href="https://zoneatwork.com/es/getting-started.html">
+  <link rel="alternate" hreflang="fr" href="https://zoneatwork.com/fr/getting-started.html">
+  <link rel="alternate" hreflang="de" href="https://zoneatwork.com/de/getting-started.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://zoneatwork.com/pt-BR/getting-started.html">
+  <link rel="alternate" hreflang="ja" href="https://zoneatwork.com/ja/getting-started.html">
+  <link rel="alternate" hreflang="ko" href="https://zoneatwork.com/ko/getting-started.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://zoneatwork.com/zh-Hans/getting-started.html">
+  <link rel="alternate" hreflang="ar" href="https://zoneatwork.com/ar/getting-started.html">
+  <link rel="alternate" hreflang="he" href="https://zoneatwork.com/he/getting-started.html">
+  <link rel="alternate" hreflang="it" href="https://zoneatwork.com/it/getting-started.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://zoneatwork.com/zh-Hant/getting-started.html">
+  <link rel="alternate" hreflang="pl" href="https://zoneatwork.com/pl/getting-started.html">
+  <link rel="alternate" hreflang="id" href="https://zoneatwork.com/id/getting-started.html">
+  <link rel="alternate" hreflang="tr" href="https://zoneatwork.com/tr/getting-started.html">
+  <link rel="alternate" hreflang="ru" href="https://zoneatwork.com/ru/getting-started.html">
+  <link rel="alternate" hreflang="nl" href="https://zoneatwork.com/nl/getting-started.html">
+  <link rel="alternate" hreflang="vi" href="https://zoneatwork.com/vi/getting-started.html">
+  <link rel="alternate" hreflang="hi" href="https://zoneatwork.com/hi/getting-started.html">
+  <link rel="alternate" hreflang="sv" href="https://zoneatwork.com/sv/getting-started.html">
+  <link rel="alternate" hreflang="uk" href="https://zoneatwork.com/uk/getting-started.html">
+  <link rel="alternate" hreflang="cs" href="https://zoneatwork.com/cs/getting-started.html">
+  <link rel="alternate" hreflang="th" href="https://zoneatwork.com/th/getting-started.html">
+  <link rel="alternate" hreflang="ro" href="https://zoneatwork.com/ro/getting-started.html">
+  <link rel="alternate" hreflang="fi" href="https://zoneatwork.com/fi/getting-started.html">
+  <link rel="alternate" hreflang="da" href="https://zoneatwork.com/da/getting-started.html">
+  <link rel="alternate" hreflang="nb" href="https://zoneatwork.com/nb/getting-started.html">
+  <link rel="alternate" hreflang="hu" href="https://zoneatwork.com/hu/getting-started.html">
+  <link rel="alternate" hreflang="el" href="https://zoneatwork.com/el/getting-started.html">
+  <link rel="alternate" hreflang="pt-PT" href="https://zoneatwork.com/pt-PT/getting-started.html">
+  <link rel="alternate" hreflang="bg" href="https://zoneatwork.com/bg/getting-started.html">
+  <link rel="alternate" hreflang="sk" href="https://zoneatwork.com/sk/getting-started.html">
+  <link rel="alternate" hreflang="hr" href="https://zoneatwork.com/hr/getting-started.html">
+  <link rel="alternate" hreflang="lt" href="https://zoneatwork.com/lt/getting-started.html">
+  <link rel="alternate" hreflang="sr-Latn" href="https://zoneatwork.com/sr-Latn/getting-started.html">
+  <link rel="alternate" hreflang="sr-Cyrl" href="https://zoneatwork.com/sr-Cyrl/getting-started.html">
+  <link rel="alternate" hreflang="sl" href="https://zoneatwork.com/sl/getting-started.html">
+  <link rel="alternate" hreflang="et" href="https://zoneatwork.com/et/getting-started.html">
+  <link rel="alternate" hreflang="ms" href="https://zoneatwork.com/ms/getting-started.html">
+  <link rel="alternate" hreflang="lv" href="https://zoneatwork.com/lv/getting-started.html">
+  <link rel="alternate" hreflang="fil" href="https://zoneatwork.com/fil/getting-started.html">
+  <link rel="alternate" hreflang="x-default" href="https://zoneatwork.com/getting-started.html">
+</head>
+<body class="guide-page">
+  <a class="skip-link" href="#main">跳至内容</a>
+  <div class="forest" id="top"><header class="site-header wrap">
+    <a class="brand" href="/zh-Hans/index.html" aria-label="Zone 首页">zone</a>
+    <nav aria-label="主导航"><a href="/zh-Hans/audiences.html">您的工作日</a><a href="/zh-Hans/getting-started.html" aria-current="page">开始使用</a><a href="/zh-Hans/alternatives.html">其他选择</a><a href="/zh-Hans/index.html#privacy">隐私</a><a href="/zh-Hans/index.html#questions">常见问题</a></nav>
+    <span class="preview-label">私密预览</span>
+  </header></div>
+  <main id="main">
+    <section class="forest guide-opening"><div class="wrap"><h1>挺直坐好。<br>从您的参考高度开始。</h1><p>选择您希望回到的坐姿高度。Zone Mac 预览版将画面中的面部高度与该参考值比较，下沉时给出视觉提示。</p><p class="guide-availability">Mac 预览版，Windows 正在开发。</p></div></section>
+    <section class="section wrap guide-layout" aria-labelledby="before-title">
+      <div><h2 id="before-title">开始之前。</h2></div>
+      <div class="guide-copy"><p>当前预览版需要搭载 Apple 芯片、运行 macOS 14 或更高版本的 Mac，以及经您的环境验证可用的摄像头。请固定摄像头，让眼睛、鼻子和下巴保持可见。</p><p>这是私密预览版的指南，本页不提供公开下载或价格公告。</p><p>摄像头共享与屏幕共享行为尚未确认，目前建议通话时暂停 Zone。</p></div>
+    </section>
+    <section class="how section wrap guide-rule" aria-labelledby="setup-title">
+      <div class="section-lead"><h2 id="setup-title">片刻留意自己。<br>然后继续工作。</h2><p>参考值是相对于摄像头的面部高度，并非对脊柱或肩部的评估。</p></div>
+      <ol class="steps">
+        <li><div><h3>选择您的摄像头。</h3><p>在 Zone 中选择可用摄像头，保持稳定并使用能清楚看到脸部的光线。</p></div></li>
+        <li><div><h3>开启摄像头。</h3><p>正常启动时，摄像头会保持关闭，直至您手动开启。首次使用时，macOS 会请求摄像头权限。</p></div></li>
+        <li><div><h3>设置您的高度。</h3><p>以您选定的姿势舒适坐好，选择 <strong>设置我的高度</strong> 并保持不动三秒。参考值保存后，监测即开始。</p></div></li>
+        <li><div><h3>留意提示。</h3><p>身体下沉时，屏幕边缘会出现颜色。回到参考高度后，普通提示即消失。您可随时调整提醒或暂停。</p></div></li>
+      </ol>
+    </section>
+    <section class="section wrap guide-layout guide-rule" aria-labelledby="adjust-title">
+      <h2 id="adjust-title">保持参考值<br>对您有用。</h2>
+      <div class="guide-copy"><h3>更改了工作环境？</h3><p>移动摄像头或更换桌椅后，请重新设置高度。请为 Zone 关闭摄像头自动取景，每个摄像头都有自己的已保存高度。</p><h3>低头或看向别处？</h3><p>低头可能降低画面中的脸部并触发提示，丢失面部追踪时提醒可能暂停。 <a href="/zh-Hans/index.html#questions">查看恢复行为的详细常见问题。</a></p><h3>暂时结束使用？</h3><p>可选择暂停、关闭摄像头或退出。关闭窗口后 Zone 会继续在菜单栏运行，Mac 进入睡眠时会停止摄像头。</p></div>
+    </section>
+    <section class="forest section"><div class="wrap guide-layout"><h2>一个提醒。<br>您的选择。</h2><div class="guide-copy"><p>Mac 预览版在本机处理摄像头画面，不录制或上传视频。此说明针对当前 Mac 摄像头处理路径。</p><p>“挺直坐好”是目标。Zone 不证明能增高、长期改善坐姿或带来医疗益处。</p><p><a href="/zh-Hans/index.html#privacy">查看摄像头与隐私详情</a></p><p><a href="/zh-Hans/alternatives.html">比较不同类型的提醒工具</a></p></div></div></section>
+  </main>
+  <footer class="forest site-footer"><div class="wrap footer-inner"><div><a class="footer-wordmark" href="/zh-Hans/index.html">zone</a><p>挺直坐好，保持在自己的 Zone。</p></div><div class="footer-details"><details class="language-picker"><summary aria-label="语言"><bdi>简体中文</bdi><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></summary><nav aria-label="语言"><a href="/getting-started.html?lang=en" lang="en" hreflang="en"><bdi>English</bdi></a><a href="/es/getting-started.html?lang=es" lang="es" hreflang="es"><bdi>Español</bdi></a><a href="/fr/getting-started.html?lang=fr" lang="fr" hreflang="fr"><bdi>Français</bdi></a><a href="/de/getting-started.html?lang=de" lang="de" hreflang="de"><bdi>Deutsch</bdi></a><a href="/pt-BR/getting-started.html?lang=pt-BR" lang="pt-BR" hreflang="pt-BR"><bdi>Português (Brasil)</bdi></a><a href="/ja/getting-started.html?lang=ja" lang="ja" hreflang="ja"><bdi>日本語</bdi></a><a href="/ko/getting-started.html?lang=ko" lang="ko" hreflang="ko"><bdi>한국어</bdi></a><a href="/zh-Hans/getting-started.html?lang=zh-Hans" lang="zh-Hans" hreflang="zh-Hans" aria-current="page"><bdi>简体中文</bdi></a><a href="/ar/getting-started.html?lang=ar" lang="ar" hreflang="ar"><bdi>العربية</bdi></a><a href="/he/getting-started.html?lang=he" lang="he" hreflang="he"><bdi>עברית</bdi></a><a href="/it/getting-started.html?lang=it" lang="it" hreflang="it"><bdi>Italiano</bdi></a><a href="/zh-Hant/getting-started.html?lang=zh-Hant" lang="zh-Hant" hreflang="zh-Hant"><bdi>繁體中文</bdi></a><a href="/pl/getting-started.html?lang=pl" lang="pl" hreflang="pl"><bdi>Polski</bdi></a><a href="/id/getting-started.html?lang=id" lang="id" hreflang="id"><bdi>Bahasa Indonesia</bdi></a><a href="/tr/getting-started.html?lang=tr" lang="tr" hreflang="tr"><bdi>Türkçe</bdi></a><a href="/ru/getting-started.html?lang=ru" lang="ru" hreflang="ru"><bdi>Русский</bdi></a><a href="/nl/getting-started.html?lang=nl" lang="nl" hreflang="nl"><bdi>Nederlands</bdi></a><a href="/vi/getting-started.html?lang=vi" lang="vi" hreflang="vi"><bdi>Tiếng Việt</bdi></a><a href="/hi/getting-started.html?lang=hi" lang="hi" hreflang="hi"><bdi>हिन्दी</bdi></a><a href="/sv/getting-started.html?lang=sv" lang="sv" hreflang="sv"><bdi>Svenska</bdi></a><a href="/uk/getting-started.html?lang=uk" lang="uk" hreflang="uk"><bdi>Українська</bdi></a><a href="/cs/getting-started.html?lang=cs" lang="cs" hreflang="cs"><bdi>Čeština</bdi></a><a href="/th/getting-started.html?lang=th" lang="th" hreflang="th"><bdi>ไทย</bdi></a><a href="/ro/getting-started.html?lang=ro" lang="ro" hreflang="ro"><bdi>Română</bdi></a><a href="/fi/getting-started.html?lang=fi" lang="fi" hreflang="fi"><bdi>Suomi</bdi></a><a href="/da/getting-started.html?lang=da" lang="da" hreflang="da"><bdi>Dansk</bdi></a><a href="/nb/getting-started.html?lang=nb" lang="nb" hreflang="nb"><bdi>Norsk bokmål</bdi></a><a href="/hu/getting-started.html?lang=hu" lang="hu" hreflang="hu"><bdi>Magyar</bdi></a><a href="/el/getting-started.html?lang=el" lang="el" hreflang="el"><bdi>Ελληνικά</bdi></a><a href="/pt-PT/getting-started.html?lang=pt-PT" lang="pt-PT" hreflang="pt-PT"><bdi>Português (Portugal)</bdi></a><a href="/bg/getting-started.html?lang=bg" lang="bg" hreflang="bg"><bdi>Български</bdi></a><a href="/sk/getting-started.html?lang=sk" lang="sk" hreflang="sk"><bdi>Slovenčina</bdi></a><a href="/hr/getting-started.html?lang=hr" lang="hr" hreflang="hr"><bdi>Hrvatski</bdi></a><a href="/lt/getting-started.html?lang=lt" lang="lt" hreflang="lt"><bdi>Lietuvių</bdi></a><a href="/sr-Latn/getting-started.html?lang=sr-Latn" lang="sr-Latn" hreflang="sr-Latn"><bdi>Srpski (latinica)</bdi></a><a href="/sr-Cyrl/getting-started.html?lang=sr-Cyrl" lang="sr-Cyrl" hreflang="sr-Cyrl"><bdi>Српски (ћирилица)</bdi></a><a href="/sl/getting-started.html?lang=sl" lang="sl" hreflang="sl"><bdi>Slovenščina</bdi></a><a href="/et/getting-started.html?lang=et" lang="et" hreflang="et"><bdi>Eesti</bdi></a><a href="/ms/getting-started.html?lang=ms" lang="ms" hreflang="ms"><bdi>Bahasa Melayu</bdi></a><a href="/lv/getting-started.html?lang=lv" lang="lv" hreflang="lv"><bdi>Latviešu</bdi></a><a href="/fil/getting-started.html?lang=fil" lang="fil" hreflang="fil"><bdi>Filipino</bdi></a></nav></details><p>Mac 预览版，Windows 正在开发。</p><p>私密预览 · 2026 年 10 月</p><a href="#top">返回顶部</a></div></div></footer>
+</body>
+</html>

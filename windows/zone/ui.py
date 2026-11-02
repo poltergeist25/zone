@@ -3,16 +3,17 @@ from collections import deque
 import math
 import time
 
-from PySide6.QtCore import Qt, QTimer, QRectF, QPointF, QPropertyAnimation, QEasingCurve, Signal
+from PySide6.QtCore import Qt, QTimer, QRectF, QPointF, QPropertyAnimation, QEasingCurve, Signal, QLocale
 from PySide6.QtGui import QColor, QPainter, QPen, QPainterPath, QPixmap, QIcon, QLinearGradient, QAction
 from PySide6.QtWidgets import (QMainWindow, QWidget, QLabel, QPushButton, QVBoxLayout,
     QHBoxLayout, QStackedWidget, QSlider, QCheckBox, QComboBox, QSystemTrayIcon,
-    QMenu, QFrame, QApplication)
+    QMenu, QFrame, QApplication, QScrollArea)
 
 from .core import Session, Result
 from .sensor import CameraWorker, cameras
 from .progress import ProgressStore
 from .progress_view import ProgressPage
+from .i18n import t, number, current_catalog, configure_language, bind_text, retranslate_tree, LANGUAGE_CHOICES
 
 FOREST = "#203f32"
 CREAM = "#f6f4eb"
@@ -42,9 +43,12 @@ class Chart(QWidget):
     def __init__(self):
         super().__init__()
         self.points = deque()
+        # Wall time always advances left to right, including in an RTL UI.
+        # The existing Last 5 minutes/Now labels identify both endpoints.
+        self.setLayoutDirection(Qt.LayoutDirection.LeftToRight)
         self.setMinimumHeight(330)
-        self.setAccessibleName("Live score over the last five minutes")
-        self.setAccessibleDescription("Colored readings are measured. Neutral dotted links span untracked time between readings.")
+        bind_text(self, "Live score over the last five minutes", "setAccessibleName")
+        self.setAccessibleDescription(t("Colored readings are measured. Neutral dotted links span untracked time between readings."))
 
     def add(self, result, now):
         self.points.append((now, result.score, result.state))
@@ -56,7 +60,8 @@ class Chart(QWidget):
     def paintEvent(self, event):
         p = QPainter(self)
         p.setRenderHint(QPainter.RenderHint.Antialiasing)
-        box = self.rect().adjusted(24, 24, -24, -38)
+        caption_height = max(38, self.fontMetrics().height()*3)
+        box = self.rect().adjusted(24, 24, -24, -caption_height)
         p.setPen(QPen(QColor("#e2e7df"), 1, Qt.PenStyle.DashLine))
         for fraction in [0, .5, 1]:
             y = box.bottom()-fraction*box.height()
@@ -87,8 +92,11 @@ class Chart(QWidget):
             p.setBrush(QColor(COLORS.get(self.points[-1][2], MUTED)))
             p.drawEllipse(previous[1], 5, 5)
         p.setPen(QColor(MUTED))
-        p.drawText(24, self.height()-12, "Last 5 minutes")
-        p.drawText(self.width()-54, self.height()-12, "Now")
+        caption_width = max(1, (self.width()-60)/2)
+        p.drawText(QRectF(24, box.bottom()+8, caption_width, caption_height-8),
+                   Qt.AlignmentFlag.AlignLeft | Qt.TextFlag.TextWordWrap, t("Last 5 minutes"))
+        p.drawText(QRectF(self.width()-24-caption_width, box.bottom()+8, caption_width, caption_height-8),
+                   Qt.AlignmentFlag.AlignRight | Qt.TextFlag.TextWordWrap, t("Now"))
 
 
 class BoundaryButton(QPushButton):
@@ -98,7 +106,7 @@ class BoundaryButton(QPushButton):
     def __init__(self, text, parent):
         super().__init__(text, parent)
         self.dragging = False
-        self.setAccessibleName(text + " level. Use arrow keys or drag.")
+        self.setAccessibleName(t("{level} level. Use arrow keys or drag.", level=text))
         self.setCursor(Qt.CursorShape.SizeVerCursor)
         self.setStyleSheet("QPushButton { padding: 3px 6px; font-size: 11px; background: #fdfcf8; } QPushButton:focus { border: 1px solid #203f32; }")
 
@@ -141,10 +149,10 @@ class Meter(QWidget):
         super().__init__()
         self.session = session
         self.setMinimumHeight(280)
-        self.setAccessibleName("Chosen height and yellow and red levels")
+        bind_text(self, "Chosen height and yellow and red levels", "setAccessibleName")
         self.boundaries = []
-        for is_red, text in [(False, "Yellow starts here"), (True, "Red starts here")]:
-            button = BoundaryButton(text, self)
+        for is_red, key in [(False, "Yellow starts here"), (True, "Red starts here")]:
+            button = bind_text(BoundaryButton(t(key), self), key)
             button.adjusted.connect(lambda y, red=is_red: self.level_changed.emit((y-24)/max(1, self.height()-48)*3, red))
             button.committed.connect(self.committed)
             self.boundaries.append(button)
@@ -152,10 +160,11 @@ class Meter(QWidget):
     def refresh(self):
         settings = self.session.settings
         for button, value in zip(self.boundaries, [settings.yellow_threshold, settings.red_threshold]):
+            button.setAccessibleName(t("{level} level. Use arrow keys or drag.", level=button.text()))
             button.setGeometry(54, round(24+(self.height()-48)*value/3)-13, max(1, self.width()-54), 26)
             button.setVisible(settings.calibration is not None)
             button.setEnabled(settings.calibration is not None and not self.session.calibrating)
-            button.setAccessibleDescription(f"Level {value:.2f} on a scale from 0 to 3")
+            button.setAccessibleDescription(t("Level {value} on a scale from 0 to 3", value=number(value, 2)))
         self.update()
 
     def resizeEvent(self, event):
@@ -174,7 +183,7 @@ class Meter(QWidget):
         p.setPen(QPen(QColor(FOREST), 1, Qt.PenStyle.DashLine))
         p.drawLine(QPointF(x-6, top), QPointF(x+26, top))
         p.setPen(QColor(FOREST))
-        p.drawText(x+34, top+5, "Chosen height")
+        p.drawText(x+34, top+5, t("Chosen height"))
         p.setPen(QColor(FOREST))
         value = self.session.result.deviation
         if value is not None:
@@ -239,14 +248,16 @@ class RedCard(QWidget):
                          | Qt.WindowType.WindowTransparentForInput)
         self.setAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating)
         self.setObjectName("redCard")
-        self.setFixedSize(520, 240)
+        self.setMinimumSize(520, 240)
+        self.resize(520, 240)
+        self.setLayoutDirection(Qt.LayoutDirection.RightToLeft if current_catalog().direction == "rtl" else Qt.LayoutDirection.LeftToRight)
         layout = QVBoxLayout(self)
         layout.setContentsMargins(36, 32, 36, 32)
-        title = QLabel("Come back to your zone.")
+        title = bind_text(QLabel(), "Come back to your zone.")
         title.setObjectName("cardTitle")
         title.setWordWrap(True)
         layout.addWidget(title)
-        detail = QLabel("Lift back to your chosen height.")
+        detail = bind_text(QLabel(), "Lift back to your chosen height.")
         detail.setWordWrap(True)
         layout.addWidget(detail)
         self.animation = QPropertyAnimation(self, b"windowOpacity", self)
@@ -302,14 +313,16 @@ QLabel#cardTitle {{ font-family: Georgia; font-size: 37px; }}
 class MainWindow(QMainWindow):
     def __init__(self, store, model_path, *, preview=False):
         super().__init__()
+        self.setLayoutDirection(Qt.LayoutDirection.RightToLeft if current_catalog().direction == "rtl" else Qt.LayoutDirection.LeftToRight)
         self.store, self.model_path, self.preview = store, model_path, preview
         self.worker = None
         self.camera_items = []
         self.quitting = False
         self.error_text = ""
+        self._notice_message = None
         self.tray_state = None
         self.update_pending = None
-        self.setWindowTitle("Zone" + (" · Windows preview" if preview else ""))
+        self.setWindowTitle(t("Zone") + (t(" · Windows preview") if preview else ""))
         self.setWindowIcon(ring_icon(CREAM, True))
         self.resize(960, 690)
         self.setMinimumSize(900, 650)
@@ -319,7 +332,7 @@ class MainWindow(QMainWindow):
             from .core import Settings
             settings = Settings()
             store.preserve_unreadable()
-            self.error_text = "Saved settings couldn’t be read. Camera remains off."
+            self.error_text = t("Saved settings couldn’t be read. Camera remains off.")
         self.session = Session(settings, store.save)
         self.progress_store = ProgressStore(store.path.with_name("daily-progress.json"))
         self.setStyleSheet(STYLE)
@@ -332,7 +345,7 @@ class MainWindow(QMainWindow):
         nav = QHBoxLayout()
         nav.addStretch()
         self.nav_buttons = []
-        for index, text in enumerate(["Posture", "Progress", "Settings"]):
+        for index, text in enumerate([t("Posture"), t("Progress"), t("Settings")]):
             button = QPushButton(text)
             button.setObjectName("nav")
             button.setCheckable(True)
@@ -340,8 +353,8 @@ class MainWindow(QMainWindow):
             self.nav_buttons.append(button)
             nav.addWidget(button)
         nav.addStretch()
-        self.camera_button = QPushButton("Camera off")
-        self.camera_button.setAccessibleName("Camera on or off")
+        self.camera_button = QPushButton(t("Camera off"))
+        bind_text(self.camera_button, "Camera on or off", "setAccessibleName")
         self.camera_button.clicked.connect(self.toggle_camera)
         nav.addWidget(self.camera_button)
         outer.addLayout(nav)
@@ -352,14 +365,16 @@ class MainWindow(QMainWindow):
         self.pages.addWidget(self.progress_page)
         self.make_settings()
         self.notice = QLabel(self.error_text)
+        if self.error_text:
+            self.set_notice("Saved settings couldn’t be read. Camera remains off.")
         self.notice.setWordWrap(True)
         outer.addWidget(self.notice)
         footer = QHBoxLayout()
-        copyright = QLabel("© 2026 Gramercy Systems Inc")
+        copyright = bind_text(QLabel(), "© 2026 Gramercy Systems Inc")
         copyright.setObjectName("footer")
         footer.addWidget(copyright)
         footer.addStretch()
-        privacy = QLabel("On this PC. Always private.")
+        privacy = bind_text(QLabel(), "On this PC. Always private.")
         privacy.setObjectName("footer")
         footer.addWidget(privacy)
         outer.addLayout(footer)
@@ -373,11 +388,11 @@ class MainWindow(QMainWindow):
         if not preview and QSystemTrayIcon.isSystemTrayAvailable():
             self.tray = QSystemTrayIcon(ring_icon(MUTED), self)
             menu = QMenu()
-            open_action = QAction("Open Zone", self)
+            open_action = bind_text(QAction(self), "Open Zone")
             open_action.triggered.connect(self.open_controls)
             menu.addAction(open_action)
             menu.addSeparator()
-            quit_action = QAction("Quit app", self)
+            quit_action = bind_text(QAction(self), "Quit app")
             quit_action.triggered.connect(self.quit_app)
             menu.addAction(quit_action)
             self.tray.setContextMenu(menu)
@@ -403,7 +418,7 @@ class MainWindow(QMainWindow):
         left = QVBoxLayout(panel)
         left.setContentsMargins(24, 24, 24, 18)
         header = QHBoxLayout()
-        heading = QLabel("Live score")
+        heading = bind_text(QLabel(), "Live score")
         heading.setObjectName("heading")
         header.addWidget(heading)
         header.addStretch()
@@ -420,7 +435,7 @@ class MainWindow(QMainWindow):
         right = QVBoxLayout(panel)
         right.setContentsMargins(20, 24, 20, 20)
         right.setSpacing(14)
-        self.status = QLabel("Camera off")
+        self.status = QLabel(t("Camera off"))
         self.status.setObjectName("status")
         self.status.setWordWrap(True)
         right.addWidget(self.status)
@@ -428,19 +443,19 @@ class MainWindow(QMainWindow):
         self.meter.level_changed.connect(self.boundary_changed)
         self.meter.committed.connect(self.commit_settings)
         right.addWidget(self.meter, 1)
-        self.pause = QPushButton("Pause")
+        self.pause = QPushButton(t("Pause"))
         self.pause.setObjectName("primary")
         self.pause.clicked.connect(self.toggle_pause)
-        self.height = QPushButton("Set my height")
+        self.height = QPushButton(t("Set my height"))
         self.height.clicked.connect(self.set_height)
         right.addWidget(self.pause)
         right.addWidget(self.height)
         self.camera_choice = QComboBox()
-        self.camera_choice.setAccessibleName("Camera")
-        self.camera_choice.addItem("Choose camera")
+        bind_text(self.camera_choice, "Camera", "setAccessibleName")
+        self.camera_choice.addItem(t("Choose camera"))
         self.camera_choice.activated.connect(self.choose_camera)
         right.addWidget(self.camera_choice)
-        self.refresh = QPushButton("Find cameras")
+        self.refresh = bind_text(QPushButton(), "Find cameras")
         self.refresh.clicked.connect(self.refresh_cameras)
         right.addWidget(self.refresh)
         layout.addWidget(panel, 1)
@@ -450,14 +465,26 @@ class MainWindow(QMainWindow):
         page = QWidget()
         layout = QVBoxLayout(page)
         layout.setContentsMargins(40, 12, 40, 0)
-        heading = QLabel("Settings")
+        heading = bind_text(QLabel(), "Settings")
         heading.setObjectName("heading")
         layout.addWidget(heading)
         panel = QFrame()
         panel.setObjectName("settingsPanel")
         inner = QVBoxLayout(panel)
         inner.setContentsMargins(28, 28, 28, 28)
-        inner.setSpacing(24)
+        inner.setSpacing(16)
+        language_label = bind_text(QLabel(), "Language")
+        language_label.setWordWrap(True)
+        self.language_choice = QComboBox()
+        bind_text(self.language_choice, "Language", "setAccessibleName")
+        self.language_choice.addItem(t("System default"), "system")
+        for tag, autonym in LANGUAGE_CHOICES:
+            self.language_choice.addItem(autonym, tag)
+        self.language_choice.setCurrentIndex(self.language_choice.findData(self.session.settings.language))
+        language_label.setBuddy(self.language_choice)
+        inner.addWidget(language_label)
+        inner.addWidget(self.language_choice)
+        self.language_choice.currentIndexChanged.connect(self.language_changed)
         self.sliders = {}
         self.slider_labels = {}
         for key, title, low, high, value, labels in [
@@ -465,20 +492,22 @@ class MainWindow(QMainWindow):
             ("delay", "Red alert delay", 10, 50, round(self.session.settings.delay*10), ("1 second", "Default · 2 seconds", "5 seconds")),
             ("strength", "Effect strength", 0, 100, round(self.session.settings.strength*10), ("0×", "Default · 8×", "10×"))]:
             row = QHBoxLayout()
-            row.addWidget(QLabel(title))
+            title_label = bind_text(QLabel(), title)
+            title_label.setWordWrap(True)
+            row.addWidget(title_label)
             row.addStretch()
             value_label = QLabel("")
             self.slider_labels[key] = value_label
             row.addWidget(value_label)
             if key == "delay":
-                self.red_enabled = QCheckBox("On")
-                self.red_enabled.setAccessibleName("Red alert enabled")
+                self.red_enabled = bind_text(QCheckBox(), "On")
+                bind_text(self.red_enabled, "Red alert enabled", "setAccessibleName")
                 self.red_enabled.setChecked(self.session.settings.red_alert)
                 self.red_enabled.toggled.connect(self.alert_changed)
                 row.addWidget(self.red_enabled)
             inner.addLayout(row)
             slider = QSlider(Qt.Orientation.Horizontal)
-            slider.setAccessibleName(title)
+            bind_text(slider, title, "setAccessibleName")
             slider.setRange(low, high)
             slider.setValue(value)
             slider.valueChanged.connect(lambda v, k=key: self.setting_changed(k, v, False))
@@ -490,7 +519,9 @@ class MainWindow(QMainWindow):
             for i, text in enumerate(labels):
                 if i:
                     captions.addStretch()
-                captions.addWidget(QLabel(text))
+                caption = bind_text(QLabel(), text)
+                caption.setWordWrap(True)
+                captions.addWidget(caption)
             inner.addLayout(captions)
         self.save_timer = QTimer(self)
         self.save_timer.setSingleShot(True)
@@ -498,12 +529,69 @@ class MainWindow(QMainWindow):
         self.save_timer.timeout.connect(self.commit_settings)
         layout.addWidget(panel)
         layout.addStretch()
-        quit_button = QPushButton("Quit app")
+        quit_button = bind_text(QPushButton(), "Quit app")
         quit_button.setObjectName("primary")
         quit_button.clicked.connect(self.quit_app)
         layout.addWidget(quit_button)
-        self.pages.addWidget(page)
+        scroll = QScrollArea()
+        scroll.setStyleSheet(f"QScrollArea, QScrollArea > QWidget {{ background: {CREAM}; }}")
+        scroll.setWidgetResizable(True)
+        scroll.setFrameShape(QFrame.Shape.NoFrame)
+        scroll.setWidget(page)
+        self.pages.addWidget(scroll)
         self.refresh_setting_labels()
+
+    def language_changed(self, index):
+        previous = self.session.settings.language
+        self.session.settings.language = self.language_choice.itemData(index)
+        if not self.commit_settings():
+            self.session.settings.language = previous
+            blocked = self.language_choice.blockSignals(True)
+            self.language_choice.setCurrentIndex(self.language_choice.findData(previous))
+            self.language_choice.blockSignals(blocked)
+            return
+        catalog = configure_language(self.session.settings.language)
+        QLocale.setDefault(QLocale(catalog.language))
+        direction = Qt.LayoutDirection.RightToLeft if catalog.direction == "rtl" else Qt.LayoutDirection.LeftToRight
+        QApplication.instance().setLayoutDirection(direction)
+        self.setLayoutDirection(direction)
+        self.card.setLayoutDirection(direction)
+        retranslate_tree(self)
+        retranslate_tree(self.card)
+        self.setWindowTitle(t("Zone") + (t(" · Windows preview") if self.preview else ""))
+        for button, key in zip(self.nav_buttons, ("Posture", "Progress", "Settings")):
+            button.setText(t(key))
+        self.language_choice.setItemText(0, t("System default"))
+        self.camera_choice.setItemText(0, t("Choose camera"))
+        self.progress_store.retranslate_error()
+        self.progress_page.refresh()
+        self.refresh_controls()
+        self.chart.update()
+        self.meter.update()
+        self.card.update()
+        self.refresh_notice()
+        if self.tray:
+            self.tray.setToolTip(t("Zone · {state}", state=t(self.session.result.state)))
+
+    def set_notice(self, key=None, **values):
+        self._notice_message = (key, values) if key else None
+        if key is None:
+            self.notice.clear()
+        self.refresh_notice()
+
+    def set_raw_notice(self, value):
+        # Provider/OS details have no Zone translation key; preserve them intact.
+        self._notice_message = None
+        self.notice.setText(value)
+
+    def refresh_notice(self):
+        if self._notice_message is not None:
+            key, values = self._notice_message
+            if "reason" in values:
+                values = {**values, "reason": t(values["reason"])}
+            self.notice.setText(t(key, **values))
+        elif not self.notice.text():
+            self.notice.clear()
 
     def navigate(self, index):
         self.pages.setCurrentIndex(index)
@@ -525,9 +613,9 @@ class MainWindow(QMainWindow):
                 slider.setValue(value)
                 slider.blockSignals(blocked)
         default = abs(s.yellow_threshold-.45)<.001 and abs(s.red_threshold-.85)<.001
-        self.slider_labels["forgiveness"].setText("Default" if default else "Custom" if s.yellow is not None else f"{s.forgiveness:.2f}×")
-        self.slider_labels["delay"].setText(f"{s.delay:.1f} seconds")
-        self.slider_labels["strength"].setText(f"{s.strength:.1f}×")
+        self.slider_labels["forgiveness"].setText(t("Default") if default else t("Custom") if s.yellow is not None else t("{value}×", value=number(s.forgiveness, 2)))
+        self.slider_labels["delay"].setText(t("{value} seconds", value=number(s.delay, 1)))
+        self.slider_labels["strength"].setText(t("{value}×", value=number(s.strength, 1)))
 
     def setting_changed(self, key, value, save=True):
         if key == "forgiveness":
@@ -573,7 +661,7 @@ class MainWindow(QMainWindow):
             self.store.save(self.session.settings)
             return True
         except (OSError, ValueError) as exc:
-            self.notice.setText(f"Couldn’t save settings: {exc}")
+            self.set_notice("Couldn’t save settings: {error}", error=str(exc))
             return False
 
     def refresh_cameras(self):
@@ -582,14 +670,14 @@ class MainWindow(QMainWindow):
         try:
             self.camera_items = cameras()
             self.camera_choice.clear()
-            self.camera_choice.addItem("Choose camera")
+            self.camera_choice.addItem(t("Choose camera"))
             for info in self.camera_items:
                 self.camera_choice.addItem(info.name)
                 if info.path == self.session.settings.camera:
                     self.camera_choice.setCurrentIndex(self.camera_choice.count()-1)
-            self.notice.setText("Choose a camera." if self.camera_items else "No camera found. Check Windows camera permissions.")
+            self.set_notice("Choose a camera." if self.camera_items else "No camera found. Check Windows camera permissions.")
         except Exception as exc:
-            self.notice.setText(str(exc))
+            self.set_raw_notice(str(exc))
 
     def choose_camera(self, index):
         if index > 0 and self.worker is None:
@@ -599,7 +687,7 @@ class MainWindow(QMainWindow):
                 try:
                     self.store.save(candidate)
                 except (OSError, ValueError) as exc:
-                    self.notice.setText(f"Couldn’t switch camera: {exc}")
+                    self.set_notice("Couldn’t switch camera: {error}", error=str(exc))
                     return
                 self.session.settings = candidate
                 self.session.stop()
@@ -617,7 +705,7 @@ class MainWindow(QMainWindow):
         index = self.camera_choice.currentIndex()-1
         if index < 0 or index >= len(self.camera_items):
             self.refresh_cameras()
-            self.notice.setText("Choose your camera, then turn Camera on.")
+            self.set_notice("Choose your camera, then turn Camera on.")
             return
         info = self.camera_items[index]
         if info.path != self.session.settings.camera:
@@ -632,7 +720,7 @@ class MainWindow(QMainWindow):
         worker.finished.connect(lambda: self.worker_finished(worker))
         worker.start()
         self.timer.start()
-        self.notice.clear()
+        self.set_notice()
         self.camera_choice.setEnabled(False)
         self.refresh.setEnabled(False)
         self.update_result()
@@ -672,7 +760,7 @@ class MainWindow(QMainWindow):
         if self.worker is worker:
             self.session.stop()
             self.interrupt_history()
-            self.notice.setText(error)
+            self.set_raw_notice(error)
             self.update_result()
 
     def toggle_pause(self):
@@ -719,18 +807,18 @@ class MainWindow(QMainWindow):
         if self.tray and self.tray_state != r.state:
             self.tray_state = r.state
             self.tray.setIcon(ring_icon(COLORS.get(r.state, MUTED)))
-            self.tray.setToolTip(f"Zone · {r.state}")
+            self.tray.setToolTip(t("Zone · {state}", state=t(r.state)))
 
     def refresh_controls(self):
         r = self.session.result
-        self.status.setText(f"Hold still · {r.progress:.0%}" if self.session.calibrating else r.state)
-        self.score.setText("—" if r.score is None else str(round(r.score)))
-        self.chart.setAccessibleDescription(f"{r.state}. " + (f"Current score {round(r.score)} out of 100. " if r.score is not None else "No current measured score. ") + "Neutral dotted links span untracked time between readings.")
-        self.height.setText("Try again" if self.session.capture_error else "Go back" if self.session.calibrating else "Reset height" if self.session.settings.calibration else "Set my height")
+        self.status.setText(t("Hold still · {percent}%", percent=number(r.progress*100)) if self.session.calibrating else t(r.state))
+        self.score.setText("—" if r.score is None else number(round(r.score)))
+        self.chart.setAccessibleDescription(t("{state}. {score}Neutral dotted links span untracked time between readings.", state=t(r.state), score=t("Current score {value} out of 100. ", value=number(round(r.score))) if r.score is not None else t("No current measured score. ")))
+        self.height.setText(t("Try again") if self.session.capture_error else t("Go back") if self.session.calibrating else t("Reset height") if self.session.settings.calibration else t("Set my height"))
         self.height.setEnabled(self.session.enabled)
-        self.pause.setText("Resume" if self.session.paused else "Pause")
+        self.pause.setText(t("Resume") if self.session.paused else t("Pause"))
         self.pause.setEnabled(self.session.enabled or self.session.paused and self.worker is None)
-        self.camera_button.setText("Camera on" if self.session.enabled else "Camera off")
+        self.camera_button.setText(t("Camera on") if self.session.enabled else t("Camera off"))
         self.camera_button.setEnabled(self.worker is None or self.session.enabled)
         self.meter.refresh()
         self.refresh_setting_labels()
@@ -772,7 +860,7 @@ class MainWindow(QMainWindow):
 
     def system_interrupted(self, reason):
         self.stop_camera()
-        self.notice.setText(f"{reason}. Camera off; turn Camera on when you’re ready.")
+        self.set_notice("{reason}. Camera off; turn Camera on when you’re ready.", reason=reason)
 
     def prepare_update(self, target_hash, acknowledge):
         if self.quitting or not self.commit_settings():
@@ -793,11 +881,11 @@ class MainWindow(QMainWindow):
         self.update_pending = None
         try:
             if not self.progress_store.flush():
-                raise OSError(self.progress_store.error_message or "Couldn’t save progress")
+                raise OSError(self.progress_store.error_message or t("Couldn’t save progress"))
             write_handoff(self.store.path.parent, target, **state)
         except (OSError, ValueError) as exc:
             self.quitting = False
-            self.notice.setText(f"Update stopped: {exc}")
+            self.set_notice("Update stopped: {error}", error=str(exc))
             acknowledge(False)
             return
         acknowledge(True)

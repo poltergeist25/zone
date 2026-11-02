@@ -1,0 +1,21 @@
+{
+  "ui": {
+    "Language": "Jazyk",
+    "System default": "Výchozí nastavení systému"
+  },
+  "web_ui": {
+    "language_label": "Jazyk",
+    "system_default": "Výchozí nastavení systému",
+    "media_language_note": "Nahraná videa jsou v angličtině s přeloženými titulky.",
+    "english_video_label": "Video v angličtině",
+    "captions_label": "Titulky"
+  },
+  "installer": {
+    "DesktopShortcut": "Vytvořit zástupce na ploše",
+    "ReleaseCameraFailed": "Zone se nepodařilo požádat o uvolnění kamery. Zavřete Zone a zkuste to znovu.",
+    "SafeUpdateFailed": "Zone nepotvrdila bezpečnou aktualizaci. Její soubory nebyly nahrazeny. Zavřete Zone a zkuste to znovu.",
+    "OpenAfterUpdate": "Zone byla aktualizována. Otevřete ji z nabídky Start a pokračujte; nastavení jsou uložená.",
+    "CloseBeforeUninstall": "Před odinstalací zavřete Zone, aby mohla bezpečně uvolnit kameru a historii."
+  },
+  "film_caption": "I když vás práce pohltí."
+}
