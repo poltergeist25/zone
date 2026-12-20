@@ -228,7 +228,6 @@
 "Your previous height and levels are restored." = "Din tidigare höjd och dina nivåer har återställts.";
 "Your saved setup is kept. Turn Camera on to finish setting your height." = "Dina sparade inställningar behålls. Slå på kameran för att slutföra höjdinställningen.";
 "Your settings changed after the update was prepared." = "Dina inställningar ändrades efter att uppdateringen förbereddes.";
-"Your video stays on this Mac." = "Din video stannar på denna Mac.";
 "Your zones are saved. Start the camera to resume with this setup." = "Dina zoner är sparade. Starta kameran för att fortsätta med dessa inställningar.";
 "Your zones are set. Monitoring continues while you use other apps." = "Dina zoner är inställda. Registreringen fortsätter när du använder andra appar.";
 "You’re in green" = "Du är i grönt";
@@ -257,3 +256,7 @@
 "{0}m {1}s" = "{0} min {1} s";
 "{0}s" = "{0} s";
 "© {0} Gramercy Systems Inc" = "© {0} Gramercy Systems Inc";
+"More reminders around {0}." = "Fler påminnelser runt {0}.";
+"{0} tracked · {1} of camera time untracked" = "{0} spårat · {1} av kameratiden ospårad";
+"Zone never records or broadcasts." = "Zone spelar aldrig in och sänder aldrig.";
+"As you work, Zone learns when your posture tends to slip, so you can notice habits worth changing. No logging, ratings or setup. Only small summaries stay on this computer: no footage, recordings or uploads." = "Medan du arbetar lär sig Zone när din hållning brukar sjunka, så att du kan upptäcka vanor som är värda att ändra. Ingen loggning, inga betyg, ingen inställning. Bara små sammanfattningar sparas på den här datorn: inga bilder, inspelningar eller uppladdningar.";

@@ -1,0 +1,598 @@
+{
+  "language": "fa",
+  "plural_rule": "hindi",
+  "direction": "rtl",
+  "messages": {
+    " · Windows preview": {
+      "text": " · پیش‌نمایش Windows",
+      "context": "ui.py:313. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "0×": {
+      "text": "۰×",
+      "context": "ui.py:467. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "1 second": {
+      "text": "۱ ثانیه",
+      "context": "ui.py:466. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "10×": {
+      "text": "۱۰×",
+      "context": "ui.py:467. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "5 seconds": {
+      "text": "۵ ثانیه",
+      "context": "ui.py:466. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "<1s": {
+      "text": "<۱ ث",
+      "context": "zone/progress_view.py:19. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera": {
+      "text": "دوربین",
+      "context": "ui.py:440. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera access for this target is Windows-only.": {
+      "text": "دسترسی به دوربین برای این هدف فقط در Windows ممکن است.",
+      "context": "sensor.py:64. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera devices changed while opening. Camera off; select your camera again.": {
+      "text": "دستگاه‌های دوربین هنگام باز شدن تغییر کردند. دوربین خاموش است؛ دوربین خود را دوباره انتخاب کنید.",
+      "context": "sensor.py:99. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera disconnected. Turn Camera on to retry.": {
+      "text": "اتصال دوربین قطع شد. برای تلاش دوباره، دوربین را روشن کنید.",
+      "context": "sensor.py:111. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera interrupted": {
+      "text": "دوربین قطع شد",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera off": {
+      "text": "دوربین خاموش",
+      "context": "ui.py:344. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera on": {
+      "text": "دوربین روشن",
+      "context": "ui.py:734. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera on or off": {
+      "text": "روشن یا خاموش کردن دوربین",
+      "context": "ui.py:345. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Choose a camera.": {
+      "text": "یک دوربین انتخاب کنید.",
+      "context": "ui.py:591. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Choose camera": {
+      "text": "انتخاب دوربین",
+      "context": "ui.py:441. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Choose your camera, then turn Camera on.": {
+      "text": "دوربین خود را انتخاب کنید، سپس دوربین را روشن کنید.",
+      "context": "ui.py:621. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Chosen height": {
+      "text": "ارتفاع انتخابی",
+      "context": "ui.py:178. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Chosen height and yellow and red levels": {
+      "text": "ارتفاع انتخابی و سطح‌های زرد و قرمز",
+      "context": "ui.py:145. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Colored readings are measured. Neutral dotted links span untracked time between readings.": {
+      "text": "خوانش‌های رنگی اندازه‌گیری شده‌اند. پیوندهای نقطه‌چین خنثی، زمان ردیابی‌نشده میان خوانش‌ها را می‌پوشانند.",
+      "context": "ui.py:48. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Come back to your zone.": {
+      "text": "به محدوده‌تان برگردید.",
+      "context": "ui.py:246. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Could not observe Windows session changes": {
+      "text": "تغییرات نشست Windows قابل پایش نبود",
+      "context": "lifecycle.py:231. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Could not save daily progress: {error}": {
+      "text": "ذخیرهٔ پیشرفت روزانه ممکن نشد: {error}",
+      "context": "zone/progress.py:191. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Couldn’t open this camera. Check Windows camera privacy settings and try again.": {
+      "text": "این دوربین باز نشد. تنظیمات حریم خصوصی دوربین Windows را بررسی کنید و دوباره تلاش کنید.",
+      "context": "sensor.py:96. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Couldn’t save height. Try again.": {
+      "text": "ذخیرهٔ ارتفاع ممکن نشد. دوباره تلاش کنید.",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Couldn’t save progress": {
+      "text": "ذخیرهٔ پیشرفت ممکن نشد",
+      "context": "ui.py:797. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Couldn’t save settings: {error}": {
+      "text": "ذخیرهٔ تنظیمات ممکن نشد: {error}",
+      "context": "zone/ui.py:577. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Couldn’t switch camera: {error}": {
+      "text": "تعویض دوربین ممکن نشد: {error}",
+      "context": "zone/ui.py:603. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Current score {value} out of 100. ": {
+      "text": "امتیاز فعلی {value} از ۱۰۰. ",
+      "context": "zone/ui.py:729. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Custom": {
+      "text": "سفارشی",
+      "context": "ui.py:529. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Daily progress could not be read and will not be overwritten: {error}": {
+      "text": "پیشرفت روزانه خوانده نشد و رونویسی نخواهد شد: {error}",
+      "context": "zone/progress.py:223. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Daily score": {
+      "text": "امتیاز روزانه",
+      "context": "progress_view.py:85. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Daily score {score}": {
+      "text": "امتیاز روزانه {score}",
+      "context": "zone/progress_view.py:159. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Default": {
+      "text": "پیش‌فرض",
+      "context": "ui.py:529. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Default · 2 seconds": {
+      "text": "پیش‌فرض · ۲ ثانیه",
+      "context": "ui.py:466. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Default · 8×": {
+      "text": "پیش‌فرض · ۸×",
+      "context": "ui.py:467. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Effect strength": {
+      "text": "شدت جلوه",
+      "context": "ui.py:467. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Face model is missing or changed. Run bootstrap again.": {
+      "text": "مدل چهره وجود ندارد یا تغییر کرده است. bootstrap را دوباره اجرا کنید.",
+      "context": "sensor.py:19. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Find cameras": {
+      "text": "یافتن دوربین‌ها",
+      "context": "ui.py:444. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Finding you": {
+      "text": "در جست‌وجوی شما",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Forgiveness": {
+      "text": "میزان گذشت",
+      "context": "ui.py:465. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Forgiving": {
+      "text": "باگذشت",
+      "context": "ui.py:465. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Go back": {
+      "text": "بازگشت",
+      "context": "ui.py:730. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Green": {
+      "text": "سبز",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Height saved": {
+      "text": "ارتفاع ذخیره شد",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Hold still · {percent}%": {
+      "text": "بی‌حرکت بمانید · {percent}٪",
+      "context": "zone/ui.py:727. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Hold your comfortable height": {
+      "text": "در ارتفاع راحت خود بمانید",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid camera height": {
+      "text": "ارتفاع دوربین نامعتبر است",
+      "context": "core.py:128. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid camera heights": {
+      "text": "ارتفاع‌های دوربین نامعتبرند",
+      "context": "core.py:125. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid camera or alert preference": {
+      "text": "ترجیح دوربین یا هشدار نامعتبر است",
+      "context": "core.py:114. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid daily totals": {
+      "text": "جمع‌های روزانه نامعتبرند",
+      "context": "progress.py:209. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid history date": {
+      "text": "تاریخ سابقه نامعتبر است",
+      "context": "progress.py:120. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid preference range": {
+      "text": "بازهٔ ترجیح نامعتبر است",
+      "context": "core.py:118. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid saved height": {
+      "text": "ارتفاع ذخیره‌شده نامعتبر است",
+      "context": "core.py:120. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid update state": {
+      "text": "وضعیت به‌روزرسانی نامعتبر است",
+      "context": "update.py:35. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid update target": {
+      "text": "هدف به‌روزرسانی نامعتبر است",
+      "context": "update.py:33. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid yellow or red boundary": {
+      "text": "مرز زرد یا قرمز نامعتبر است",
+      "context": "core.py:123. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Language": {
+      "text": "زبان",
+      "context": "Settings: label and accessible name of the native UI-language picker. Choices are language autonyms, independent of catalog release approval."
+    },
+    "Last 5 minutes": {
+      "text": "۵ دقیقهٔ اخیر",
+      "context": "ui.py:91. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Level {value} on a scale from 0 to 3": {
+      "text": "سطح {value} در مقیاس ۰ تا ۳",
+      "context": "zone/ui.py:159. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Lift back to your chosen height.": {
+      "text": "دوباره تا ارتفاع انتخابی خود بالا بیایید.",
+      "context": "ui.py:250. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Live score": {
+      "text": "امتیاز زنده",
+      "context": "ui.py:407. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Live score over the last five minutes": {
+      "text": "امتیاز زنده در پنج دقیقهٔ اخیر",
+      "context": "ui.py:47. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "MMM dd": {
+      "text": "MMM dd",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "MMM dd, yyyy": {
+      "text": "MMM dd, yyyy",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "More reminders around {hour}.": {
+      "text": "یادآوری‌های بیشتر حوالی {hour}.",
+      "context": "progress_view.py: automatic Progress reminder-pattern summary. Descriptive only; preserve named placeholders. {hour} is a localized clock hour."
+    },
+    "Next week": {
+      "text": "هفتهٔ بعد",
+      "context": "progress_view.py:124. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "No camera found. Check Windows camera permissions.": {
+      "text": "دوربینی پیدا نشد. مجوزهای دوربین Windows را بررسی کنید.",
+      "context": "ui.py:591. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "No current measured score. ": {
+      "text": "اکنون امتیاز اندازه‌گیری‌شده‌ای نیست. ",
+      "context": "zone/ui.py:729. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "No tracked time": {
+      "text": "بدون زمان ردیابی‌شده",
+      "context": "progress_view.py:177. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "No tracked time yet": {
+      "text": "هنوز زمان ردیابی‌شده‌ای نیست",
+      "context": "progress_view.py:161. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Now": {
+      "text": "اکنون",
+      "context": "zone/ui.py:92. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "On": {
+      "text": "روشن",
+      "context": "ui.py:475. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "One person at a time": {
+      "text": "هر بار یک نفر",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Open Zone": {
+      "text": "باز کردن Zone",
+      "context": "ui.py:377. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Pause": {
+      "text": "مکث",
+      "context": "ui.py:432. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Paused": {
+      "text": "متوقف",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Posture": {
+      "text": "وضعیت بدن",
+      "context": "ui.py:336. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Previous week": {
+      "text": "هفتهٔ قبل",
+      "context": "progress_view.py:119. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Progress": {
+      "text": "پیشرفت",
+      "context": "ui.py:336. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Quit app": {
+      "text": "خروج از برنامه",
+      "context": "ui.py:502. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Red": {
+      "text": "قرمز",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Red alert delay": {
+      "text": "تأخیر هشدار قرمز",
+      "context": "ui.py:466. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Red alert enabled": {
+      "text": "هشدار قرمز فعال است",
+      "context": "ui.py:476. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Red starts here": {
+      "text": "قرمز از اینجا شروع می‌شود",
+      "context": "ui.py:147. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Reset height": {
+      "text": "تنظیم دوبارهٔ ارتفاع",
+      "context": "ui.py:730. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Restart Zone to apply the language.": {
+      "text": "برای اعمال زبان، Zone را دوباره راه‌اندازی کنید.",
+      "context": "Settings notice after persisting a changed language preference. Zone does not restart automatically; the change takes effect at the next start."
+    },
+    "Resume": {
+      "text": "ادامه",
+      "context": "ui.py:732. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Saved settings couldn’t be read. Camera remains off.": {
+      "text": "تنظیمات ذخیره‌شده خوانده نشد. دوربین خاموش می‌ماند.",
+      "context": "ui.py:323. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Saved settings must contain an object": {
+      "text": "تنظیمات ذخیره‌شده باید شامل یک شیء باشد",
+      "context": "core.py:153. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Score uses tracked time only. Pauses and time away are excluded.": {
+      "text": "امتیاز فقط زمان ردیابی‌شده را در نظر می‌گیرد. مکث‌ها و زمان دوری حساب نمی‌شوند.",
+      "context": "progress_view.py:147. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Session locked": {
+      "text": "نشست قفل شد",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Set my height": {
+      "text": "تنظیم ارتفاع من",
+      "context": "ui.py:435. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Set your height": {
+      "text": "ارتفاع خود را تنظیم کنید",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Settings": {
+      "text": "تنظیمات",
+      "context": "ui.py:454. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Signing out": {
+      "text": "در حال خروج از حساب",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Sleep": {
+      "text": "خواب",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Strict": {
+      "text": "سخت‌گیر",
+      "context": "ui.py:465. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "System default": {
+      "text": "پیش‌فرض سیستم",
+      "context": "Language picker: follow the Windows user's language on each startup; use English if no approved complete matching catalog exists."
+    },
+    "The running Zone session could not be reached for updating.": {
+      "text": "برای به‌روزرسانی، دسترسی به نشست در حال اجرای Zone ممکن نشد.",
+      "context": "lifecycle.py:106. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "This camera target runs on Windows only.": {
+      "text": "این هدف دوربین فقط در Windows اجرا می‌شود.",
+      "context": "sensor.py:84. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Today": {
+      "text": "امروز",
+      "context": "progress_view.py:76. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Try again": {
+      "text": "تلاش دوباره",
+      "context": "ui.py:730. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Unreadable daily progress was preserved as {file}. Starting a new history.": {
+      "text": "پیشرفت روزانهٔ ناخوانا با نام {file} نگه داشته شد. سابقهٔ تازه‌ای شروع می‌شود.",
+      "context": "zone/progress.py:220. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Unreadable settings were preserved and cannot be overwritten": {
+      "text": "تنظیمات ناخوانا نگه داشته شدند و قابل رونویسی نیستند",
+      "context": "core.py:164. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Unsupported or unreadable history": {
+      "text": "سابقهٔ پشتیبانی‌نشده یا ناخوانا",
+      "context": "progress.py:202. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Unsupported settings version": {
+      "text": "نسخهٔ پشتیبانی‌نشدهٔ تنظیمات",
+      "context": "core.py:155. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Update handoff is too large": {
+      "text": "دادهٔ انتقال به‌روزرسانی بیش از حد بزرگ است",
+      "context": "update.py:92. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Update intent could not be verified. Camera remains off.": {
+      "text": "قصد به‌روزرسانی تأیید نشد. دوربین خاموش می‌ماند.",
+      "context": "update.py:105. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Update stopped: {error}": {
+      "text": "به‌روزرسانی متوقف شد: {error}",
+      "context": "zone/ui.py:801. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Update target must be a lowercase SHA-256 digest": {
+      "text": "هدف به‌روزرسانی باید چکیدهٔ SHA-256 با حروف کوچک باشد",
+      "context": "lifecycle.py:97. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Yellow": {
+      "text": "زرد",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Yellow starts here": {
+      "text": "زرد از اینجا شروع می‌شود",
+      "context": "ui.py:147. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Your selected camera is unavailable. Choose it again; no other camera was opened.": {
+      "text": "دوربین انتخابی شما در دسترس نیست. دوباره آن را انتخاب کنید؛ هیچ دوربین دیگری باز نشد.",
+      "context": "sensor.py:92. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone": {
+      "text": "Zone",
+      "context": "ui.py:313. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone Windows runs on Windows. Use tests/render_ui.py for a camera-free UI preview.": {
+      "text": "Zone Windows روی Windows اجرا می‌شود. برای پیش‌نمایش رابط کاربری بدون دوربین از tests/render_ui.py استفاده کنید.",
+      "context": "Platform restriction shown on unsupported engineering host. Preserve code filename."
+    },
+    "Zone could not acquire its session. Close the existing Zone process and try again.": {
+      "text": "Zone نتوانست نشست خود را به دست آورد. فرایند موجود Zone را ببندید و دوباره تلاش کنید.",
+      "context": "lifecycle.py:86. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone could not receive the update request.": {
+      "text": "Zone نتوانست درخواست به‌روزرسانی را دریافت کند.",
+      "context": "lifecycle.py:109. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone did not confirm update cleanup. Its files were not safe to replace.": {
+      "text": "Zone پاک‌سازی به‌روزرسانی را تأیید نکرد. جایگزینی فایل‌های آن ایمن نبود.",
+      "context": "lifecycle.py:115. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone is already running but could not receive the open request.": {
+      "text": "Zone از قبل در حال اجراست اما نتوانست درخواست باز شدن را دریافت کند.",
+      "context": "lifecycle.py:50. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone is already running but did not confirm opening its controls.": {
+      "text": "Zone از قبل در حال اجراست اما باز شدن کنترل‌هایش را تأیید نکرد.",
+      "context": "lifecycle.py:54. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone · {state}": {
+      "text": "Zone · {state}",
+      "context": "zone/ui.py:723. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "ddd": {
+      "text": "ddd",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "dddd, MMM dd": {
+      "text": "dddd, MMM dd",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "tracked": {
+      "text": "ردیابی‌شده",
+      "context": "progress_view.py:59. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{count} seconds": {
+      "forms": {
+        "one": "{count} ثانیه",
+        "other": "{count} ثانیه"
+      },
+      "context": "Full spoken/accessibility duration; named count is numeric. Add tested plural families before approving languages."
+    },
+    "{date}, score {score}": {
+      "text": "{date}، امتیاز {score}",
+      "context": "zone/progress_view.py:176. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{duration} total tracked time": {
+      "text": "مجموع زمان ردیابی‌شده {duration}",
+      "context": "zone/progress_view.py:161. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{duration} tracked": {
+      "text": "{duration} ردیابی‌شده",
+      "context": "zone/progress_view.py:177. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{first} – {last}": {
+      "text": "{first} – {last}",
+      "context": "zone/progress_view.py:168. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{hours}h {minutes}m": {
+      "text": "{hours} س {minutes} د",
+      "context": "Complete compact tracked-duration display. Units and field order may change; preserve named fields and translate the whole format."
+    },
+    "{level} level. Use arrow keys or drag.": {
+      "text": "سطح {level}. از کلیدهای جهت‌نما استفاده کنید یا بکشید.",
+      "context": "zone/ui.py:102. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{minutes}m {seconds}s": {
+      "text": "{minutes} د {seconds} ث",
+      "context": "Complete compact tracked-duration display. Units and field order may change; preserve named fields and translate the whole format."
+    },
+    "{reason}. Camera off; turn Camera on when you’re ready.": {
+      "text": "{reason}. دوربین خاموش است؛ هر وقت آماده بودید دوربین را روشن کنید.",
+      "context": "zone/ui.py:776. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{score} / 100": {
+      "text": "{score} / ۱۰۰",
+      "context": "zone/progress_view.py:158. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{state}. {score}Neutral dotted links span untracked time between readings.": {
+      "text": "{state}. {score}پیوندهای نقطه‌چین خنثی، زمان ردیابی‌نشده میان خوانش‌ها را می‌پوشانند.",
+      "context": "zone/ui.py:729. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{tracked} tracked · {untracked} of camera time untracked": {
+      "text": "{tracked} ردیابی‌شده · {untracked} از زمان دوربین ردیابی نشد",
+      "context": "progress_view.py: automatic Progress reminder-pattern summary. Descriptive only; preserve named placeholders. {tracked} is a localized duration of eligible tracking; {untracked} a localized percent of camera-on time without an eligible face."
+    },
+    "{value} seconds": {
+      "text": "{value} ثانیه",
+      "context": "zone/ui.py:530. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{value}%": {
+      "text": "{value}٪",
+      "context": "zone/progress_view.py:165. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{value}h": {
+      "text": "{value} س",
+      "context": "zone/progress_view.py:27. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{value}m": {
+      "text": "{value} د",
+      "context": "zone/progress_view.py:25. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{value}s": {
+      "text": "{value} ث",
+      "context": "zone/progress_view.py:22. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{value}×": {
+      "text": "{value}×",
+      "context": "zone/ui.py:531. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "© 2026 Gramercy Systems Inc": {
+      "text": "© 2026 Gramercy Systems Inc",
+      "context": "ui.py:359. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "— / 100": {
+      "text": "— / ۱۰۰",
+      "context": "progress_view.py:81. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone never records or broadcasts.": {
+      "text": "Zone هرگز ضبط یا پخش نمی‌کند.",
+      "context": "ui.py:378. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "As you work, Zone learns when your posture tends to slip, so you can notice habits worth changing. No logging, ratings or setup. Only small summaries stay on this computer: no footage, recordings or uploads.": {
+      "text": "هنگام کار، Zone یاد می‌گیرد وضعیت بدن شما معمولاً چه زمانی افت می‌کند تا بتوانید عادت‌هایی را که ارزش تغییر دارند ببینید. بدون ثبت دستی، امتیازدهی یا راه‌اندازی. فقط خلاصه‌های کوچک روی این رایانه می‌مانند: نه تصویری، نه ضبطی، نه بارگذاری‌ای.",
+      "context": "progress_view.py:179. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context. Explains existing automatic learning before the reminder-timing insight qualifies; do not promise changed reminders, faster results or medical benefit."
+    }
+  }
+}

@@ -35,7 +35,7 @@ import SwiftUI
         // New catalogs are integrated independently. Read their raw bundled
         // strings as the display oracle, bypassing the cache/formatting under test;
         // retained twenty-language literals above remain frozen smoke checks.
-        let additions = ["uk", "cs", "th", "ro", "fi", "da", "nb", "hu", "el", "pt-PT", "bg", "sk", "hr", "lt", "sr-Latn", "sr-Cyrl", "sl", "et", "ms", "lv", "fil"]
+        let additions = ["uk", "cs", "th", "ro", "fi", "da", "nb", "hu", "el", "pt-PT", "bg", "sk", "hr", "lt", "sr-Latn", "sr-Cyrl", "sl", "et", "ms", "lv", "fil", "bn", "ur", "ta", "te", "fa", "mr", "gu", "kn", "ml", "pa-Guru"]
         for tag in additions {
             let path = Bundle.main.path(forResource: tag, ofType: "lproj")!
             let data = try Data(contentsOf: URL(fileURLWithPath: path).appendingPathComponent("Localizable.strings"))
@@ -44,7 +44,7 @@ import SwiftUI
             precondition(!settings.isEmpty && !open.isEmpty && guidance.contains("{0}"), "Complete contextual labels for \(tag)")
             expected.append((tag, settings, open, guidance.replacingOccurrences(of: "{0}", with: "Synthetic camera")))
         }
-        precondition(ZoneCatalog.supportedTags == expected.map { $0.tag },"Exercise the exact 41 intended released locales")
+        precondition(ZoneCatalog.supportedTags == expected.map { $0.tag },"Exercise the exact 51 intended released locales")
         let directory=FileManager.default.temporaryDirectory.appendingPathComponent("zone-live-language-\(UUID().uuidString)")
         defer {try? FileManager.default.removeItem(at:directory)}
         try FileManager.default.createDirectory(at:directory,withIntermediateDirectories:true)
@@ -101,7 +101,7 @@ import SwiftUI
             changes += 1
             RunLoop.main.run(until:Date().addingTimeInterval(0.02))
             precondition(ZoneLocalization.catalog.language == tag && model.language == tag,"Choice applies in this process")
-            precondition(ZoneLocalization.isRightToLeft == (tag=="ar" || tag=="he"),"Live direction follows the selected language")
+            precondition(ZoneLocalization.isRightToLeft == ["ar","he","ur","fa"].contains(tag),"Live direction follows the selected language")
             try assertPreserved(active:active,paused:paused,state:state)
             precondition(L("Settings")==item.settings,"The contextual settings label translates for \(tag)")
             precondition(model.message==item.guidance,"Retained source guidance and its argument translate immediately for \(tag)")
@@ -117,7 +117,7 @@ import SwiftUI
         for item in switches {try switchAndCheck(item,active:true,paused:true,state:"paused")}
         model.active=false;model.paused=false;model.state="idle"
         for item in switches {try switchAndCheck(item,active:false,paused:false,state:"idle")}
-        precondition(changes==123 && ZoneLocalization.shared.revision==initialRevision+changes,"Each of 41 locales applies once in tracking, paused and camera-off states")
+        precondition(changes==153 && ZoneLocalization.shared.revision==initialRevision+changes,"Each of 51 locales applies once in tracking, paused and camera-off states")
         precondition(model.message==originalMessage,"Switching back restores the same source message")
         model.setLanguage(nil)
         precondition(model.language==nil && ZoneLocalization.catalog.language==ZoneCatalog.resolve(Locale.preferredLanguages,approved:ZoneCatalog.supportedTags),"System default applies live")
@@ -131,6 +131,6 @@ import SwiftUI
         failing.setLanguage(before=="es" ? "fr":"es")
         precondition(failing.language==nil && ZoneLocalization.catalog.language==before && failing.persistenceMessage != nil,"Failed save keeps the running choice")
         model.active=false // Only synthetic flags were set; no capture lifecycle to stop.
-        print("PASS: all 41 locales / 40 languages apply immediately in tracking, paused and camera-off states (123 switches); contextual labels/guidance and native menus, owner identities, every chart sample, history, calibration and other preferences preserved; LTR/RTL/system default and failed-save rollback")
+        print("PASS: all 51 locales / 50 languages apply immediately in tracking, paused and camera-off states (153 switches); contextual labels/guidance and native menus, owner identities, every chart sample, history, calibration and other preferences preserved; LTR/RTL/system default and failed-save rollback")
     }
 }

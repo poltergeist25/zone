@@ -22,4 +22,11 @@ enum AnalysisCadence {
         guard interval.isFinite,interval>0,elapsed>=interval-0.003 else{return nil}
         return interval
     }
+    /// Monitoring cadence. Deep green needs fewer observations; approach to a
+    /// boundary and all warning/recovery states keep the original fast cadence.
+    /// Decided from the uncorrected filtered score that chose the zone, so the
+    /// learned live estimate can never slow the next measurement.
+    static func monitoringInterval(state:String,rawScore:Double?,yellow:Double)->Double {
+        state=="inside" && (rawScore ?? yellow)<yellow*0.65 ? 0.4:1.0/3.0
+    }
 }

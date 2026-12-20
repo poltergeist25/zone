@@ -1,0 +1,598 @@
+{
+  "language": "pa-Guru",
+  "plural_rule": "punjabi",
+  "direction": "ltr",
+  "messages": {
+    " · Windows preview": {
+      "text": " · Windows ਝਲਕ",
+      "context": "ui.py:313. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "0×": {
+      "text": "0×",
+      "context": "ui.py:467. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "1 second": {
+      "text": "1 ਸਕਿੰਟ",
+      "context": "ui.py:466. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "10×": {
+      "text": "10×",
+      "context": "ui.py:467. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "5 seconds": {
+      "text": "5 ਸਕਿੰਟ",
+      "context": "ui.py:466. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "<1s": {
+      "text": "<1 ਸ",
+      "context": "zone/progress_view.py:19. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera": {
+      "text": "ਕੈਮਰਾ",
+      "context": "ui.py:440. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera access for this target is Windows-only.": {
+      "text": "ਇਸ ਟੀਚੇ ਲਈ ਕੈਮਰਾ ਪਹੁੰਚ ਸਿਰਫ਼ Windows 'ਤੇ ਉਪਲਬਧ ਹੈ।",
+      "context": "sensor.py:64. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera devices changed while opening. Camera off; select your camera again.": {
+      "text": "ਖੋਲ੍ਹਦੇ ਸਮੇਂ ਕੈਮਰਾ ਡਿਵਾਈਸ ਬਦਲ ਗਏ। ਕੈਮਰਾ ਬੰਦ ਹੈ; ਆਪਣਾ ਕੈਮਰਾ ਦੁਬਾਰਾ ਚੁਣੋ।",
+      "context": "sensor.py:99. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera disconnected. Turn Camera on to retry.": {
+      "text": "ਕੈਮਰਾ ਡਿਸਕਨੈਕਟ ਹੋ ਗਿਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰਨ ਲਈ ਕੈਮਰਾ ਚਾਲੂ ਕਰੋ।",
+      "context": "sensor.py:111. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera interrupted": {
+      "text": "ਕੈਮਰੇ ਵਿੱਚ ਰੁਕਾਵਟ ਆਈ",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera off": {
+      "text": "ਕੈਮਰਾ ਬੰਦ",
+      "context": "ui.py:344. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera on": {
+      "text": "ਕੈਮਰਾ ਚਾਲੂ",
+      "context": "ui.py:734. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera on or off": {
+      "text": "ਕੈਮਰਾ ਚਾਲੂ ਜਾਂ ਬੰਦ",
+      "context": "ui.py:345. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Choose a camera.": {
+      "text": "ਕੋਈ ਕੈਮਰਾ ਚੁਣੋ।",
+      "context": "ui.py:591. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Choose camera": {
+      "text": "ਕੈਮਰਾ ਚੁਣੋ",
+      "context": "ui.py:441. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Choose your camera, then turn Camera on.": {
+      "text": "ਆਪਣਾ ਕੈਮਰਾ ਚੁਣੋ, ਫਿਰ ਕੈਮਰਾ ਚਾਲੂ ਕਰੋ।",
+      "context": "ui.py:621. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Chosen height": {
+      "text": "ਚੁਣੀ ਹੋਈ ਉਚਾਈ",
+      "context": "ui.py:178. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Chosen height and yellow and red levels": {
+      "text": "ਚੁਣੀ ਹੋਈ ਉਚਾਈ ਅਤੇ ਪੀਲਾ ਤੇ ਲਾਲ ਪੱਧਰ",
+      "context": "ui.py:145. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Colored readings are measured. Neutral dotted links span untracked time between readings.": {
+      "text": "ਰੰਗੀਨ ਰੀਡਿੰਗਾਂ ਮਾਪੀਆਂ ਗਈਆਂ ਹਨ। ਨਿਰਪੱਖ ਬਿੰਦੀਦਾਰ ਲਕੀਰਾਂ ਰੀਡਿੰਗਾਂ ਵਿਚਕਾਰ ਟਰੈਕ ਨਾ ਹੋਏ ਸਮੇਂ ਨੂੰ ਜੋੜਦੀਆਂ ਹਨ।",
+      "context": "ui.py:48. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Come back to your zone.": {
+      "text": "ਆਪਣੇ ਜ਼ੋਨ ਵਿੱਚ ਵਾਪਸ ਆਓ।",
+      "context": "ui.py:246. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Could not observe Windows session changes": {
+      "text": "Windows ਸੈਸ਼ਨ ਦੀਆਂ ਤਬਦੀਲੀਆਂ ਦੇਖੀਆਂ ਨਹੀਂ ਜਾ ਸਕੀਆਂ",
+      "context": "lifecycle.py:231. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Could not save daily progress: {error}": {
+      "text": "ਰੋਜ਼ਾਨਾ ਤਰੱਕੀ ਸੁਰੱਖਿਅਤ ਨਹੀਂ ਹੋ ਸਕੀ: {error}",
+      "context": "zone/progress.py:191. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Couldn’t open this camera. Check Windows camera privacy settings and try again.": {
+      "text": "ਇਹ ਕੈਮਰਾ ਖੁੱਲ੍ਹ ਨਹੀਂ ਸਕਿਆ। Windows ਕੈਮਰਾ ਪਰਦੇਦਾਰੀ ਸੈਟਿੰਗਾਂ ਜਾਂਚੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+      "context": "sensor.py:96. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Couldn’t save height. Try again.": {
+      "text": "ਉਚਾਈ ਸੁਰੱਖਿਅਤ ਨਹੀਂ ਹੋ ਸਕੀ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Couldn’t save progress": {
+      "text": "ਤਰੱਕੀ ਸੁਰੱਖਿਅਤ ਨਹੀਂ ਹੋ ਸਕੀ",
+      "context": "ui.py:797. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Couldn’t save settings: {error}": {
+      "text": "ਸੈਟਿੰਗਾਂ ਸੁਰੱਖਿਅਤ ਨਹੀਂ ਹੋ ਸਕੀਆਂ: {error}",
+      "context": "zone/ui.py:577. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Couldn’t switch camera: {error}": {
+      "text": "ਕੈਮਰਾ ਬਦਲਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ: {error}",
+      "context": "zone/ui.py:603. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Current score {value} out of 100. ": {
+      "text": "ਮੌਜੂਦਾ ਸਕੋਰ 100 ਵਿੱਚੋਂ {value}। ",
+      "context": "zone/ui.py:729. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Custom": {
+      "text": "ਕਸਟਮ",
+      "context": "ui.py:529. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Daily progress could not be read and will not be overwritten: {error}": {
+      "text": "ਰੋਜ਼ਾਨਾ ਤਰੱਕੀ ਪੜ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕੀ ਅਤੇ ਇਸ ਨੂੰ ਓਵਰਰਾਈਟ ਨਹੀਂ ਕੀਤਾ ਜਾਵੇਗਾ: {error}",
+      "context": "zone/progress.py:223. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Daily score": {
+      "text": "ਰੋਜ਼ਾਨਾ ਸਕੋਰ",
+      "context": "progress_view.py:85. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Daily score {score}": {
+      "text": "ਰੋਜ਼ਾਨਾ ਸਕੋਰ {score}",
+      "context": "zone/progress_view.py:159. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Default": {
+      "text": "ਡਿਫ਼ੌਲਟ",
+      "context": "ui.py:529. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Default · 2 seconds": {
+      "text": "ਡਿਫ਼ੌਲਟ · 2 ਸਕਿੰਟ",
+      "context": "ui.py:466. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Default · 8×": {
+      "text": "ਡਿਫ਼ੌਲਟ · 8×",
+      "context": "ui.py:467. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Effect strength": {
+      "text": "ਪ੍ਰਭਾਵ ਦੀ ਤੀਬਰਤਾ",
+      "context": "ui.py:467. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Face model is missing or changed. Run bootstrap again.": {
+      "text": "ਚਿਹਰੇ ਦਾ ਮਾਡਲ ਗੁੰਮ ਹੈ ਜਾਂ ਬਦਲ ਗਿਆ ਹੈ। bootstrap ਦੁਬਾਰਾ ਚਲਾਓ।",
+      "context": "sensor.py:19. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Find cameras": {
+      "text": "ਕੈਮਰੇ ਲੱਭੋ",
+      "context": "ui.py:444. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Finding you": {
+      "text": "ਤੁਹਾਨੂੰ ਲੱਭ ਰਿਹਾ ਹੈ",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Forgiveness": {
+      "text": "ਛੋਟ",
+      "context": "ui.py:465. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Forgiving": {
+      "text": "ਵੱਧ ਛੋਟ",
+      "context": "ui.py:465. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Go back": {
+      "text": "ਵਾਪਸ ਜਾਓ",
+      "context": "ui.py:730. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Green": {
+      "text": "ਹਰਾ",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Height saved": {
+      "text": "ਉਚਾਈ ਸੁਰੱਖਿਅਤ ਹੋ ਗਈ",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Hold still · {percent}%": {
+      "text": "ਸਥਿਰ ਰਹੋ · {percent}%",
+      "context": "zone/ui.py:727. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Hold your comfortable height": {
+      "text": "ਆਪਣੀ ਆਰਾਮਦਾਇਕ ਉਚਾਈ 'ਤੇ ਰਹੋ",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid camera height": {
+      "text": "ਅਵੈਧ ਕੈਮਰਾ ਉਚਾਈ",
+      "context": "core.py:128. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid camera heights": {
+      "text": "ਅਵੈਧ ਕੈਮਰਾ ਉਚਾਈਆਂ",
+      "context": "core.py:125. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid camera or alert preference": {
+      "text": "ਅਵੈਧ ਕੈਮਰਾ ਜਾਂ ਚਿਤਾਵਨੀ ਤਰਜੀਹ",
+      "context": "core.py:114. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid daily totals": {
+      "text": "ਅਵੈਧ ਰੋਜ਼ਾਨਾ ਕੁੱਲ ਜੋੜ",
+      "context": "progress.py:209. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid history date": {
+      "text": "ਅਵੈਧ ਇਤਿਹਾਸ ਮਿਤੀ",
+      "context": "progress.py:120. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid preference range": {
+      "text": "ਅਵੈਧ ਤਰਜੀਹ ਦਾਇਰਾ",
+      "context": "core.py:118. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid saved height": {
+      "text": "ਸੁਰੱਖਿਅਤ ਕੀਤੀ ਉਚਾਈ ਅਵੈਧ ਹੈ",
+      "context": "core.py:120. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid update state": {
+      "text": "ਅਵੈਧ ਅੱਪਡੇਟ ਸਥਿਤੀ",
+      "context": "update.py:35. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid update target": {
+      "text": "ਅਵੈਧ ਅੱਪਡੇਟ ਟੀਚਾ",
+      "context": "update.py:33. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid yellow or red boundary": {
+      "text": "ਅਵੈਧ ਪੀਲੀ ਜਾਂ ਲਾਲ ਹੱਦ",
+      "context": "core.py:123. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Language": {
+      "text": "ਭਾਸ਼ਾ",
+      "context": "Settings: label and accessible name of the native UI-language picker. Choices are language autonyms, independent of catalog release approval."
+    },
+    "Last 5 minutes": {
+      "text": "ਪਿਛਲੇ 5 ਮਿੰਟ",
+      "context": "ui.py:91. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Level {value} on a scale from 0 to 3": {
+      "text": "0 ਤੋਂ 3 ਦੇ ਪੈਮਾਨੇ 'ਤੇ ਪੱਧਰ {value}",
+      "context": "zone/ui.py:159. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Lift back to your chosen height.": {
+      "text": "ਆਪਣੀ ਚੁਣੀ ਹੋਈ ਉਚਾਈ 'ਤੇ ਵਾਪਸ ਉੱਠੋ।",
+      "context": "ui.py:250. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Live score": {
+      "text": "ਲਾਈਵ ਸਕੋਰ",
+      "context": "ui.py:407. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Live score over the last five minutes": {
+      "text": "ਪਿਛਲੇ ਪੰਜ ਮਿੰਟਾਂ ਦਾ ਲਾਈਵ ਸਕੋਰ",
+      "context": "ui.py:47. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "MMM dd": {
+      "text": "MMM dd",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "MMM dd, yyyy": {
+      "text": "MMM dd, yyyy",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "More reminders around {hour}.": {
+      "text": "{hour} ਦੇ ਆਸ-ਪਾਸ ਵੱਧ ਰਿਮਾਈਂਡਰ।",
+      "context": "progress_view.py: automatic Progress reminder-pattern summary. Descriptive only; preserve named placeholders. {hour} is a localized clock hour."
+    },
+    "Next week": {
+      "text": "ਅਗਲਾ ਹਫ਼ਤਾ",
+      "context": "progress_view.py:124. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "No camera found. Check Windows camera permissions.": {
+      "text": "ਕੋਈ ਕੈਮਰਾ ਨਹੀਂ ਮਿਲਿਆ। Windows ਕੈਮਰਾ ਇਜਾਜ਼ਤਾਂ ਜਾਂਚੋ।",
+      "context": "ui.py:591. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "No current measured score. ": {
+      "text": "ਹੁਣ ਕੋਈ ਮਾਪਿਆ ਸਕੋਰ ਨਹੀਂ। ",
+      "context": "zone/ui.py:729. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "No tracked time": {
+      "text": "ਕੋਈ ਟਰੈਕ ਕੀਤਾ ਸਮਾਂ ਨਹੀਂ",
+      "context": "progress_view.py:177. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "No tracked time yet": {
+      "text": "ਹਾਲੇ ਕੋਈ ਟਰੈਕ ਕੀਤਾ ਸਮਾਂ ਨਹੀਂ",
+      "context": "progress_view.py:161. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Now": {
+      "text": "ਹੁਣ",
+      "context": "zone/ui.py:92. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "On": {
+      "text": "ਚਾਲੂ",
+      "context": "ui.py:475. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "One person at a time": {
+      "text": "ਇੱਕ ਸਮੇਂ ਇੱਕ ਵਿਅਕਤੀ",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Open Zone": {
+      "text": "Zone ਖੋਲ੍ਹੋ",
+      "context": "ui.py:377. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Pause": {
+      "text": "ਰੋਕੋ",
+      "context": "ui.py:432. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Paused": {
+      "text": "ਰੁਕਿਆ ਹੋਇਆ",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Posture": {
+      "text": "ਆਸਣ",
+      "context": "ui.py:336. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Previous week": {
+      "text": "ਪਿਛਲਾ ਹਫ਼ਤਾ",
+      "context": "progress_view.py:119. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Progress": {
+      "text": "ਤਰੱਕੀ",
+      "context": "ui.py:336. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Quit app": {
+      "text": "ਐਪ ਬੰਦ ਕਰੋ",
+      "context": "ui.py:502. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Red": {
+      "text": "ਲਾਲ",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Red alert delay": {
+      "text": "ਲਾਲ ਚਿਤਾਵਨੀ ਦੀ ਦੇਰੀ",
+      "context": "ui.py:466. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Red alert enabled": {
+      "text": "ਲਾਲ ਚਿਤਾਵਨੀ ਚਾਲੂ",
+      "context": "ui.py:476. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Red starts here": {
+      "text": "ਲਾਲ ਇੱਥੋਂ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ",
+      "context": "ui.py:147. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Reset height": {
+      "text": "ਉਚਾਈ ਮੁੜ ਸੈੱਟ ਕਰੋ",
+      "context": "ui.py:730. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Restart Zone to apply the language.": {
+      "text": "ਭਾਸ਼ਾ ਲਾਗੂ ਕਰਨ ਲਈ Zone ਮੁੜ ਸ਼ੁਰੂ ਕਰੋ।",
+      "context": "Settings notice after persisting a changed language preference. Zone does not restart automatically; the change takes effect at the next start."
+    },
+    "Resume": {
+      "text": "ਜਾਰੀ ਰੱਖੋ",
+      "context": "ui.py:732. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Saved settings couldn’t be read. Camera remains off.": {
+      "text": "ਸੁਰੱਖਿਅਤ ਸੈਟਿੰਗਾਂ ਪੜ੍ਹੀਆਂ ਨਹੀਂ ਜਾ ਸਕੀਆਂ। ਕੈਮਰਾ ਬੰਦ ਰਹੇਗਾ।",
+      "context": "ui.py:323. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Saved settings must contain an object": {
+      "text": "ਸੁਰੱਖਿਅਤ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਇੱਕ ਆਬਜੈਕਟ ਹੋਣਾ ਲਾਜ਼ਮੀ ਹੈ",
+      "context": "core.py:153. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Score uses tracked time only. Pauses and time away are excluded.": {
+      "text": "ਸਕੋਰ ਵਿੱਚ ਸਿਰਫ਼ ਟਰੈਕ ਕੀਤਾ ਸਮਾਂ ਗਿਣਿਆ ਜਾਂਦਾ ਹੈ। ਵਿਰਾਮ ਅਤੇ ਦੂਰ ਰਹਿਣ ਦਾ ਸਮਾਂ ਸ਼ਾਮਲ ਨਹੀਂ।",
+      "context": "progress_view.py:147. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Session locked": {
+      "text": "ਸੈਸ਼ਨ ਲਾਕ ਹੈ",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Set my height": {
+      "text": "ਮੇਰੀ ਉਚਾਈ ਸੈੱਟ ਕਰੋ",
+      "context": "ui.py:435. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Set your height": {
+      "text": "ਆਪਣੀ ਉਚਾਈ ਸੈੱਟ ਕਰੋ",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Settings": {
+      "text": "ਸੈਟਿੰਗਾਂ",
+      "context": "ui.py:454. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Signing out": {
+      "text": "ਸਾਈਨ ਆਊਟ ਹੋ ਰਿਹਾ ਹੈ",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Sleep": {
+      "text": "ਸਲੀਪ",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Strict": {
+      "text": "ਸਖ਼ਤ",
+      "context": "ui.py:465. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "System default": {
+      "text": "ਸਿਸਟਮ ਡਿਫ਼ੌਲਟ",
+      "context": "Language picker: follow the Windows user's language on each startup; use English if no approved complete matching catalog exists."
+    },
+    "The running Zone session could not be reached for updating.": {
+      "text": "ਅੱਪਡੇਟ ਲਈ ਚੱਲ ਰਹੇ Zone ਸੈਸ਼ਨ ਤੱਕ ਪਹੁੰਚ ਨਹੀਂ ਹੋ ਸਕੀ।",
+      "context": "lifecycle.py:106. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "This camera target runs on Windows only.": {
+      "text": "ਇਹ ਕੈਮਰਾ ਟੀਚਾ ਸਿਰਫ਼ Windows 'ਤੇ ਚੱਲਦਾ ਹੈ।",
+      "context": "sensor.py:84. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Today": {
+      "text": "ਅੱਜ",
+      "context": "progress_view.py:76. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Try again": {
+      "text": "ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ",
+      "context": "ui.py:730. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Unreadable daily progress was preserved as {file}. Starting a new history.": {
+      "text": "ਨਾ ਪੜ੍ਹੀ ਜਾ ਸਕਣ ਵਾਲੀ ਰੋਜ਼ਾਨਾ ਤਰੱਕੀ {file} ਵਜੋਂ ਸੰਭਾਲ ਕੇ ਰੱਖੀ ਗਈ। ਨਵਾਂ ਇਤਿਹਾਸ ਸ਼ੁਰੂ ਹੋ ਰਿਹਾ ਹੈ।",
+      "context": "zone/progress.py:220. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Unreadable settings were preserved and cannot be overwritten": {
+      "text": "ਨਾ ਪੜ੍ਹੀਆਂ ਜਾ ਸਕਣ ਵਾਲੀਆਂ ਸੈਟਿੰਗਾਂ ਸੰਭਾਲ ਕੇ ਰੱਖੀਆਂ ਗਈਆਂ ਹਨ ਅਤੇ ਓਵਰਰਾਈਟ ਨਹੀਂ ਕੀਤੀਆਂ ਜਾ ਸਕਦੀਆਂ",
+      "context": "core.py:164. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Unsupported or unreadable history": {
+      "text": "ਅਸਮਰਥਿਤ ਜਾਂ ਨਾ ਪੜ੍ਹਿਆ ਜਾ ਸਕਣ ਵਾਲਾ ਇਤਿਹਾਸ",
+      "context": "progress.py:202. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Unsupported settings version": {
+      "text": "ਅਸਮਰਥਿਤ ਸੈਟਿੰਗਾਂ ਵਰਜਨ",
+      "context": "core.py:155. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Update handoff is too large": {
+      "text": "ਅੱਪਡੇਟ ਹੈਂਡਆਫ਼ ਬਹੁਤ ਵੱਡਾ ਹੈ",
+      "context": "update.py:92. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Update intent could not be verified. Camera remains off.": {
+      "text": "ਅੱਪਡੇਟ ਦੇ ਇਰਾਦੇ ਦੀ ਪੁਸ਼ਟੀ ਨਹੀਂ ਹੋ ਸਕੀ। ਕੈਮਰਾ ਬੰਦ ਰਹੇਗਾ।",
+      "context": "update.py:105. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Update stopped: {error}": {
+      "text": "ਅੱਪਡੇਟ ਰੁਕ ਗਿਆ: {error}",
+      "context": "zone/ui.py:801. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Update target must be a lowercase SHA-256 digest": {
+      "text": "ਅੱਪਡੇਟ ਟੀਚਾ ਛੋਟੇ ਅੱਖਰਾਂ ਵਾਲਾ SHA-256 ਡਾਈਜੈਸਟ ਹੋਣਾ ਲਾਜ਼ਮੀ ਹੈ",
+      "context": "lifecycle.py:97. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Yellow": {
+      "text": "ਪੀਲਾ",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Yellow starts here": {
+      "text": "ਪੀਲਾ ਇੱਥੋਂ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ",
+      "context": "ui.py:147. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Your selected camera is unavailable. Choose it again; no other camera was opened.": {
+      "text": "ਤੁਹਾਡਾ ਚੁਣਿਆ ਕੈਮਰਾ ਉਪਲਬਧ ਨਹੀਂ ਹੈ। ਇਸ ਨੂੰ ਦੁਬਾਰਾ ਚੁਣੋ; ਕੋਈ ਹੋਰ ਕੈਮਰਾ ਨਹੀਂ ਖੋਲ੍ਹਿਆ ਗਿਆ।",
+      "context": "sensor.py:92. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone": {
+      "text": "Zone",
+      "context": "ui.py:313. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone Windows runs on Windows. Use tests/render_ui.py for a camera-free UI preview.": {
+      "text": "Zone Windows, Windows 'ਤੇ ਚੱਲਦਾ ਹੈ। ਕੈਮਰੇ ਤੋਂ ਬਿਨਾਂ UI ਝਲਕ ਲਈ tests/render_ui.py ਵਰਤੋ।",
+      "context": "Platform restriction shown on unsupported engineering host. Preserve code filename."
+    },
+    "Zone could not acquire its session. Close the existing Zone process and try again.": {
+      "text": "Zone ਆਪਣਾ ਸੈਸ਼ਨ ਹਾਸਲ ਨਹੀਂ ਕਰ ਸਕਿਆ। ਮੌਜੂਦਾ Zone ਪ੍ਰਕਿਰਿਆ ਬੰਦ ਕਰੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+      "context": "lifecycle.py:86. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone could not receive the update request.": {
+      "text": "Zone ਅੱਪਡੇਟ ਬੇਨਤੀ ਪ੍ਰਾਪਤ ਨਹੀਂ ਕਰ ਸਕਿਆ।",
+      "context": "lifecycle.py:109. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone did not confirm update cleanup. Its files were not safe to replace.": {
+      "text": "Zone ਨੇ ਅੱਪਡੇਟ ਦੀ ਸਫ਼ਾਈ ਦੀ ਪੁਸ਼ਟੀ ਨਹੀਂ ਕੀਤੀ। ਇਸ ਦੀਆਂ ਫ਼ਾਈਲਾਂ ਬਦਲਣਾ ਸੁਰੱਖਿਅਤ ਨਹੀਂ ਸੀ।",
+      "context": "lifecycle.py:115. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone is already running but could not receive the open request.": {
+      "text": "Zone ਪਹਿਲਾਂ ਹੀ ਚੱਲ ਰਿਹਾ ਹੈ, ਪਰ ਖੋਲ੍ਹਣ ਦੀ ਬੇਨਤੀ ਪ੍ਰਾਪਤ ਨਹੀਂ ਕਰ ਸਕਿਆ।",
+      "context": "lifecycle.py:50. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone is already running but did not confirm opening its controls.": {
+      "text": "Zone ਪਹਿਲਾਂ ਹੀ ਚੱਲ ਰਿਹਾ ਹੈ, ਪਰ ਇਸ ਨੇ ਆਪਣੇ ਕੰਟਰੋਲ ਖੁੱਲ੍ਹਣ ਦੀ ਪੁਸ਼ਟੀ ਨਹੀਂ ਕੀਤੀ।",
+      "context": "lifecycle.py:54. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone · {state}": {
+      "text": "Zone · {state}",
+      "context": "zone/ui.py:723. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "ddd": {
+      "text": "ddd",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "dddd, MMM dd": {
+      "text": "dddd, MMM dd",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "tracked": {
+      "text": "ਟਰੈਕ ਕੀਤਾ",
+      "context": "progress_view.py:59. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{count} seconds": {
+      "forms": {
+        "one": "{count} ਸਕਿੰਟ",
+        "other": "{count} ਸਕਿੰਟ"
+      },
+      "context": "Full spoken/accessibility duration; named count is numeric. Add tested plural families before approving languages."
+    },
+    "{date}, score {score}": {
+      "text": "{date}, ਸਕੋਰ {score}",
+      "context": "zone/progress_view.py:176. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{duration} total tracked time": {
+      "text": "ਕੁੱਲ ਟਰੈਕ ਕੀਤਾ ਸਮਾਂ {duration}",
+      "context": "zone/progress_view.py:161. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{duration} tracked": {
+      "text": "{duration} ਟਰੈਕ ਕੀਤਾ",
+      "context": "zone/progress_view.py:177. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{first} – {last}": {
+      "text": "{first} – {last}",
+      "context": "zone/progress_view.py:168. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{hours}h {minutes}m": {
+      "text": "{hours} ਘੰ {minutes} ਮਿੰ",
+      "context": "Complete compact tracked-duration display. Units and field order may change; preserve named fields and translate the whole format."
+    },
+    "{level} level. Use arrow keys or drag.": {
+      "text": "{level} ਪੱਧਰ। ਤੀਰ ਵਾਲੀਆਂ ਕੁੰਜੀਆਂ ਵਰਤੋ ਜਾਂ ਖਿੱਚੋ।",
+      "context": "zone/ui.py:102. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{minutes}m {seconds}s": {
+      "text": "{minutes} ਮਿੰ {seconds} ਸ",
+      "context": "Complete compact tracked-duration display. Units and field order may change; preserve named fields and translate the whole format."
+    },
+    "{reason}. Camera off; turn Camera on when you’re ready.": {
+      "text": "{reason}। ਕੈਮਰਾ ਬੰਦ ਹੈ; ਤਿਆਰ ਹੋਣ 'ਤੇ ਕੈਮਰਾ ਚਾਲੂ ਕਰੋ।",
+      "context": "zone/ui.py:776. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{score} / 100": {
+      "text": "{score} / 100",
+      "context": "zone/progress_view.py:158. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{state}. {score}Neutral dotted links span untracked time between readings.": {
+      "text": "{state}। {score}ਨਿਰਪੱਖ ਬਿੰਦੀਦਾਰ ਲਕੀਰਾਂ ਰੀਡਿੰਗਾਂ ਵਿਚਕਾਰ ਟਰੈਕ ਨਾ ਹੋਏ ਸਮੇਂ ਨੂੰ ਜੋੜਦੀਆਂ ਹਨ।",
+      "context": "zone/ui.py:729. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{tracked} tracked · {untracked} of camera time untracked": {
+      "text": "{tracked} ਟਰੈਕ ਕੀਤਾ · ਕੈਮਰਾ ਸਮੇਂ ਦਾ {untracked} ਟਰੈਕ ਨਹੀਂ ਹੋਇਆ",
+      "context": "progress_view.py: automatic Progress reminder-pattern summary. Descriptive only; preserve named placeholders. {tracked} is a localized duration of eligible tracking; {untracked} a localized percent of camera-on time without an eligible face."
+    },
+    "{value} seconds": {
+      "text": "{value} ਸਕਿੰਟ",
+      "context": "zone/ui.py:530. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{value}%": {
+      "text": "{value}%",
+      "context": "zone/progress_view.py:165. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{value}h": {
+      "text": "{value} ਘੰ",
+      "context": "zone/progress_view.py:27. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{value}m": {
+      "text": "{value} ਮਿੰ",
+      "context": "zone/progress_view.py:25. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{value}s": {
+      "text": "{value} ਸ",
+      "context": "zone/progress_view.py:22. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{value}×": {
+      "text": "{value}×",
+      "context": "zone/ui.py:531. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "© 2026 Gramercy Systems Inc": {
+      "text": "© 2026 Gramercy Systems Inc",
+      "context": "ui.py:359. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "— / 100": {
+      "text": "— / 100",
+      "context": "progress_view.py:81. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone never records or broadcasts.": {
+      "text": "Zone ਕਦੇ ਵੀ ਰਿਕਾਰਡ ਜਾਂ ਪ੍ਰਸਾਰਿਤ ਨਹੀਂ ਕਰਦਾ।",
+      "context": "ui.py:378. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "As you work, Zone learns when your posture tends to slip, so you can notice habits worth changing. No logging, ratings or setup. Only small summaries stay on this computer: no footage, recordings or uploads.": {
+      "text": "ਤੁਹਾਡੇ ਕੰਮ ਕਰਦਿਆਂ Zone ਸਿੱਖਦਾ ਹੈ ਕਿ ਤੁਹਾਡਾ ਆਸਣ ਆਮ ਤੌਰ 'ਤੇ ਕਦੋਂ ਢਿੱਲਾ ਪੈਂਦਾ ਹੈ, ਤਾਂ ਜੋ ਤੁਸੀਂ ਬਦਲਣ ਯੋਗ ਆਦਤਾਂ ਨੂੰ ਪਛਾਣ ਸਕੋ। ਕੁਝ ਵੀ ਦਰਜ ਨਹੀਂ ਕਰਨਾ, ਕੋਈ ਰੇਟਿੰਗ ਜਾਂ ਸੈੱਟਅੱਪ ਨਹੀਂ। ਇਸ ਕੰਪਿਊਟਰ 'ਤੇ ਸਿਰਫ਼ ਛੋਟੇ ਸਾਰ ਰਹਿੰਦੇ ਹਨ: ਕੋਈ ਫੁਟੇਜ, ਰਿਕਾਰਡਿੰਗ ਜਾਂ ਅੱਪਲੋਡ ਨਹੀਂ।",
+      "context": "progress_view.py:179. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context. Explains existing automatic learning before the reminder-timing insight qualifies; do not promise changed reminders, faster results or medical benefit."
+    }
+  }
+}

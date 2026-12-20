@@ -2046,18 +2046,6 @@
     "element": "section/ol/li/strong",
     "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
   },
-  "downloads_beta.p.028": {
-    "source": "downloads_beta",
-    "kind": "text",
-    "element": "section/ol/li/p",
-    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
-  },
-  "downloads_beta.p.029": {
-    "source": "downloads_beta",
-    "kind": "text",
-    "element": "section/ol/li/p",
-    "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
-  },
   "downloads_beta.strong.030": {
     "source": "downloads_beta",
     "kind": "text",
@@ -2261,5 +2249,165 @@
     "kind": "text",
     "element": "body/div/footer/span",
     "note": "Plain text only. Inline markup and links remain separate slots; preserve named people, legal names, product truth and meaning."
+  },
+  "c1.title": {
+    "source": "home.html",
+    "kind": "text",
+    "note": "Homepage"
+  },
+  "c1.h1": {
+    "source": "home.html",
+    "kind": "text",
+    "note": "Homepage"
+  },
+  "c1.skip": {
+    "source": "home.html",
+    "kind": "text",
+    "note": "Homepage"
+  },
+  "c1.dl_mac": {
+    "source": "home.html",
+    "kind": "text",
+    "note": "Homepage"
+  },
+  "c1.dl_win": {
+    "source": "home.html",
+    "kind": "text",
+    "note": "Homepage"
+  },
+  "c1.github": {
+    "source": "home.html",
+    "kind": "text",
+    "note": "Homepage"
+  },
+  "c1.pause_demo": {
+    "source": "home.html",
+    "kind": "text",
+    "note": "Homepage"
+  },
+  "c1.free_beta": {
+    "source": "home.html",
+    "kind": "text",
+    "note": "Homepage"
+  },
+  "c1.free_note": {
+    "source": "home.html",
+    "kind": "text",
+    "note": "Homepage"
+  },
+  "c1.lede": {
+    "source": "home.html",
+    "kind": "text",
+    "note": "Homepage"
+  },
+  "c1.annot": {
+    "source": "home.html",
+    "kind": "text",
+    "note": "Homepage"
+  },
+  "c1.learn_h2": {
+    "source": "home.html",
+    "kind": "text",
+    "note": "Homepage"
+  },
+  "c1.learn_p1": {
+    "source": "home.html",
+    "kind": "text",
+    "note": "Homepage"
+  },
+  "c1.learn_p2": {
+    "source": "home.html",
+    "kind": "text",
+    "note": "Homepage"
+  },
+  "c1.privacy": {
+    "source": "home.html",
+    "kind": "text",
+    "note": "Homepage"
+  },
+  "c1.privacy_local": {
+    "source": "home.html",
+    "kind": "text",
+    "note": "Homepage"
+  },
+  "c1.nav_learn": {
+    "source": "home.html",
+    "kind": "text",
+    "note": "Homepage"
+  },
+  "c1.nav_download": {
+    "source": "home.html",
+    "kind": "text",
+    "note": "Homepage"
+  },
+  "c1.video_label": {
+    "source": "home.html",
+    "kind": "text",
+    "note": "Homepage"
+  },
+  "c1.g_alt": {
+    "source": "home.html",
+    "kind": "text",
+    "note": "Homepage"
+  },
+  "c1.g_morning": {
+    "source": "home.html",
+    "kind": "text",
+    "note": "Homepage"
+  },
+  "c1.g_midday": {
+    "source": "home.html",
+    "kind": "text",
+    "note": "Homepage"
+  },
+  "c1.g_evening": {
+    "source": "home.html",
+    "kind": "text",
+    "note": "Homepage"
+  },
+  "c1.move_h": {
+    "source": "home.html",
+    "kind": "text",
+    "note": "Homepage"
+  },
+  "c1.move_p": {
+    "source": "home.html",
+    "kind": "text",
+    "note": "Homepage"
+  },
+  "c1.pat_h": {
+    "source": "home.html",
+    "kind": "text",
+    "note": "Homepage"
+  },
+  "c1.pat_p": {
+    "source": "home.html",
+    "kind": "text",
+    "note": "Homepage"
+  },
+  "c1.g_move": {
+    "source": "home.html",
+    "kind": "text",
+    "note": "Homepage"
+  },
+  "c1.g_move_alt": {
+    "source": "home.html",
+    "kind": "text",
+    "note": "Homepage"
+  },
+  "c1.learn_demo": {
+    "source": "home.html",
+    "kind": "text",
+    "note": "Homepage"
+  },
+  "c1.try": {
+    "source": "home.html",
+    "kind": "text",
+    "note": "Homepage"
+  },
+  "c1.open_source": {
+    "source": "home.html",
+    "kind": "text",
+    "note": "Below the download buttons, next to the GitHub link."
   }
 }

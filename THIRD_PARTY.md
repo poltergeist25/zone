@@ -13,3 +13,7 @@ See [windows/THIRD-PARTY.md](windows/THIRD-PARTY.md) and [packaging/licensing.md
 Packaging scripts collect notices from the actual build environment. A source-only checkout does not bundle Microsoft runtime DLLs or satisfy a new builder's separate Microsoft tool/runtime license requirements. Official installers must retain their exact dependency notices and any required source companion. Published upstream URLs and hashes are in the packaging manifests.
 
 Source publication does not change the terms of third-party code or the permission requirements for signing/distributing a new binary.
+
+## Installer languages and website
+
+[Upstream Inno Setup translations](windows/packaging/vendor-languages/manifest.json) retain their headers, upstream provenance and terms. Zone-authored supplemental messages are separate. The website uses [Fraunces](website/site/c1/assets/Fraunces-OFL.txt) and [Manrope](website/site/c1/assets/Manrope-OFL.txt) under the SIL Open Font License. See [website assets](website/ASSETS.md) for the omitted marketing media and browser dependencies.

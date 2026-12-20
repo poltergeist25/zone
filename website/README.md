@@ -1,26 +1,19 @@
-# Zone website and browser demo source
+# Website and browser demo
 
-`site/` is the source of the public site at https://zoneatwork.com/, including the in-browser camera demo (`site/demo/`), the dashboard viewer and generated translations. `localization/` holds the translation catalogs and the stdlib generator that renders them.
+The 51 locales in `localization/locales.json` share the [language registry](../localization/LANGUAGES.json). Each locale JSON file contains page copy, metadata, accessibility labels and browser-demo messages. English provides fallback strings. Edit `c1.open_source` for the line below the download buttons and `c1.github` for the link label. The GitHub destination stays in `home.html`. `downloads.json` supplies both sets of direct download links.
 
-## Translations
+The homepage uses the browser language on a root visit and respects explicit locale URLs. `language-routing.js` handles script and region matching. Demo initialization and language choice do not request camera access. The demo uses `site/i18n/runtime.mjs` and the generated catalogs. Captions and media descriptions use the [shared extras](../localization/translations/).
 
-`localization/locales.json` enables 41 locale choices (forty languages): en, es, fr, de, pt-BR, ja, ko, zh-Hans, ar, he, it, zh-Hant, pl, id, tr, ru, nl, vi, hi, sv, uk, cs, th, ro, fi, da, nb, hu, el, pt-PT, bg, sk, hr, lt, sr-Latn, sr-Cyrl, sl, et, ms, lv, fil. Each `localization/<locale>.json` contains 390 values for static copy, metadata, accessibility, browser-demo guidance/recovery/playback and download help. `en.json` is the English source and fallback; `context.json` describes each key; `slots.json`, `templates/` and `host-templates/` keep markup and links outside translated values. Language-picker labels, media notes and film captions come from the shared per-locale extras in `../localization/translations/<locale>-extras.json`; autonyms come from `../localization/LANGUAGES.json`. Follow `../localization/GLOSSARY.md`. Serbian ships in Latin (`sr-Latn`) and Cyrillic (`sr-Cyrl`).
-
-`site/i18n/runtime.mjs` provides synchronous lookup, locale resolution, English fallback and Intl plural/number formatting; strings enter the page through textContent/setAttribute only. `localization/language-routing.js` is inlined on each page: an explicit locale URL always wins, a root visit uses a saved choice, then `navigator.languages`, then English. The demo never requests the camera during language detection.
-
-## Regenerate and test (from the repository root)
+## Build from the repository root
 
 ```sh
-python3 website/localization/build.py                 # rewrites website/site pages, captions, i18n/catalogs.mjs, sitemap.xml
-python3 website/localization/build.py --host-output /tmp/zone-host   # optional: download-page beta.html + beta-page.mjs
+python3 website/localization/build.py
+python3 website/localization/build.py --host-output /tmp/zone-host
 python3 -m unittest discover -s website/localization -p 'test_*.py' -v
-node --test website/localization/runtime.test.mjs website/localization/language-routing.test.mjs
+node --test website/localization/*.test.mjs
+python3 -m http.server --directory website/site 8000
 ```
 
-The generator rejects key mismatches, empty values, changed named placeholders and missing plural fallbacks, and escapes HTML/attributes/structured data. Running it on this tree reproduces the committed `site/` files byte-for-byte.
+The first command regenerates localized home and 404 pages, captions, runtime catalogs and sitemap. The second also renders the download host guide from `localization/download-help.json`. Privacy pages are included as localized HTML. The tests check generated output against the source tree, routing, translated demo controls and permission recovery. Open localhost on port 8000 for a local preview.
 
-## Publishing scope
-
-`PUBLIC-ALLOWLIST.json` lists the files that make up the public site (home and 404 per locale plus shared assets). A full generation also rewrites the retained secondary templates (`alternatives`, `audiences`, `getting-started`), which are listed separately and are not part of the public deployment. This repository is source; it does not deploy the site.
-
-Recorded videos, posters, images, the MediaPipe browser bundle/WASM and the face-landmark model are **not** included. See [ASSETS.md](ASSETS.md) to obtain them for local runs.
+[Production paths](PUBLIC-ALLOWLIST.json) include optional assets. See [ASSETS.md](ASSETS.md) for missing media, fonts and inference dependencies. Deployment and download binaries are managed separately.

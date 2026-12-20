@@ -228,7 +228,6 @@
 "Your previous height and levels are restored." = "คืนค่าระดับอ้างอิงและเกณฑ์ก่อนหน้าของคุณแล้ว";
 "Your saved setup is kept. Turn Camera on to finish setting your height." = "เก็บการตั้งค่าของคุณไว้แล้ว เปิดกล้องเพื่อตั้งระดับอ้างอิงให้เสร็จ";
 "Your settings changed after the update was prepared." = "การตั้งค่าของคุณเปลี่ยนหลังเตรียมอัปเดตแล้ว";
-"Your video stays on this Mac." = "วิดีโอของคุณอยู่บน Mac เครื่องนี้";
 "Your zones are saved. Start the camera to resume with this setup." = "บันทึกโซนของคุณแล้ว เปิดกล้องเพื่อใช้การตั้งค่านี้ต่อ";
 "Your zones are set. Monitoring continues while you use other apps." = "ตั้งโซนของคุณแล้ว การติดตามจะทำงานต่อขณะคุณใช้แอปอื่น";
 "You’re in green" = "คุณอยู่ในสีเขียว";
@@ -257,3 +256,7 @@
 "{0}m {1}s" = "{0} นาที {1} วินาที";
 "{0}s" = "{0} วินาที";
 "© {0} Gramercy Systems Inc" = "© {0} Gramercy Systems Inc";
+"More reminders around {0}." = "มีการเตือนมากขึ้นช่วง {0}";
+"{0} tracked · {1} of camera time untracked" = "ติดตามแล้ว {0} · {1} ของเวลากล้องไม่ได้ติดตาม";
+"Zone never records or broadcasts." = "Zone ไม่บันทึกและไม่ถ่ายทอดภาพเลย";
+"As you work, Zone learns when your posture tends to slip, so you can notice habits worth changing. No logging, ratings or setup. Only small summaries stay on this computer: no footage, recordings or uploads." = "ระหว่างที่คุณทำงาน Zone จะเรียนรู้ว่าท่านั่งของคุณมักเสียในช่วงใด เพื่อให้คุณสังเกตเห็นนิสัยที่ควรปรับ ไม่ต้องจดบันทึก ให้คะแนน หรือตั้งค่า มีเพียงสรุปเล็กๆ ที่เก็บไว้ในคอมพิวเตอร์เครื่องนี้ ไม่มีการเก็บภาพ บันทึกวิดีโอ หรืออัปโหลด";

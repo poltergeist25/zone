@@ -5,7 +5,7 @@
 [Setup]
 AppId={{9775F2AA-5F2D-4828-9542-7DACD822ACDA}
 AppName=Zone
-AppVersion={#ZoneVersion}
+AppVersion={#ZoneVersion}-beta.11
 AppPublisher=Gramercy Systems 212 Inc
 DefaultDirName={localappdata}\Programs\Zone
 DefaultGroupName=Zone
@@ -15,7 +15,7 @@ ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0.22000
 OutputDir=..\dist
-OutputBaseFilename=Zone-{#ZoneVersion}-beta.1-Windows-x64-Setup
+OutputBaseFilename=Zone-{#ZoneVersion}-beta.11-Windows-x64-Setup
 LicenseFile=installer-license.txt
 SetupIconFile=zone.ico
 UninstallDisplayIcon={app}\Zone.exe
@@ -26,7 +26,7 @@ CloseApplications=no
 RestartApplications=no
 DisableWelcomePage=no
 UninstallDisplayName=Zone
-VersionInfoVersion={#ZoneVersion}.0
+VersionInfoVersion={#ZoneVersion}.11
 VersionInfoCompany=Gramercy Systems 212 Inc
 VersionInfoProductName=Zone
 VersionInfoCopyright=Copyright 2026 Gramercy Systems 212 Inc

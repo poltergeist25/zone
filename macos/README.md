@@ -23,4 +23,10 @@ See the repository [privacy guide](../PRIVACY.md) for source pointers and local-
 
 ## Localization
 
-`Resources/Localizations.json` lists the 41 approved locale choices. Each `Resources/<locale>.lproj` holds `Localizable.strings`, `Localizable.stringsdict` (plurals) and `InfoPlist.strings` (camera permission text). English is the source and fallback. Serbian ships in both Latin (`sr-Latn`) and Cyrillic (`sr-Cyrl`); bare `sr` resolves to Cyrillic and an explicit script always wins. `build.sh` validates the catalogs with `tools/localization_catalog.py` and `Tests/test_localization_catalog.py` (which reads the shared plural fixtures in `../windows/tests/fixtures/`) before staging them into the app.
+`Resources/Localizations.json` lists the 51 approved locale choices. Each `Resources/<locale>.lproj` holds `Localizable.strings`, `Localizable.stringsdict` (plurals) and `InfoPlist.strings` (camera permission text). English is the source and fallback. Serbian ships in both Latin (`sr-Latn`) and Cyrillic (`sr-Cyrl`); bare `sr` resolves to Cyrillic and an explicit script always wins. `build.sh` validates the catalogs with `tools/localization_catalog.py` and `Tests/test_localization_catalog.py` (which reads the shared plural fixtures in `../windows/tests/fixtures/`) before staging them into the app.
+
+## Direct and Store packaging
+
+The direct app is 1.0 build 95. To package a local disk image from the default output, run `hdiutil create -srcfolder build/Zone.app -format UDZO -volname Zone build/Zone-local.dmg`. Only use this for development. Public distribution requires a Developer ID build, a secure timestamp, notarization and a validated staple.
+
+Run `./store/build.sh` from `macos/` to compile a separate, unsigned preview of 1.0 build 96. It overlays three Swift files from `store/Sources/`, checks the Store channel, compiles with `-DZONE_APP_STORE`, stages the shared resources and privacy manifest, and prints a temporary bundle path. The direct updater handoff and QA diagnostics are disabled for this channel. The entitlement template uses placeholders. A Store submission requires your own registered bundle identifier, team, sandbox entitlements, provisioning, signing and Apple distribution workflow. The preview neither signs nor uploads a package.

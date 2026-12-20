@@ -228,7 +228,6 @@
 "Your previous height and levels are restored." = "Το προηγούμενο ύψος αναφοράς και τα επίπεδά σου επανήλθαν.";
 "Your saved setup is kept. Turn Camera on to finish setting your height." = "Οι αποθηκευμένες ρυθμίσεις σου διατηρούνται. Άνοιξε την κάμερα για να ολοκληρώσεις τον ορισμό του ύψους αναφοράς.";
 "Your settings changed after the update was prepared." = "Οι ρυθμίσεις σου άλλαξαν μετά την προετοιμασία της ενημέρωσης.";
-"Your video stays on this Mac." = "Το βίντεό σου παραμένει σε αυτό το Mac.";
 "Your zones are saved. Start the camera to resume with this setup." = "Οι ζώνες σου αποθηκεύτηκαν. Ξεκίνα την κάμερα για συνέχεια με αυτές τις ρυθμίσεις.";
 "Your zones are set. Monitoring continues while you use other apps." = "Οι ζώνες σου ορίστηκαν. Η παρακολούθηση συνεχίζεται ενώ χρησιμοποιείς άλλες εφαρμογές.";
 "You’re in green" = "Είσαι στο πράσινο";
@@ -257,3 +256,7 @@
 "{0}m {1}s" = "{0} λ {1} δ";
 "{0}s" = "{0} δ";
 "© {0} Gramercy Systems Inc" = "© {0} Gramercy Systems Inc";
+"More reminders around {0}." = "Περισσότερες υπενθυμίσεις γύρω στις {0}.";
+"{0} tracked · {1} of camera time untracked" = "Παρακολούθηση {0} · {1} του χρόνου κάμερας χωρίς παρακολούθηση";
+"Zone never records or broadcasts." = "Το Zone δεν καταγράφει ούτε μεταδίδει ποτέ.";
+"As you work, Zone learns when your posture tends to slip, so you can notice habits worth changing. No logging, ratings or setup. Only small summaries stay on this computer: no footage, recordings or uploads." = "Όσο δουλεύεις, το Zone μαθαίνει πότε η στάση σου συνήθως χαλαρώνει, ώστε να προσέξεις συνήθειες που αξίζει να αλλάξεις. Χωρίς καταγραφές, βαθμολογίες ή ρυθμίσεις. Σε αυτόν τον υπολογιστή μένουν μόνο μικρές συνόψεις: καθόλου πλάνα, εγγραφές ή μεταφορτώσεις.";

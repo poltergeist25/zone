@@ -154,11 +154,15 @@ class LocalizationCatalogTests(unittest.TestCase):
             "sr-Cyrl": {"one", "few", "other"}, "lt": {"one", "few", "many", "other"},
             "sl": {"one", "two", "few", "other"}, "et": {"one", "other"},
             "ms": {"other"}, "lv": {"zero", "one", "other"}, "fil": {"one", "other"},
+            **{tag: {"one", "other"} for tag in ["bn", "ur", "ta", "te", "fa", "mr", "gu", "kn", "ml", "pa-Guru"]},
         }
         frozen = json.loads((ROOT.parent / "windows/tests/fixtures/CLDR-CARDINALS.json").read_text())["rules"]
-        for tag in json.loads((ROOT.parent / "windows/tests/fixtures/LANGUAGE-CONTRACT.json").read_text())["new"]:
-            self.assertEqual(expected[tag], {key.removeprefix("pluralRule-count-")
-                                           for key in frozen["sr" if tag.startswith("sr-") else tag]})
+        native = json.loads((ROOT / "Tests/fixtures/CLDR49-CARDINALS-LANGUAGES50.json").read_text())["languages"]
+        frozen.update({entry["cldr_locale"]: entry["rules"] for entry in native.values()})
+        # The Windows contract may list either the previous or the languages50 batch.
+        for tag in json.loads((ROOT.parent / "windows/tests/fixtures/LANGUAGE-CONTRACT.json").read_text())["new"] + list(native):
+            rules = frozen["sr" if tag.startswith("sr-") else "pa" if tag == "pa-Guru" else tag]
+            self.assertEqual(expected[tag], {key.removeprefix("pluralRule-count-") for key in rules})
         for tag, categories in expected.items():
             with self.subTest(tag=tag):
                 self.tree.registry(["en", tag])
@@ -179,12 +183,14 @@ class LocalizationCatalogTests(unittest.TestCase):
                 result = self.tree.run()
                 self.assertEqual(result.returncode, 0, result.stderr)
                 shutil.rmtree(self.tree.root / "Resources" / (tag + ".lproj"))
-        self.tree.registry(["en", "nn"])
-        self.assertFails("Unsupported locale")
+        for unsupported in ("nn", "pa", "pa-Arab", "pa-guru", "ur-Arab", "pnb"):
+            self.tree.registry(["en", unsupported])
+            self.assertFails("Unsupported locale")
 
-    def test_stage_all_forty_one_synthetic_locales(self):
+    def test_stage_all_fifty_one_synthetic_locales(self):
         expected = ["en", "es", "fr", "de", "pt-BR", "ja", "ko", "zh-Hans", "ar", "he", "it", "zh-Hant",
-                    "pl", "id", "tr", "ru", "nl", "vi", "hi", "sv", "uk", "cs", "th", "ro", "fi", "da", "nb", "hu", "el", "pt-PT", "bg", "sk", "hr", "lt", "sr-Latn", "sr-Cyrl", "sl", "et", "ms", "lv", "fil"]
+                    "pl", "id", "tr", "ru", "nl", "vi", "hi", "sv", "uk", "cs", "th", "ro", "fi", "da", "nb", "hu", "el", "pt-PT", "bg", "sk", "hr", "lt", "sr-Latn", "sr-Cyrl", "sl", "et", "ms", "lv", "fil",
+                    "bn", "ur", "ta", "te", "fa", "mr", "gu", "kn", "ml", "pa-Guru"]
         # Include all CLDR categories used by each locale, independent of the
         # validator's own tables. These labels are synthetic, not translations.
         groups = {
@@ -243,14 +249,57 @@ class LocalizationCatalogTests(unittest.TestCase):
         (self.tree.root / "Resources/en.lproj/Draft.strings").write_text("")
         self.assertFails("unexpected resources")
 
-    def test_real_source_catalog_has_all_forty_one_locales_and_is_complete(self):
+    def test_real_source_catalog_has_all_fifty_one_locales_and_is_complete(self):
         result = subprocess.run([sys.executable, str(TOOL)], capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
         summary = json.loads(result.stdout)
-        self.assertEqual(summary["approved_languages"], ["en", "es", "fr", "de", "pt-BR", "ja", "ko", "zh-Hans", "ar", "he", "it", "zh-Hant", "pl", "id", "tr", "ru", "nl", "vi", "hi", "sv", "uk", "cs", "th", "ro", "fi", "da", "nb", "hu", "el", "pt-PT", "bg", "sk", "hr", "lt", "sr-Latn", "sr-Cyrl", "sl", "et", "ms", "lv", "fil"])
-        self.assertEqual(summary["messages"], 258)
+        self.assertEqual(summary["approved_languages"], ["en", "es", "fr", "de", "pt-BR", "ja", "ko", "zh-Hans", "ar", "he", "it", "zh-Hant", "pl", "id", "tr", "ru", "nl", "vi", "hi", "sv", "uk", "cs", "th", "ro", "fi", "da", "nb", "hu", "el", "pt-PT", "bg", "sk", "hr", "lt", "sr-Latn", "sr-Cyrl", "sl", "et", "ms", "lv", "fil", "bn", "ur", "ta", "te", "fa", "mr", "gu", "kn", "ml", "pa-Guru"])
+        self.assertEqual(summary["messages"], 261)  # +1 automatic-learning explanation; privacy status line replaced, not added
         self.assertEqual(summary["plural_rules"], 1)
         self.assertEqual(sorted(p.name for p in (ROOT / "Resources").glob("*.lproj")), sorted(tag + ".lproj" for tag in summary["approved_languages"]))
+
+    def test_privacy_and_learning_copy_is_consumed_and_translated_everywhere(self):
+        privacy = "Zone never records or broadcasts."
+        learning = next(line.split('" = "')[0][1:] for line in (ROOT / "Resources/en.lproj/Localizable.strings").read_text().splitlines() if line.startswith('"As you work, Zone learns'))
+        self.assertIn('L("' + privacy + '")', (ROOT / "Sources/PostureZoneApp.swift").read_text())
+        self.assertIn('L("' + learning + '")', (ROOT / "Sources/ProgressViews.swift").read_text())
+        self.assertNotIn("Your video stays on this Mac.\")", (ROOT / "Sources/PostureZoneApp.swift").read_text())
+        for tag in json.loads((ROOT / "Resources/Localizations.json").read_text()):
+            catalog = json.loads(subprocess.check_output(["/usr/bin/plutil", "-convert", "json", "-o", "-", str(ROOT / "Resources" / (tag + ".lproj/Localizable.strings"))]))
+            self.assertNotIn("Your video stays on this Mac.", catalog, tag)
+            for key in (privacy, learning):
+                self.assertTrue(catalog[key].strip(), tag)
+                self.assertIn("Zone", catalog[key], tag)
+                if tag != "en":
+                    self.assertNotEqual(catalog[key], key, tag + " leaks English")
+
+
+class LanguagesFiftyPluralOracleTests(unittest.TestCase):
+    """The native fixture derives from official CLDR 49 rule strings; re-evaluate
+    its recorded official samples and numeric expectations with the oracle."""
+    def test_fixture_is_self_consistent_and_matches_validator(self):
+        sys.path.insert(0, str(ROOT / "tools"))
+        import cldr_plural_fixture as oracle
+        import localization_catalog as validator
+        fixture = json.loads((ROOT / "Tests/fixtures/CLDR49-CARDINALS-LANGUAGES50.json").read_text())
+        self.assertEqual(fixture["sha256"], oracle.SOURCE_SHA256)
+        self.assertEqual(fixture["version"]["_cldrVersion"], "49")
+        self.assertEqual(list(fixture["languages"]), sorted(oracle.LANGUAGES50))
+        for tag, entry in fixture["languages"].items():
+            with self.subTest(tag=tag):
+                self.assertEqual(set(entry["categories"]), validator.PLURALS_REQUIRED[tag])
+                self.assertGreater(len(entry["official_samples_visible"]), 40)
+                for sample, category in entry["official_samples_visible"].items():
+                    self.assertEqual(oracle.category(entry["rules"], sample), category, sample)
+                for value, category in entry["numeric"] + entry["numeric_official_decimals"]:
+                    self.assertEqual(oracle.category(entry["rules"], oracle.numeric_text(value)), category, value)
+        rules = fixture["languages"]
+        # Numeric arguments vs visible decimals: the batch's distinguishing cases.
+        self.assertEqual(oracle.category(rules["ur"]["rules"], "1.0"), "other")
+        self.assertEqual(oracle.category(rules["ur"]["rules"], oracle.numeric_text(1.0)), "one")
+        self.assertEqual(oracle.category(rules["pa-Guru"]["rules"], "0.5"), "other")
+        self.assertEqual(oracle.category(rules["bn"]["rules"], "0.5"), "one")
+        self.assertEqual(oracle.category(rules["ta"]["rules"], "0.0"), "other")
 
 
 if __name__ == "__main__":

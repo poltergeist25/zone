@@ -228,7 +228,6 @@
 "Your previous height and levels are restored." = "Önceki yüksekliğiniz ve eşikleriniz geri yüklendi.";
 "Your saved setup is kept. Turn Camera on to finish setting your height." = "Kaydedilen kurulumunuz korunuyor. Yüksekliğinizi ayarlamayı tamamlamak için kamerayı açın.";
 "Your settings changed after the update was prepared." = "Güncelleme hazırlandıktan sonra ayarlarınız değişti.";
-"Your video stays on this Mac." = "Videonuz bu Mac'te kalır.";
 "Your zones are saved. Start the camera to resume with this setup." = "Bölgeleriniz kaydedildi. Bu kurulumla devam etmek için kamerayı başlatın.";
 "Your zones are set. Monitoring continues while you use other apps." = "Bölgeleriniz ayarlandı. Diğer uygulamaları kullanırken takip devam eder.";
 "You’re in green" = "Yeşildesiniz";
@@ -257,3 +256,7 @@
 "{0}m {1}s" = "{0} dk {1} sn";
 "{0}s" = "{0} sn";
 "© {0} Gramercy Systems Inc" = "© {0} Gramercy Systems Inc";
+"More reminders around {0}." = "{0} civarında daha fazla hatırlatma.";
+"{0} tracked · {1} of camera time untracked" = "{0} izlendi · kamera süresinin {1} kadarı izlenmedi";
+"Zone never records or broadcasts." = "Zone asla kaydetmez ya da yayınlamaz.";
+"As you work, Zone learns when your posture tends to slip, so you can notice habits worth changing. No logging, ratings or setup. Only small summaries stay on this computer: no footage, recordings or uploads." = "Siz çalışırken Zone, duruşunuzun genellikle ne zaman bozulduğunu öğrenir; böylece değiştirmeye değer alışkanlıkları fark edebilirsiniz. Kayıt tutma, puanlama veya kurulum gerekmez. Bu bilgisayarda yalnızca küçük özetler kalır: görüntü, kayıt veya yükleme yok.";

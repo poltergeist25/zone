@@ -228,7 +228,6 @@
 "Your previous height and levels are restored." = "Naibalik ang dati mong taas at mga antas.";
 "Your saved setup is kept. Turn Camera on to finish setting your height." = "Mananatili ang naka-save mong setup. I-on ang Camera para tapusin ang pagtatakda ng taas mo.";
 "Your settings changed after the update was prepared." = "Nagbago ang mga setting mo matapos ihanda ang update.";
-"Your video stays on this Mac." = "Mananatili ang video mo sa Mac na ito.";
 "Your zones are saved. Start the camera to resume with this setup." = "Naka-save na ang mga zone mo. Simulan ang camera para magpatuloy sa setup na ito.";
 "Your zones are set. Monitoring continues while you use other apps." = "Naitakda na ang mga zone mo. Tuloy ang pagsubaybay habang gumagamit ka ng ibang app.";
 "You’re in green" = "Nasa berde ka";
@@ -257,3 +256,7 @@
 "{0}m {1}s" = "{0}m {1}s";
 "{0}s" = "{0}s";
 "© {0} Gramercy Systems Inc" = "© {0} Gramercy Systems Inc";
+"More reminders around {0}." = "Mas maraming paalala bandang {0}.";
+"{0} tracked · {1} of camera time untracked" = "{0} na-track · {1} ng oras ng camera ang hindi na-track";
+"Zone never records or broadcasts." = "Hindi kailanman nagre-record o nagbo-broadcast ang Zone.";
+"As you work, Zone learns when your posture tends to slip, so you can notice habits worth changing. No logging, ratings or setup. Only small summaries stay on this computer: no footage, recordings or uploads." = "Habang nagtatrabaho ka, natututunan ng Zone kung kailan madalas bumagsak ang postura mo, para mapansin mo ang mga gawing sulit baguhin. Walang pagla-log, rating, o setup. Maliliit na buod lang ang nananatili sa computer na ito: walang footage, recording, o upload.";

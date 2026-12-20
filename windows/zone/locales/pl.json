@@ -3,18 +3,6 @@
   "plural_rule": "polish",
   "direction": "ltr",
   "messages": {
-    "Language": {
-      "text": "Język",
-      "context": "Settings: label and accessible name of the native UI-language picker. Choices are language autonyms, independent of catalog release approval."
-    },
-    "System default": {
-      "text": "Domyślny systemowy",
-      "context": "Language picker: follow the Windows user's language on each startup; use English if no approved complete matching catalog exists."
-    },
-    "Restart Zone to apply the language.": {
-      "text": "Uruchom ponownie Zone, aby zastosować język.",
-      "context": "Settings notice after persisting a changed language preference. Zone does not restart automatically; the change takes effect at the next start."
-    },
     " · Windows preview": {
       "text": " · Wersja zapoznawcza dla Windows",
       "context": "ui.py:313. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
@@ -243,6 +231,10 @@
       "text": "Nieprawidłowa granica żółta lub czerwona",
       "context": "core.py:123. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
     },
+    "Language": {
+      "text": "Język",
+      "context": "Settings: label and accessible name of the native UI-language picker. Choices are language autonyms, independent of catalog release approval."
+    },
     "Last 5 minutes": {
       "text": "Ostatnie 5 minut",
       "context": "ui.py:91. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
@@ -271,6 +263,10 @@
       "text": "dd MMM yyyy",
       "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
     },
+    "More reminders around {hour}.": {
+      "text": "Więcej przypomnień około {hour}.",
+      "context": "progress_view.py: automatic Progress reminder-pattern summary. Descriptive only; preserve named placeholders. {hour} is a localized clock hour."
+    },
     "Next week": {
       "text": "Następny tydzień",
       "context": "progress_view.py:124. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
@@ -298,10 +294,6 @@
     "On": {
       "text": "Wł.",
       "context": "ui.py:475. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-    },
-    "On this PC. Always private.": {
-      "text": "Na tym komputerze. Zawsze prywatnie.",
-      "context": "ui.py:363. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
     },
     "One person at a time": {
       "text": "Jedna osoba naraz",
@@ -355,6 +347,10 @@
       "text": "Ustaw wysokość ponownie",
       "context": "ui.py:730. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
     },
+    "Restart Zone to apply the language.": {
+      "text": "Uruchom ponownie Zone, aby zastosować język.",
+      "context": "Settings notice after persisting a changed language preference. Zone does not restart automatically; the change takes effect at the next start."
+    },
     "Resume": {
       "text": "Wznów",
       "context": "ui.py:732. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
@@ -398,6 +394,10 @@
     "Strict": {
       "text": "Rygorystycznie",
       "context": "ui.py:465. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "System default": {
+      "text": "Domyślny systemowy",
+      "context": "Language picker: follow the Windows user's language on each startup; use English if no approved complete matching catalog exists."
     },
     "The running Zone session could not be reached for updating.": {
       "text": "Nie można połączyć się z działającą sesją Zone w celu aktualizacji.",
@@ -552,6 +552,10 @@
       "text": "{state}. {score}Neutralne kropkowane połączenia obejmują nieśledzony czas między odczytami.",
       "context": "zone/ui.py:729. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
     },
+    "{tracked} tracked · {untracked} of camera time untracked": {
+      "text": "Śledzono: {tracked} · {untracked} czasu kamery bez śledzenia",
+      "context": "progress_view.py: automatic Progress reminder-pattern summary. Descriptive only; preserve named placeholders. {tracked} is a localized duration of eligible tracking; {untracked} a localized percent of camera-on time without an eligible face."
+    },
     "{value} seconds": {
       "text": "{value} s",
       "context": "zone/ui.py:530. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
@@ -583,6 +587,14 @@
     "— / 100": {
       "text": "—/100",
       "context": "progress_view.py:81. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone never records or broadcasts.": {
+      "text": "Zone nigdy nie nagrywa ani nie transmituje.",
+      "context": "ui.py:378. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "As you work, Zone learns when your posture tends to slip, so you can notice habits worth changing. No logging, ratings or setup. Only small summaries stay on this computer: no footage, recordings or uploads.": {
+      "text": "Podczas pracy Zone uczy się, kiedy Twoja postawa zwykle się pogarsza, abyś mógł zauważyć nawyki warte zmiany. Bez notowania, ocen i konfiguracji. Na tym komputerze zostają tylko krótkie podsumowania: bez obrazu, nagrań i przesyłania.",
+      "context": "progress_view.py:179. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context. Explains existing automatic learning before the reminder-timing insight qualifies; do not promise changed reminders, faster results or medical benefit."
     }
   }
 }

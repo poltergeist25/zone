@@ -60,7 +60,7 @@ def entries():
 
 # Engineering support for these tags exists; a tag ships only after it is added
 # to the reviewed Resources/Localizations.json registry with complete resources.
-SUPPORTED = ["en", "es", "fr", "de", "pt-BR", "ja", "ko", "zh-Hans", "ar", "he", "it", "zh-Hant", "pl", "id", "tr", "ru", "nl", "vi", "hi", "sv", "uk", "cs", "th", "ro", "fi", "da", "nb", "hu", "el", "pt-PT", "bg", "sk", "hr", "lt", "sr-Latn", "sr-Cyrl", "sl", "et", "ms", "lv", "fil"]
+SUPPORTED = ["en", "es", "fr", "de", "pt-BR", "ja", "ko", "zh-Hans", "ar", "he", "it", "zh-Hant", "pl", "id", "tr", "ru", "nl", "vi", "hi", "sv", "uk", "cs", "th", "ro", "fi", "da", "nb", "hu", "el", "pt-PT", "bg", "sk", "hr", "lt", "sr-Latn", "sr-Cyrl", "sl", "et", "ms", "lv", "fil", "bn", "ur", "ta", "te", "fa", "mr", "gu", "kn", "ml", "pa-Guru"]
 # CLDR cardinal categories each locale's resources must provide / may provide.
 # "zero" is always allowed: Foundation applies an explicit zero entry to 0.
 PLURALS_REQUIRED = {"en": {"one", "other"}, "de": {"one", "other"}, "es": {"one", "other"}, "fr": {"one", "other"},
@@ -83,6 +83,7 @@ for _tag, _categories in {
     "sr-Cyrl": {"one", "few", "other"}, "lt": {"one", "few", "many", "other"},
     "sl": {"one", "two", "few", "other"}, "et": {"one", "other"},
     "ms": {"other"}, "lv": {"zero", "one", "other"}, "fil": {"one", "other"},
+    **{tag: {"one", "other"} for tag in ("bn", "ur", "ta", "te", "fa", "mr", "gu", "kn", "ml", "pa-Guru")},
 }.items():
     PLURALS_REQUIRED[_tag] = _categories
     PLURALS_ALLOWED[_tag] = _categories

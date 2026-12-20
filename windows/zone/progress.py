@@ -1,13 +1,18 @@
 """Local, time-weighted posture history. No face or image data is retained.
 
-Only intervals between two eligible observations count. Calendar buckets follow
-America/New_York, matching Zone for Mac; repeated fall-back hours share a bucket.
+Only intervals between two eligible observations count. Calendar buckets are
+local at capture: each interval uses the computer's time zone (full DST rules)
+in effect when it was recorded; repeated fall-back hours share a bucket. A date
+recorded across zones (travel) is one date-as-experienced aggregate whose
+`time_zones` lists every zone that contributed. Version-1 files were always
+America/New_York; their saved date/hour totals are kept exactly as recorded
+(never rebinned) with that zone as provenance.
 """
 
 from .i18n import t
 from copy import deepcopy
 from dataclasses import asdict, dataclass, field
-from datetime import date, datetime, timedelta
+from datetime import date, timedelta
 import json
 import math
 import os
@@ -15,20 +20,35 @@ from pathlib import Path
 import tempfile
 import time
 from uuid import uuid4
-from zoneinfo import ZoneInfo
+
+from . import local_zone
+from .local_zone import LEGACY_ZONE, valid_key
 
 
-TIME_ZONE = "America/New_York"
-EASTERN = ZoneInfo(TIME_ZONE)
+VERSION = 2
+POLICY = "local-at-capture"
+TIME_ZONE = LEGACY_ZONE      # version-1 provenance only; never a binning rule
 BANDS = {"Green": "green_seconds", "Yellow": "yellow_seconds", "Red": "red_seconds"}
+# Finite sanity bounds, shared with Zone for Mac. A travel date can be lived
+# through for 24h plus the widest real UTC-offset span (UTC-12 to UTC+14 = 26h)
+# and repeated zone changes can extend it further, so one date or one wall hour
+# may hold up to 72h. Totals must still be finite, non-negative and equal the
+# sum of their hours.
+MAX_DAY_SECONDS = 72*3600
+MAX_HOUR_SECONDS = 72*3600
+MAX_ZONES_PER_DAY = 32
 
 
-def date_id(timestamp):
-    return datetime.fromtimestamp(timestamp, EASTERN).date().isoformat()
+def _zone(zone):
+    return local_zone.SYSTEM.current() if zone is None else zone() if callable(zone) else zone
 
 
-def week_dates(timestamp, offset=0):
-    today = datetime.fromtimestamp(timestamp, EASTERN).date()
+def date_id(timestamp, zone=None):
+    return _zone(zone).date_id(timestamp)
+
+
+def week_dates(timestamp, offset=0, zone=None):
+    today = _zone(zone).local(timestamp).date()
     monday = today - timedelta(days=today.weekday()) + timedelta(weeks=offset)
     return [(monday + timedelta(days=i)).isoformat() for i in range(7)]
 
@@ -60,13 +80,20 @@ class HourProgress:
 
     @property
     def valid(self):
-        return all(_number(v) and 0 <= v <= 7200 for v in asdict(self).values()) and self.tracked_seconds <= 7200
+        return (all(_number(v) and 0 <= v <= MAX_HOUR_SECONDS for v in asdict(self).values())
+                and self.tracked_seconds <= MAX_HOUR_SECONDS)
 
 
 @dataclass
 class DayProgress(HourProgress):
     date_id: str = ""
     hours: list[HourProgress] = field(default_factory=lambda: [HourProgress() for _ in range(24)])
+    # Every zone whose local date this was, first-seen order. More than one = mixed.
+    time_zones: list[str] = field(default_factory=list)
+
+    @property
+    def mixed_time_zones(self):
+        return len(self.time_zones) > 1
 
     @property
     def green_fraction(self):
@@ -86,7 +113,10 @@ class DayProgress(HourProgress):
         return (_valid_date(self.date_id) and len(self.hours) == 24
                 and all(isinstance(h, HourProgress) and h.valid for h in self.hours)
                 and all(_number(v) and v >= 0 for v in values)
-                and self.tracked_seconds <= 25*3600
+                and self.tracked_seconds <= MAX_DAY_SECONDS
+                and isinstance(self.time_zones, list) and len(self.time_zones) <= MAX_ZONES_PER_DAY
+                and all(valid_key(z) for z in self.time_zones)
+                and len(set(self.time_zones)) == len(self.time_zones)
                 and all(abs(sum(getattr(h, key) for h in self.hours)-getattr(self, key)) < .01
                         for key in BANDS.values()))
 
@@ -98,9 +128,11 @@ class DayProgress(HourProgress):
 
 
 class ProgressStore:
-    def __init__(self, path, now=time.time, max_sample_gap=1.5, save_interval=30):
+    def __init__(self, path, now=time.time, max_sample_gap=1.5, save_interval=30, zone=None):
         self.path = Path(path)
         self.now = now
+        # Callable returning a LocalZone; cached system zone unless injected.
+        self.zone = zone if zone is not None else local_zone.SYSTEM
         self.max_sample_gap = max_sample_gap
         self.save_interval = save_interval
         self.error_message = None
@@ -116,8 +148,17 @@ class ProgressStore:
     def days(self):
         return [deepcopy(self._days[key]) for key in sorted(self._days)]
 
+    def local_zone(self):
+        return _zone(self.zone)
+
+    def today(self):
+        return self.local_zone().date_id(self.now())
+
+    def week(self, offset=0):
+        return week_dates(self.now(), offset, self.local_zone())
+
     def day(self, date_id=None):
-        key = date_id if date_id is not None else datetime.fromtimestamp(self.now(), EASTERN).date().isoformat()
+        key = date_id if date_id is not None else self.today()
         if not _valid_date(key):
             raise ValueError(t("Invalid history date"))
         return deepcopy(self._days.get(key, DayProgress(date_id=key)))
@@ -128,8 +169,13 @@ class ProgressStore:
             self._anchor = None
             return
         band = state if eligible and state in BANDS else None
+        zone = self.local_zone()   # cached read
+        if self._anchor is not None and self._anchor[2] != zone.key:
+            # Live system-zone change: never bin the straddling interval in
+            # either zone; continuity restarts from this sample.
+            self._anchor = None
         if self._anchor is not None:
-            previous, prior_band = self._anchor
+            previous, prior_band, _ = self._anchor
             if at < previous:
                 self.rejected_samples += 1
                 self._anchor = None
@@ -139,8 +185,8 @@ class ProgressStore:
                     self._anchor = None
                 return
             if band is not None and at-previous <= self.max_sample_gap:
-                self._integrate(previous, at, prior_band)
-        self._anchor = (at, band) if band is not None else None
+                self._integrate(previous, at, prior_band, zone)
+        self._anchor = (at, band, zone.key) if band is not None else None
         if self._dirty:
             if self._last_save is None:
                 self._last_save = at
@@ -148,19 +194,22 @@ class ProgressStore:
                 self._save()
                 self._last_save = at
 
-    def _integrate(self, start, end, band):
+    def _integrate(self, start, end, band, zone=None):
+        zone = zone or self.local_zone()   # cached read, never OS discovery
         cursor = start
         while cursor < end:
-            local = datetime.fromtimestamp(cursor, EASTERN)
-            # Advancing an absolute hour handles the repeated/skipped Eastern
-            # hour without integrating a non-existent or duplicated wall period.
-            hour_start = local.replace(minute=0, second=0, microsecond=0).timestamp()
-            stop = min(end, hour_start+3600)
+            # Segments end at the next wall hour or any UTC-offset transition,
+            # so skipped/repeated hours (including 30-minute shifts) never
+            # integrate a non-existent or duplicated wall period.
+            local, boundary = zone.next_boundary(cursor)
+            stop = min(end, boundary)
             key = local.date().isoformat()
             day = self._days.get(key)
             if day is None:
                 day = DayProgress(date_id=key)
                 self._days[key] = day
+            if zone.key not in day.time_zones and len(day.time_zones) < MAX_ZONES_PER_DAY:
+                day.time_zones.append(zone.key)
             day.add(stop-cursor, band, local.hour)
             cursor = stop
         self._dirty = True
@@ -178,7 +227,7 @@ class ProgressStore:
             self.path.parent.mkdir(parents=True, exist_ok=True)
             fd, temporary = tempfile.mkstemp(prefix=".zone-progress-", dir=self.path.parent)
             with os.fdopen(fd, "w", encoding="utf-8") as output:
-                json.dump({"version": 1, "time_zone": TIME_ZONE,
+                json.dump({"version": VERSION, "time_zone_policy": POLICY,
                            "days": [asdict(self._days[key]) for key in sorted(self._days)]},
                           output, allow_nan=False, sort_keys=True)
                 output.flush()
@@ -199,18 +248,29 @@ class ProgressStore:
             return
         try:
             data = json.loads(self.path.read_text(encoding="utf-8"))
-            if (not isinstance(data, dict) or type(data.get("version")) is not int or data.get("version") != 1
-                    or data.get("time_zone") != TIME_ZONE or not isinstance(data.get("days"), list)):
+            version = data.get("version") if isinstance(data, dict) else None
+            legacy = type(version) is int and version == 1 and data.get("time_zone") == TIME_ZONE
+            current = (type(version) is int and version == VERSION and data.get("time_zone_policy") == POLICY
+                       and set(data) == {"version", "time_zone_policy", "days"})
+            if not (legacy or current) or not isinstance(data.get("days"), list):
                 raise ValueError(t("Unsupported or unreadable history"))
             loaded = {}
             for item in data["days"]:
                 item = dict(item)
+                if legacy:
+                    if "time_zones" in item:
+                        raise ValueError(t("Invalid daily totals"))
+                    # Version 1 dates/hours were recorded in New York; keep
+                    # them exactly and record that as their provenance.
+                    item["time_zones"] = [TIME_ZONE]
                 item["hours"] = [HourProgress(**h) for h in item["hours"]]
                 day = DayProgress(**item)
                 if not day.valid or day.date_id in loaded:
                     raise ValueError(t("Invalid daily totals"))
                 loaded[day.date_id] = day
             self._days = loaded
+            # Migrated totals are written as version 2 on the next ordinary save.
+            self._dirty = self._dirty or legacy
         except (OSError, ValueError, TypeError, KeyError, OverflowError) as error:
             # Never replace an unreadable/newer-format file in place. Preserve
             # exact bytes under a unique name before allowing a fresh history.

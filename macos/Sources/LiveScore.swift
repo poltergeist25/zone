@@ -47,6 +47,31 @@ final class LiveScoreStore:ObservableObject {
     }
 }
 
+/// Same cadence as the periodic chart schedule, but finite. A point stays drawable
+/// for five minutes, so ticking ends one final redraw after the newest point leaves
+/// the window (plus 2 s of slack for sampling gaps). With the camera off this stops
+/// an unchanged chart from redrawing forever. New readings restart it (see `epoch`).
+struct LiveScoreSchedule:TimelineSchedule {
+    let interval:Double
+    let until:Date?
+    init(points:[LiveScorePoint],interval:Double) {
+        self.interval=interval;until=points.last.map{$0.date.addingTimeInterval(302)}
+    }
+    /// Changes at least once per five minutes of readings, never per sample. A
+    /// reading after the schedule ended is always in a later epoch, which rebuilds
+    /// the timeline; during tracking, `until` already reaches the next epoch.
+    static func epoch(_ points:[LiveScorePoint])->Int? {
+        points.last.map{Int(floor($0.date.timeIntervalSinceReferenceDate/300))}
+    }
+    func entries(from start:Date,mode:TimelineScheduleMode)->UnfoldFirstSequence<Date> {
+        let end=until,step=interval
+        return sequence(first:start){date in
+            guard let end,date<end else{return nil}
+            return min(end,date.addingTimeInterval(step))
+        }
+    }
+}
+
 struct LiveScoreChart:View {
     @ObservedObject private var localization = ZoneLocalization.shared
     @ObservedObject var store:LiveScoreStore
@@ -65,7 +90,7 @@ struct LiveScoreChart:View {
                     Text("/ 100").font(.system(size:12)).foregroundStyle(.secondary)
                 }
             }
-            TimelineView(.periodic(from:.now,by:reduceMotion ? 1:1.0/3.0)) {timeline in
+            TimelineView(LiveScoreSchedule(points:store.points,interval:reduceMotion ? 1:1.0/3.0)) {timeline in
                 let now=timeline.date
                 Canvas {context,size in
                     func point(_ sample:LiveScorePoint,_ value:Double)->CGPoint {
@@ -110,7 +135,7 @@ struct LiveScoreChart:View {
                 .accessibilityElement(children:.ignore)
                 .accessibilityLabel(L("Live score chart, last five minutes"))
                 .accessibilityValue(store.historyDescription(at:now,inactiveStatus:inactiveStatus))
-            }.frame(maxHeight:.infinity)
+            }.id(LiveScoreSchedule.epoch(store.points)).frame(maxHeight:.infinity)
             HStack {
                 Text(L("Last 5 minutes"))
                 Spacer()

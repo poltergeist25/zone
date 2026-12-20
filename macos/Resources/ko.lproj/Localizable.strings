@@ -228,7 +228,6 @@
 "Your previous height and levels are restored." = "이전 기준 높이와 경계값을 복원했어요.";
 "Your saved setup is kept. Turn Camera on to finish setting your height." = "저장된 설정은 유지돼요. 카메라를 켜서 높이 설정을 마쳐 주세요.";
 "Your settings changed after the update was prepared." = "업데이트 준비 후 설정이 변경됐어요.";
-"Your video stays on this Mac." = "영상은 이 Mac 안에서만 처리돼요.";
 "Your zones are saved. Start the camera to resume with this setup." = "구간을 저장했어요. 이 설정으로 다시 시작하려면 카메라를 켜 주세요.";
 "Your zones are set. Monitoring continues while you use other apps." = "구간 설정이 끝났어요. 다른 앱을 사용하는 동안에도 추적을 계속해요.";
 "You’re in green" = "초록 구간이에요";
@@ -257,3 +256,7 @@
 "{0}m {1}s" = "{0}분 {1}초";
 "{0}s" = "{0}초";
 "© {0} Gramercy Systems Inc" = "© {0} Gramercy Systems Inc";
+"More reminders around {0}." = "{0}쯤 알림이 더 많습니다.";
+"{0} tracked · {1} of camera time untracked" = "추적 {0} · 카메라 사용 시간의 {1} 미추적";
+"Zone never records or broadcasts." = "Zone은 절대 녹화하거나 송출하지 않아요.";
+"As you work, Zone learns when your posture tends to slip, so you can notice habits worth changing. No logging, ratings or setup. Only small summaries stay on this computer: no footage, recordings or uploads." = "작업하는 동안 Zone이 자세가 무너지기 쉬운 때를 학습해, 바꿀 만한 습관을 알아차릴 수 있게 해요. 기록, 평가, 설정은 필요 없어요. 이 컴퓨터에는 작은 요약만 남고, 영상 저장·녹화·업로드는 없어요.";

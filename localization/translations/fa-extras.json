@@ -1,0 +1,21 @@
+{
+  "ui": {
+    "Language": "زبان",
+    "System default": "پیش‌فرض سیستم"
+  },
+  "web_ui": {
+    "language_label": "زبان",
+    "system_default": "پیش‌فرض سیستم",
+    "media_language_note": "ویدیوهای ضبط‌شده به زبان انگلیسی هستند و زیرنویس ترجمه‌شده دارند.",
+    "english_video_label": "ویدیوی انگلیسی",
+    "captions_label": "زیرنویس"
+  },
+  "film_caption": "حتی وقتی غرق کار می‌شوید.",
+  "installer": {
+    "DesktopShortcut": "ایجاد میان‌بر روی دسکتاپ",
+    "ReleaseCameraFailed": "نمی‌توان از Zone خواست دوربینش را آزاد کند. Zone را ببندید و دوباره تلاش کنید.",
+    "SafeUpdateFailed": "Zone به‌روزرسانی ایمن را تأیید نکرد. فایل‌های آن جایگزین نشده‌اند. Zone را ببندید و دوباره تلاش کنید.",
+    "OpenAfterUpdate": "Zone به‌روزرسانی شد. برای ادامه، آن را از Start باز کنید؛ تنظیمات شما ذخیره شده است.",
+    "CloseBeforeUninstall": "پیش از حذف نصب، Zone را ببندید تا دوربین و سابقهٔ آن با ایمنی آزاد شوند."
+  }
+}

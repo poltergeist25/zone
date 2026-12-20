@@ -9,3 +9,14 @@ The installer is per-user, does not auto-launch tracking on an ordinary install,
 Application camera frames stay local and are not recorded by Zone. Settings, calibration and daily progress are saved locally. Build/qualification scripts can fetch public dependencies and write synthetic test artifacts. Real Windows camera compatibility and performance must be checked on the intended device; synthetic tests do not establish those outcomes.
 
 See `licensing.md`, `source-manifest.json`, `runtime-notices/README.md`, and `../THIRD-PARTY.md`.
+
+## Beta 11 packaging
+
+From `windows/` on Windows 11 x64 with Python 3.12 and Inno Setup 6 (release compiler 6.7.1), use a disposable test account with no existing Zone install for installer qualification. Set `$runtime` to your authorized Visual C++ runtime directory.
+
+```powershell
+.\build.ps1 -Installer -OfficialRuntimeDirectory $runtime -Qualify
+Get-FileHash .\dist\Zone-1.0.0-beta.11-Windows-x64-Setup.exe -Algorithm SHA256
+```
+
+The installer defaults to English plus 50 translated choices. The script also produces `dist/Zone-1.0.0-beta.11-Dependency-Sources.zip`. Qualification exercises installation, update and uninstall. Without a certificate the outputs are unsigned. For redistribution, verify the final app and Setup signatures, timestamps, publisher and installed file hashes on Windows. These public instructions support local builds without access to the publisher's signing service.

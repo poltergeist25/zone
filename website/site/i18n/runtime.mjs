@@ -17,6 +17,17 @@ export function resolveLocale(requested, available = releasedLocales) {
       if (available.includes(wanted)) return wanted;
       continue;
     }
+    if (parts[0] === 'pa' || parts[0] === 'ur') {
+      // Explicit script wins: Gurmukhi Punjabi only (not Shahmukhi pa-Arab/pa-PK); Urdu in Arabic/Nastaliq script only.
+      const extension = parts.findIndex((part, index) => index > 0 && /^[a-z0-9]$/.test(part));
+      const core = extension < 0 ? parts : parts.slice(0, extension);
+      const script = core.slice(1).find(part => /^[a-z]{4}$/.test(part));
+      const wanted = parts[0] === 'pa' ? (script === 'guru' || (!script && !core.includes('pk')) ? 'pa-guru' : null)
+        : !script || script === 'arab' || script === 'aran' ? 'ur' : null;
+      const match = available.find(value => value.toLowerCase() === wanted);
+      if (match) return match;
+      continue;
+    }
     if (parts[0] === 'tl') {
       if (available.includes('fil')) return 'fil';
       continue;

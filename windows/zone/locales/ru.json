@@ -3,18 +3,6 @@
   "plural_rule": "russian",
   "direction": "ltr",
   "messages": {
-    "Language": {
-      "text": "Язык",
-      "context": "Settings: label and accessible name of the native UI-language picker. Choices are language autonyms, independent of catalog release approval."
-    },
-    "System default": {
-      "text": "Как в системе",
-      "context": "Language picker: follow the Windows user's language on each startup; use English if no approved complete matching catalog exists."
-    },
-    "Restart Zone to apply the language.": {
-      "text": "Перезапустите Zone, чтобы применить язык.",
-      "context": "Settings notice after persisting a changed language preference. Zone does not restart automatically; the change takes effect at the next start."
-    },
     " · Windows preview": {
       "text": " · Предпросмотр Windows",
       "context": "ui.py:313. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
@@ -243,6 +231,10 @@
       "text": "Недопустимый жёлтый или красный порог",
       "context": "core.py:123. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
     },
+    "Language": {
+      "text": "Язык",
+      "context": "Settings: label and accessible name of the native UI-language picker. Choices are language autonyms, independent of catalog release approval."
+    },
     "Last 5 minutes": {
       "text": "Последние 5 минут",
       "context": "ui.py:91. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
@@ -271,6 +263,10 @@
       "text": "dd MMM yyyy",
       "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
     },
+    "More reminders around {hour}.": {
+      "text": "Больше напоминаний около {hour}.",
+      "context": "progress_view.py: automatic Progress reminder-pattern summary. Descriptive only; preserve named placeholders. {hour} is a localized clock hour."
+    },
     "Next week": {
       "text": "Следующая неделя",
       "context": "progress_view.py:124. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
@@ -298,10 +294,6 @@
     "On": {
       "text": "Вкл.",
       "context": "ui.py:475. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-    },
-    "On this PC. Always private.": {
-      "text": "На этом ПК. Всегда конфиденциально.",
-      "context": "ui.py:363. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
     },
     "One person at a time": {
       "text": "По одному человеку",
@@ -355,6 +347,10 @@
       "text": "Перенастроить высоту",
       "context": "ui.py:730. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
     },
+    "Restart Zone to apply the language.": {
+      "text": "Перезапустите Zone, чтобы применить язык.",
+      "context": "Settings notice after persisting a changed language preference. Zone does not restart automatically; the change takes effect at the next start."
+    },
     "Resume": {
       "text": "Продолжить",
       "context": "ui.py:732. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
@@ -398,6 +394,10 @@
     "Strict": {
       "text": "Строго",
       "context": "ui.py:465. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "System default": {
+      "text": "Как в системе",
+      "context": "Language picker: follow the Windows user's language on each startup; use English if no approved complete matching catalog exists."
     },
     "The running Zone session could not be reached for updating.": {
       "text": "Не удалось связаться с работающим сеансом Zone для обновления.",
@@ -552,6 +552,10 @@
       "text": "{state}. {score}Нейтральный пунктир соединяет показания через время без отслеживания.",
       "context": "zone/ui.py:729. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
     },
+    "{tracked} tracked · {untracked} of camera time untracked": {
+      "text": "Отслежено: {tracked} · {untracked} времени камеры без отслеживания",
+      "context": "progress_view.py: automatic Progress reminder-pattern summary. Descriptive only; preserve named placeholders. {tracked} is a localized duration of eligible tracking; {untracked} a localized percent of camera-on time without an eligible face."
+    },
     "{value} seconds": {
       "text": "{value} секунд",
       "context": "zone/ui.py:530. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
@@ -583,6 +587,14 @@
     "— / 100": {
       "text": "— / 100",
       "context": "progress_view.py:81. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone never records or broadcasts.": {
+      "text": "Zone никогда не записывает и не транслирует.",
+      "context": "ui.py:378. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "As you work, Zone learns when your posture tends to slip, so you can notice habits worth changing. No logging, ratings or setup. Only small summaries stay on this computer: no footage, recordings or uploads.": {
+      "text": "Пока вы работаете, Zone узнаёт, когда ваша осанка обычно ухудшается, чтобы вы могли заметить привычки, которые стоит изменить. Без записей вручную, оценок и настройки. На этом компьютере остаются только краткие сводки: без видео, записей и загрузок.",
+      "context": "progress_view.py:179. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context. Explains existing automatic learning before the reminder-timing insight qualifies; do not promise changed reminders, faster results or medical benefit."
     }
   }
 }

@@ -8,7 +8,7 @@ import Foundation
     }
     static func near(_ a:Double?,_ b:Double,_ tolerance:Double=1e-6)->Bool {a.map{abs($0-b)<tolerance} ?? false}
     static func eastern(_ y:Int,_ m:Int,_ d:Int,_ h:Int,_ minute:Int=0,_ seconds:Double=0)->Date {
-        DailyProgressCalendar.calendar.date(from:DateComponents(year:y,month:m,day:d,hour:h,minute:minute))!.addingTimeInterval(seconds)
+        DailyProgressCalendar.calendar(in:TimeZone(identifier:"America/New_York")!).date(from:DateComponents(year:y,month:m,day:d,hour:h,minute:minute))!.addingTimeInterval(seconds)
     }
     // Engine defaults: yellow 0.6, red 1.0.
     static let green=0.2,yellow=0.8,red=1.4
@@ -17,7 +17,8 @@ import Foundation
         defer{try? FileManager.default.removeItem(at:directory)}
         var clock=eastern(2026,1,15,12)
         func makeStore(_ name:String,saveInterval:Double=30)->ProgressStore {
-            ProgressStore(url:directory.appendingPathComponent(name),now:{clock},saveInterval:saveInterval)
+            ProgressStore(url:directory.appendingPathComponent(name),now:{clock},saveInterval:saveInterval,
+                          clock:DailyProgressClock(timeZoneProvider:{TimeZone(identifier:"America/New_York")!}))
         }
         let base=eastern(2026,1,15,10)
         func at(_ seconds:Double)->Date {base.addingTimeInterval(seconds)}
@@ -89,7 +90,7 @@ import Foundation
         check(near(after?.hours[0].greenSeconds,0.4) && midnight.today.dateID=="2026-01-16","Post-midnight share lands on new day")
         check(midnight.days.map(\.dateID)==["2026-01-15","2026-01-16"],"Days are published in date order")
         // 04:59:59.5Z is 23:59:59.5 Eastern, a UTC day earlier than naive UTC grouping would suggest.
-        check(DailyProgressCalendar.dateID(Date(timeIntervalSince1970:1768539599.5))=="2026-01-15","Date IDs use Eastern wall time")
+        check(DailyProgressCalendar.dateID(Date(timeIntervalSince1970:1768539599.5),in:DailyProgressCalendar.calendar(in:TimeZone(identifier:"America/New_York")!))=="2026-01-15","Injected Eastern date differs from UTC")
 
         let fallBack=makeStore("fallback.json")
         let firstOne=eastern(2026,11,1,1,30)

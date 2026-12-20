@@ -1,5 +1,5 @@
 param([switch]$Qualify, [switch]$Installer, [string]$CertificateThumbprint, [string]$OfficialRuntimeDirectory,
-    [string[]]$InstallerLanguages = @('es', 'fr', 'de', 'pt-BR', 'ja', 'ko', 'zh-Hans', 'ar', 'he', 'it', 'zh-Hant', 'pl', 'id', 'tr', 'ru', 'nl', 'vi', 'hi', 'sv', 'uk', 'cs', 'th', 'ro', 'fi', 'da', 'nb', 'hu', 'el', 'pt-PT', 'bg', 'sk', 'hr', 'lt', 'sr-Latn', 'sr-Cyrl', 'sl', 'et', 'ms', 'lv', 'fil'),
+    [string[]]$InstallerLanguages = @('es', 'fr', 'de', 'pt-BR', 'ja', 'ko', 'zh-Hans', 'ar', 'he', 'it', 'zh-Hant', 'pl', 'id', 'tr', 'ru', 'nl', 'vi', 'hi', 'sv', 'uk', 'cs', 'th', 'ro', 'fi', 'da', 'nb', 'hu', 'el', 'pt-PT', 'bg', 'sk', 'hr', 'lt', 'sr-Latn', 'sr-Cyrl', 'sl', 'et', 'ms', 'lv', 'fil', 'bn', 'ur', 'ta', 'te', 'fa', 'mr', 'gu', 'kn', 'ml', 'pa-Guru'),
     [string]$InstallerTranslations = 'packaging/installer-translations.json')
 $ErrorActionPreference = 'Stop'
 if ($env:OS -ne 'Windows_NT') { throw 'Build this target on Windows.' }
@@ -103,13 +103,13 @@ if ($Installer) {
     & $compiler @compilerArguments packaging/Zone.iss
     if ($LASTEXITCODE -ne 0) { throw 'Installer compilation failed.' }
     if ($CertificateThumbprint) {
-        & ./packaging/sign-release.ps1 -CertificateThumbprint $CertificateThumbprint -Files dist/Zone-1.0.0-beta.1-Windows-x64-Setup.exe
+        & ./packaging/sign-release.ps1 -CertificateThumbprint $CertificateThumbprint -Files dist/Zone-1.0.0-beta.11-Windows-x64-Setup.exe
     }
-    & $python packaging/license_sources.py --verify-model assets/face_landmarker.task --output dist/Zone-1.0.0-beta.1-Dependency-Sources.zip --cache source-cache
+    & $python packaging/license_sources.py --verify-model assets/face_landmarker.task --output dist/Zone-1.0.0-beta.11-Dependency-Sources.zip --cache source-cache
     if ($LASTEXITCODE -ne 0) { throw 'Dependency source companion verification failed.' }
     if ($Qualify) {
         $installerEvidence = Join-Path $PSScriptRoot 'ci-evidence\installer'
-        & ./packaging/test-installer.ps1 -Installer dist/Zone-1.0.0-beta.1-Windows-x64-Setup.exe -Video ci-fixture/posture-motion.avi -Manifest ci-fixture/manifest.json -Output $installerEvidence
+        & ./packaging/test-installer.ps1 -Installer dist/Zone-1.0.0-beta.11-Windows-x64-Setup.exe -Video ci-fixture/posture-motion.avi -Manifest ci-fixture/manifest.json -Output $installerEvidence
         $installerReceipt = Join-Path $installerEvidence 'installer-report.json'
         if (-not (Test-Path $installerReceipt)) { throw 'Installer test produced no retained receipt.' }
         $installed = Get-Content $installerReceipt -Raw | ConvertFrom-Json
@@ -117,6 +117,6 @@ if ($Installer) {
         if ($installed.installedExecutableSha256 -ne $sha) { throw 'Installer tested a different application binary.' }
         if (Get-ChildItem dist/Zone -Filter 'opencv_videoio_ffmpeg*.dll' -Recurse) { throw 'Unused FFmpeg plugin was unexpectedly bundled.' }
     }
-    Get-FileHash dist/Zone-1.0.0-beta.1-Windows-x64-Setup.exe, dist/Zone-1.0.0-beta.1-Dependency-Sources.zip -Algorithm SHA256 | Format-List | Out-File ci-evidence/distribution-sha256.txt
+    Get-FileHash dist/Zone-1.0.0-beta.11-Windows-x64-Setup.exe, dist/Zone-1.0.0-beta.11-Dependency-Sources.zip -Algorithm SHA256 | Format-List | Out-File ci-evidence/distribution-sha256.txt
 }
 Write-Host 'Built Zone x64 candidate. Public signing remains separate; no Windows camera/CPU claim is inferred from fixture tests.'

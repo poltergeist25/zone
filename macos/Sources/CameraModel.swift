@@ -58,6 +58,10 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
     private let performance:TrackingPerformance
     private let store:PreferencesStore
     private var preferences=PosturePreferences()
+    /// Silent passive-learning sidecar (main thread). Never alters calibration, levels or delay.
+    let learner:PassiveLearner
+    private var learningFaceFresh=false
+    private var learningHour:(until:Double,hour:Int,day:String,generation:Int)=(-1,0,"",-1)
     private let seatedDetector=SeatedPoseDetector()
     private let analysisFrames=AnalysisFrames()
     private let motionGate=FaceMotionGate()
@@ -73,6 +77,16 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
     func setMessage(_ value:ZoneMessage) {messageSource=value}
     @Published var stage="idle"
     @Published var capturing=false
+    /// Frame-clock time of the first observation in this capture attempt; bounds the attempt.
+    private var captureStartedAt:Double?
+    /// Keeps the retry instruction visible after a timed-out capture until the next attempt.
+    private var captureNeedsRetry=false
+    /// One-shot: Reset height pressed while the camera was not running. The capture
+    /// begins on the first observation once the camera is ready. Never set on launch.
+    private var captureWhenReady=false
+    /// A stable window may finish one sample late; a whole attempt (movement or a lost face) ends here.
+    static let captureGrace=1.0
+    static let captureAttemptLimit=10.0
     @Published var progress=0.0
     @Published var score:Double?
     @Published var warningProgress=0.0
@@ -110,6 +124,7 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
         self.updateResumeStore=UpdateResumeStore(directory:store.url.deletingLastPathComponent(),build:updateBuild ?? (Bundle.main.object(forInfoDictionaryKey:"CFBundleVersion") as? String ?? "development"))
         self.performance=TrackingPerformance(directory:store.url.deletingLastPathComponent())
         self.progressStore=ProgressStore(url:store.url.deletingLastPathComponent().appendingPathComponent("daily-progress.json"))
+        self.learner=PassiveLearner(store:PassiveLearningStore(url:store.url.deletingLastPathComponent().appendingPathComponent("learning.json")))
         super.init()
         do {
             if let saved=try store.load() {preferences=saved;redAlertEnabled=saved.resolvedRedAlertEnabled;liveChartMotion=saved.resolvedLiveChartMotion;menuBarStyle=saved.resolvedMenuBarStyle;edgeEffectStyle=saved.edgeEffectStyle ?? .tide;reminderMode=saved.reminderMode == .menuBar ? .menuBar:.smoke;smokeDepth=saved.resolvedSmokeDepth;selectedID=saved.selectedCameraID ?? "";delay=saved.delay;yellow=saved.yellow;red=saved.red;language=saved.language}
@@ -166,15 +181,15 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
             else if !active && !loading {start()}
         } else if active || loading {stop()}
     }
-    func start() {startCamera(resumeSaved:true)}
+    func start() {captureWhenReady=false;startCamera(resumeSaved:true)}
     private func startCamera(resumeSaved:Bool) {
         guard !active && !loading else{return}
         updatePausedSession=false;updateResumeStarter=nil;updateAuthorizationOverride=nil;updateAvailabilityOverride=nil
         resetSubject();generation=runToken.advance(); let token=generation; warningProgress=0;loading=true; messageSource=LM("Waiting for camera permission…")
         let proceed: (Bool)->Void={ [weak self] allowed in DispatchQueue.main.async {
             guard let self,token==self.generation else{return}
-            guard allowed else { self.loading=false; self.state="error"; self.messageSource=LM("Allow Zone in System Settings → Privacy & Security → Camera, then try again."); return }
-            guard let device=Self.devices().first(where:{$0.uniqueID==self.selectedID}) else {self.loading=false;self.state="error";self.messageSource=LM("Choose an available camera, then start again.");return}
+            guard allowed else { self.captureWhenReady=false; self.loading=false; self.state="error"; self.messageSource=LM("Allow Zone in System Settings → Privacy & Security → Camera, then try again."); return }
+            guard let device=Self.devices().first(where:{$0.uniqueID==self.selectedID}) else {self.captureWhenReady=false;self.loading=false;self.state="error";self.messageSource=LM("Choose an available camera, then start again.");return}
             self.messageSource=LM("Opening \(device.localizedName)…")
             self.queue.async { [weak self] in
                 guard let self,self.runToken.accepts(token) else{return}
@@ -206,6 +221,7 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
                         self.activity=ProcessInfo.processInfo.beginActivity(options:[.userInitiatedAllowingIdleSystemSleep],reason:"On-device posture tracking while you work")
                         if resumeSaved,let saved=self.preferences.calibration(for:device.uniqueID),self.engine.restoreValidated(baseline:saved.poseFeatures,yellow:saved.yellow,red:saved.red,delay:self.delay) {
                             self.yellow=saved.yellow;self.red=saved.red;self.stage="monitoring";self.paused=false;self.score=nil;self.alerts.hide()
+                            self.attachLearning(.resume)
                             self.messageSource=LM("Resumed your saved zones. Keep your camera and seating setup in the same position.")
                         } else {self.yellow=PosturePreferences.newYellow;self.red=PosturePreferences.newRed;self.messageSource=LM("Sit at a comfortable height. Set it once, then adjust the two levels on your meter.")}
                     }
@@ -219,8 +235,10 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
         }
     }
     func stop(_ explanation:ZoneMessage=LM("Camera off. Start whenever you’re ready.")) {
+        captureWhenReady=false
         updatePausedSession=false;updateResumeStarter=nil;updateAuthorizationOverride=nil;updateAvailabilityOverride=nil
         progressStore.record(score:nil,yellow:yellow,red:red,eligible:false);progressStore.flush();liveScore.interrupt()
+        learner.endSession()
         resetSubject();generation=runToken.advance();active=false;loading=false;engine.reset();sampler.reset();alerts.hide()
         pauseUntil=nil;lossSince=nil;reacquiredSince=nil;awaitingReacquisition=false;setupCheck.reset();setupCheckPhase="lower"
         previousCalibration=nil;canUndoHeightReset=false;reviewThresholds=nil;refreshSavedState()
@@ -265,6 +283,7 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
         if snapshot.mode == .paused {
             guard engine.restoreValidated(baseline:saved.poseFeatures,yellow:saved.yellow,red:saved.red,delay:delay) else{return}
             yellow=saved.yellow;red=saved.red;active=true;paused=true;stage="monitoring";state="paused";engine.pause()
+            attachLearning(.resume)
             pauseUntil=snapshot.pauseUntilUnix.map{Date(timeIntervalSince1970:$0)}
             updatePausedSession=true;updateResumeStarter=startCameraAction;updateAuthorizationOverride=cameraAuthorized;updateAvailabilityOverride=cameraAvailable
             messageSource=LM("Camera paused. Resume when you’re ready.");pollPause();return
@@ -337,6 +356,7 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
         captureInfo["tracker_path"]=seatedDetector.lastPath
         captureInfo["tracker_full_passes"]=seatedDetector.fullPasses
         captureInfo["tracker_faces"]=seatedDetector.lastFaceCount
+        let singleFaceFresh=seatedDetector.lastFaceCount==1 && now-seatedDetector.lastFullPassTime<=PassiveLearningConstants.faceFreshness
         captureInfo["tracker_decision"]=seatedDetector.lastDecision
         captureInfo["features_valid"]=features != nil
         captureInfo["tracker_seed_failures"]=seatedDetector.seedFailureCounts
@@ -356,6 +376,7 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
             self.trackingGuidance=guidance
             if publishesLandmarks,self.landmarks != points {self.landmarks=points}
             if self.frameAspect != aspect {self.frameAspect=aspect}
+            self.learningFaceFresh=singleFaceFresh
             self.receive(features,at:now,loss:loss)
             captureInfo["reacquiring"]=self.awaitingReacquisition
             captureInfo["analysis_age_seconds"]=ProcessInfo.processInfo.systemUptime-self.lastAnalysisTime
@@ -374,6 +395,7 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
             performance.record(valid:eligible,band:state,at:now)
             progressStore.record(score:score,yellow:yellow,red:red,eligible:eligible)
             liveScore.record(deviation:score,yellow:yellow,red:red,eligible:eligible)
+            observeLearning(at:now,loss:loss,eligible:eligible)
         }
         if fromCameraFrame {lastAnalysisTime=now}
         let value=candidate?.valid == true ? candidate:nil
@@ -381,6 +403,11 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
         if value != nil {lastFrame=now}
         pose=value;if hasPose != (value != nil) {hasPose=value != nil}
         guard !paused else{return}
+        if captureWhenReady && active && stage=="green" && !capturing {captureWhenReady=false;beginCapture()}
+        if capturing && stage=="green" {
+            if captureStartedAt == nil {captureStartedAt=now}
+            if captureTimedOut(at:now) {return}
+        }
         if value==nil {
             if loss == .bottom,(monitoring || stage=="review"),let held=engine.holdBottomExit(at:now) {
                 bottomExitHeld=true;awaitingReacquisition=false;reacquiredSince=nil;lossSince=nil
@@ -418,10 +445,7 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
         if stage=="green" && capturing {
             let result=engine.update(value,at:now);progress=result.progress
             if result.calibrated {
-                queue.async { [weak self] in
-                    guard let self else{return};self.analysisInterval=1.0/3.0
-                    if let device=(self.session.inputs.first as? AVCaptureDeviceInput)?.device {try? self.configureCaptureRate(device)}
-                }
+                endCalibrationBurst();captureStartedAt=nil
                 if engine.baseline?.landmarkHeight != nil {yellow=PosturePreferences.newYellow;red=PosturePreferences.newRed}
                 capturing=false;progress=0;stage="review";score=0;state="inside"
                 setupCheck.reset();setupCheckPhase="lower";reviewThresholds=(yellow,red)
@@ -435,9 +459,8 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
                 if state != result.state {state=result.state}
                 if score != result.score {score=result.score}
                 if warningProgress != result.alertProgress {warningProgress=result.alertProgress}
-                // Deep green needs fewer observations; approach to a boundary and
-                // all warning/recovery states keep the original fast cadence.
-                let interval=result.state=="inside" && (result.score ?? yellow)<yellow*0.65 ? 0.4:1.0/3.0
+                // Cadence reads the uncorrected score, never the learned live estimate.
+                let interval=AnalysisCadence.monitoringInterval(state:result.state,rawScore:result.rawScore,yellow:yellow)
                 let baseline=engine.baseline,yellow=self.yellow,red=self.red
                 queue.async { [weak self] in
                     self?.analysisInterval=interval
@@ -458,16 +481,46 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
                 }
             }
 
-        } else {state="ready";messageSource=LM("Sit comfortably, then set your height. That’s the only capture.")}
+        } else {state="ready";if !captureNeedsRetry {messageSource=LM("Sit comfortably, then set your height. That’s the only capture.")}}
     }
     func capture() {
-        guard active,hasPose,stage=="green" else{return}
+        guard active,hasPose,stage=="green",!capturing else{return}
+        captureWhenReady=false;beginCapture()
+    }
+    /// Set height and Reset height both land here. The face may still be arriving;
+    /// the three seconds start at the first usable observation, never from a guess.
+    private func beginCapture() {
         resetSubject();engine.calibrate()
         queue.async { [weak self] in
             guard let self else{return};self.analysisInterval=0.1
             if let device=(self.session.inputs.first as? AVCaptureDeviceInput)?.device {try? self.configureCaptureRate(device,calibrating:true)}
         }
-        capturing=true;progress=0
+        capturing=true;progress=0;captureStartedAt=nil;captureNeedsRetry=false
+    }
+    /// The calibration burst never outlives its capture (success, timeout, reset or undo).
+    private func endCalibrationBurst() {
+        queue.async { [weak self] in
+            guard let self else{return};self.analysisInterval=1.0/3.0
+            if let device=(self.session.inputs.first as? AVCaptureDeviceInput)?.device {try? self.configureCaptureRate(device)}
+        }
+    }
+    /// Wall-clock countdown of the current stable window, not inference ticks.
+    /// It restarts only when the engine restarts the three seconds after movement.
+    func captureCountdown(at now:Double)->(progress:Double,seconds:Int) {
+        guard capturing,now.isFinite,let start=engine.calibrationWindowStart,now>=start else{return (0,3)}
+        let elapsed=min(3,now-start)
+        return (elapsed/3,max(1,Int(ceil(3-elapsed))))
+    }
+    /// A capture that cannot finish says so instead of holding on 1. No height is
+    /// saved; the prior height and Go back stay available, and Set my height retries.
+    private func captureTimedOut(at now:Double)->Bool {
+        guard let started=captureStartedAt,now>=started else{return false}
+        let windowOverdue=engine.calibrationWindowStart.map{now-$0 >= 3+Self.captureGrace} ?? false
+        guard windowOverdue || now-started >= Self.captureAttemptLimit else{return false}
+        engine.reset();endCalibrationBurst()
+        capturing=false;progress=0;captureStartedAt=nil;score=nil;captureNeedsRetry=true
+        messageSource=LM("Camera analysis interrupted. Keep your face visible and try again.")
+        return true
     }
     func restartSetup() {
         let needsStart=updatePausedSession,starter=updateResumeStarter
@@ -478,19 +531,30 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
         canUndoHeightReset=previousCalibration != nil
         resetSubject();yellow=PosturePreferences.newYellow;red=PosturePreferences.newRed
         pose=nil;hasPose=false;lossSince=nil;reacquiredSince=nil;awaitingReacquisition=false
+        let wasCapturing=capturing
         engine.reset();sampler.reset();alerts.hide();warningProgress=0;stage="green";capturing=false;paused=false;pauseUntil=nil;progress=0;score=nil
-        setupCheck.reset();setupCheckPhase="lower";reviewThresholds=nil
+        setupCheck.reset();setupCheckPhase="lower";reviewThresholds=nil;captureStartedAt=nil;captureNeedsRetry=false
         messageSource=LM("Set your comfortable height again. Your saved height is kept until you finish.")
-        if needsStart {if let starter{starter()}else{startCamera(resumeSaved:false)}}
+        captureWhenReady=false
+        // Reset height and Set my height again go straight into the three-second capture;
+        // from a paused update session it continues once the restarted camera is ready.
+        if needsStart {captureWhenReady=true;if let starter{starter()}else{startCamera(resumeSaved:false)}}
+        else if active {beginCapture()}
+        else if wasCapturing {endCalibrationBurst()}
     }
     func undoHeightReset() {
         guard let saved=previousCalibration,saved.cameraID==selectedID,
               engine.restoreValidated(baseline:saved.poseFeatures,yellow:saved.yellow,red:saved.red,delay:delay) else{return}
-        resetSubject();hasPose=false;pose=nil;yellow=saved.yellow;red=saved.red;capturing=false;progress=0;score=nil;warningProgress=0
+        if capturing {endCalibrationBurst()}
+        captureWhenReady=false
+        resetSubject();hasPose=false;pose=nil;yellow=saved.yellow;red=saved.red;capturing=false;progress=0;score=nil;warningProgress=0;captureStartedAt=nil
         paused=false;pauseUntil=nil;stage=active ? "monitoring":"idle";state=active ? "ready":"idle"
         previousCalibration=nil;canUndoHeightReset=false;setupCheck.reset();setupCheckPhase="lower";reviewThresholds=nil
         setCapturePaused(false)
         alerts.hide();messageSource=LM("Your previous height and levels are restored.");persistSettings()
+        // Undo is only possible before a new height commits, so the learning epoch was
+        // never replaced: re-attach keeps it. A committed reset already minted a new epoch.
+        attachLearning(.resume)
     }
     func back() {
         restartSetup()
@@ -513,6 +577,8 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
             return
         }
         previousCalibration=nil;canUndoHeightReset=false;reviewThresholds=nil
+        // A completed ordinary height setup always starts a fresh learning epoch.
+        attachLearning(.newEpoch)
         messageSource=LM("Your zones are set. Monitoring continues while you use other apps.")
     }
     private func refreshSetupCheckThresholds() {
@@ -527,6 +593,7 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
         engine.delay=delay
         if PostureEngine.validThresholds(yellow:yellow,red:red) {engine.yellowThreshold=yellow;engine.redThreshold=red}
         engine.clearTiming();warningProgress=0;alerts.hideReminder()
+        learner.updateLevels(yellow:yellow)
         let baseline=engine.baseline,yellow=self.yellow,red=self.red
         queue.async { [weak self] in self?.seatedDetector.setReference(baseline:baseline,yellow:yellow,red:red) }
         persistSettings()
@@ -594,6 +661,49 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
     func setLiveChartMotion(_ motion:LiveChartMotion) {
         guard liveChartMotion != motion else{return}
         liveChartMotion=motion;persistSettings()
+    }
+    enum LearningAttach {case resume,newEpoch,undo}
+    /// Learning follows the saved calibration automatically; nothing is asked of the user.
+    private func attachLearning(_ mode:LearningAttach) {
+        guard let saved=preferences.calibration(for:selectedID) else{return}
+        let compat=PassiveMath.compat(cameraID:selectedID,calibration:saved)
+        let wall=Date().timeIntervalSince1970
+        switch mode {
+        case .resume:learner.attach(compat:compat,calibration:saved.landmarkHeight,yellow:yellow,wall:wall)
+        case .newEpoch:learner.beginNewEpoch(compat:compat,calibration:saved.landmarkHeight,yellow:yellow,wall:wall)
+        case .undo:learner.undoReset(compat:compat,calibration:saved.landmarkHeight,yellow:yellow,wall:wall)
+        }
+        DailyProgressClock.shared.refresh(at:Date(timeIntervalSince1970:wall),force:true)
+        learner.setHourTimeZone(DailyProgressClock.shared.calendar.timeZone.identifier)
+        learningHour.until = -1
+        // Disabled until controlled evidence qualifies it; baseline decisions otherwise.
+        engine.reliability=PostureEngine.candidateQualified ? learner.candidateReliability(atWall:wall):nil
+        engine.movement=learner.movement
+    }
+    private func observeLearning(at now:Double,loss:FaceLossReason,eligible:Bool) {
+        defer {learningFaceFresh=false}
+        guard active,monitoring,!paused,let baseline=engine.baseline,learner.active != nil else {learner.interrupt();return}
+        let wall=Date().timeIntervalSince1970
+        if wall>=learningHour.until || wall<learningHour.until-60 || learningHour.generation != DailyProgressClock.shared.generation {
+            let date=Date(timeIntervalSince1970:wall)
+            DailyProgressClock.shared.refresh(at:date)
+            let calendar=DailyProgressClock.shared.calendar
+            learner.setHourTimeZone(calendar.timeZone.identifier)
+            let interval=calendar.dateInterval(of:.hour,for:date)
+            var until=min(interval?.end.timeIntervalSince1970 ?? wall+60,wall+60)
+            if let transition=DailyProgressClock.shared.nextTransition,transition>date {until=min(until,transition.timeIntervalSince1970)}
+            learningHour=(until,calendar.component(.hour,from:date),DailyProgressCalendar.dateID(date,in:calendar),DailyProgressClock.shared.generation)
+        }
+        let category:PassiveCategory
+        if eligible {category = .eligible}
+        else {switch loss {case .bottom:category = .bottom;case .side:category = .side;case .ambiguous:category = .ambiguous;case .cameraStale:category = .stale;case .unknown:category = pose==nil ? .noFace:.unknown}}
+        let band=["inside":0,"yellow":1,"outside":2,"alert":3][state] ?? 0
+        let live=eligible ? pose:nil
+        learner.observe(PassiveSample(mono:now,wall:wall,hour:learningHour.hour,dayID:learningHour.day,category:category,band:band,
+                                      singleFaceFresh:learningFaceFresh,landmarks:live?.heightLandmarks,
+                                      deviation:live.map{PostureEngine.deviation($0,from:baseline)}))
+        // Snapshot refreshed by the learner at most every 30s; applies from the next frame.
+        engine.movement=learner.movement
     }
     private func persistSettings(includeConfirmedBaseline:Bool=false) {
         preferences.liveChartMotion=liveChartMotion.rawValue

@@ -460,7 +460,6 @@
 /* UpdateResume.swift:89 */
 "Your settings changed after the update was prepared." = "Your settings changed after the update was prepared.";
 /* PostureZoneApp.swift:122 */
-"Your video stays on this Mac." = "Your video stays on this Mac.";
 /* CameraModel.swift:111 */
 "Your zones are saved. Start the camera to resume with this setup." = "Your zones are saved. Start the camera to resume with this setup.";
 /* CameraModel.swift:506 */
@@ -517,3 +516,7 @@
 "{0}s" = "{0}s";
 /* PostureZoneApp.swift:36 */
 "© {0} Gramercy Systems Inc" = "© {0} Gramercy Systems Inc";
+"More reminders around {0}." = "More reminders around {0}.";
+"{0} tracked · {1} of camera time untracked" = "{0} tracked · {1} of camera time untracked";
+"Zone never records or broadcasts." = "Zone never records or broadcasts.";
+"As you work, Zone learns when your posture tends to slip, so you can notice habits worth changing. No logging, ratings or setup. Only small summaries stay on this computer: no footage, recordings or uploads." = "As you work, Zone learns when your posture tends to slip, so you can notice habits worth changing. No logging, ratings or setup. Only small summaries stay on this computer: no footage, recordings or uploads.";

@@ -6,17 +6,7 @@ menu shortcut, and offers an unchecked desktop shortcut. It creates no service,
 startup task, camera permission request or automatic camera session. Uninstall
 leaves `%LOCALAPPDATA%\Gramercy Systems\Zone Windows` intact.
 
-Build integration, from the Windows target directory:
-
-```powershell
-& $python packaging/prepare.py --prepare --notices packaging/generated-notices
-# PyInstaller options, in addition to existing options:
-# --icon packaging/zone.ico --version-file packaging/version_info.txt
-# --add-data 'packaging/generated-notices;licenses'
-& $python packaging/prepare.py --manifest dist/Zone
-& 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe' packaging/Zone.iss
-& packaging/test-installer.ps1 -Installer dist/Zone-1.0.0-Windows-x64-Setup.exe -Video ci-fixture/posture-motion.avi -Manifest ci-fixture/manifest.json -Output ci-evidence/installer
-```
+Use the [Beta 11 packaging instructions](RELEASE.md) for a complete build including the localized installer and isolated qualification. The script generates version resources, stages the runtime and prepares a manifest before invoking Inno Setup.
 
 Use the existing runner's Inno Setup compiler if present; do not silently download
 an unverified compiler or purchase a signing service. The generated ICO, version

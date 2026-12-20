@@ -16,7 +16,7 @@ def fixture_catalog(language):
     catalog["language"] = language
     rule, categories = i18n.PLURAL_RULES[language]
     catalog["plural_rule"] = rule
-    catalog["direction"] = "rtl" if language in ("ar", "he") else "ltr"
+    catalog["direction"] = "rtl" if language in ("ar", "he", "ur", "fa") else "ltr"
     for key, entry in catalog["messages"].items():
         if "forms" in entry:
             entry["forms"] = {category: category + " " + key for category in categories}
@@ -66,7 +66,7 @@ class LanguageSettingsTests(unittest.TestCase):
             for tag in tags:
                 loaded = i18n.configure_language(tag, system_language="en", root=root)
                 self.assertEqual(loaded.language, tag)
-                self.assertEqual(loaded.direction, "rtl" if tag in ("ar", "he") else "ltr")
+                self.assertEqual(loaded.direction, "rtl" if tag in ("ar", "he", "ur", "fa") else "ltr")
                 with patch.object(Path, "read_text", side_effect=AssertionError("lookup did filesystem IO")):
                     for _ in range(10):
                         self.assertEqual(i18n.t("Language"), "QA " + tag)
@@ -103,7 +103,7 @@ class LanguageSettingsTests(unittest.TestCase):
                 (root / "languages.json").write_text(json.dumps({"approved": ["en", tag]}))
                 (root / (tag + ".json")).write_text(json.dumps(catalog))
                 self.assertEqual(i18n.Catalog(tag.lower(), root).language, tag)
-                self.assertEqual(i18n.check_released_catalogs(root), (2, 144))
+                self.assertEqual(i18n.check_released_catalogs(root), (2, 147))  # +1 automatic-learning explanation; privacy footer replaced
                 catalog["language"] = tag.lower()
                 (root / (tag + ".json")).write_text(json.dumps(catalog))
                 self.assertEqual(i18n.Catalog(tag, root).language, "en")
@@ -115,13 +115,14 @@ class LanguageSettingsTests(unittest.TestCase):
     def test_picker_ids_and_autonyms(self):
         self.assertEqual([tag for tag, _ in i18n.LANGUAGE_CHOICES],
                          ["en", "es", "fr", "de", "pt-BR", "ja", "ko", "zh-Hans", "ar", "he",
-                          "it", "zh-Hant", "pl", "id", "tr", "ru", "nl", "vi", "hi", "sv", "uk", "cs", "th", "ro", "fi", "da", "nb", "hu", "el", "pt-PT", "bg", "sk", "hr", "lt", "sr-Latn", "sr-Cyrl", "sl", "et", "ms", "lv", "fil"])
+                          "it", "zh-Hant", "pl", "id", "tr", "ru", "nl", "vi", "hi", "sv", "uk", "cs", "th", "ro", "fi", "da", "nb", "hu", "el", "pt-PT", "bg", "sk", "hr", "lt", "sr-Latn", "sr-Cyrl", "sl", "et", "ms", "lv", "fil",
+                          "bn", "ur", "ta", "te", "fa", "mr", "gu", "kn", "ml", "pa-Guru"])
         self.assertEqual(dict(i18n.LANGUAGE_CHOICES)["ar"], "العربية")
         self.assertEqual(dict(i18n.LANGUAGE_CHOICES)["he"], "עברית")
 
     def test_only_three_new_english_keys(self):
         messages = i18n.Catalog().messages
-        self.assertEqual(len(messages), 144)
+        self.assertEqual(len(messages), 147)  # +1 automatic-learning explanation; privacy footer replaced
         for key in ("Language", "System default", "Restart Zone to apply the language."):
             self.assertEqual(messages[key]["text"], key)
             self.assertTrue(messages[key]["context"])
@@ -235,7 +236,7 @@ class LanguageSettingsTests(unittest.TestCase):
                 forms["invented"] = "{count} seconds"
                 with self.assertRaisesRegex(ValueError, "every supported category"):
                     i18n.validate_catalog(broken, english, complete=True, language=tag)
-            self.assertEqual(i18n.check_released_catalogs(root), (41, 144))
+            self.assertEqual(i18n.check_released_catalogs(root), (51, 147))  # +1 automatic-learning explanation; privacy footer replaced
 
     def test_invalid_registry_catalog_and_direction_fail_closed(self):
         english = fixture_catalog("en")

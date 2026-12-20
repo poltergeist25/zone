@@ -53,6 +53,8 @@ enum ProgressTimeline {
 struct ProgressViewPanel:View {
     @ObservedObject private var localization = ZoneLocalization.shared
     @ObservedObject var store:ProgressStore
+    /// Read on the existing minute refresh; never published per frame.
+    var learner:PassiveLearner?=nil
     @State private var selectedID:String?
     @State private var weekOffset=0
     var body:some View {
@@ -105,6 +107,16 @@ struct ProgressViewPanel:View {
             }
             Text(L("Score uses tracked time only. Pauses and time away are excluded."))
                 .font(.system(size:11)).foregroundStyle(forest.opacity(0.65))
+            if let pattern=learner?.progressPattern(timeZone:DailyProgressCalendar.calendar.timeZone.identifier) {
+                let direction=Text(L("More reminders around \(ProgressTimeline.hourLabel(pattern.hour)).")).foregroundStyle(forest.opacity(0.8))
+                let exposure=Text(L("\(ProgressTimeline.duration(pattern.trackedSeconds)) tracked · \(ProgressTimeline.percent(pattern.untrackedFraction)) of camera time untracked")).foregroundStyle(forest.opacity(0.55))
+                (direction+Text(verbatim:"  ")+exposure)
+                    .font(.system(size:11)).fixedSize(horizontal:false,vertical:true)
+            } else {
+                // Explains the existing automatic reminder-timing insight until enough reliable history qualifies.
+                Text(L("As you work, Zone learns when your posture tends to slip, so you can notice habits worth changing. No logging, ratings or setup. Only small summaries stay on this computer: no footage, recordings or uploads."))
+                    .font(.system(size:11)).foregroundStyle(forest.opacity(0.55)).fixedSize(horizontal:false,vertical:true)
+            }
         }.padding(.horizontal,32).padding(.vertical,18)
             .frame(maxWidth:.infinity,alignment:.topLeading).foregroundStyle(forest)
     }

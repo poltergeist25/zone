@@ -99,7 +99,6 @@
 "Next week" = "下周";
 "Three ways to feel your green, yellow and red. Try them over your actual desktop." = "三种方式呈现绿、黄、红状态。可直接在桌面上体验。";
 "Tracking measures how far your face drops below your comfortable height." = "追踪会测量面部低于舒适参考高度的程度。";
-"Your video stays on this Mac." = "视频仅在此 Mac 上处理。";
 "Update installed. Your saved camera setup could not be restored. Choose your camera and set your height." = "更新已安装，但无法恢复摄像头设置。请选择摄像头并设置高度。";
 "Stop the camera and quit Zone (⌘Q)" = "停止摄像头并退出 Zone（⌘Q）";
 "A little lower. Come back toward your line." = "稍微低了一点，请回到参考线附近。";
@@ -257,3 +256,7 @@
 "COMFORTABLE" = "舒适";
 "Language" = "语言";
 "System default" = "跟随系统";
+"More reminders around {0}." = "{0}左右提醒较多。";
+"{0} tracked · {1} of camera time untracked" = "已追踪 {0} · 摄像头时间中 {1} 未追踪";
+"Zone never records or broadcasts." = "Zone 绝不录制或外传画面。";
+"As you work, Zone learns when your posture tends to slip, so you can notice habits worth changing. No logging, ratings or setup. Only small summaries stay on this computer: no footage, recordings or uploads." = "你工作时，Zone 会了解你的坐姿通常在什么时候走样，帮你发现值得改变的习惯。无需记录、评分或设置。只有简短摘要保存在这台电脑上：不保存画面，不录制，不上传。";

@@ -54,6 +54,8 @@ final class SeatedPoseDetector {
     private var verifiedBand:Int?
     private(set) var fullPasses=0
     private(set) var lastFaceCount=0
+    /// Time of the last full Vision pass; the patch path does not refresh face count.
+    private(set) var lastFullPassTime = -Double.infinity
     private(set) var seedFailureCounts:[String:Int]=[:]
     private(set) var patchPasses=0
     private(set) var lastPath="full"
@@ -127,7 +129,7 @@ final class SeatedPoseDetector {
         request.inputFaceObservations=nil
         try handler.perform([request]);fullPasses += 1;lastPath="full"
         let faces=(request.results ?? []).filter {$0.confidence >= 0.7}
-        lastFaceCount=faces.count
+        lastFaceCount=faces.count;lastFullPassTime=now
         let result=select(faces,aspect:aspect,at:now)
         verifiedBand=band(result.features)
         return result

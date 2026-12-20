@@ -1,0 +1,167 @@
+/* C1, selected direction: plum + apricot/orange, Fraunces display, Manrope body. */
+@font-face { font-family: "Manrope"; src: url("assets/Manrope.ttf") format("truetype"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url("assets/Fraunces.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+
+:root {
+  --plum: #2b1630; --plum-deep: #1f1029; --plum-soft: #e3cbd8;
+  --apricot: #ffe2c9; --apricot-light: #fff4ea; --orange: #ff9a5a; --orange-hover: #ffb07c; --orange-ink: #2b1100;
+  /* How far the dashboard rises into the photo hero (BC2's integrated composition). */
+  --overlap: clamp(120px, 15vw, 220px);
+  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 40px; --s6: 48px; --s8: 64px; --s10: 80px; --s12: 96px;
+  --display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --body: "Manrope", "Segoe UI", -apple-system, system-ui, sans-serif;
+  /* No handwriting face is bundled: use the platform's own hand faces, never a CDN. */
+  --hand: "Bradley Hand", "Noteworthy", "Segoe Print", "Ink Free", "Comic Neue", cursive;
+}
+/* Scripts outside Fraunces/Manrope coverage use the platform's own faces, never faux glyph mixing. */
+:root:is(:lang(ja), :lang(ko), :lang(zh-Hans), :lang(zh-Hant), :lang(ar), :lang(he), :lang(hi), :lang(th)) {
+  --hand: var(--body);
+  --display: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "PingFang SC", "PingFang TC", "Microsoft YaHei", "Malgun Gothic", "Geeza Pro", "Noto Sans", sans-serif;
+  --body: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "PingFang SC", "PingFang TC", "Microsoft YaHei", "Malgun Gothic", "Geeza Pro", "Noto Sans", sans-serif;
+}
+body { margin: 0; font-family: var(--body); font-size: 18px; line-height: 1.55; color: var(--plum); background: var(--plum-deep); }
+.wrap { width: min(1200px, 100% - 2 * var(--s4)); margin-inline: auto; }
+.skip { position: absolute; inset-inline-start: var(--s2); top: -100px; z-index: 60; background: #fff; color: var(--plum); padding: 12px 16px; border-radius: 8px; }
+.skip:focus { top: 48px; }
+
+/* ---------- Hero ---------- */
+.hero { position: relative; isolation: isolate; color: #fff; background: var(--plum-deep); overflow: hidden; }
+.hero-photo { position: absolute; inset: 0; z-index: -2; }
+/* Photographic presentation, not a window: slightly lower contrast and saturation and a hair of lens softness.
+   CSS only; the source pixels are unchanged. */
+.hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 40%; filter: saturate(.84) contrast(.9) brightness(.97) blur(.35px); }
+/* The plum veil and a soft vignette cover the whole frame; the left and bottom gradients still carry the type. */
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background:
+  radial-gradient(ellipse 85% 90% at 62% 42%, rgba(31,16,41,0) 45%, rgba(31,16,41,.38) 100%),
+  linear-gradient(rgba(43,22,48,.2), rgba(43,22,48,.2)),
+  linear-gradient(180deg, rgba(31,16,41,.72) 0, rgba(31,16,41,0) 160px),
+  linear-gradient(90deg, rgba(31,16,41,.9) 0%, rgba(31,16,41,.62) 38%, rgba(31,16,41,0) 64%),
+  linear-gradient(0deg, var(--plum-deep) 0, rgba(31,16,41,.85) 120px, rgba(31,16,41,0) 300px); }
+.top { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); padding-block: var(--s3); }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: #fff; font-family: "Manrope", var(--body); font-weight: 700; font-size: 22px; letter-spacing: -.02em; text-decoration: none; }
+.brand .mark { width: 28px; height: 28px; color: var(--apricot); }
+.top nav { display: flex; align-items: center; gap: var(--s1); }
+.top nav a { color: #fff; text-decoration: none; font-weight: 600; font-size: 16px; padding: 10px 12px; border-radius: 999px; }
+.top nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+/* --clear is measured by c1-selected.js: the extra room that moves a long translated heading below the annotation. */
+.hero-body { --clear: 0px; position: relative; min-height: calc(min(86vh, 820px) + var(--clear)); display: flex; align-items: flex-end; padding-block: calc(var(--s8) + var(--clear)) calc(var(--s12) + var(--overlap)); }
+.hero-copy { max-width: 820px; }
+h1 { margin: 0; max-width: 600px; font-family: var(--display); font-weight: 420; font-variation-settings: "opsz" 144, "SOFT" 50; font-size: clamp(56px, 8.4vw, 120px); line-height: .92; letter-spacing: -.02em; }
+.lede { margin: var(--s3) 0 0; font-size: clamp(18px, 1.7vw, 22px); line-height: 1.45; max-width: 30em; color: rgba(255,255,255,.94); }
+/* Equal buttons sized by the longer label: 1fr tracks in a max-content grid resolve to the widest button;
+   when a long translation exceeds the column, labels wrap inside equal boxes rather than clip. */
+.actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: var(--s4); width: max-content; max-width: 100%; }
+/* Hero row: the two downloads, then the browser demo. When the row runs out of room the demo wraps below first. */
+.cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: var(--s4); }
+.cta .actions { margin-top: 0; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 8px var(--s3); border-radius: 999px; background: var(--orange); color: var(--orange-ink); text-decoration: none; font-weight: 700; font-size: 17px; text-align: center; }
+.btn:hover { background: var(--orange-hover); }
+.btn svg { width: 20px; height: 20px; flex: none; }
+/* One secondary action: a white ghost link, after the BC2 Windows button. Transparent fill, slim white outline,
+   white label and arrow; compact beside the solid orange downloads, which stay the only filled buttons.
+   Hover adds a faint white wash; keyboard focus gets a white ring outside the outline. */
+.btn.try { min-height: 48px; padding: 6px 22px; font-size: 16px; color: #fff; background: transparent; box-shadow: inset 0 0 0 1.5px #fff; transition: background-color .15s ease-out; }
+.btn.try svg { width: 18px; height: 18px; transition: transform .15s ease-out; }
+.btn.try:hover { background: rgba(255,255,255,.1); }
+.btn.try:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 999px; }
+.btn.try:hover svg { transform: translateX(3px); }
+[dir="rtl"] .btn.try svg { transform: scaleX(-1); }
+[dir="rtl"] .btn.try:hover svg { transform: scaleX(-1) translateX(3px); }
+
+/* Annotation: live text + authored SVG arrow, positioned in the photo's frame. */
+/* Recreates the earlier baked annotation (assets/mateo-morning-good-pixels.webp): white handwritten lettering
+   and a rough hand-drawn arrow to the shoulder, as live translatable text + editable SVG. */
+/* Top in vh, not %, so a hero grown by --clear never drags the annotation down with the heading. */
+.annot { position: absolute; z-index: 1; left: 36%; top: clamp(92px, 11.5vh, 124px); max-width: min(15em, 24%); pointer-events: none; }
+.annot-text { display: inline-block; margin: 0; color: #fff; font-family: var(--hand); font-weight: 400; font-size: clamp(24px, 2.3vw, 34px); line-height: 1.12; letter-spacing: .02em; transform: rotate(-3deg); transform-origin: left center; text-shadow: 0 1px 2px rgba(31,16,41,.55), 0 0 1px rgba(31,16,41,.6); }
+/* Desktop arrow arcs over his head and lands on the upper back/shoulder (scaled from the 120-unit viewBox). */
+.annot svg { position: absolute; left: 45%; top: calc(100% + 4px); width: 190px; height: 140px; overflow: visible; color: #fff; filter: drop-shadow(0 1px 1px rgba(31,16,41,.5)); }
+.annot .arrow-m { display: none; }
+.annot path { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+
+/* Product: the dashboard rises into the photo hero on one continuous plum ground. */
+main { background: var(--plum-deep); color: #fff4ea; }
+.product { position: relative; z-index: 1; padding: 0 var(--s3) var(--s8); }
+.shot { position: relative; margin: calc(-1 * var(--overlap)) auto 0; max-width: 1040px; background: var(--plum); border-radius: 20px; padding: 12px; border: 1px solid rgba(255,244,234,.16); box-shadow: 0 24px 60px rgba(10,4,14,.45); }
+.shot video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; background: #f4f3ec; }
+/* Icon-only pause/play over the video's bottom-right corner (media controls stay physical in RTL too).
+   Plum disc with a white hairline reads on the light dashboard and the dark frame alike. The name stays
+   "Pause demo"; aria-pressed carries the state and swaps the bars for the triangle. */
+.play { position: absolute; right: 28px; bottom: 28px; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 1px solid rgba(255,255,255,.6); border-radius: 50%; background: rgba(31,16,41,.8); color: #fff; cursor: pointer; box-shadow: 0 4px 14px rgba(10,4,14,.35); transition: background-color .15s ease-out; }
+.play:hover { background: var(--plum-deep); border-color: #fff; }
+.play:focus-visible { outline: 2px solid transparent; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--plum-deep); }
+.play svg { width: 20px; height: 20px; }
+.play[aria-pressed="true"] .i-pause, .play[aria-pressed="false"] .i-play { display: none; }
+
+/* Learning: headline, one benefit paragraph, the steadier-reading drawing, privacy as the closing reassurance. */
+.learn { padding: var(--s10) var(--s3) var(--s12); text-align: center; }
+.learn h2 { margin: 0 auto; max-width: 16ch; font-family: var(--display); font-weight: 420; font-size: clamp(38px, 4.6vw, 60px); line-height: 1.02; letter-spacing: -.02em; text-wrap: balance; color: #fff4ea; }
+.learn > p { margin: var(--s3) auto 0; max-width: 38em; color: var(--plum-soft); text-wrap: pretty; }
+.learn .private { display: flex; justify-content: center; align-items: flex-start; gap: 12px; margin-top: var(--s6); font-weight: 700; color: #fff4ea; }
+.private svg { flex: none; width: 26px; height: 26px; margin-top: .05em; color: var(--orange); }
+.learn .demo-note { margin-top: var(--s1); font-size: 15px; }
+
+/* Two kinds of learning side by side, same drawing language (orange band = what Zone learns, quiet plum lines):
+   a calm live reading through a familiar movement, and reminders gathering at one hour of the day. Concept only. */
+.kinds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s6) var(--s8); margin: var(--s8) auto 0; max-width: 980px; text-align: start; }
+.kind { margin: 0; display: flex; flex-direction: column; }
+.kind h3 { margin: var(--s4) 0 0; font-family: var(--display); font-weight: 480; font-size: 26px; line-height: 1.15; color: #fff4ea; }
+.kind p { margin: var(--s1) 0 0; color: var(--plum-soft); text-wrap: pretty; }
+.trace, .days { position: relative; height: 150px; box-sizing: border-box; }
+.trace { padding-top: 30px; border-bottom: 1px solid rgba(255,244,234,.22); }
+.trace svg { display: block; width: 100%; height: 120px; }
+.trace .span, .band { fill: rgba(255,154,90,.12); background: rgba(255,154,90,.12); stroke: rgba(255,154,90,.6); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.trace path { fill: none; stroke: var(--orange); stroke-width: 4; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.move { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: max-content; max-width: 60%; text-align: center; font-size: 15px; font-weight: 700; line-height: 1.3; color: var(--orange); }
+/* Day rows: each row a workday, each dot a reminder; the band is the hour Progress names. Logical insets mirror in RTL. */
+.days { display: flex; flex-direction: column; justify-content: space-between; padding-block: 18px; }
+.day { position: relative; height: 10px; }
+.day::before { content: ""; position: absolute; inset-inline: 0; top: 50%; border-top: 1px solid rgba(255,244,234,.22); }
+.day i { position: absolute; inset-inline-start: var(--x); top: 0; width: 10px; height: 10px; margin-inline-start: -5px; border-radius: 50%; background: var(--orange); }
+.band { position: absolute; inset-block: 0; inset-inline-start: 58%; width: 16%; border-radius: 12px; box-shadow: inset 0 0 0 1.5px rgba(255,154,90,.6); }
+.axis { display: flex; justify-content: space-between; gap: var(--s2); margin-top: var(--s1); font-size: 14px; color: var(--plum-soft); }
+
+/* Footer */
+.foot { background: var(--plum); color: #fff4ea; padding: var(--s10) var(--s3) var(--s5); }
+.foot-main { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--s5); }
+.foot h2 { margin: 0; font-family: var(--display); font-weight: 420; font-size: clamp(32px, 3.4vw, 44px); line-height: 1.05; }
+.foot p { margin: var(--s2) 0 0; color: var(--plum-soft); max-width: 36em; }
+.foot .actions { margin-top: 0; min-width: min(520px, 100%); }
+.foot-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2); margin-top: var(--s8); padding-top: var(--s3); border-top: 1px solid rgba(255,255,255,.2); font-size: 15px; color: var(--plum-soft); }
+.foot-links a { color: #fff4ea; }
+
+/* ---------- Phone: header and Stand tall over a short photo; purple fade masks the crop ---------- */
+@media (max-width: 640px) {
+  .wrap { width: calc(100% - 2 * var(--s3)); }
+  .top { padding-block: var(--s2); }
+  .top nav a { display: none; }
+  .hero-photo { inset: 0 0 auto 0; height: 360px; }
+  .hero-photo img { object-position: 68% 38%; }
+  .hero::before { background:
+    linear-gradient(rgba(43,22,48,.2), rgba(43,22,48,.2)) 0 0 / 100% 360px no-repeat,
+    linear-gradient(180deg, rgba(31,16,41,.7) 0, rgba(31,16,41,0) 96px),
+    linear-gradient(180deg, rgba(31,16,41,0) 170px, rgba(31,16,41,.82) 280px, var(--plum-deep) 360px); }
+  .hero-body { min-height: 0; display: block; padding-block: calc(196px + var(--clear)) calc(var(--s5) + var(--overlap)); }
+  h1 { font-size: 56px; }
+  .lede { margin-top: var(--s2); font-size: 18px; }
+  .actions { grid-template-columns: 1fr; gap: 10px; margin-top: var(--s3); width: auto; }
+  .cta { gap: 10px; margin-top: var(--s3); }
+  .cta .actions { flex: 1 1 100%; }
+  .btn { min-height: 48px; font-size: 16px; }
+  .annot { left: 5%; top: 84px; max-width: 46%; }
+  .annot-text { font-size: 19px; }
+  /* Phone arrow: short hop from the label's edge to the shoulder, not the typing forearm. */
+  .annot svg { left: 100%; top: 20%; width: 34px; height: 30px; }
+  .annot .arrow-d { display: none; }
+  .annot .arrow-m { display: block; }
+  :root { --overlap: 48px; }
+  .shot { padding: 8px; }
+  .play { right: 18px; bottom: 18px; width: 44px; height: 44px; }
+  .kinds { grid-template-columns: 1fr; gap: var(--s6); margin-top: var(--s6); }
+  .kind h3 { font-size: 23px; }
+  .product { padding-inline: var(--s2); }
+  .learn { padding-block: var(--s8) var(--s10); }
+}
+@media (max-height: 760px) and (max-width: 640px) { .hero-photo { height: 320px; } .hero-body { padding-top: calc(168px + var(--clear)); } h1 { font-size: 50px; } }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+.pv-note .archive { display: block; margin-top: 4px; }

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="{{lang}}" dir="{{dir}}">
+<head>
+<meta charset="utf-8">
+<script data-zone-language-routing>
+{{{routing}}}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{{head_meta}}}
+<link rel="stylesheet" href="/c1/shared.css?v={{{v_shared}}}">
+<link rel="stylesheet" href="/c1/c1-selected.css?v={{{v_css}}}">
+<link rel="stylesheet" href="/demo/demo.css?v={{{v_demo_css}}}">
+<link rel="stylesheet" href="/c1/c1-live.css?v={{{v_live_css}}}">
+<script type="module" src="/app.js?v=20261101-languages40"></script>
+<script type="module" src="/demo/demo.js?v={{{v_demo_js}}}"></script>
+{{{hreflang}}}
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="zone-mark" viewBox="0 0 1024 1024"><g transform="translate(512 512)" fill="currentColor"><rect x="244.5" y="-40" width="151" height="80" rx="14.4"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(30)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(60)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(90)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(120)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(150)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(180)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(210)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(240)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(270)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(300)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(330)"/></g></symbol></svg>
+<a class="skip" href="#main">{{skip}}</a>
+<header class="hero" id="top">
+  <picture class="hero-photo">
+    <img src="/assets/mateo-morning.webp" srcset="/assets/mateo-morning.webp 1536w, /c1/assets/hero-c1-3504.webp 3504w" sizes="100vw" width="1536" height="1024" alt="" fetchpriority="high">
+  </picture>
+  <div class="annot" aria-hidden="true">
+    <p class="annot-text">{{annot}}</p>
+    <svg class="arrow-d" viewBox="0 0 190 140"><path d="M10 4 C 6 30, 12 58, 34 80 C 58 104, 102 117, 150 118 C 160 118.5, 168 118, 176 117"/><path d="M157 104 C 164 109, 171 113, 178 117 C 170 121, 162 126, 155 132"/></svg>
+    <svg class="arrow-m" viewBox="0 0 72 64"><path d="M4 6 C 20 3, 36 10, 46 24 C 51 31, 54 40, 55 50"/><path d="M45 42 C 49 46, 52 49, 55 52 C 58 48, 61 44, 64 40"/></svg>
+  </div>
+  <div class="wrap top">
+    <a class="brand" href="#top" aria-label="Zone"><svg class="mark" aria-hidden="true"><use href="#zone-mark"/></svg>zone</a>
+    <nav aria-label="Zone">
+      <a href="#habits">{{nav_learn}}</a>
+      <a href="#download">{{nav_download}}</a>
+    </nav>
+  </div>
+  <section class="wrap hero-body" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <h1 id="hero-title">{{h1}}</h1>
+      <p class="lede">{{lede}}</p>
+      <div class="cta">
+        <div class="actions">
+          <a class="btn" href="{{{mac_url}}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span>{{dl_mac}}</span></a>
+          <a class="btn" href="{{{win_url}}}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg><span>{{dl_win}}</span></a>
+        </div>
+        <button id="demo-start" class="btn try" type="button" aria-controls="camera-demo" data-idle-label="{{try}}" hidden><span data-demo-label>{{try}}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+      </div>
+      <p class="hero-source"><span>{{open_source}}</span> <a href="https://github.com/poltergeist25/zone">{{github}}</a></p>
+    </div>
+  </section>
+</header>
+<main id="main">
+  <section class="product" aria-label="Zone">
+    <figure class="shot">
+      <div class="stage" id="hero-demo-frame">
+        <video id="zone-dashboard-demo" data-media-name="demo" muted loop playsinline preload="metadata" width="1280" height="960" poster="/sprint-20261026/mateo/slouch-demo-v1/mateo-measured-dashboard-loop-v5-poster.jpg" aria-label="{{video_label}}"><source src="/sprint-20261026/mateo/slouch-demo-v1/mateo-measured-dashboard-loop-v5.mp4" type="video/mp4">{{{caption_track}}}</video>
+{{{camera_demo}}}
+      </div>
+      <button class="play film-toggle" type="button" aria-controls="zone-dashboard-demo" aria-label="{{{play_label}}}" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g class="i-pause"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></g><path class="i-play" d="M8.5 5.8v12.4a1 1 0 0 0 1.5.86l10.2-6.2a1 1 0 0 0 0-1.72L10 4.94a1 1 0 0 0-1.5.86z"/></svg></button>
+      <p class="demo-limit" role="status"></p>
+      <p class="video-status" role="status" hidden></p>
+    </figure>
+  </section>
+  <section class="learn" id="habits" aria-labelledby="habits-title">
+    <h2 id="habits-title">{{learn_h2}}</h2>
+    <p>{{learn_p1}}</p>
+    <div class="kinds">
+      <figure class="kind">
+        <div class="trace" role="img" aria-label="{{g_move_alt}}">
+          <span class="move">{{g_move}}</span>
+          <svg viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><rect class="span" x="150" y="0" width="100" height="120" rx="12"/><path d="M0 84 C40 82 80 87 120 84 C150 82 170 76 200 75 C230 74 250 82 280 84 C320 86 360 82 400 84"/></svg>
+        </div>
+        <h3>{{move_h}}</h3>
+        <p>{{move_p}}</p>
+      </figure>
+      <figure class="kind">
+        <div class="days" role="img" aria-label="{{g_alt}}">
+          <span class="band"></span>
+          <div class="day"><i style="--x:9%"></i><i style="--x:64%"></i><i style="--x:69%"></i></div>
+          <div class="day"><i style="--x:30%"></i><i style="--x:62%"></i><i style="--x:71%"></i></div>
+          <div class="day"><i style="--x:66%"></i><i style="--x:88%"></i></div>
+          <div class="day"><i style="--x:18%"></i><i style="--x:63%"></i><i style="--x:68%"></i></div>
+          <div class="day"><i style="--x:42%"></i><i style="--x:65%"></i><i style="--x:70%"></i></div>
+        </div>
+        <div class="axis" aria-hidden="true"><span>{{g_morning}}</span><span>{{g_midday}}</span><span>{{g_evening}}</span></div>
+        <h3>{{pat_h}}</h3>
+        <p>{{pat_p}}</p>
+      </figure>
+    </div>
+    <p class="private"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg><span>{{learn_p2}}</span></p>
+    <p class="demo-note">{{learn_demo}}</p>
+  </section>
+  <section class="mateo-story wrap" id="mateo" aria-labelledby="mateo-title">
+    <div class="mateo-copy">
+      <h2 id="mateo-title">{{mateo_h1}}<br>{{mateo_h2}}</h2>
+      <p>{{mateo_p1}}</p>
+      <p>{{mateo_p2}}</p>
+      <p>{{mateo_p3}}</p>
+    </div>
+    <figure class="mateo-film">
+      <video id="stand-tall-film" data-media-name="film" muted loop playsinline preload="metadata" width="1080" height="1920" poster="/sprint-20261026/stand-tall-site-v4/stand-tall-site-v4-poster.jpg" aria-label="{{mateo_film_label}}"><source src="/sprint-20261026/stand-tall-site-v4/stand-tall-site-v4.mp4" type="video/mp4"><track kind="captions" src="/captions/{{lang}}/film.vtt" srclang="{{lang}}" label="{{lang}}">{{mateo_video_fallback}}</video>
+      <button class="play film-toggle" type="button" aria-controls="stand-tall-film" aria-label="{{mateo_play}}" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g class="i-pause"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></g><path class="i-play" d="M8.5 5.8v12.4a1 1 0 0 0 1.5.86l10.2-6.2a1 1 0 0 0 0-1.72L10 4.94a1 1 0 0 0-1.5.86z"/></svg></button>
+      <p class="video-status" role="status" hidden></p>
+    </figure>
+  </section>
+</main>
+<footer class="foot" id="download">
+  <div class="wrap">
+    <div class="foot-main">
+      <div><h2>{{free_beta}}</h2><p>{{free_note}}</p></div>
+      <div class="actions">
+          <a class="btn" href="{{{mac_url}}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span>{{dl_mac}}</span></a>
+          <a class="btn" href="{{{win_url}}}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg><span>{{dl_win}}</span></a>
+        </div>
+    </div>
+    <div class="foot-links"><span><strong>{{privacy}}</strong> <span>{{privacy_local}}</span> <a href="https://github.com/poltergeist25/zone">{{github}}</a></span><span>{{{install_help}}} · <a href="mailto:help@zoneatwork.com">help@zoneatwork.com</a> · © 2026 Gramercy Systems Inc</span></div>
+  </div>
+</footer>
+<script src="/c1/c1-live.js?v={{{v_live_js}}}" defer></script>
+</body>
+</html>

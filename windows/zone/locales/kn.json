@@ -1,0 +1,598 @@
+{
+  "language": "kn",
+  "plural_rule": "hindi",
+  "direction": "ltr",
+  "messages": {
+    " · Windows preview": {
+      "text": " · Windows ಪೂರ್ವವೀಕ್ಷಣೆ",
+      "context": "ui.py:313. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "0×": {
+      "text": "0×",
+      "context": "ui.py:467. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "1 second": {
+      "text": "1 ಸೆಕೆಂಡ್",
+      "context": "ui.py:466. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "10×": {
+      "text": "10×",
+      "context": "ui.py:467. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "5 seconds": {
+      "text": "5 ಸೆಕೆಂಡುಗಳು",
+      "context": "ui.py:466. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "<1s": {
+      "text": "<1 ಸೆ",
+      "context": "zone/progress_view.py:19. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera": {
+      "text": "ಕ್ಯಾಮರಾ",
+      "context": "ui.py:440. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera access for this target is Windows-only.": {
+      "text": "ಈ ಗುರಿಗೆ ಕ್ಯಾಮರಾ ಪ್ರವೇಶ Windows ನಲ್ಲಿ ಮಾತ್ರ ಲಭ್ಯ.",
+      "context": "sensor.py:64. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera devices changed while opening. Camera off; select your camera again.": {
+      "text": "ತೆರೆಯುವಾಗ ಕ್ಯಾಮರಾ ಸಾಧನಗಳು ಬದಲಾದವು. ಕ್ಯಾಮರಾ ಆಫ್ ಆಗಿದೆ; ನಿಮ್ಮ ಕ್ಯಾಮರಾವನ್ನು ಮತ್ತೆ ಆಯ್ಕೆಮಾಡಿ.",
+      "context": "sensor.py:99. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera disconnected. Turn Camera on to retry.": {
+      "text": "ಕ್ಯಾಮರಾ ಸಂಪರ್ಕ ಕಡಿತಗೊಂಡಿದೆ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಲು ಕ್ಯಾಮರಾ ಆನ್ ಮಾಡಿ.",
+      "context": "sensor.py:111. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera interrupted": {
+      "text": "ಕ್ಯಾಮರಾಗೆ ಅಡಚಣೆಯಾಯಿತು",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera off": {
+      "text": "ಕ್ಯಾಮರಾ ಆಫ್",
+      "context": "ui.py:344. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera on": {
+      "text": "ಕ್ಯಾಮರಾ ಆನ್",
+      "context": "ui.py:734. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera on or off": {
+      "text": "ಕ್ಯಾಮರಾ ಆನ್ ಅಥವಾ ಆಫ್",
+      "context": "ui.py:345. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Choose a camera.": {
+      "text": "ಒಂದು ಕ್ಯಾಮರಾ ಆಯ್ಕೆಮಾಡಿ.",
+      "context": "ui.py:591. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Choose camera": {
+      "text": "ಕ್ಯಾಮರಾ ಆಯ್ಕೆಮಾಡಿ",
+      "context": "ui.py:441. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Choose your camera, then turn Camera on.": {
+      "text": "ನಿಮ್ಮ ಕ್ಯಾಮರಾ ಆಯ್ಕೆಮಾಡಿ, ನಂತರ ಕ್ಯಾಮರಾ ಆನ್ ಮಾಡಿ.",
+      "context": "ui.py:621. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Chosen height": {
+      "text": "ಆಯ್ಕೆಮಾಡಿದ ಎತ್ತರ",
+      "context": "ui.py:178. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Chosen height and yellow and red levels": {
+      "text": "ಆಯ್ಕೆಮಾಡಿದ ಎತ್ತರ ಮತ್ತು ಹಳದಿ, ಕೆಂಪು ಮಟ್ಟಗಳು",
+      "context": "ui.py:145. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Colored readings are measured. Neutral dotted links span untracked time between readings.": {
+      "text": "ಬಣ್ಣದ ರೀಡಿಂಗ್‌ಗಳು ಅಳೆಯಲಾದವು. ತಟಸ್ಥ ಚುಕ್ಕೆ ಗೆರೆಗಳು ರೀಡಿಂಗ್‌ಗಳ ನಡುವಿನ ಟ್ರ್ಯಾಕ್ ಆಗದ ಸಮಯವನ್ನು ಜೋಡಿಸುತ್ತವೆ.",
+      "context": "ui.py:48. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Come back to your zone.": {
+      "text": "ನಿಮ್ಮ ಝೋನ್‌ಗೆ ಹಿಂತಿರುಗಿ.",
+      "context": "ui.py:246. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Could not observe Windows session changes": {
+      "text": "Windows ಸೆಷನ್ ಬದಲಾವಣೆಗಳನ್ನು ಗಮನಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ",
+      "context": "lifecycle.py:231. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Could not save daily progress: {error}": {
+      "text": "ದೈನಂದಿನ ಪ್ರಗತಿಯನ್ನು ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ: {error}",
+      "context": "zone/progress.py:191. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Couldn’t open this camera. Check Windows camera privacy settings and try again.": {
+      "text": "ಈ ಕ್ಯಾಮರಾ ತೆರೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. Windows ಕ್ಯಾಮರಾ ಗೌಪ್ಯತೆ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+      "context": "sensor.py:96. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Couldn’t save height. Try again.": {
+      "text": "ಎತ್ತರವನ್ನು ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Couldn’t save progress": {
+      "text": "ಪ್ರಗತಿಯನ್ನು ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ",
+      "context": "ui.py:797. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Couldn’t save settings: {error}": {
+      "text": "ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ: {error}",
+      "context": "zone/ui.py:577. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Couldn’t switch camera: {error}": {
+      "text": "ಕ್ಯಾಮರಾ ಬದಲಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ: {error}",
+      "context": "zone/ui.py:603. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Current score {value} out of 100. ": {
+      "text": "ಪ್ರಸ್ತುತ ಸ್ಕೋರ್ 100 ರಲ್ಲಿ {value}. ",
+      "context": "zone/ui.py:729. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Custom": {
+      "text": "ಕಸ್ಟಮ್",
+      "context": "ui.py:529. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Daily progress could not be read and will not be overwritten: {error}": {
+      "text": "ದೈನಂದಿನ ಪ್ರಗತಿಯನ್ನು ಓದಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ, ಅದನ್ನು ಓವರ್‌ರೈಟ್ ಮಾಡುವುದಿಲ್ಲ: {error}",
+      "context": "zone/progress.py:223. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Daily score": {
+      "text": "ದೈನಂದಿನ ಸ್ಕೋರ್",
+      "context": "progress_view.py:85. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Daily score {score}": {
+      "text": "ದೈನಂದಿನ ಸ್ಕೋರ್ {score}",
+      "context": "zone/progress_view.py:159. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Default": {
+      "text": "ಡೀಫಾಲ್ಟ್",
+      "context": "ui.py:529. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Default · 2 seconds": {
+      "text": "ಡೀಫಾಲ್ಟ್ · 2 ಸೆಕೆಂಡುಗಳು",
+      "context": "ui.py:466. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Default · 8×": {
+      "text": "ಡೀಫಾಲ್ಟ್ · 8×",
+      "context": "ui.py:467. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Effect strength": {
+      "text": "ಎಫೆಕ್ಟ್ ತೀವ್ರತೆ",
+      "context": "ui.py:467. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Face model is missing or changed. Run bootstrap again.": {
+      "text": "ಮುಖದ ಮಾದರಿ ಇಲ್ಲ ಅಥವಾ ಬದಲಾಗಿದೆ. bootstrap ಅನ್ನು ಮತ್ತೆ ರನ್ ಮಾಡಿ.",
+      "context": "sensor.py:19. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Find cameras": {
+      "text": "ಕ್ಯಾಮರಾಗಳನ್ನು ಹುಡುಕಿ",
+      "context": "ui.py:444. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Finding you": {
+      "text": "ನಿಮ್ಮನ್ನು ಹುಡುಕುತ್ತಿದೆ",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Forgiveness": {
+      "text": "ಸಡಿಲಿಕೆ",
+      "context": "ui.py:465. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Forgiving": {
+      "text": "ಸಡಿಲ",
+      "context": "ui.py:465. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Go back": {
+      "text": "ಹಿಂತಿರುಗಿ",
+      "context": "ui.py:730. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Green": {
+      "text": "ಹಸಿರು",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Height saved": {
+      "text": "ಎತ್ತರ ಉಳಿಸಲಾಗಿದೆ",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Hold still · {percent}%": {
+      "text": "ಅಲುಗಾಡದೆ ಇರಿ · {percent}%",
+      "context": "zone/ui.py:727. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Hold your comfortable height": {
+      "text": "ನಿಮಗೆ ಆರಾಮದಾಯಕ ಎತ್ತರದಲ್ಲಿರಿ",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid camera height": {
+      "text": "ಅಮಾನ್ಯ ಕ್ಯಾಮರಾ ಎತ್ತರ",
+      "context": "core.py:128. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid camera heights": {
+      "text": "ಅಮಾನ್ಯ ಕ್ಯಾಮರಾ ಎತ್ತರಗಳು",
+      "context": "core.py:125. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid camera or alert preference": {
+      "text": "ಅಮಾನ್ಯ ಕ್ಯಾಮರಾ ಅಥವಾ ಎಚ್ಚರಿಕೆ ಆದ್ಯತೆ",
+      "context": "core.py:114. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid daily totals": {
+      "text": "ಅಮಾನ್ಯ ದೈನಂದಿನ ಮೊತ್ತಗಳು",
+      "context": "progress.py:209. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid history date": {
+      "text": "ಅಮಾನ್ಯ ಇತಿಹಾಸ ದಿನಾಂಕ",
+      "context": "progress.py:120. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid preference range": {
+      "text": "ಅಮಾನ್ಯ ಆದ್ಯತೆ ವ್ಯಾಪ್ತಿ",
+      "context": "core.py:118. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid saved height": {
+      "text": "ಉಳಿಸಿದ ಎತ್ತರ ಅಮಾನ್ಯವಾಗಿದೆ",
+      "context": "core.py:120. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid update state": {
+      "text": "ಅಮಾನ್ಯ ಅಪ್‌ಡೇಟ್ ಸ್ಥಿತಿ",
+      "context": "update.py:35. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid update target": {
+      "text": "ಅಮಾನ್ಯ ಅಪ್‌ಡೇಟ್ ಗುರಿ",
+      "context": "update.py:33. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid yellow or red boundary": {
+      "text": "ಅಮಾನ್ಯ ಹಳದಿ ಅಥವಾ ಕೆಂಪು ಮಿತಿ",
+      "context": "core.py:123. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Language": {
+      "text": "ಭಾಷೆ",
+      "context": "Settings: label and accessible name of the native UI-language picker. Choices are language autonyms, independent of catalog release approval."
+    },
+    "Last 5 minutes": {
+      "text": "ಕೊನೆಯ 5 ನಿಮಿಷಗಳು",
+      "context": "ui.py:91. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Level {value} on a scale from 0 to 3": {
+      "text": "0 ರಿಂದ 3 ಅಳತೆಯಲ್ಲಿ ಮಟ್ಟ {value}",
+      "context": "zone/ui.py:159. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Lift back to your chosen height.": {
+      "text": "ನೀವು ಆಯ್ಕೆಮಾಡಿದ ಎತ್ತರಕ್ಕೆ ಮತ್ತೆ ಮೇಲೇರಿ.",
+      "context": "ui.py:250. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Live score": {
+      "text": "ಲೈವ್ ಸ್ಕೋರ್",
+      "context": "ui.py:407. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Live score over the last five minutes": {
+      "text": "ಕಳೆದ ಐದು ನಿಮಿಷಗಳ ಲೈವ್ ಸ್ಕೋರ್",
+      "context": "ui.py:47. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "MMM dd": {
+      "text": "MMM dd",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "MMM dd, yyyy": {
+      "text": "MMM dd, yyyy",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "More reminders around {hour}.": {
+      "text": "{hour} ಸುಮಾರಿಗೆ ಹೆಚ್ಚು ಜ್ಞಾಪನೆಗಳು.",
+      "context": "progress_view.py: automatic Progress reminder-pattern summary. Descriptive only; preserve named placeholders. {hour} is a localized clock hour."
+    },
+    "Next week": {
+      "text": "ಮುಂದಿನ ವಾರ",
+      "context": "progress_view.py:124. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "No camera found. Check Windows camera permissions.": {
+      "text": "ಯಾವುದೇ ಕ್ಯಾಮರಾ ಕಂಡುಬಂದಿಲ್ಲ. Windows ಕ್ಯಾಮರಾ ಅನುಮತಿಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.",
+      "context": "ui.py:591. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "No current measured score. ": {
+      "text": "ಈಗ ಅಳೆಯಲಾದ ಸ್ಕೋರ್ ಇಲ್ಲ. ",
+      "context": "zone/ui.py:729. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "No tracked time": {
+      "text": "ಟ್ರ್ಯಾಕ್ ಮಾಡಿದ ಸಮಯವಿಲ್ಲ",
+      "context": "progress_view.py:177. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "No tracked time yet": {
+      "text": "ಇನ್ನೂ ಟ್ರ್ಯಾಕ್ ಮಾಡಿದ ಸಮಯವಿಲ್ಲ",
+      "context": "progress_view.py:161. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Now": {
+      "text": "ಈಗ",
+      "context": "zone/ui.py:92. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "On": {
+      "text": "ಆನ್",
+      "context": "ui.py:475. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "One person at a time": {
+      "text": "ಒಮ್ಮೆಗೆ ಒಬ್ಬರು",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Open Zone": {
+      "text": "Zone ತೆರೆಯಿರಿ",
+      "context": "ui.py:377. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Pause": {
+      "text": "ವಿರಾಮಗೊಳಿಸಿ",
+      "context": "ui.py:432. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Paused": {
+      "text": "ವಿರಾಮಗೊಂಡಿದೆ",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Posture": {
+      "text": "ಭಂಗಿ",
+      "context": "ui.py:336. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Previous week": {
+      "text": "ಹಿಂದಿನ ವಾರ",
+      "context": "progress_view.py:119. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Progress": {
+      "text": "ಪ್ರಗತಿ",
+      "context": "ui.py:336. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Quit app": {
+      "text": "ಆ್ಯಪ್‌ನಿಂದ ನಿರ್ಗಮಿಸಿ",
+      "context": "ui.py:502. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Red": {
+      "text": "ಕೆಂಪು",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Red alert delay": {
+      "text": "ಕೆಂಪು ಎಚ್ಚರಿಕೆ ವಿಳಂಬ",
+      "context": "ui.py:466. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Red alert enabled": {
+      "text": "ಕೆಂಪು ಎಚ್ಚರಿಕೆ ಸಕ್ರಿಯ",
+      "context": "ui.py:476. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Red starts here": {
+      "text": "ಕೆಂಪು ಇಲ್ಲಿಂದ ಆರಂಭ",
+      "context": "ui.py:147. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Reset height": {
+      "text": "ಎತ್ತರ ಮರುಹೊಂದಿಸಿ",
+      "context": "ui.py:730. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Restart Zone to apply the language.": {
+      "text": "ಭಾಷೆ ಅನ್ವಯಿಸಲು Zone ಅನ್ನು ಮರುಪ್ರಾರಂಭಿಸಿ.",
+      "context": "Settings notice after persisting a changed language preference. Zone does not restart automatically; the change takes effect at the next start."
+    },
+    "Resume": {
+      "text": "ಮುಂದುವರಿಸಿ",
+      "context": "ui.py:732. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Saved settings couldn’t be read. Camera remains off.": {
+      "text": "ಉಳಿಸಿದ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಓದಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಕ್ಯಾಮರಾ ಆಫ್ ಆಗಿಯೇ ಇರುತ್ತದೆ.",
+      "context": "ui.py:323. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Saved settings must contain an object": {
+      "text": "ಉಳಿಸಿದ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಒಂದು ಆಬ್ಜೆಕ್ಟ್ ಇರಬೇಕು",
+      "context": "core.py:153. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Score uses tracked time only. Pauses and time away are excluded.": {
+      "text": "ಸ್ಕೋರ್ ಟ್ರ್ಯಾಕ್ ಮಾಡಿದ ಸಮಯವನ್ನು ಮಾತ್ರ ಬಳಸುತ್ತದೆ. ವಿರಾಮಗಳು ಮತ್ತು ದೂರವಿದ್ದ ಸಮಯವನ್ನು ಹೊರಗಿಡಲಾಗುತ್ತದೆ.",
+      "context": "progress_view.py:147. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Session locked": {
+      "text": "ಸೆಷನ್ ಲಾಕ್ ಆಗಿದೆ",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Set my height": {
+      "text": "ನನ್ನ ಎತ್ತರ ಹೊಂದಿಸಿ",
+      "context": "ui.py:435. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Set your height": {
+      "text": "ನಿಮ್ಮ ಎತ್ತರ ಹೊಂದಿಸಿ",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Settings": {
+      "text": "ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
+      "context": "ui.py:454. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Signing out": {
+      "text": "ಸೈನ್ ಔಟ್ ಆಗುತ್ತಿದೆ",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Sleep": {
+      "text": "ಸ್ಲೀಪ್",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Strict": {
+      "text": "ಕಟ್ಟುನಿಟ್ಟು",
+      "context": "ui.py:465. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "System default": {
+      "text": "ಸಿಸ್ಟಮ್ ಡೀಫಾಲ್ಟ್",
+      "context": "Language picker: follow the Windows user's language on each startup; use English if no approved complete matching catalog exists."
+    },
+    "The running Zone session could not be reached for updating.": {
+      "text": "ಅಪ್‌ಡೇಟ್‌ಗಾಗಿ ಚಾಲನೆಯಲ್ಲಿರುವ Zone ಸೆಷನ್ ತಲುಪಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.",
+      "context": "lifecycle.py:106. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "This camera target runs on Windows only.": {
+      "text": "ಈ ಕ್ಯಾಮರಾ ಗುರಿ Windows ನಲ್ಲಿ ಮಾತ್ರ ಚಲಿಸುತ್ತದೆ.",
+      "context": "sensor.py:84. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Today": {
+      "text": "ಇಂದು",
+      "context": "progress_view.py:76. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Try again": {
+      "text": "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
+      "context": "ui.py:730. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Unreadable daily progress was preserved as {file}. Starting a new history.": {
+      "text": "ಓದಲಾಗದ ದೈನಂದಿನ ಪ್ರಗತಿಯನ್ನು {file} ಆಗಿ ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ. ಹೊಸ ಇತಿಹಾಸ ಆರಂಭವಾಗುತ್ತಿದೆ.",
+      "context": "zone/progress.py:220. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Unreadable settings were preserved and cannot be overwritten": {
+      "text": "ಓದಲಾಗದ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ ಮತ್ತು ಅವನ್ನು ಓವರ್‌ರೈಟ್ ಮಾಡಲಾಗುವುದಿಲ್ಲ",
+      "context": "core.py:164. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Unsupported or unreadable history": {
+      "text": "ಬೆಂಬಲವಿಲ್ಲದ ಅಥವಾ ಓದಲಾಗದ ಇತಿಹಾಸ",
+      "context": "progress.py:202. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Unsupported settings version": {
+      "text": "ಬೆಂಬಲವಿಲ್ಲದ ಸೆಟ್ಟಿಂಗ್‌ಗಳ ಆವೃತ್ತಿ",
+      "context": "core.py:155. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Update handoff is too large": {
+      "text": "ಅಪ್‌ಡೇಟ್ ಹಸ್ತಾಂತರ ತುಂಬಾ ದೊಡ್ಡದಾಗಿದೆ",
+      "context": "update.py:92. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Update intent could not be verified. Camera remains off.": {
+      "text": "ಅಪ್‌ಡೇಟ್ ಉದ್ದೇಶವನ್ನು ಪರಿಶೀಲಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಕ್ಯಾಮರಾ ಆಫ್ ಆಗಿಯೇ ಇರುತ್ತದೆ.",
+      "context": "update.py:105. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Update stopped: {error}": {
+      "text": "ಅಪ್‌ಡೇಟ್ ನಿಂತಿದೆ: {error}",
+      "context": "zone/ui.py:801. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Update target must be a lowercase SHA-256 digest": {
+      "text": "ಅಪ್‌ಡೇಟ್ ಗುರಿ ಸಣ್ಣಕ್ಷರದ SHA-256 ಡೈಜೆಸ್ಟ್ ಆಗಿರಬೇಕು",
+      "context": "lifecycle.py:97. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Yellow": {
+      "text": "ಹಳದಿ",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Yellow starts here": {
+      "text": "ಹಳದಿ ಇಲ್ಲಿಂದ ಆರಂಭ",
+      "context": "ui.py:147. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Your selected camera is unavailable. Choose it again; no other camera was opened.": {
+      "text": "ನೀವು ಆಯ್ಕೆಮಾಡಿದ ಕ್ಯಾಮರಾ ಲಭ್ಯವಿಲ್ಲ. ಅದನ್ನು ಮತ್ತೆ ಆಯ್ಕೆಮಾಡಿ; ಬೇರೆ ಯಾವುದೇ ಕ್ಯಾಮರಾ ತೆರೆಯಲಾಗಿಲ್ಲ.",
+      "context": "sensor.py:92. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone": {
+      "text": "Zone",
+      "context": "ui.py:313. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone Windows runs on Windows. Use tests/render_ui.py for a camera-free UI preview.": {
+      "text": "Zone Windows, Windows ನಲ್ಲಿ ಚಲಿಸುತ್ತದೆ. ಕ್ಯಾಮರಾ ಇಲ್ಲದ UI ಪೂರ್ವವೀಕ್ಷಣೆಗೆ tests/render_ui.py ಬಳಸಿ.",
+      "context": "Platform restriction shown on unsupported engineering host. Preserve code filename."
+    },
+    "Zone could not acquire its session. Close the existing Zone process and try again.": {
+      "text": "Zone ತನ್ನ ಸೆಷನ್ ಪಡೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಈಗಿರುವ Zone ಪ್ರಕ್ರಿಯೆಯನ್ನು ಮುಚ್ಚಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+      "context": "lifecycle.py:86. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone could not receive the update request.": {
+      "text": "Zone ಅಪ್‌ಡೇಟ್ ವಿನಂತಿಯನ್ನು ಸ್ವೀಕರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.",
+      "context": "lifecycle.py:109. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone did not confirm update cleanup. Its files were not safe to replace.": {
+      "text": "Zone ಅಪ್‌ಡೇಟ್ ಸ್ವಚ್ಛತೆಯನ್ನು ದೃಢೀಕರಿಸಲಿಲ್ಲ. ಅದರ ಫೈಲ್‌ಗಳನ್ನು ಬದಲಿಸುವುದು ಸುರಕ್ಷಿತವಾಗಿರಲಿಲ್ಲ.",
+      "context": "lifecycle.py:115. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone is already running but could not receive the open request.": {
+      "text": "Zone ಈಗಾಗಲೇ ಚಾಲನೆಯಲ್ಲಿದೆ, ಆದರೆ ತೆರೆಯುವ ವಿನಂತಿಯನ್ನು ಸ್ವೀಕರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.",
+      "context": "lifecycle.py:50. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone is already running but did not confirm opening its controls.": {
+      "text": "Zone ಈಗಾಗಲೇ ಚಾಲನೆಯಲ್ಲಿದೆ, ಆದರೆ ತನ್ನ ನಿಯಂತ್ರಣಗಳನ್ನು ತೆರೆದುದನ್ನು ದೃಢೀಕರಿಸಲಿಲ್ಲ.",
+      "context": "lifecycle.py:54. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone · {state}": {
+      "text": "Zone · {state}",
+      "context": "zone/ui.py:723. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "ddd": {
+      "text": "ddd",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "dddd, MMM dd": {
+      "text": "dddd, MMM dd",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "tracked": {
+      "text": "ಟ್ರ್ಯಾಕ್ ಆಗಿದೆ",
+      "context": "progress_view.py:59. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{count} seconds": {
+      "forms": {
+        "one": "{count} ಸೆಕೆಂಡ್",
+        "other": "{count} ಸೆಕೆಂಡುಗಳು"
+      },
+      "context": "Full spoken/accessibility duration; named count is numeric. Add tested plural families before approving languages."
+    },
+    "{date}, score {score}": {
+      "text": "{date}, ಸ್ಕೋರ್ {score}",
+      "context": "zone/progress_view.py:176. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{duration} total tracked time": {
+      "text": "ಒಟ್ಟು ಟ್ರ್ಯಾಕ್ ಮಾಡಿದ ಸಮಯ {duration}",
+      "context": "zone/progress_view.py:161. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{duration} tracked": {
+      "text": "{duration} ಟ್ರ್ಯಾಕ್ ಆಗಿದೆ",
+      "context": "zone/progress_view.py:177. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{first} – {last}": {
+      "text": "{first} – {last}",
+      "context": "zone/progress_view.py:168. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{hours}h {minutes}m": {
+      "text": "{hours} ಗಂ {minutes} ನಿ",
+      "context": "Complete compact tracked-duration display. Units and field order may change; preserve named fields and translate the whole format."
+    },
+    "{level} level. Use arrow keys or drag.": {
+      "text": "{level} ಮಟ್ಟ. ಬಾಣದ ಕೀಲಿಗಳನ್ನು ಬಳಸಿ ಅಥವಾ ಎಳೆಯಿರಿ.",
+      "context": "zone/ui.py:102. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{minutes}m {seconds}s": {
+      "text": "{minutes} ನಿ {seconds} ಸೆ",
+      "context": "Complete compact tracked-duration display. Units and field order may change; preserve named fields and translate the whole format."
+    },
+    "{reason}. Camera off; turn Camera on when you’re ready.": {
+      "text": "{reason}. ಕ್ಯಾಮರಾ ಆಫ್ ಆಗಿದೆ; ನೀವು ಸಿದ್ಧರಾದಾಗ ಕ್ಯಾಮರಾ ಆನ್ ಮಾಡಿ.",
+      "context": "zone/ui.py:776. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{score} / 100": {
+      "text": "{score} / 100",
+      "context": "zone/progress_view.py:158. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{state}. {score}Neutral dotted links span untracked time between readings.": {
+      "text": "{state}. {score}ತಟಸ್ಥ ಚುಕ್ಕೆ ಗೆರೆಗಳು ರೀಡಿಂಗ್‌ಗಳ ನಡುವಿನ ಟ್ರ್ಯಾಕ್ ಆಗದ ಸಮಯವನ್ನು ಜೋಡಿಸುತ್ತವೆ.",
+      "context": "zone/ui.py:729. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{tracked} tracked · {untracked} of camera time untracked": {
+      "text": "{tracked} ಟ್ರ್ಯಾಕ್ ಆಗಿದೆ · ಕ್ಯಾಮರಾ ಸಮಯದ {untracked} ಟ್ರ್ಯಾಕ್ ಆಗಿಲ್ಲ",
+      "context": "progress_view.py: automatic Progress reminder-pattern summary. Descriptive only; preserve named placeholders. {tracked} is a localized duration of eligible tracking; {untracked} a localized percent of camera-on time without an eligible face."
+    },
+    "{value} seconds": {
+      "text": "{value} ಸೆಕೆಂಡುಗಳು",
+      "context": "zone/ui.py:530. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{value}%": {
+      "text": "{value}%",
+      "context": "zone/progress_view.py:165. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{value}h": {
+      "text": "{value} ಗಂ",
+      "context": "zone/progress_view.py:27. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{value}m": {
+      "text": "{value} ನಿ",
+      "context": "zone/progress_view.py:25. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{value}s": {
+      "text": "{value} ಸೆ",
+      "context": "zone/progress_view.py:22. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{value}×": {
+      "text": "{value}×",
+      "context": "zone/ui.py:531. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "© 2026 Gramercy Systems Inc": {
+      "text": "© 2026 Gramercy Systems Inc",
+      "context": "ui.py:359. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "— / 100": {
+      "text": "— / 100",
+      "context": "progress_view.py:81. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone never records or broadcasts.": {
+      "text": "Zone ಎಂದಿಗೂ ರೆಕಾರ್ಡ್ ಅಥವಾ ಪ್ರಸಾರ ಮಾಡುವುದಿಲ್ಲ.",
+      "context": "ui.py:378. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "As you work, Zone learns when your posture tends to slip, so you can notice habits worth changing. No logging, ratings or setup. Only small summaries stay on this computer: no footage, recordings or uploads.": {
+      "text": "ನೀವು ಕೆಲಸ ಮಾಡುವಾಗ ನಿಮ್ಮ ಭಂಗಿ ಸಾಮಾನ್ಯವಾಗಿ ಯಾವಾಗ ಕುಸಿಯುತ್ತದೆ ಎಂಬುದನ್ನು Zone ಕಲಿಯುತ್ತದೆ, ಇದರಿಂದ ಬದಲಿಸಬೇಕಾದ ಅಭ್ಯಾಸಗಳನ್ನು ನೀವು ಗಮನಿಸಬಹುದು. ಏನನ್ನೂ ದಾಖಲಿಸಬೇಕಿಲ್ಲ, ರೇಟಿಂಗ್ ಅಥವಾ ಸೆಟಪ್ ಇಲ್ಲ. ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ ಸಣ್ಣ ಸಾರಾಂಶಗಳು ಮಾತ್ರ ಉಳಿಯುತ್ತವೆ: ಯಾವುದೇ ಫೂಟೇಜ್, ರೆಕಾರ್ಡಿಂಗ್ ಅಥವಾ ಅಪ್‌ಲೋಡ್ ಇಲ್ಲ.",
+      "context": "progress_view.py:179. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context. Explains existing automatic learning before the reminder-timing insight qualifies; do not promise changed reminders, faster results or medical benefit."
+    }
+  }
+}

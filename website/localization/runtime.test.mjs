@@ -34,7 +34,7 @@ test('unsupported browser languages fall back to released English',()=>{
 });
 test('English source and named placeholders are safe plain strings',()=>{
   const translate=createTranslator('es',{en:{greet:'Hello {name}'},es:{greet:'Hola {name}'}});
-  assert.equal(translate('greet',{name:'<b>Ada</b>'}),'Hola <b>Ada</b>');
+  assert.equal(translate('greet',{name:'<b>Arun</b>'}),'Hola <b>Arun</b>');
   assert.throws(()=>translate('greet'),/Missing translation value/);
   assert.throws(()=>translate('missing'),/Unknown translation key/);
 });
@@ -45,6 +45,26 @@ test('Serbian script boundaries and legacy Filipino aliases are preserved',()=>{
   assert.equal(resolveLocale('sr-Arab-RS',available),'en');
   assert.equal(resolveLocale('sr-u-nu-latn',available),'sr-Cyrl');
   assert.equal(resolveLocale(['sr-Cyrl','sr-Latn'],['en','sr-Latn']),'sr-Latn');
+});
+test('Punjabi and Urdu script boundaries match the native negotiators',()=>{
+  const available=['en','hi','bn','ur','fa','pa-Guru'];
+  for(const [requested,expected] of [['pa','pa-Guru'],['pa-IN','pa-Guru'],['pa-Guru','pa-Guru'],['pa-Guru-IN','pa-Guru'],['pa_IN','pa-Guru'],
+    ['pa-IN-u-nu-arab','pa-Guru'],['ur','ur'],['ur-PK','ur'],['ur-IN','ur'],['ur-Arab','ur'],['ur-Aran-PK','ur'],['bn-BD','bn'],['bn-IN','bn'],['fa-AF','fa']])
+    assert.equal(resolveLocale(requested,available),expected,requested);
+  for(const requested of ['pa-Arab','pa-PK','pa-Arab-PK','ur-Latn','ur-Latn-PK'])assert.equal(resolveLocale(requested,available),'en',requested);
+  assert.equal(resolveLocale(['pa-PK','ur-Latn','hi-IN'],available),'hi');
+});
+test('new South Asian and Persian plural families follow CLDR numeric rules',()=>{
+  // Numeric operands only: Number(1.0)===1, so visible-decimal distinctions (ur v=0) cannot be expressed here.
+  const forms={one:'one {count}',other:'other {count}'};
+  const cases={hindi:[[0,'one'],[0.5,'one'],[1,'one'],[1.5,'other'],[2,'other'],[21,'other']],
+    english:[[0,'other'],[1,'one'],[1.5,'other'],[2,'other']],number1:[[0,'other'],[0.5,'other'],[1,'one'],[2,'other']],
+    punjabi:[[0,'one'],[0.5,'other'],[1,'one'],[1.5,'other'],[2,'other']]};
+  const families={bn:'hindi',fa:'hindi',gu:'hindi',kn:'hindi',ur:'english',ta:'number1',te:'number1',mr:'number1',ml:'number1','pa-Guru':'punjabi'};
+  for(const [locale,family] of Object.entries(families)){
+    const translate=createTranslator(locale,{en:{n:{other:'other {count}'}},[locale]:{n:forms}});
+    for(const [count,category] of cases[family])assert.equal(translate('n',{count}),`${category} ${count}`,`${locale} ${count}`);
+  }
 });
 test('missing translation falls back per key',()=>{
   assert.equal(createTranslator('es',{en:{hello:'Hello'},es:{}})('hello'),'Hello');
@@ -60,7 +80,7 @@ test('shipped dynamic catalog contains real guided demo recovery',()=>{
   assert.equal(t('playback.pause_demo'),'Pause demo');
 });
 test('all shipped dynamic catalogs contain translated guidance and safe plural rules',()=>{
-  const languages=['es','fr','de','pt-BR','ja','ko','zh-Hans','ar','he','it','zh-Hant','pl','id','tr','ru','nl','vi','hi','sv','uk','cs','th','ro','fi','da','nb','hu','el','pt-PT','bg','sk','hr','lt','sr-Latn','sr-Cyrl','sl','et','ms','lv','fil'];
+  const languages=['es','fr','de','pt-BR','ja','ko','zh-Hans','ar','he','it','zh-Hant','pl','id','tr','ru','nl','vi','hi','sv','uk','cs','th','ro','fi','da','nb','hu','el','pt-PT','bg','sk','hr','lt','sr-Latn','sr-Cyrl','sl','et','ms','lv','fil','bn','ur','ta','te','fa','mr','gu','kn','ml','pa-Guru'];
   for(const language of languages){
     const translate=createTranslator(language);
     assert.notEqual(translate('demo.try_in_the_browser'),'Try in the browser',language);

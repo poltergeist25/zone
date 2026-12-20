@@ -231,6 +231,10 @@
       "text": "노랑 또는 빨강 경계값이 유효하지 않아요",
       "context": "core.py:123. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
     },
+    "Language": {
+      "text": "언어",
+      "context": "Language selection UI; approved product copy."
+    },
     "Last 5 minutes": {
       "text": "최근 5분",
       "context": "ui.py:91. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
@@ -259,6 +263,10 @@
       "text": "yyyy년 MMM dd일",
       "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
     },
+    "More reminders around {hour}.": {
+      "text": "{hour}쯤 알림이 더 많습니다.",
+      "context": "progress_view.py: automatic Progress reminder-pattern summary. Descriptive only; preserve named placeholders. {hour} is a localized clock hour."
+    },
     "Next week": {
       "text": "다음 주",
       "context": "progress_view.py:124. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
@@ -286,10 +294,6 @@
     "On": {
       "text": "켜짐",
       "context": "ui.py:475. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-    },
-    "On this PC. Always private.": {
-      "text": "이 PC에서만. 언제나 비공개로.",
-      "context": "ui.py:363. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
     },
     "One person at a time": {
       "text": "한 번에 한 명씩",
@@ -343,6 +347,10 @@
       "text": "기준 높이 재설정",
       "context": "ui.py:730. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
     },
+    "Restart Zone to apply the language.": {
+      "text": "언어를 적용하려면 Zone을 다시 시작하세요.",
+      "context": "Language selection UI; approved product copy."
+    },
     "Resume": {
       "text": "다시 시작",
       "context": "ui.py:732. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
@@ -386,6 +394,10 @@
     "Strict": {
       "text": "엄격하게",
       "context": "ui.py:465. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "System default": {
+      "text": "시스템 기본값",
+      "context": "Language selection UI; approved product copy."
     },
     "The running Zone session could not be reached for updating.": {
       "text": "업데이트를 위해 실행 중인 Zone에 연결하지 못했어요.",
@@ -537,6 +549,10 @@
       "text": "{state}. {score}중립 색상의 점선은 측정값 사이의 추적되지 않은 시간을 연결해요.",
       "context": "zone/ui.py:729. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
     },
+    "{tracked} tracked · {untracked} of camera time untracked": {
+      "text": "추적 {tracked} · 카메라 사용 시간의 {untracked} 미추적",
+      "context": "progress_view.py: automatic Progress reminder-pattern summary. Descriptive only; preserve named placeholders. {tracked} is a localized duration of eligible tracking; {untracked} a localized percent of camera-on time without an eligible face."
+    },
     "{value} seconds": {
       "text": "{value}초",
       "context": "zone/ui.py:530. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
@@ -569,17 +585,13 @@
       "text": "— / 100",
       "context": "progress_view.py:81. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
     },
-    "Language": {
-      "text": "언어",
-      "context": "Language selection UI; approved product copy."
+    "Zone never records or broadcasts.": {
+      "text": "Zone은 절대 녹화하거나 송출하지 않아요.",
+      "context": "ui.py:378. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
     },
-    "System default": {
-      "text": "시스템 기본값",
-      "context": "Language selection UI; approved product copy."
-    },
-    "Restart Zone to apply the language.": {
-      "text": "언어를 적용하려면 Zone을 다시 시작하세요.",
-      "context": "Language selection UI; approved product copy."
+    "As you work, Zone learns when your posture tends to slip, so you can notice habits worth changing. No logging, ratings or setup. Only small summaries stay on this computer: no footage, recordings or uploads.": {
+      "text": "작업하는 동안 Zone이 자세가 무너지기 쉬운 때를 학습해, 바꿀 만한 습관을 알아차릴 수 있게 해요. 기록, 평가, 설정은 필요 없어요. 이 컴퓨터에는 작은 요약만 남고, 영상 저장·녹화·업로드는 없어요.",
+      "context": "progress_view.py:179. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context. Explains existing automatic learning before the reminder-timing insight qualifies; do not promise changed reminders, faster results or medical benefit."
     }
   }
 }

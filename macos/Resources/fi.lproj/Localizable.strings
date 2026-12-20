@@ -228,7 +228,6 @@
 "Your previous height and levels are restored." = "Aiempi korkeutesi ja rajasi on palautettu.";
 "Your saved setup is kept. Turn Camera on to finish setting your height." = "Tallennetut asetuksesi säilyvät. Viimeistele korkeuden määritys käynnistämällä kamera.";
 "Your settings changed after the update was prepared." = "Asetuksesi muuttuivat päivityksen valmistelun jälkeen.";
-"Your video stays on this Mac." = "Videosi pysyy tällä Macilla.";
 "Your zones are saved. Start the camera to resume with this setup." = "Alueesi on tallennettu. Jatka näillä asetuksilla käynnistämällä kamera.";
 "Your zones are set. Monitoring continues while you use other apps." = "Alueesi on määritetty. Seuranta jatkuu käyttäessäsi muita sovelluksia.";
 "You’re in green" = "Olet vihreällä";
@@ -257,3 +256,7 @@
 "{0}m {1}s" = "{0} min {1} s";
 "{0}s" = "{0} s";
 "© {0} Gramercy Systems Inc" = "© {0} Gramercy Systems Inc";
+"More reminders around {0}." = "Enemmän muistutuksia noin klo {0}.";
+"{0} tracked · {1} of camera time untracked" = "Seurattu {0} · {1} kameran ajasta seuraamatta";
+"Zone never records or broadcasts." = "Zone ei koskaan tallenna eikä lähetä.";
+"As you work, Zone learns when your posture tends to slip, so you can notice habits worth changing. No logging, ratings or setup. Only small summaries stay on this computer: no footage, recordings or uploads." = "Kun työskentelet, Zone oppii, milloin ryhtisi yleensä lysähtää, jotta huomaat tottumukset, joita kannattaa muuttaa. Ei kirjaamista, arviointeja eikä asetuksia. Tälle tietokoneelle jää vain pieniä yhteenvetoja: ei kuvaa, tallenteita eikä latauksia verkkoon.";

@@ -228,7 +228,6 @@
 "Your previous height and levels are restored." = "已恢復先前的高度與界線。";
 "Your saved setup is kept. Turn Camera on to finish setting your height." = "已保留儲存的設定。請開啟相機以完成高度設定。";
 "Your settings changed after the update was prepared." = "準備更新後，你的設定已有變更。";
-"Your video stays on this Mac." = "影像只會留在這部 Mac 上。";
 "Your zones are saved. Start the camera to resume with this setup." = "你的區域已儲存。啟動相機即可使用此設定繼續。";
 "Your zones are set. Monitoring continues while you use other apps." = "你的區域已設定。使用其他 App 時仍會持續監測。";
 "You’re in green" = "你在綠色區域";
@@ -257,3 +256,7 @@
 "{0}m {1}s" = "{0}m {1}s";
 "{0}s" = "{0}s";
 "© {0} Gramercy Systems Inc" = "© {0} Gramercy Systems Inc";
+"More reminders around {0}." = "{0}左右提醒較多。";
+"{0} tracked · {1} of camera time untracked" = "已追蹤 {0} · 相機時間中 {1} 未追蹤";
+"Zone never records or broadcasts." = "Zone 絕不錄製或外傳畫面。";
+"As you work, Zone learns when your posture tends to slip, so you can notice habits worth changing. No logging, ratings or setup. Only small summaries stay on this computer: no footage, recordings or uploads." = "你工作時，Zone 會了解你的姿勢通常在什麼時候走樣，幫你發現值得改變的習慣。不需記錄、評分或設定。只有簡短摘要留在這部電腦上：不保存畫面、不錄影、不上傳。";

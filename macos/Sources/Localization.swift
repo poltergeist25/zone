@@ -48,7 +48,7 @@ struct ZoneCatalog {
     }
     /// Engineering-supported tags. Shipping still requires an entry in the reviewed
     /// Localizations.json registry plus complete resources; this list grants nothing.
-    static let supportedTags = ["en", "es", "fr", "de", "pt-BR", "ja", "ko", "zh-Hans", "ar", "he", "it", "zh-Hant", "pl", "id", "tr", "ru", "nl", "vi", "hi", "sv", "uk", "cs", "th", "ro", "fi", "da", "nb", "hu", "el", "pt-PT", "bg", "sk", "hr", "lt", "sr-Latn", "sr-Cyrl", "sl", "et", "ms", "lv", "fil"]
+    static let supportedTags = ["en", "es", "fr", "de", "pt-BR", "ja", "ko", "zh-Hans", "ar", "he", "it", "zh-Hant", "pl", "id", "tr", "ru", "nl", "vi", "hi", "sv", "uk", "cs", "th", "ro", "fi", "da", "nb", "hu", "el", "pt-PT", "bg", "sk", "hr", "lt", "sr-Latn", "sr-Cyrl", "sl", "et", "ms", "lv", "fil", "bn", "ur", "ta", "te", "fa", "mr", "gu", "kn", "ml", "pa-Guru"]
     private static func normalized(_ tag: String) -> String { tag.replacingOccurrences(of: "_", with: "-") }
     private static func negotiationTag(_ value: String) -> String? {
         let tag = normalized(value).components(separatedBy: ".")[0].lowercased()
@@ -70,6 +70,17 @@ struct ZoneCatalog {
             guard scripts.count <= 1, scripts.allSatisfy({ $0 == "hans" || $0 == "hant" }) else { return nil }
             if let script = scripts.first { return "zh-" + script }
             // Preserve Foundation's existing region/likely-script inference.
+            return parts.joined(separator: "-")
+        }
+        if base == "ur" {
+            // Foundation maximizes Urdu to Nastaliq (Aran); explicit Arab is the same written language.
+            guard scripts.count <= 1, scripts.allSatisfy({ $0 == "arab" || $0 == "aran" }) else { return nil }
+            return parts.filter { $0.count != 4 }.joined(separator: "-")
+        }
+        if base == "pa" {
+            // Only Gurmukhi ships. Shahmukhi (explicit Arab/Aran, or likely-subtag
+            // pa-PK) never borrows it; bare pa and pa-IN maximize to Gurmukhi.
+            guard scripts.count <= 1, scripts.allSatisfy({ $0 == "guru" }) else { return nil }
             return parts.joined(separator: "-")
         }
         // Norwegian means Bokmål here. Nynorsk (nn) is a separate language.
@@ -203,7 +214,9 @@ struct ZoneCatalog {
     /// and 2.10 is 2.1. Parse the shortest decimal representation to avoid binary
     /// fraction artifacts in platform plural operands (notably Latvian 1.11).
     /// Existing locales retain Foundation selection. No resource work occurs here.
-    private static let numericCardinalTags: Set<String> = ["bg", "sk", "hr", "lt", "sr-Latn", "sr-Cyrl", "sl", "et", "ms", "lv", "fil"]
+    /// The languages50 batch (bn … pa-Guru) uses the same numeric CLDR 49 path.
+    private static let numericCardinalTags: Set<String> = ["bg", "sk", "hr", "lt", "sr-Latn", "sr-Cyrl", "sl", "et", "ms", "lv", "fil",
+                                                           "bn", "ur", "ta", "te", "fa", "mr", "gu", "kn", "ml", "pa-Guru"]
     private static let operandLocale = Locale(identifier: "en_US_POSIX")
     static func numericCardinalCategory(_ language: String, _ value: CVarArg) -> String? {
         guard numericCardinalTags.contains(language) else { return nil }
@@ -237,6 +250,10 @@ struct ZoneCatalog {
             if (integer && i10 == 1 && i100 != 11) || (v == 2 && f10 == 1 && f100 != 11) || (v != 2 && f10 == 1) { return "one" }
         case "fil":
             if (v == 0 && ((1...3).contains(i) || ![4.0, 6.0, 9.0].contains(i10))) || (v != 0 && ![4, 6, 9].contains(f10)) { return "one" }
+        case "bn", "fa", "gu", "kn": return i == 0 || n == 1 ? "one" : "other"
+        case "ur": return i == 1 && v == 0 ? "one" : "other"
+        case "ta", "te", "mr", "ml": return n == 1 ? "one" : "other"
+        case "pa-Guru": return n == 0 || n == 1 ? "one" : "other"
         default: break
         }
         return "other"

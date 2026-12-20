@@ -99,7 +99,6 @@
 "Next week" = "Semaine suivante";
 "Three ways to feel your green, yellow and red. Try them over your actual desktop." = "Trois façons de ressentir le vert, le jaune et le rouge. Essayez-les sur votre propre bureau.";
 "Tracking measures how far your face drops below your comfortable height." = "Le suivi mesure de combien votre visage descend sous votre hauteur confortable.";
-"Your video stays on this Mac." = "Votre vidéo reste sur ce Mac.";
 "Update installed. Your saved camera setup could not be restored. Choose your camera and set your height." = "Mise à jour installée. Impossible de rétablir la configuration de caméra enregistrée. Choisissez votre caméra et définissez votre hauteur.";
 "Stop the camera and quit Zone (⌘Q)" = "Désactiver la caméra et quitter Zone (⌘Q)";
 "A little lower. Come back toward your line." = "Un peu plus bas. Revenez vers votre ligne.";
@@ -257,3 +256,7 @@
 "COMFORTABLE" = "CONFORTABLE";
 "Language" = "Langue";
 "System default" = "Langue du système";
+"More reminders around {0}." = "Plus de rappels vers {0}.";
+"{0} tracked · {1} of camera time untracked" = "{0} de suivi · {1} du temps caméra sans suivi";
+"Zone never records or broadcasts." = "Zone n’enregistre ni ne diffuse jamais.";
+"As you work, Zone learns when your posture tends to slip, so you can notice habits worth changing. No logging, ratings or setup. Only small summaries stay on this computer: no footage, recordings or uploads." = "Pendant que vous travaillez, Zone apprend à quels moments votre posture a tendance à se relâcher, pour vous aider à repérer les habitudes à changer. Rien à noter, à évaluer ni à configurer. Seuls de petits résumés restent sur cet ordinateur : aucune image, aucun enregistrement, aucun envoi.";

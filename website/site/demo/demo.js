@@ -6,6 +6,8 @@ import {t as translate, formatInteger} from '../i18n/runtime.mjs';
 const $=id=>document.getElementById(id);
 const figure=$('hero-demo-frame').closest('figure'), panel=$('camera-demo');
 const video=$('demo-camera'), start=$('demo-start'), capture=$('demo-calibrate');
+const startLabel=start.querySelector('[data-demo-label]')||start;
+const setStart=text=>{startLabel.textContent=text;};
 const pause=figure.querySelector('.film-toggle');
 const status=$('demo-status'), notice=$('demo-notice');
 const availability=demoAvailability({secure:window.isSecureContext,camera:!!navigator.mediaDevices?.getUserMedia,
@@ -40,7 +42,7 @@ function cleanup(message=''){
   clearEffect();clearChart();$('demo-score').textContent='—';panel.hidden=true;figure.classList.remove('demo-active');
   livePaused=false;pause.disabled=false;pause.setAttribute('aria-controls','zone-dashboard-demo');
   figure.dispatchEvent(new Event('demostatechange'));
-  start.disabled=false;start.textContent=translate('demo.try_in_the_browser');notice.textContent=message;notice.hidden=!message;
+  start.disabled=false;setStart(start.dataset.idleLabel||translate('demo.try_in_the_browser'));notice.textContent=message;notice.hidden=!message;
 }
 function zoneEffect(zone,time){
   if(zone==='green'){clearEffect();}
@@ -118,7 +120,7 @@ async function begin(){
   if(!window.isSecureContext || !navigator.mediaDevices?.getUserMedia || !window.Worker || !window.OffscreenCanvas || !window.createImageBitmap){
     notice.textContent=translate('demo.this_demo_needs_a_current_browser_with_camera_support_try_chrome');notice.hidden=false;return;
   }
-  const token=++generation;active=true;livePaused=false;start.textContent=translate('demo.stop_demo');panel.hidden=false;notice.hidden=true;figure.classList.add('demo-active');pause.disabled=true;
+  const token=++generation;active=true;livePaused=false;setStart(translate('demo.stop_demo'));panel.hidden=false;notice.hidden=true;figure.classList.add('demo-active');pause.disabled=true;
   $('demo-zone').textContent=translate('demo.getting_ready');panel.style.setProperty('--demo-color','#82977c');
   figure.dispatchEvent(new Event('demostatechange'));clearEffect();
   $('demo-score').textContent='—';clearChart();$('demo-height-dot').style.top='0';

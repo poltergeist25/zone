@@ -21,8 +21,8 @@ import SwiftUI
         let camera = "synthetic-language-camera"
         // Real released catalog choices, isolated synthetic camera/preferences.
         let choices = ZoneCatalog.supportedTags
-        precondition(choices.count == 41 && choices.suffix(11) == ["bg", "sk", "hr", "lt", "sr-Latn", "sr-Cyrl", "sl", "et", "ms", "lv", "fil"])
-        precondition(ZoneLocalization.catalog.approved == choices, "Run with all 41 real staged catalogs")
+        precondition(choices.count == 51 && choices.suffix(10) == ["bn", "ur", "ta", "te", "fa", "mr", "gu", "kn", "ml", "pa-Guru"])
+        precondition(ZoneLocalization.catalog.approved == choices, "Run with all 51 real staged catalogs")
         let names = choices.map { ZoneLocalization.displayName($0) }
         precondition(names.contains("Português (Brasil)") && names.contains("العربية") && names.contains("עברית") && names.contains("Deutsch"), "\(names)")
         precondition(Set(names).count == names.count && !names.contains(where: \.isEmpty), "Language names are distinct and non-empty")
@@ -81,7 +81,7 @@ import SwiftUI
             try render("language-settings-rtl-he", language: "he", direction: .rightToLeft)
             try render("language-settings-ltr-zh-Hans", language: "zh-Hans", direction: .leftToRight)
             for language in choices {
-                let direction: LayoutDirection = (language == "ar" || language == "he") ? .rightToLeft : .leftToRight
+                let direction: LayoutDirection = ["ar", "he", "ur", "fa"].contains(language) ? .rightToLeft : .leftToRight
                 try render("language-settings-\(language)", language: language, direction: direction)
             }
             try render("language-posture-rtl-chart", language: "ar", direction: .rightToLeft, page: .posture)

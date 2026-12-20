@@ -228,7 +228,6 @@
 "Your previous height and levels are restored." = "Ketinggian dan aras terdahulu anda dipulihkan.";
 "Your saved setup is kept. Turn Camera on to finish setting your height." = "Persediaan tersimpan dikekalkan. Hidupkan Kamera untuk menyelesaikan penetapan ketinggian anda.";
 "Your settings changed after the update was prepared." = "Tetapan anda berubah selepas kemas kini disediakan.";
-"Your video stays on this Mac." = "Video anda kekal pada Mac ini.";
 "Your zones are saved. Start the camera to resume with this setup." = "Zon anda disimpan. Mulakan kamera untuk menyambung dengan persediaan ini.";
 "Your zones are set. Monitoring continues while you use other apps." = "Zon anda ditetapkan. Pemantauan berterusan semasa anda menggunakan aplikasi lain.";
 "You’re in green" = "Anda dalam hijau";
@@ -257,3 +256,7 @@
 "{0}m {1}s" = "{0}m {1}s";
 "{0}s" = "{0}s";
 "© {0} Gramercy Systems Inc" = "© {0} Gramercy Systems Inc";
+"More reminders around {0}." = "Lebih banyak peringatan sekitar {0}.";
+"{0} tracked · {1} of camera time untracked" = "{0} dijejaki · {1} masa kamera tidak dijejaki";
+"Zone never records or broadcasts." = "Zone tidak pernah merakam atau menyiarkan.";
+"As you work, Zone learns when your posture tends to slip, so you can notice habits worth changing. No logging, ratings or setup. Only small summaries stay on this computer: no footage, recordings or uploads." = "Semasa anda bekerja, Zone mempelajari bila postur anda cenderung merosot, supaya anda dapat perasan tabiat yang wajar diubah. Tiada pencatatan, penilaian atau persediaan. Hanya ringkasan kecil kekal pada komputer ini: tiada rakaman imej, rakaman video atau muat naik.";

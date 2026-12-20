@@ -228,7 +228,6 @@
 "Your previous height and levels are restored." = "Đã khôi phục độ cao và các ngưỡng trước đó.";
 "Your saved setup is kept. Turn Camera on to finish setting your height." = "Thiết lập đã lưu được giữ lại. Bật Camera để hoàn tất đặt độ cao.";
 "Your settings changed after the update was prepared." = "Cài đặt đã thay đổi sau khi chuẩn bị bản cập nhật.";
-"Your video stays on this Mac." = "Video chỉ ở trên máy Mac này.";
 "Your zones are saved. Start the camera to resume with this setup." = "Đã lưu các vùng của bạn. Bật camera để tiếp tục với thiết lập này.";
 "Your zones are set. Monitoring continues while you use other apps." = "Đã đặt các vùng của bạn. Việc giám sát vẫn tiếp tục khi bạn dùng ứng dụng khác.";
 "You’re in green" = "Bạn đang ở vùng xanh lá";
@@ -257,3 +256,7 @@
 "{0}m {1}s" = "{0}m {1}s";
 "{0}s" = "{0}s";
 "© {0} Gramercy Systems Inc" = "© {0} Gramercy Systems Inc";
+"More reminders around {0}." = "Nhiều lời nhắc hơn vào khoảng {0}.";
+"{0} tracked · {1} of camera time untracked" = "Đã theo dõi {0} · {1} thời gian camera không theo dõi được";
+"Zone never records or broadcasts." = "Zone không bao giờ ghi hình hay phát đi.";
+"As you work, Zone learns when your posture tends to slip, so you can notice habits worth changing. No logging, ratings or setup. Only small summaries stay on this computer: no footage, recordings or uploads." = "Trong lúc bạn làm việc, Zone tìm hiểu khi nào tư thế của bạn thường bị xuống, để bạn nhận ra những thói quen đáng thay đổi. Không cần ghi chép, chấm điểm hay thiết lập. Chỉ những bản tóm tắt nhỏ được lưu trên máy tính này: không lưu hình ảnh, không ghi hình, không tải lên.";

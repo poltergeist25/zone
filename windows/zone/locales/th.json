@@ -3,18 +3,6 @@
   "plural_rule": "other",
   "direction": "ltr",
   "messages": {
-    "Language": {
-      "text": "ภาษา",
-      "context": "Settings: label and accessible name of the native UI-language picker. Choices are language autonyms, independent of catalog release approval."
-    },
-    "System default": {
-      "text": "ค่าเริ่มต้นของระบบ",
-      "context": "Language picker: follow the Windows user's language on each startup; use English if no approved complete matching catalog exists."
-    },
-    "Restart Zone to apply the language.": {
-      "text": "เปิด Zone ใหม่เพื่อใช้ภาษานี้",
-      "context": "Settings notice after persisting a changed language preference. Zone does not restart automatically; the change takes effect at the next start."
-    },
     " · Windows preview": {
       "text": " · ตัวอย่าง Windows",
       "context": "ui.py:313. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
@@ -243,6 +231,10 @@
       "text": "เกณฑ์สีเหลืองหรือสีแดงไม่ถูกต้อง",
       "context": "core.py:123. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
     },
+    "Language": {
+      "text": "ภาษา",
+      "context": "Settings: label and accessible name of the native UI-language picker. Choices are language autonyms, independent of catalog release approval."
+    },
     "Last 5 minutes": {
       "text": "5 นาทีที่ผ่านมา",
       "context": "ui.py:91. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
@@ -271,6 +263,10 @@
       "text": "MMM dd, yyyy",
       "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
     },
+    "More reminders around {hour}.": {
+      "text": "มีการเตือนมากขึ้นช่วง {hour}",
+      "context": "progress_view.py: automatic Progress reminder-pattern summary. Descriptive only; preserve named placeholders. {hour} is a localized clock hour."
+    },
     "Next week": {
       "text": "สัปดาห์หน้า",
       "context": "progress_view.py:124. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
@@ -298,10 +294,6 @@
     "On": {
       "text": "เปิด",
       "context": "ui.py:475. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-    },
-    "On this PC. Always private.": {
-      "text": "บนพีซีเครื่องนี้ เป็นส่วนตัวเสมอ",
-      "context": "ui.py:363. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
     },
     "One person at a time": {
       "text": "ทีละคน",
@@ -355,6 +347,10 @@
       "text": "ตั้งระดับอ้างอิงใหม่",
       "context": "ui.py:730. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
     },
+    "Restart Zone to apply the language.": {
+      "text": "เปิด Zone ใหม่เพื่อใช้ภาษานี้",
+      "context": "Settings notice after persisting a changed language preference. Zone does not restart automatically; the change takes effect at the next start."
+    },
     "Resume": {
       "text": "ทำงานต่อ",
       "context": "ui.py:732. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
@@ -398,6 +394,10 @@
     "Strict": {
       "text": "เข้มงวด",
       "context": "ui.py:465. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "System default": {
+      "text": "ค่าเริ่มต้นของระบบ",
+      "context": "Language picker: follow the Windows user's language on each startup; use English if no approved complete matching catalog exists."
     },
     "The running Zone session could not be reached for updating.": {
       "text": "ติดต่อเซสชัน Zone ที่ทำงานอยู่เพื่ออัปเดตไม่ได้",
@@ -549,6 +549,10 @@
       "text": "{state}. {score}เส้นประสีกลางเชื่อมช่วงที่ไม่ได้ติดตามระหว่างการวัด",
       "context": "zone/ui.py:729. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
     },
+    "{tracked} tracked · {untracked} of camera time untracked": {
+      "text": "ติดตามแล้ว {tracked} · {untracked} ของเวลากล้องไม่ได้ติดตาม",
+      "context": "progress_view.py: automatic Progress reminder-pattern summary. Descriptive only; preserve named placeholders. {tracked} is a localized duration of eligible tracking; {untracked} a localized percent of camera-on time without an eligible face."
+    },
     "{value} seconds": {
       "text": "{value} วินาที",
       "context": "zone/ui.py:530. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
@@ -580,6 +584,14 @@
     "— / 100": {
       "text": "— / 100",
       "context": "progress_view.py:81. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone never records or broadcasts.": {
+      "text": "Zone ไม่บันทึกและไม่ถ่ายทอดภาพเลย",
+      "context": "ui.py:378. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "As you work, Zone learns when your posture tends to slip, so you can notice habits worth changing. No logging, ratings or setup. Only small summaries stay on this computer: no footage, recordings or uploads.": {
+      "text": "ระหว่างที่คุณทำงาน Zone จะเรียนรู้ว่าท่านั่งของคุณมักเสียในช่วงใด เพื่อให้คุณสังเกตเห็นนิสัยที่ควรปรับ ไม่ต้องจดบันทึก ให้คะแนน หรือตั้งค่า มีเพียงสรุปเล็กๆ ที่เก็บไว้ในคอมพิวเตอร์เครื่องนี้ ไม่มีการเก็บภาพ บันทึกวิดีโอ หรืออัปโหลด",
+      "context": "progress_view.py:179. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context. Explains existing automatic learning before the reminder-timing insight qualifies; do not promise changed reminders, faster results or medical benefit."
     }
   }
 }

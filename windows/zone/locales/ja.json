@@ -231,6 +231,10 @@
       "text": "黄色または赤のしきい値が無効です",
       "context": "core.py:123. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
     },
+    "Language": {
+      "text": "言語",
+      "context": "Language selection UI; approved product copy."
+    },
     "Last 5 minutes": {
       "text": "過去5分間",
       "context": "ui.py:91. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
@@ -259,6 +263,10 @@
       "text": "yyyy年MMM dd日",
       "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
     },
+    "More reminders around {hour}.": {
+      "text": "{hour}ごろにリマインダーが多めです。",
+      "context": "progress_view.py: automatic Progress reminder-pattern summary. Descriptive only; preserve named placeholders. {hour} is a localized clock hour."
+    },
     "Next week": {
       "text": "翌週",
       "context": "progress_view.py:124. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
@@ -286,10 +294,6 @@
     "On": {
       "text": "オン",
       "context": "ui.py:475. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-    },
-    "On this PC. Always private.": {
-      "text": "このPC内で処理。いつでもプライベート。",
-      "context": "ui.py:363. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
     },
     "One person at a time": {
       "text": "1人ずつご利用ください",
@@ -343,6 +347,10 @@
       "text": "高さを再設定",
       "context": "ui.py:730. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
     },
+    "Restart Zone to apply the language.": {
+      "text": "言語を適用するにはZoneを再起動してください。",
+      "context": "Language selection UI; approved product copy."
+    },
     "Resume": {
       "text": "再開",
       "context": "ui.py:732. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
@@ -386,6 +394,10 @@
     "Strict": {
       "text": "厳しく",
       "context": "ui.py:465. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "System default": {
+      "text": "システム設定に従う",
+      "context": "Language selection UI; approved product copy."
     },
     "The running Zone session could not be reached for updating.": {
       "text": "アップデートのために実行中のZoneへ接続できませんでした。",
@@ -537,6 +549,10 @@
       "text": "{state}。{score}中間色の点線は計測値の間の未計測時間を示します。",
       "context": "zone/ui.py:729. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
     },
+    "{tracked} tracked · {untracked} of camera time untracked": {
+      "text": "追跡 {tracked}・カメラ時間の{untracked}は未追跡",
+      "context": "progress_view.py: automatic Progress reminder-pattern summary. Descriptive only; preserve named placeholders. {tracked} is a localized duration of eligible tracking; {untracked} a localized percent of camera-on time without an eligible face."
+    },
     "{value} seconds": {
       "text": "{value}秒",
       "context": "zone/ui.py:530. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
@@ -569,17 +585,13 @@
       "text": "— / 100",
       "context": "progress_view.py:81. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
     },
-    "Language": {
-      "text": "言語",
-      "context": "Language selection UI; approved product copy."
+    "Zone never records or broadcasts.": {
+      "text": "Zone は録画も配信も一切しません。",
+      "context": "ui.py:378. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
     },
-    "System default": {
-      "text": "システム設定に従う",
-      "context": "Language selection UI; approved product copy."
-    },
-    "Restart Zone to apply the language.": {
-      "text": "言語を適用するにはZoneを再起動してください。",
-      "context": "Language selection UI; approved product copy."
+    "As you work, Zone learns when your posture tends to slip, so you can notice habits worth changing. No logging, ratings or setup. Only small summaries stay on this computer: no footage, recordings or uploads.": {
+      "text": "作業中に、姿勢が崩れやすい時間帯を Zone が学習し、見直す価値のある習慣に気づけるようにします。記録の入力も評価も設定も不要です。この端末に残るのは小さな要約だけで、映像の保存・録画・アップロードはしません。",
+      "context": "progress_view.py:179. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context. Explains existing automatic learning before the reminder-timing insight qualifies; do not promise changed reminders, faster results or medical benefit."
     }
   }
 }

@@ -267,6 +267,41 @@
       "bytes": 20353,
       "sha256": "8da30b2fb0b456befacba70955ee2215cd4037467c784e8b13f6dc6cbf26f140",
       "status": "unofficial upstream"
+    },
+    {
+      "file": "Bengali.islu",
+      "url": "https://raw.githubusercontent.com/jrsoftware/issrc/2527da77ff7983514f535d19391a748c5d898336/Files/Languages/Unofficial/Bengali.islu",
+      "bytes": 43515,
+      "sha256": "6af0743c2a77d730e84c9699bfb065c7190de9236ccdf9b14439e486decb1b52",
+      "status": "unofficial upstream"
+    },
+    {
+      "file": "Urdu.isl",
+      "url": "https://raw.githubusercontent.com/jrsoftware/issrc/2527da77ff7983514f535d19391a748c5d898336/Files/Languages/Unofficial/Urdu.isl",
+      "bytes": 29008,
+      "sha256": "19cafb4af9a6514ca79690e676ffba0f3fbefeb9e4ee8a91260f1e94a2849b2e",
+      "status": "unofficial upstream"
+    },
+    {
+      "file": "Tamil.isl",
+      "url": "https://raw.githubusercontent.com/jrsoftware/issrc/2527da77ff7983514f535d19391a748c5d898336/Files/Languages/Tamil.isl",
+      "bytes": 47560,
+      "sha256": "cc57534bb50f98abab57c5814ce800e7910374ccee37d47555432a8c08151184",
+      "status": "official upstream"
+    },
+    {
+      "file": "Farsi.isl",
+      "url": "https://raw.githubusercontent.com/jrsoftware/issrc/2527da77ff7983514f535d19391a748c5d898336/Files/Languages/Unofficial/Farsi.isl",
+      "bytes": 31513,
+      "sha256": "9d8c569388478d71702ac9e17461f24f1842b9ac1ee6cc146ba6d14964e66520",
+      "status": "unofficial upstream"
+    },
+    {
+      "file": "Marathi.islu",
+      "url": "https://raw.githubusercontent.com/jrsoftware/issrc/2527da77ff7983514f535d19391a748c5d898336/Files/Languages/Unofficial/Marathi.islu",
+      "bytes": 35603,
+      "sha256": "2d0770515e737a602374ab8962ea4306042d901ee64dfa9851ce58a3a2ceacc6",
+      "status": "unofficial upstream"
     }
   ]
 }

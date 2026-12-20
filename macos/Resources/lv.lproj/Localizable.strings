@@ -228,7 +228,6 @@
 "Your previous height and levels are restored." = "Iepriekšējais augstums un līmeņi ir atjaunoti.";
 "Your saved setup is kept. Turn Camera on to finish setting your height." = "Saglabātā konfigurācija paliek spēkā. Ieslēdziet kameru, lai pabeigtu augstuma iestatīšanu.";
 "Your settings changed after the update was prepared." = "Jūsu iestatījumi mainījās pēc atjauninājuma sagatavošanas.";
-"Your video stays on this Mac." = "Jūsu video paliek šajā Mac.";
 "Your zones are saved. Start the camera to resume with this setup." = "Jūsu zonas ir saglabātas. Ieslēdziet kameru, lai turpinātu ar šo konfigurāciju.";
 "Your zones are set. Monitoring continues while you use other apps." = "Jūsu zonas ir iestatītas. Izsekošana turpinās, kamēr izmantojat citas lietotnes.";
 "You’re in green" = "Esat zaļajā zonā";
@@ -257,3 +256,7 @@
 "{0}m {1}s" = "{0}min {1}s";
 "{0}s" = "{0}s";
 "© {0} Gramercy Systems Inc" = "© {0} Gramercy Systems Inc";
+"More reminders around {0}." = "Vairāk atgādinājumu ap {0}.";
+"{0} tracked · {1} of camera time untracked" = "Izsekots: {0} · {1} kameras laika bez izsekošanas";
+"Zone never records or broadcasts." = "Zone nekad neieraksta un nepārraida.";
+"As you work, Zone learns when your posture tends to slip, so you can notice habits worth changing. No logging, ratings or setup. Only small summaries stay on this computer: no footage, recordings or uploads." = "Kamēr jūs strādājat, Zone mācās, kad jūsu stāja parasti pasliktinās, lai jūs pamanītu ieradumus, kurus vērts mainīt. Nekādas pierakstīšanas, vērtējumu vai iestatīšanas. Šajā datorā paliek tikai nelieli kopsavilkumi: nekādu kadru, ierakstu vai augšupielāžu.";

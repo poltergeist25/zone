@@ -228,7 +228,6 @@
 "Your previous height and levels are restored." = "Nivelul și pragurile anterioare au fost restaurate.";
 "Your saved setup is kept. Turn Camera on to finish setting your height." = "Configurația salvată este păstrată. Pornește camera pentru a termina setarea nivelului.";
 "Your settings changed after the update was prepared." = "Setările tale s-au schimbat după pregătirea actualizării.";
-"Your video stays on this Mac." = "Videoul tău rămâne pe acest Mac.";
 "Your zones are saved. Start the camera to resume with this setup." = "Zonele tale sunt salvate. Pornește camera pentru a relua cu această configurație.";
 "Your zones are set. Monitoring continues while you use other apps." = "Zonele tale sunt setate. Monitorizarea continuă când folosești alte aplicații.";
 "You’re in green" = "Ești în verde";
@@ -257,3 +256,7 @@
 "{0}m {1}s" = "{0}min {1}s";
 "{0}s" = "{0}s";
 "© {0} Gramercy Systems Inc" = "© {0} Gramercy Systems Inc";
+"More reminders around {0}." = "Mai multe mementouri în jurul orei {0}.";
+"{0} tracked · {1} of camera time untracked" = "Urmărit: {0} · {1} din timpul camerei neurmărit";
+"Zone never records or broadcasts." = "Zone nu înregistrează și nu transmite niciodată.";
+"As you work, Zone learns when your posture tends to slip, so you can notice habits worth changing. No logging, ratings or setup. Only small summaries stay on this computer: no footage, recordings or uploads." = "În timp ce lucrezi, Zone învață când postura ta tinde să se lase, ca să observi obiceiurile care merită schimbate. Fără notițe, evaluări sau configurare. Pe acest computer rămân doar rezumate mici: fără imagini, înregistrări sau încărcări.";

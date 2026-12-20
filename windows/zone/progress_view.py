@@ -3,15 +3,30 @@ from datetime import date, timedelta
 import time
 
 from PySide6.QtCore import Qt, QRectF
-from PySide6.QtGui import QColor, QPainter, QPen
+from PySide6.QtGui import QColor, QPainter, QPen, QFontMetricsF
 from PySide6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QBoxLayout, QLabel, QPushButton, QFrame
 
-from .progress import date_id, week_dates
-from .i18n import t, number, date_text, bind_text
+# Dates and weeks come from the store so they share its injected local zone.
+from .i18n import t, number, date_text, bind_text, current_catalog
 
 FOREST = "#203f32"
 MUTED = "#5b7062"
 COLORS = ["#408d66", "#c9851b", "#c8493d"]
+
+
+def hour_text(hour):
+    language = current_catalog().language
+    if language == "en":
+        return f"{12 if hour % 12 == 0 else hour % 12} {'AM' if hour < 12 else 'PM'}"
+    from PySide6.QtCore import QLocale, QTime
+    return QLocale(language).toString(QTime(hour % 24, 0), QLocale.FormatType.ShortFormat)
+
+
+def pattern_text(pattern):
+    hour, tracked, untracked = pattern
+    return (t("More reminders around {hour}.", hour=hour_text(hour)) + "  " +
+            t("{tracked} tracked · {untracked} of camera time untracked", tracked=duration(tracked),
+              untracked=t("{value}%", value=number(round(untracked*100)))))
 
 
 def duration(seconds):
@@ -51,8 +66,11 @@ class BalanceRing(QWidget):
         p.setPen(QColor(FOREST))
         font = p.font()
         font.setPointSize(24)
+        label = duration(total) if total else "—"
+        while font.pointSize() > 9 and QFontMetricsF(font).horizontalAdvance(label) > 120:
+            font.setPointSize(font.pointSize() - 1)
         p.setFont(font)
-        p.drawText(QRectF(20, 55, 130, 40), Qt.AlignmentFlag.AlignCenter, duration(total) if total else "—")
+        p.drawText(QRectF(25, 55, 120, 40), Qt.AlignmentFlag.AlignCenter, label)
         font.setPointSize(10)
         p.setFont(font)
         p.setPen(QColor(MUTED))
@@ -60,9 +78,10 @@ class BalanceRing(QWidget):
 
 
 class ProgressPage(QWidget):
-    def __init__(self, store):
+    def __init__(self, store, learner=None):
         super().__init__()
         self.store = store
+        self.learner = learner
         self.offset = 0
         self.selected = None
         layout = QVBoxLayout(self)
@@ -93,6 +112,7 @@ class ProgressPage(QWidget):
         balance.addStretch()
         self.ring = BalanceRing()
         balance.addWidget(self.ring)
+        panel.setMinimumHeight(self.ring.height() + 28)
         rows = QVBoxLayout()
         rows.setSpacing(18)
         self.rows = []
@@ -153,11 +173,21 @@ class ProgressPage(QWidget):
         footer = bind_text(QLabel(), "Score uses tracked time only. Pauses and time away are excluded.")
         footer.setObjectName("footer")
         layout.addWidget(footer)
+        # Automatic reminder pattern; hidden unless the learner's evidence qualifies.
+        self.pattern = QLabel()
+        self.pattern.setObjectName("footer")
+        self.pattern.setWordWrap(True)
+        self.pattern.setVisible(False)
+        layout.addWidget(self.pattern)
+        # Explains that automatic learning; replaced by the insight once evidence qualifies.
+        self.learning = bind_text(QLabel(), "As you work, Zone learns when your posture tends to slip, so you can notice habits worth changing. No logging, ratings or setup. Only small summaries stay on this computer: no footage, recordings or uploads.")
+        self.learning.setObjectName("footer")
+        self.learning.setWordWrap(True)
+        layout.addWidget(self.learning)
         self.refresh()
 
     def refresh(self):
-        now = self.store.now()
-        today = date_id(now)
+        today = self.store.today()
         selected = self.selected or today
         day = self.store.day(selected)
         self.date_label.setText(t("Today") if selected == today else date_text(date.fromisoformat(selected), "dddd, MMM dd"))
@@ -169,7 +199,7 @@ class ProgressPage(QWidget):
         for (minutes, percent), seconds in zip(self.rows, [day.green_seconds, day.yellow_seconds, day.red_seconds]):
             minutes.setText(duration(seconds) if day.tracked_seconds else "—")
             percent.setText(t("{value}%", value=number(round(seconds/day.tracked_seconds*100))) if day.tracked_seconds else "—")
-        week = week_dates(now, self.offset)
+        week = self.store.week(self.offset)
         first, last = date.fromisoformat(week[0]), date.fromisoformat(week[-1])
         self.week_label.setText(t("{first} – {last}", first=date_text(first, "MMM dd"), last=date_text(last, "MMM dd, yyyy")))
         for button, day_id in zip(self.days, week):
@@ -185,9 +215,14 @@ class ProgressPage(QWidget):
         self.today.setEnabled(self.offset != 0 or self.selected is not None)
         self.error.setText(self.store.error_message or "")
         self.error.setVisible(bool(self.store.error_message))
+        pattern = self.learner.progress_pattern() if self.learner is not None else None
+        if pattern is not None:
+            self.pattern.setText(pattern_text(pattern))
+        self.pattern.setVisible(pattern is not None)
+        self.learning.setVisible(pattern is None)
 
     def select_day(self, index):
-        self.selected = week_dates(self.store.now(), self.offset)[index]
+        self.selected = self.store.week(self.offset)[index]
         self.refresh()
 
     def select_today(self):
@@ -196,6 +231,6 @@ class ProgressPage(QWidget):
 
     def move_week(self, offset):
         self.offset = min(0, self.offset+offset)
-        week = week_dates(self.store.now(), self.offset)
+        week = self.store.week(self.offset)
         self.selected = next((key for key in reversed(week) if self.store.day(key).tracked_seconds), week[0])
         self.refresh()

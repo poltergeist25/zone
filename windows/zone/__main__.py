@@ -5,11 +5,17 @@ import sys
 from .i18n import t, current_catalog, configure_from_settings
 
 
+def profile_dir(environ=os.environ):
+    """Per-Windows-account profile. Never inside the install directory and never
+    seeded: a new download/user starts with no settings, progress or learning."""
+    return Path(environ["LOCALAPPDATA"])/"Gramercy Systems"/"Zone Windows"
+
+
 def main():
     # Prevent this Windows candidate from borrowing the live Mac's camera.
     if platform.system() != "Windows":
         raise SystemExit(t("Zone Windows runs on Windows. Use tests/render_ui.py for a camera-free UI preview."))
-    profile = Path(os.environ["LOCALAPPDATA"])/"Gramercy Systems"/"Zone Windows"
+    profile = profile_dir()
     catalog = configure_from_settings(profile/"settings.json")
     from PySide6.QtWidgets import QApplication
     from PySide6.QtCore import QTimer, QLocale, Qt
@@ -43,7 +49,8 @@ def main():
     if not guard.start_or_activate():
         return 0
     window = MainWindow(Store(profile/"settings.json"), base/"assets"/"face_landmarker.task")
-    events = WindowsSessionEvents(app, int(window.winId()), window.system_interrupted)
+    events = WindowsSessionEvents(app, int(window.winId()), window.system_interrupted,
+                                  lambda: window.refresh_time_zone(force=True))
     app.aboutToQuit.connect(events.close)
     app.aboutToQuit.connect(guard.close)
     app.aboutToQuit.connect(window.progress_store.flush)

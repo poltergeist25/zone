@@ -74,12 +74,21 @@ struct HeightThermometer:View {
         // Keep the visible pill unchanged, and leave a point between targets.
         // The model's minimum 0.4 boundary gap leaves at least 19.2pt here.
         let targetHeight=min(32,max(18,abs(scale.y(red)-scale.y(yellow))-1))
-        return HStack(spacing:6) {
-            Rectangle().fill(color.opacity(0.6)).frame(width:12,height:1)
-            Text(label).font(.system(size:10,weight:.medium)).foregroundStyle(isRed ? color:ochreText)
-            Spacer(minLength:0)
-            Image(systemName:"line.3.horizontal").font(.system(size:10,weight:.medium)).foregroundStyle(color)
-        }.padding(.horizontal,6).frame(width:max(1,width-42),height:18)
+        func pill(_ lines:Int)->some View {
+            HStack(spacing:6) {
+                Rectangle().fill(color.opacity(0.6)).frame(width:12,height:1)
+                Text(label).font(.system(size:10,weight:.medium)).foregroundStyle(isRed ? color:ochreText)
+                    .lineLimit(lines).multilineTextAlignment(.leading).minimumScaleFactor(lines == 1 ? 1:0.75)
+                Spacer(minLength:0)
+                Image(systemName:"line.3.horizontal").font(.system(size:10,weight:.medium)).foregroundStyle(color)
+            }.padding(.horizontal,6)
+        }
+        // A label that fits keeps the unchanged 18pt pill. A longer translation
+        // wraps to two lines within the available gap instead of truncating.
+        return ViewThatFits(in:.horizontal) {
+            pill(1).frame(height:18)
+            pill(2).padding(.vertical,2).frame(height:min(28,targetHeight))
+        }.frame(width:max(1,width-42))
             .background(.white.opacity(0.94),in:RoundedRectangle(cornerRadius:7))
             .overlay(RoundedRectangle(cornerRadius:7).stroke(color.opacity(0.2)))
             .overlay(RoundedRectangle(cornerRadius:7)

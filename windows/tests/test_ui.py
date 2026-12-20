@@ -33,6 +33,8 @@ class UIControlsTests(unittest.TestCase):
         self.window.timer.stop()
         self.window.card.hide()
         self.window.hide()
+        # The profile directory's lifetime ends here: quiesce learning writes before deleting it.
+        self.window.session.close()
         self.window.deleteLater()
         self.app.processEvents()
         self.tmp.cleanup()
@@ -103,8 +105,8 @@ class UIControlsTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / "en.json").write_text(json.dumps(fixture_catalog("en")))
-            (root / "languages.json").write_text(json.dumps({"approved": ["en", "ar", "he"]}))
-            for tag in ("ar", "he"):
+            (root / "languages.json").write_text(json.dumps({"approved": ["en", "ar", "he", "ur", "fa"]}))
+            for tag in ("ar", "he", "ur", "fa"):
                 fixture = fixture_catalog(tag)
                 for key in ("Language", "System default", "Forgiveness", "Restart Zone to apply the language."):
                     fixture["messages"][key]["text"] = key * 5
@@ -122,9 +124,10 @@ class UIControlsTests(unittest.TestCase):
                         self.assertIsInstance(other.pages.widget(2), QScrollArea)
                         self.assertFalse(hasattr(other, "language_notice"))
                         expected_choices = ["system", "en", "es", "fr", "de", "pt-BR", "ja", "ko", "zh-Hans", "ar", "he",
-                                            "it", "zh-Hant", "pl", "id", "tr", "ru", "nl", "vi", "hi", "sv", "uk", "cs", "th", "ro", "fi", "da", "nb", "hu", "el", "pt-PT", "bg", "sk", "hr", "lt", "sr-Latn", "sr-Cyrl", "sl", "et", "ms", "lv", "fil"]
-                        self.assertEqual(other.language_choice.count(), 42)
-                        self.assertEqual([other.language_choice.itemData(i) for i in range(42)], expected_choices)
+                                            "it", "zh-Hant", "pl", "id", "tr", "ru", "nl", "vi", "hi", "sv", "uk", "cs", "th", "ro", "fi", "da", "nb", "hu", "el", "pt-PT", "bg", "sk", "hr", "lt", "sr-Latn", "sr-Cyrl", "sl", "et", "ms", "lv", "fil",
+                                            "bn", "ur", "ta", "te", "fa", "mr", "gu", "kn", "ml", "pa-Guru"]
+                        self.assertEqual(other.language_choice.count(), 52)
+                        self.assertEqual([other.language_choice.itemData(i) for i in range(52)], expected_choices)
                         self.assertFalse(other.grab().isNull())
                     finally:
                         other.timer.stop()
@@ -173,7 +176,7 @@ class UIControlsTests(unittest.TestCase):
                 self.assertEqual(w.chart.accessibleName(), t("Live score over the last five minutes"))
                 self.assertIn(t("Come back to your zone."), [label.text() for label in w.card.findChildren(QLabel)])
                 self.assertIn(t("Daily score"), [label.text() for label in w.progress_page.findChildren(QLabel)])
-                self.assertEqual(w.layoutDirection(), Qt.LayoutDirection.RightToLeft if language in ("ar", "he") else Qt.LayoutDirection.LeftToRight)
+                self.assertEqual(w.layoutDirection(), Qt.LayoutDirection.RightToLeft if language in ("ar", "he", "ur", "fa") else Qt.LayoutDirection.LeftToRight)
                 self.assertEqual(w.card.layoutDirection(), w.layoutDirection())
                 self.assertEqual(w.chart.layoutDirection(), Qt.LayoutDirection.LeftToRight)
                 self.assertEqual(w.progress_page.days_host.layoutDirection(), Qt.LayoutDirection.LeftToRight)
@@ -198,7 +201,8 @@ class UIControlsTests(unittest.TestCase):
         self.assertTrue(w.save_timer.isActive())
         session = w.session
         thresholds = (session.settings.yellow_threshold, session.settings.red_threshold)
-        for language in ["fr", "uk", "cs", "th", "ro", "fi", "da", "nb", "hu", "el", "pt-PT", "bg", "sk", "hr", "lt", "sr-Latn", "sr-Cyrl", "sl", "et", "ms", "lv", "fil"]:
+        for language in ["fr", "uk", "cs", "th", "ro", "fi", "da", "nb", "hu", "el", "pt-PT", "bg", "sk", "hr", "lt", "sr-Latn", "sr-Cyrl", "sl", "et", "ms", "lv", "fil",
+                         "bn", "ur", "ta", "te", "fa", "mr", "gu", "kn", "ml", "pa-Guru"]:
             with self.subTest(language=language):
                 w.language_choice.setCurrentIndex(w.language_choice.findData(language))
                 self.assertEqual(current_catalog().language, language)

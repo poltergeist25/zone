@@ -1,0 +1,598 @@
+{
+  "language": "ml",
+  "plural_rule": "one-number",
+  "direction": "ltr",
+  "messages": {
+    " · Windows preview": {
+      "text": " · Windows പ്രിവ്യൂ",
+      "context": "ui.py:313. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "0×": {
+      "text": "0×",
+      "context": "ui.py:467. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "1 second": {
+      "text": "1 സെക്കൻഡ്",
+      "context": "ui.py:466. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "10×": {
+      "text": "10×",
+      "context": "ui.py:467. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "5 seconds": {
+      "text": "5 സെക്കൻഡ്",
+      "context": "ui.py:466. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "<1s": {
+      "text": "<1 സെ",
+      "context": "zone/progress_view.py:19. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera": {
+      "text": "ക്യാമറ",
+      "context": "ui.py:440. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera access for this target is Windows-only.": {
+      "text": "ഈ ടാർഗെറ്റിനുള്ള ക്യാമറ ആക്‌സസ് Windows-ൽ മാത്രമേ ലഭ്യമാകൂ.",
+      "context": "sensor.py:64. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera devices changed while opening. Camera off; select your camera again.": {
+      "text": "തുറക്കുന്നതിനിടെ ക്യാമറ ഉപകരണങ്ങൾ മാറി. ക്യാമറ ഓഫാണ്; നിങ്ങളുടെ ക്യാമറ വീണ്ടും തിരഞ്ഞെടുക്കുക.",
+      "context": "sensor.py:99. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera disconnected. Turn Camera on to retry.": {
+      "text": "ക്യാമറ വിച്ഛേദിക്കപ്പെട്ടു. വീണ്ടും ശ്രമിക്കാൻ ക്യാമറ ഓണാക്കുക.",
+      "context": "sensor.py:111. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera interrupted": {
+      "text": "ക്യാമറ തടസ്സപ്പെട്ടു",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera off": {
+      "text": "ക്യാമറ ഓഫ്",
+      "context": "ui.py:344. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera on": {
+      "text": "ക്യാമറ ഓൺ",
+      "context": "ui.py:734. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera on or off": {
+      "text": "ക്യാമറ ഓൺ അല്ലെങ്കിൽ ഓഫ്",
+      "context": "ui.py:345. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Choose a camera.": {
+      "text": "ഒരു ക്യാമറ തിരഞ്ഞെടുക്കുക.",
+      "context": "ui.py:591. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Choose camera": {
+      "text": "ക്യാമറ തിരഞ്ഞെടുക്കുക",
+      "context": "ui.py:441. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Choose your camera, then turn Camera on.": {
+      "text": "നിങ്ങളുടെ ക്യാമറ തിരഞ്ഞെടുത്ത്, തുടർന്ന് ക്യാമറ ഓണാക്കുക.",
+      "context": "ui.py:621. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Chosen height": {
+      "text": "തിരഞ്ഞെടുത്ത ഉയരം",
+      "context": "ui.py:178. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Chosen height and yellow and red levels": {
+      "text": "തിരഞ്ഞെടുത്ത ഉയരവും മഞ്ഞ, ചുവപ്പ് നിലകളും",
+      "context": "ui.py:145. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Colored readings are measured. Neutral dotted links span untracked time between readings.": {
+      "text": "നിറമുള്ള റീഡിംഗുകൾ അളന്നവയാണ്. നിഷ്പക്ഷ കുത്തുവരകൾ റീഡിംഗുകൾക്കിടയിലെ ട്രാക്ക് ചെയ്യാത്ത സമയം ബന്ധിപ്പിക്കുന്നു.",
+      "context": "ui.py:48. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Come back to your zone.": {
+      "text": "നിങ്ങളുടെ സോണിലേക്ക് തിരികെ വരൂ.",
+      "context": "ui.py:246. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Could not observe Windows session changes": {
+      "text": "Windows സെഷൻ മാറ്റങ്ങൾ നിരീക്ഷിക്കാനായില്ല",
+      "context": "lifecycle.py:231. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Could not save daily progress: {error}": {
+      "text": "ദൈനംദിന പുരോഗതി സംരക്ഷിക്കാനായില്ല: {error}",
+      "context": "zone/progress.py:191. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Couldn’t open this camera. Check Windows camera privacy settings and try again.": {
+      "text": "ഈ ക്യാമറ തുറക്കാനായില്ല. Windows ക്യാമറ സ്വകാര്യതാ ക്രമീകരണങ്ങൾ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.",
+      "context": "sensor.py:96. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Couldn’t save height. Try again.": {
+      "text": "ഉയരം സംരക്ഷിക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക.",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Couldn’t save progress": {
+      "text": "പുരോഗതി സംരക്ഷിക്കാനായില്ല",
+      "context": "ui.py:797. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Couldn’t save settings: {error}": {
+      "text": "ക്രമീകരണങ്ങൾ സംരക്ഷിക്കാനായില്ല: {error}",
+      "context": "zone/ui.py:577. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Couldn’t switch camera: {error}": {
+      "text": "ക്യാമറ മാറ്റാനായില്ല: {error}",
+      "context": "zone/ui.py:603. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Current score {value} out of 100. ": {
+      "text": "നിലവിലെ സ്കോർ 100-ൽ {value}. ",
+      "context": "zone/ui.py:729. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Custom": {
+      "text": "ഇഷ്ടാനുസൃതം",
+      "context": "ui.py:529. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Daily progress could not be read and will not be overwritten: {error}": {
+      "text": "ദൈനംദിന പുരോഗതി വായിക്കാനായില്ല, അത് തിരുത്തിയെഴുതില്ല: {error}",
+      "context": "zone/progress.py:223. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Daily score": {
+      "text": "ദൈനംദിന സ്കോർ",
+      "context": "progress_view.py:85. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Daily score {score}": {
+      "text": "ദൈനംദിന സ്കോർ {score}",
+      "context": "zone/progress_view.py:159. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Default": {
+      "text": "ഡിഫോൾട്ട്",
+      "context": "ui.py:529. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Default · 2 seconds": {
+      "text": "ഡിഫോൾട്ട് · 2 സെക്കൻഡ്",
+      "context": "ui.py:466. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Default · 8×": {
+      "text": "ഡിഫോൾട്ട് · 8×",
+      "context": "ui.py:467. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Effect strength": {
+      "text": "ഇഫക്റ്റിന്റെ തീവ്രത",
+      "context": "ui.py:467. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Face model is missing or changed. Run bootstrap again.": {
+      "text": "മുഖ മോഡൽ കാണുന്നില്ല അല്ലെങ്കിൽ മാറിയിരിക്കുന്നു. bootstrap വീണ്ടും പ്രവർത്തിപ്പിക്കുക.",
+      "context": "sensor.py:19. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Find cameras": {
+      "text": "ക്യാമറകൾ കണ്ടെത്തുക",
+      "context": "ui.py:444. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Finding you": {
+      "text": "നിങ്ങളെ തിരയുന്നു",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Forgiveness": {
+      "text": "ഇളവ്",
+      "context": "ui.py:465. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Forgiving": {
+      "text": "കൂടുതൽ ഇളവ്",
+      "context": "ui.py:465. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Go back": {
+      "text": "തിരികെ പോകുക",
+      "context": "ui.py:730. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Green": {
+      "text": "പച്ച",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Height saved": {
+      "text": "ഉയരം സംരക്ഷിച്ചു",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Hold still · {percent}%": {
+      "text": "അനങ്ങാതിരിക്കുക · {percent}%",
+      "context": "zone/ui.py:727. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Hold your comfortable height": {
+      "text": "നിങ്ങൾക്ക് സുഖകരമായ ഉയരത്തിൽ തുടരുക",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid camera height": {
+      "text": "അസാധുവായ ക്യാമറ ഉയരം",
+      "context": "core.py:128. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid camera heights": {
+      "text": "അസാധുവായ ക്യാമറ ഉയരങ്ങൾ",
+      "context": "core.py:125. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid camera or alert preference": {
+      "text": "അസാധുവായ ക്യാമറ അല്ലെങ്കിൽ അലേർട്ട് മുൻഗണന",
+      "context": "core.py:114. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid daily totals": {
+      "text": "അസാധുവായ ദൈനംദിന ആകെത്തുകകൾ",
+      "context": "progress.py:209. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid history date": {
+      "text": "അസാധുവായ ചരിത്ര തീയതി",
+      "context": "progress.py:120. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid preference range": {
+      "text": "അസാധുവായ മുൻഗണനാ പരിധി",
+      "context": "core.py:118. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid saved height": {
+      "text": "സംരക്ഷിച്ച ഉയരം അസാധുവാണ്",
+      "context": "core.py:120. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid update state": {
+      "text": "അസാധുവായ അപ്‌ഡേറ്റ് നില",
+      "context": "update.py:35. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid update target": {
+      "text": "അസാധുവായ അപ്‌ഡേറ്റ് ലക്ഷ്യം",
+      "context": "update.py:33. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid yellow or red boundary": {
+      "text": "അസാധുവായ മഞ്ഞ അല്ലെങ്കിൽ ചുവപ്പ് അതിർത്തി",
+      "context": "core.py:123. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Language": {
+      "text": "ഭാഷ",
+      "context": "Settings: label and accessible name of the native UI-language picker. Choices are language autonyms, independent of catalog release approval."
+    },
+    "Last 5 minutes": {
+      "text": "കഴിഞ്ഞ 5 മിനിറ്റ്",
+      "context": "ui.py:91. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Level {value} on a scale from 0 to 3": {
+      "text": "0 മുതൽ 3 വരെയുള്ള സ്കെയിലിൽ നില {value}",
+      "context": "zone/ui.py:159. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Lift back to your chosen height.": {
+      "text": "നിങ്ങൾ തിരഞ്ഞെടുത്ത ഉയരത്തിലേക്ക് വീണ്ടും ഉയരുക.",
+      "context": "ui.py:250. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Live score": {
+      "text": "തത്സമയ സ്കോർ",
+      "context": "ui.py:407. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Live score over the last five minutes": {
+      "text": "കഴിഞ്ഞ അഞ്ച് മിനിറ്റിലെ തത്സമയ സ്കോർ",
+      "context": "ui.py:47. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "MMM dd": {
+      "text": "MMM dd",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "MMM dd, yyyy": {
+      "text": "MMM dd, yyyy",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "More reminders around {hour}.": {
+      "text": "{hour} ഓടെ കൂടുതൽ ഓർമ്മപ്പെടുത്തലുകൾ.",
+      "context": "progress_view.py: automatic Progress reminder-pattern summary. Descriptive only; preserve named placeholders. {hour} is a localized clock hour."
+    },
+    "Next week": {
+      "text": "അടുത്ത ആഴ്ച",
+      "context": "progress_view.py:124. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "No camera found. Check Windows camera permissions.": {
+      "text": "ക്യാമറ ഒന്നും കണ്ടെത്തിയില്ല. Windows ക്യാമറ അനുമതികൾ പരിശോധിക്കുക.",
+      "context": "ui.py:591. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "No current measured score. ": {
+      "text": "ഇപ്പോൾ അളന്ന സ്കോർ ഇല്ല. ",
+      "context": "zone/ui.py:729. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "No tracked time": {
+      "text": "ട്രാക്ക് ചെയ്ത സമയമില്ല",
+      "context": "progress_view.py:177. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "No tracked time yet": {
+      "text": "ഇതുവരെ ട്രാക്ക് ചെയ്ത സമയമില്ല",
+      "context": "progress_view.py:161. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Now": {
+      "text": "ഇപ്പോൾ",
+      "context": "zone/ui.py:92. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "On": {
+      "text": "ഓൺ",
+      "context": "ui.py:475. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "One person at a time": {
+      "text": "ഒരു സമയം ഒരാൾ മാത്രം",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Open Zone": {
+      "text": "Zone തുറക്കുക",
+      "context": "ui.py:377. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Pause": {
+      "text": "താൽക്കാലികമായി നിർത്തുക",
+      "context": "ui.py:432. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Paused": {
+      "text": "താൽക്കാലികമായി നിർത്തി",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Posture": {
+      "text": "ശരീരനില",
+      "context": "ui.py:336. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Previous week": {
+      "text": "മുൻ ആഴ്ച",
+      "context": "progress_view.py:119. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Progress": {
+      "text": "പുരോഗതി",
+      "context": "ui.py:336. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Quit app": {
+      "text": "ആപ്പിൽ നിന്ന് പുറത്തുകടക്കുക",
+      "context": "ui.py:502. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Red": {
+      "text": "ചുവപ്പ്",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Red alert delay": {
+      "text": "ചുവപ്പ് അലേർട്ട് കാലതാമസം",
+      "context": "ui.py:466. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Red alert enabled": {
+      "text": "ചുവപ്പ് അലേർട്ട് ഓണാണ്",
+      "context": "ui.py:476. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Red starts here": {
+      "text": "ചുവപ്പ് ഇവിടെ തുടങ്ങുന്നു",
+      "context": "ui.py:147. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Reset height": {
+      "text": "ഉയരം റീസെറ്റ് ചെയ്യുക",
+      "context": "ui.py:730. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Restart Zone to apply the language.": {
+      "text": "ഭാഷ ബാധകമാക്കാൻ Zone പുനരാരംഭിക്കുക.",
+      "context": "Settings notice after persisting a changed language preference. Zone does not restart automatically; the change takes effect at the next start."
+    },
+    "Resume": {
+      "text": "തുടരുക",
+      "context": "ui.py:732. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Saved settings couldn’t be read. Camera remains off.": {
+      "text": "സംരക്ഷിച്ച ക്രമീകരണങ്ങൾ വായിക്കാനായില്ല. ക്യാമറ ഓഫായി തുടരും.",
+      "context": "ui.py:323. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Saved settings must contain an object": {
+      "text": "സംരക്ഷിച്ച ക്രമീകരണങ്ങളിൽ ഒരു ഒബ്‌ജക്റ്റ് ഉണ്ടായിരിക്കണം",
+      "context": "core.py:153. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Score uses tracked time only. Pauses and time away are excluded.": {
+      "text": "സ്കോർ ട്രാക്ക് ചെയ്ത സമയം മാത്രം കണക്കാക്കുന്നു. ഇടവേളകളും മാറിനിന്ന സമയവും ഒഴിവാക്കുന്നു.",
+      "context": "progress_view.py:147. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Session locked": {
+      "text": "സെഷൻ ലോക്ക് ചെയ്തു",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Set my height": {
+      "text": "എന്റെ ഉയരം സജ്ജമാക്കുക",
+      "context": "ui.py:435. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Set your height": {
+      "text": "നിങ്ങളുടെ ഉയരം സജ്ജമാക്കുക",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Settings": {
+      "text": "ക്രമീകരണങ്ങൾ",
+      "context": "ui.py:454. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Signing out": {
+      "text": "സൈൻ ഔട്ട് ചെയ്യുന്നു",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Sleep": {
+      "text": "സ്ലീപ്പ്",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Strict": {
+      "text": "കർശനം",
+      "context": "ui.py:465. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "System default": {
+      "text": "സിസ്റ്റം ഡിഫോൾട്ട്",
+      "context": "Language picker: follow the Windows user's language on each startup; use English if no approved complete matching catalog exists."
+    },
+    "The running Zone session could not be reached for updating.": {
+      "text": "അപ്‌ഡേറ്റിനായി പ്രവർത്തിക്കുന്ന Zone സെഷനിൽ എത്താനായില്ല.",
+      "context": "lifecycle.py:106. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "This camera target runs on Windows only.": {
+      "text": "ഈ ക്യാമറ ടാർഗെറ്റ് Windows-ൽ മാത്രമേ പ്രവർത്തിക്കൂ.",
+      "context": "sensor.py:84. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Today": {
+      "text": "ഇന്ന്",
+      "context": "progress_view.py:76. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Try again": {
+      "text": "വീണ്ടും ശ്രമിക്കുക",
+      "context": "ui.py:730. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Unreadable daily progress was preserved as {file}. Starting a new history.": {
+      "text": "വായിക്കാനാകാത്ത ദൈനംദിന പുരോഗതി {file} ആയി സൂക്ഷിച്ചു. പുതിയ ചരിത്രം ആരംഭിക്കുന്നു.",
+      "context": "zone/progress.py:220. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Unreadable settings were preserved and cannot be overwritten": {
+      "text": "വായിക്കാനാകാത്ത ക്രമീകരണങ്ങൾ സൂക്ഷിച്ചിരിക്കുന്നു, അവ തിരുത്തിയെഴുതാനാകില്ല",
+      "context": "core.py:164. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Unsupported or unreadable history": {
+      "text": "പിന്തുണയില്ലാത്തതോ വായിക്കാനാകാത്തതോ ആയ ചരിത്രം",
+      "context": "progress.py:202. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Unsupported settings version": {
+      "text": "പിന്തുണയില്ലാത്ത ക്രമീകരണ പതിപ്പ്",
+      "context": "core.py:155. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Update handoff is too large": {
+      "text": "അപ്‌ഡേറ്റ് കൈമാറ്റം വളരെ വലുതാണ്",
+      "context": "update.py:92. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Update intent could not be verified. Camera remains off.": {
+      "text": "അപ്‌ഡേറ്റ് ഉദ്ദേശ്യം സ്ഥിരീകരിക്കാനായില്ല. ക്യാമറ ഓഫായി തുടരും.",
+      "context": "update.py:105. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Update stopped: {error}": {
+      "text": "അപ്‌ഡേറ്റ് നിർത്തി: {error}",
+      "context": "zone/ui.py:801. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Update target must be a lowercase SHA-256 digest": {
+      "text": "അപ്‌ഡേറ്റ് ലക്ഷ്യം ചെറിയക്ഷരത്തിലുള്ള SHA-256 ഡൈജസ്റ്റ് ആയിരിക്കണം",
+      "context": "lifecycle.py:97. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Yellow": {
+      "text": "മഞ്ഞ",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Yellow starts here": {
+      "text": "മഞ്ഞ ഇവിടെ തുടങ്ങുന്നു",
+      "context": "ui.py:147. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Your selected camera is unavailable. Choose it again; no other camera was opened.": {
+      "text": "നിങ്ങൾ തിരഞ്ഞെടുത്ത ക്യാമറ ലഭ്യമല്ല. അത് വീണ്ടും തിരഞ്ഞെടുക്കുക; മറ്റൊരു ക്യാമറയും തുറന്നിട്ടില്ല.",
+      "context": "sensor.py:92. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone": {
+      "text": "Zone",
+      "context": "ui.py:313. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone Windows runs on Windows. Use tests/render_ui.py for a camera-free UI preview.": {
+      "text": "Zone Windows, Windows-ൽ പ്രവർത്തിക്കുന്നു. ക്യാമറ ഇല്ലാത്ത UI പ്രിവ്യൂവിന് tests/render_ui.py ഉപയോഗിക്കുക.",
+      "context": "Platform restriction shown on unsupported engineering host. Preserve code filename."
+    },
+    "Zone could not acquire its session. Close the existing Zone process and try again.": {
+      "text": "Zone-ന് അതിന്റെ സെഷൻ നേടാനായില്ല. നിലവിലുള്ള Zone പ്രോസസ് അടച്ച് വീണ്ടും ശ്രമിക്കുക.",
+      "context": "lifecycle.py:86. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone could not receive the update request.": {
+      "text": "Zone-ന് അപ്‌ഡേറ്റ് അഭ്യർത്ഥന സ്വീകരിക്കാനായില്ല.",
+      "context": "lifecycle.py:109. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone did not confirm update cleanup. Its files were not safe to replace.": {
+      "text": "Zone അപ്‌ഡേറ്റ് ക്ലീനപ്പ് സ്ഥിരീകരിച്ചില്ല. അതിന്റെ ഫയലുകൾ മാറ്റിസ്ഥാപിക്കുന്നത് സുരക്ഷിതമായിരുന്നില്ല.",
+      "context": "lifecycle.py:115. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone is already running but could not receive the open request.": {
+      "text": "Zone ഇതിനകം പ്രവർത്തിക്കുന്നു, പക്ഷേ തുറക്കാനുള്ള അഭ്യർത്ഥന സ്വീകരിക്കാനായില്ല.",
+      "context": "lifecycle.py:50. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone is already running but did not confirm opening its controls.": {
+      "text": "Zone ഇതിനകം പ്രവർത്തിക്കുന്നു, പക്ഷേ അതിന്റെ നിയന്ത്രണങ്ങൾ തുറന്നത് സ്ഥിരീകരിച്ചില്ല.",
+      "context": "lifecycle.py:54. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone · {state}": {
+      "text": "Zone · {state}",
+      "context": "zone/ui.py:723. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "ddd": {
+      "text": "ddd",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "dddd, MMM dd": {
+      "text": "dddd, MMM dd",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "tracked": {
+      "text": "ട്രാക്ക് ചെയ്തത്",
+      "context": "progress_view.py:59. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{count} seconds": {
+      "forms": {
+        "one": "{count} സെക്കൻഡ്",
+        "other": "{count} സെക്കൻഡ്"
+      },
+      "context": "Full spoken/accessibility duration; named count is numeric. Add tested plural families before approving languages."
+    },
+    "{date}, score {score}": {
+      "text": "{date}, സ്കോർ {score}",
+      "context": "zone/progress_view.py:176. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{duration} total tracked time": {
+      "text": "ആകെ ട്രാക്ക് ചെയ്ത സമയം {duration}",
+      "context": "zone/progress_view.py:161. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{duration} tracked": {
+      "text": "{duration} ട്രാക്ക് ചെയ്തു",
+      "context": "zone/progress_view.py:177. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{first} – {last}": {
+      "text": "{first} – {last}",
+      "context": "zone/progress_view.py:168. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{hours}h {minutes}m": {
+      "text": "{hours} മ {minutes} മി",
+      "context": "Complete compact tracked-duration display. Units and field order may change; preserve named fields and translate the whole format."
+    },
+    "{level} level. Use arrow keys or drag.": {
+      "text": "{level} നില. ആരോ കീകൾ ഉപയോഗിക്കുക അല്ലെങ്കിൽ വലിച്ചിടുക.",
+      "context": "zone/ui.py:102. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{minutes}m {seconds}s": {
+      "text": "{minutes} മി {seconds} സെ",
+      "context": "Complete compact tracked-duration display. Units and field order may change; preserve named fields and translate the whole format."
+    },
+    "{reason}. Camera off; turn Camera on when you’re ready.": {
+      "text": "{reason}. ക്യാമറ ഓഫാണ്; തയ്യാറാകുമ്പോൾ ക്യാമറ ഓണാക്കുക.",
+      "context": "zone/ui.py:776. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{score} / 100": {
+      "text": "{score} / 100",
+      "context": "zone/progress_view.py:158. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{state}. {score}Neutral dotted links span untracked time between readings.": {
+      "text": "{state}. {score}നിഷ്പക്ഷ കുത്തുവരകൾ റീഡിംഗുകൾക്കിടയിലെ ട്രാക്ക് ചെയ്യാത്ത സമയം ബന്ധിപ്പിക്കുന്നു.",
+      "context": "zone/ui.py:729. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{tracked} tracked · {untracked} of camera time untracked": {
+      "text": "{tracked} ട്രാക്ക് ചെയ്തു · ക്യാമറ സമയത്തിന്റെ {untracked} ട്രാക്ക് ചെയ്തില്ല",
+      "context": "progress_view.py: automatic Progress reminder-pattern summary. Descriptive only; preserve named placeholders. {tracked} is a localized duration of eligible tracking; {untracked} a localized percent of camera-on time without an eligible face."
+    },
+    "{value} seconds": {
+      "text": "{value} സെക്കൻഡ്",
+      "context": "zone/ui.py:530. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{value}%": {
+      "text": "{value}%",
+      "context": "zone/progress_view.py:165. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{value}h": {
+      "text": "{value} മ",
+      "context": "zone/progress_view.py:27. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{value}m": {
+      "text": "{value} മി",
+      "context": "zone/progress_view.py:25. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{value}s": {
+      "text": "{value} സെ",
+      "context": "zone/progress_view.py:22. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{value}×": {
+      "text": "{value}×",
+      "context": "zone/ui.py:531. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "© 2026 Gramercy Systems Inc": {
+      "text": "© 2026 Gramercy Systems Inc",
+      "context": "ui.py:359. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "— / 100": {
+      "text": "— / 100",
+      "context": "progress_view.py:81. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone never records or broadcasts.": {
+      "text": "Zone ഒരിക്കലും റെക്കോർഡ് ചെയ്യുകയോ പ്രക്ഷേപണം ചെയ്യുകയോ ഇല്ല.",
+      "context": "ui.py:378. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "As you work, Zone learns when your posture tends to slip, so you can notice habits worth changing. No logging, ratings or setup. Only small summaries stay on this computer: no footage, recordings or uploads.": {
+      "text": "നിങ്ങൾ ജോലി ചെയ്യുമ്പോൾ നിങ്ങളുടെ ശരീരനില സാധാരണയായി എപ്പോൾ അയയുന്നു എന്ന് Zone പഠിക്കുന്നു, അതിനാൽ മാറ്റേണ്ട ശീലങ്ങൾ നിങ്ങൾക്ക് ശ്രദ്ധിക്കാം. ഒന്നും രേഖപ്പെടുത്തേണ്ട, റേറ്റിംഗോ സജ്ജീകരണമോ ഇല്ല. ചെറിയ സംഗ്രഹങ്ങൾ മാത്രമേ ഈ കമ്പ്യൂട്ടറിൽ സൂക്ഷിക്കൂ: ഫൂട്ടേജോ റെക്കോർഡിംഗുകളോ അപ്‌ലോഡുകളോ ഇല്ല.",
+      "context": "progress_view.py:179. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context. Explains existing automatic learning before the reminder-timing insight qualifies; do not promise changed reminders, faster results or medical benefit."
+    }
+  }
+}

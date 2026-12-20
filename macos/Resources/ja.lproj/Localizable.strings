@@ -228,7 +228,6 @@
 "Your previous height and levels are restored." = "以前の高さとしきい値を復元しました。";
 "Your saved setup is kept. Turn Camera on to finish setting your height." = "保存した設定は保持されています。カメラをオンにして、高さの設定を完了してください。";
 "Your settings changed after the update was prepared." = "アップデートの準備後に設定が変更されました。";
-"Your video stays on this Mac." = "映像はこのMac内だけで処理されます。";
 "Your zones are saved. Start the camera to resume with this setup." = "ゾーンを保存しました。この設定で再開するには、カメラを開始してください。";
 "Your zones are set. Monitoring continues while you use other apps." = "ゾーンを設定しました。他のアプリを使っている間も計測を続けます。";
 "You’re in green" = "緑の範囲です";
@@ -257,3 +256,7 @@
 "{0}m {1}s" = "{0}分{1}秒";
 "{0}s" = "{0}秒";
 "© {0} Gramercy Systems Inc" = "© {0} Gramercy Systems Inc";
+"More reminders around {0}." = "{0}ごろにリマインダーが多めです。";
+"{0} tracked · {1} of camera time untracked" = "追跡 {0}・カメラ時間の{1}は未追跡";
+"Zone never records or broadcasts." = "Zone は録画も配信も一切しません。";
+"As you work, Zone learns when your posture tends to slip, so you can notice habits worth changing. No logging, ratings or setup. Only small summaries stay on this computer: no footage, recordings or uploads." = "作業中に、姿勢が崩れやすい時間帯を Zone が学習し、見直す価値のある習慣に気づけるようにします。記録の入力も評価も設定も不要です。この端末に残るのは小さな要約だけで、映像の保存・録画・アップロードはしません。";

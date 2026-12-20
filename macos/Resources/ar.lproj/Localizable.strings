@@ -99,7 +99,6 @@
 "Next week" = "الأسبوع المقبل";
 "Three ways to feel your green, yellow and red. Try them over your actual desktop." = "ثلاث طرق لإظهار الأخضر والأصفر والأحمر. جرّبها على سطح مكتبك.";
 "Tracking measures how far your face drops below your comfortable height." = "يقيس التتبّع مقدار انخفاض وجهك عن ارتفاعك المريح.";
-"Your video stays on this Mac." = "يبقى الفيديو على هذا الـMac.";
 "Update installed. Your saved camera setup could not be restored. Choose your camera and set your height." = "ثُبّت التحديث، لكن تعذّرت استعادة إعداد الكاميرا. اختر كاميرتك واضبط ارتفاعك.";
 "Stop the camera and quit Zone (⌘Q)" = "إيقاف الكاميرا وإنهاء Zone (⌘Q)";
 "A little lower. Come back toward your line." = "أخفض قليلاً. عد باتجاه خطّك.";
@@ -257,3 +256,7 @@
 "COMFORTABLE" = "مريح";
 "Language" = "اللغة";
 "System default" = "لغة النظام";
+"More reminders around {0}." = "تذكيرات أكثر نحو الساعة {0}.";
+"{0} tracked · {1} of camera time untracked" = "تتبّع {0} · {1} من وقت الكاميرا دون تتبّع";
+"Zone never records or broadcasts." = "لا يسجّل Zone ولا يبثّ أبدًا.";
+"As you work, Zone learns when your posture tends to slip, so you can notice habits worth changing. No logging, ratings or setup. Only small summaries stay on this computer: no footage, recordings or uploads." = "أثناء عملك، يتعلّم Zone الأوقات التي تميل فيها وضعيتك إلى التراخي، لتلاحظ العادات التي تستحق التغيير. بلا تسجيل يدوي أو تقييمات أو إعداد. تبقى ملخصات صغيرة فقط على هذا الكمبيوتر: لا لقطات ولا تسجيلات ولا رفع.";

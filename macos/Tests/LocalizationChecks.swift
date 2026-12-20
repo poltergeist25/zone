@@ -37,7 +37,7 @@ import Foundation
 
         // Negotiation for every engineering target once a registry approves it.
         let all = ZoneCatalog.supportedTags
-        check(all == ["en", "es", "fr", "de", "pt-BR", "ja", "ko", "zh-Hans", "ar", "he", "it", "zh-Hant", "pl", "id", "tr", "ru", "nl", "vi", "hi", "sv", "uk", "cs", "th", "ro", "fi", "da", "nb", "hu", "el", "pt-PT", "bg", "sk", "hr", "lt", "sr-Latn", "sr-Cyrl", "sl", "et", "ms", "lv", "fil"])
+        check(all == ["en", "es", "fr", "de", "pt-BR", "ja", "ko", "zh-Hans", "ar", "he", "it", "zh-Hant", "pl", "id", "tr", "ru", "nl", "vi", "hi", "sv", "uk", "cs", "th", "ro", "fi", "da", "nb", "hu", "el", "pt-PT", "bg", "sk", "hr", "lt", "sr-Latn", "sr-Cyrl", "sl", "et", "ms", "lv", "fil", "bn", "ur", "ta", "te", "fa", "mr", "gu", "kn", "ml", "pa-Guru"])
         let expectations: [(String, String)] = [
             ("en-US", "en"), ("en-GB", "en"), ("es-419", "es"), ("es-MX", "es"), ("es_ES", "es"), ("fr-CA", "fr"), ("fr-FR", "fr"),
             ("de-AT", "de"), ("de-CH", "de"), ("pt-BR", "pt-BR"), ("pt_BR", "pt-BR"), ("pt", "pt-BR"), ("pt-PT", "pt-PT"), ("pt_PT", "pt-PT"), ("pt-Latn-BR", "pt-BR"),
@@ -61,6 +61,17 @@ import Foundation
             ("sr-Latn-Cyrl-RS", "en"), ("sh-Arab-BA", "en"), ("sh", "sr-Latn"), ("sh-BA", "sr-Latn"),
             ("sl-SI", "sl"), ("et-EE", "et"), ("ms-MY", "ms"), ("ms-SG", "ms"),
             ("lv-LV", "lv"), ("fil-PH", "fil"), ("tl", "fil"), ("tl-PH", "fil"),
+            ("bn", "bn"), ("bn-BD", "bn"), ("bn-IN", "bn"), ("bn-Beng-IN", "bn"),
+            ("ur", "ur"), ("ur-PK", "ur"), ("ur-IN", "ur"), ("ur-Arab-PK", "ur"), ("ur-Aran-IN", "ur"), ("ur_Arab_IN", "ur"),
+            ("ur-Latn-PK", "en"), ("ur-Deva-IN", "en"), ("ur-Arab-Aran", "en"),
+            ("ta-IN", "ta"), ("ta-LK", "ta"), ("ta-SG", "ta"), ("te-IN", "te"),
+            ("fa", "fa"), ("fa-IR", "fa"), ("fa-AF", "fa"), ("fa-IR-u-nu-latn", "fa"), ("fa-Latn-IR", "en"),
+            ("mr-IN", "mr"), ("gu-IN", "gu"), ("kn-IN", "kn"), ("ml-IN", "ml"),
+            // Only Gurmukhi Punjabi ships: bare pa/pa-IN maximize to Guru; Shahmukhi never borrows it.
+            ("pa", "pa-Guru"), ("pa-IN", "pa-Guru"), ("pa-Guru", "pa-Guru"), ("pa-Guru-IN", "pa-Guru"), ("pa_Guru_IN", "pa-Guru"),
+            ("PA-guru", "pa-Guru"), ("pa-Guru-PK", "pa-Guru"), ("pa-Guru-IN-u-nu-guru", "pa-Guru"),
+            ("pa-Arab", "en"), ("pa-Arab-PK", "en"), ("pa-Aran-PK", "en"), ("pa-PK", "en"), ("pa-Arab-PK-u-nu-latn", "en"),
+            ("pa-Latn", "en"), ("pa-Guru-Arab", "en"), ("pnb", "en"),
             ("iw-IL", "he"), ("zh-Hant-CN-u-nu-latn", "zh-Hant"), ("zh-Latn-TW", "en"),
             ("tlh", "en"), ("", "en"), ("x-bogus", "en")]
         for (system, expected) in expectations {
@@ -84,6 +95,10 @@ import Foundation
             check(ZoneCatalog.resolve([requested, "fr"], approved: ["en", unavailable, "fr"]) == "fr")
         }
         check(ZoneCatalog.resolve(["sr-Arab-RS", "fr"], approved: all) == "fr")
+        check(ZoneCatalog.resolve(["pa-PK", "fr"], approved: all) == "fr" && ZoneCatalog.resolve(["pa-Arab", "ur"], approved: all) == "ur", "Shahmukhi falls through to the next preference")
+        check(ZoneCatalog.resolve(["pa"], approved: ["en", "hi"]) == "en" && ZoneCatalog.resolve(["mr-IN"], approved: ["en", "hi"]) == "en", "Indic languages never borrow Hindi")
+        check(ZoneCatalog.resolve(["fa-IR"], approved: ["en", "ar"]) == "en" && ZoneCatalog.resolve(["ur-PK"], approved: ["en", "ar", "fa"]) == "en", "Persian/Urdu never borrow Arabic or each other")
+        check(ZoneCatalog.approvedOverride("pa-guru", approved: all) == "pa-Guru" && ZoneCatalog.approvedOverride("pa", approved: all) == nil, "Overrides persist the canonical pa-Guru ID")
         for tag in ["sr-Latn", "sr-Cyrl"] {
             check(ZoneCatalog.approvedOverride(tag, approved: all) == tag)
         }
@@ -99,7 +114,7 @@ import Foundation
         check(ZoneCatalog.resolve(override: nil, preferences: ["zh-Hans-CN"], approved: all) == "zh-Hans")
         check(ZoneCatalog.approvedOverride("ZH-hans", approved: all) == "zh-Hans")
         check(ZoneCatalog.approvedOverride("zh-Hant", approved: all) == "zh-Hant" && ZoneCatalog.approvedOverride("", approved: all) == nil)
-        for tag in all.suffix(11) {
+        for tag in all.suffix(21) {
             check(ZoneCatalog.numericCardinalCategory(tag, Double.nan) == "other")
             check(ZoneCatalog.numericCardinalCategory(tag, Double.infinity) == "other")
             check(ZoneCatalog.numericCardinalCategory(tag, 1) == ZoneCatalog.numericCardinalCategory(tag, 1.0), "C numeric counts carry no written fraction digits")
@@ -107,11 +122,16 @@ import Foundation
         check(ZoneCatalog.numericCardinalCategory("lv", 1.11) == "zero", "Frozen Latvian operands avoid platform fraction artifacts")
         check(ZoneCatalog.numericCardinalCategory("sr-Latn", 2.10) == "one", "Numeric 2.10 carries the same operands as 2.1")
         check(ZoneCatalog.numericCardinalCategory("en", 1) == nil, "Existing locale selection stays with Foundation")
+        check(ZoneCatalog.numericCardinalCategory("hi", 0.5) == nil, "Hindi keeps its accepted Foundation path")
+        check(ZoneCatalog.numericCardinalCategory("ur", 1.0) == "one" && ZoneCatalog.numericCardinalCategory("ur", 0) == "other", "Urdu i=1,v=0 on numeric operands")
+        check(ZoneCatalog.numericCardinalCategory("pa-Guru", 0.5) == "other" && ZoneCatalog.numericCardinalCategory("pa-Guru", 0) == "one", "Punjabi n=0..1 is integral 0 or 1 only")
+        check(ZoneCatalog.numericCardinalCategory("bn", 0.5) == "one" && ZoneCatalog.numericCardinalCategory("ta", 0.5) == "other", "Hindi-family i=0 differs from n=1")
+        check(ZoneCatalog.numericCardinalCategory("pa", 1) == nil, "Only the canonical pa-Guru catalog uses the frozen rule")
 
         // Direction is derived from the selected message language only.
         for tag in all {
             let rightToLeft = Locale.Language(identifier: tag).characterDirection == .rightToLeft
-            check(rightToLeft == (tag == "ar" || tag == "he"), tag + " direction")
+            check(rightToLeft == ["ar", "he", "ur", "fa"].contains(tag), tag + " direction")
         }
         check(!ZoneLocalization.isRightToLeft && ZoneLocalization.catalog.language == "en")
         // Logical-order RTL substitution keeps numerals as data; chart geometry is
@@ -186,7 +206,7 @@ import Foundation
                 ("sr-Cyrl", ["one", "few", "other"]), ("lt", ["one", "few", "many", "other"]),
                 ("sl", ["one", "two", "few", "other"]), ("et", ["one", "other"]),
                 ("ms", ["other"]), ("lv", ["zero", "one", "other"]), ("fil", ["one", "other"])
-            ]
+            ] + ["bn", "ur", "ta", "te", "fa", "mr", "gu", "kn", "ml", "pa-Guru"].map { ($0, ["one", "other"]) }
             for (tag, categories) in addedCategories {
                 fixtures.append((tag, rule(Dictionary(uniqueKeysWithValues: categories.map { ($0, $0.uppercased() + " %.1f") }))))
             }
@@ -226,7 +246,17 @@ import Foundation
                 "et": "OTHER ONE ONE OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER",
                 "ms": "OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER",
                 "lv": "ZERO ONE ONE OTHER OTHER OTHER OTHER ZERO ONE OTHER ONE ZERO",
-                "fil": "ONE ONE ONE ONE ONE OTHER ONE ONE ONE ONE ONE ONE"
+                "fil": "ONE ONE ONE ONE ONE OTHER ONE ONE ONE ONE ONE ONE",
+                "bn": "ONE ONE ONE OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER",
+                "fa": "ONE ONE ONE OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER",
+                "gu": "ONE ONE ONE OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER",
+                "kn": "ONE ONE ONE OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER",
+                "ur": "OTHER ONE ONE OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER",
+                "ta": "OTHER ONE ONE OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER",
+                "te": "OTHER ONE ONE OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER",
+                "mr": "OTHER ONE ONE OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER",
+                "ml": "OTHER ONE ONE OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER",
+                "pa-Guru": "ONE ONE ONE OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER"
             ]
             for (tag, _) in addedCategories {
                 let expected = expectedCategories[tag]!.split(separator: " ").map(String.init)
@@ -247,7 +277,17 @@ import Foundation
                 "et": "OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER",
                 "ms": "OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER",
                 "lv": "ONE ZERO ONE ONE OTHER OTHER OTHER OTHER ZERO ZERO ZERO OTHER",
-                "fil": "ONE ONE ONE ONE OTHER OTHER OTHER ONE ONE ONE OTHER ONE"
+                "fil": "ONE ONE ONE ONE OTHER OTHER OTHER ONE ONE ONE OTHER ONE",
+                "bn": "OTHER OTHER OTHER OTHER ONE ONE ONE OTHER OTHER OTHER OTHER OTHER",
+                "fa": "OTHER OTHER OTHER OTHER ONE ONE ONE OTHER OTHER OTHER OTHER OTHER",
+                "gu": "OTHER OTHER OTHER OTHER ONE ONE ONE OTHER OTHER OTHER OTHER OTHER",
+                "kn": "OTHER OTHER OTHER OTHER ONE ONE ONE OTHER OTHER OTHER OTHER OTHER",
+                "ur": "OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER",
+                "ta": "OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER",
+                "te": "OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER",
+                "mr": "OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER",
+                "ml": "OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER",
+                "pa-Guru": "OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER OTHER"
             ]
             for (tag, source) in fractionCategories {
                 let expected = source.split(separator: " ").map(String.init)
@@ -256,6 +296,49 @@ import Foundation
                 check(categories(tag, fractions.map { -$0 }) == expected, "Negative numeric fractions for \(tag)")
             }
             check(categories("da", [0.1, 0.10, 0.0, 1.00, 1.50, 2.1]) == ["ONE", "ONE", "OTHER", "ONE", "ONE", "OTHER"])
+            // Independent oracle: official CLDR 49 rule strings evaluated by
+            // tools/cldr_plural_fixture.py (self-checked on every official sample).
+            if CommandLine.arguments.count > 2 {
+                let oracle = try JSONSerialization.jsonObject(with: Data(contentsOf: URL(fileURLWithPath: CommandLine.arguments[2]))) as! [String: Any]
+                check((oracle["version"] as? [String: String])?["_cldrVersion"] == "49", "Frozen CLDR 49 oracle")
+                let languages = oracle["languages"] as! [String: [String: Any]]
+                check(Set(languages.keys) == Set(all.suffix(10)), "Oracle covers exactly the languages50 batch")
+                var foundationDifferences: [String] = []
+                for (tag, entry) in languages.sorted(by: { $0.key < $1.key }) {
+                    let pairs = (entry["numeric"] as! [[Any]]) + (entry["numeric_official_decimals"] as! [[Any]])
+                    let values = pairs.map { ($0[0] as! NSNumber).doubleValue }
+                    let expected = pairs.map { ($0[1] as! String).uppercased() }
+                    check(categories(tag, values) == expected, "Runtime plural selection matches the CLDR oracle for \(tag)")
+                    check(categories(tag, values.map { -$0 }) == expected, "Negative numeric counts for \(tag)")
+                    check(zip(values, expected).allSatisfy { ZoneCatalog.numericCardinalCategory(tag, $0.0)?.uppercased() == $0.1 }, "Frozen numeric rule for \(tag)")
+                    // Informational: Foundation's own stringsdict choice for the same numbers.
+                    let proxy = Bundle(url: root.appendingPathComponent(tag + ".lproj"))!.localizedString(forKey: "%.1f seconds", value: nil, table: nil)
+                    let platform = values.map { String(String(format: proxy, locale: Locale(identifier: tag), $0).prefix { $0.isLetter }) }
+                    let differing = zip(values, zip(platform, expected)).filter { $0.1.0 != $0.1.1 }.map { "\($0.0)→\($0.1.0)" }
+                    if !differing.isEmpty { foundationDifferences.append(tag + ": " + differing.joined(separator: " ")) }
+                }
+                // Real authored resources: the cached runtime path selects the
+                // CLDR category's own stringsdict template for every registered batch locale.
+                let registry = try JSONDecoder().decode([String].self, from: Data(contentsOf: resources.appendingPathComponent("Localizations.json")))
+                check(Array(registry.suffix(10)) == Array(all.suffix(10)), "Registry ends with the languages50 batch")
+                let real = try makeBundle("real50")
+                try FileManager.default.copyItem(at: resources.appendingPathComponent("en.lproj"), to: real.appendingPathComponent("en.lproj"))
+                for tag in all.suffix(10) { try FileManager.default.copyItem(at: resources.appendingPathComponent(tag + ".lproj"), to: real.appendingPathComponent(tag + ".lproj")) }
+                try write(JSONEncoder().encode(["en"] + all.suffix(10)), real.appendingPathComponent("Localizations.json"))
+                for tag in all.suffix(10) {
+                    let raw = try PropertyListSerialization.propertyList(from: Data(contentsOf: resources.appendingPathComponent(tag + ".lproj/Localizable.stringsdict")), format: nil) as! [String: [String: Any]]
+                    let rule = raw["%.1f seconds"]!.first { $0.key != "NSStringLocalizedFormatKey" }!.value as! [String: String]
+                    let catalog = ZoneCatalog(bundle: Bundle(url: real)!, preferences: [tag])
+                    let locale = Locale(identifier: tag)
+                    check(catalog.language == tag && catalog.hasPluralRule("%.1f seconds"), "Real \(tag) plural resource loads")
+                    let entry = languages[tag]!["numeric"] as! [[Any]]
+                    for pair in entry {
+                        let value = (pair[0] as! NSNumber).doubleValue
+                        check(catalog.format("%.1f seconds", value, locale: locale) == String(format: rule[pair[1] as! String]!, locale: locale, value), "Real \(tag) template for \(value)")
+                    }
+                }
+                print("Foundation stringsdict vs CLDR 49 (numeric) for languages50: " + (foundationDifferences.isEmpty ? "no differences" : foundationDifferences.joined(separator: "; ")) + "; runtime uses the frozen oracle-checked rule")
+            }
             check(categories("ro", [19, 20, 100, 119, 120]) == ["FEW", "OTHER", "OTHER", "FEW", "OTHER"])
             let arabic = categories("ar", [0, 1, 2, 3, 11, 100])
             check(arabic == ["ZERO", "ONE", "TWO", "FEW", "MANY", "OTHER"], "Arabic six categories: \(arabic)")

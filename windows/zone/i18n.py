@@ -31,8 +31,19 @@ LANGUAGE_CHOICES = (("en", "English"), ("es", "Español"), ("fr", "Français"),
                     ("lt", "Lietuvių"), ("sr-Latn", "Srpski (latinica)"),
                     ("sr-Cyrl", "Српски (ћирилица)"), ("sl", "Slovenščina"),
                     ("et", "Eesti"), ("ms", "Bahasa Melayu"),
-                    ("lv", "Latviešu"), ("fil", "Filipino"))
+                    ("lv", "Latviešu"), ("fil", "Filipino"),
+                    ("bn", "বাংলা"), ("ur", "اردو"), ("ta", "தமிழ்"),
+                    ("te", "తెలుగు"), ("fa", "فارسی"), ("mr", "मराठी"),
+                    ("gu", "ગુજરાતી"), ("kn", "ಕನ್ನಡ"), ("ml", "മലയാളം"),
+                    ("pa-Guru", "ਪੰਜਾਬੀ"))
 CANONICAL_TAGS = {tag.lower(): tag for tag, _ in LANGUAGE_CHOICES}
+RTL_LANGUAGES = ("ar", "he", "ur", "fa")
+# Each catalog is written in one script. An explicit different script (for
+# example Shahmukhi pa-Arab or ur-Latn) must not borrow it. Urdu Nastaliq
+# (Aran, as maximized by Apple platforms) is the same written Arabic script.
+CATALOG_SCRIPTS = {"bn": ("beng",), "ur": ("arab", "aran"), "ta": ("taml",), "te": ("telu",),
+                   "fa": ("arab",), "mr": ("deva",), "gu": ("gujr",), "kn": ("knda",),
+                   "ml": ("mlym",), "pa": ("guru",)}
 
 
 def language_preference(value):
@@ -89,6 +100,18 @@ def resolve_language(preferred, approved=("en",)):
                 tag = "zh-hans"
             else:
                 continue
+        elif parts[0] in CATALOG_SCRIPTS:
+            scripts = [part for part in parts[1:] if len(part) == 4]
+            if len(scripts) > 1 or (scripts and scripts[0] not in CATALOG_SCRIPTS[parts[0]]):
+                continue
+            if parts[0] == "pa":
+                # Punjabi in Pakistan is written in Shahmukhi (likely pa-Arab-PK);
+                # only Gurmukhi ships, so an unscripted PK region is unsupported.
+                if not scripts and "pk" in parts[1:]:
+                    continue
+                tag = "pa-guru"
+            else:
+                tag = parts[0]
         elif tag == "pt":
             tag = "pt-br"
         elif parts[0] in ("nb", "no"):
@@ -147,6 +170,11 @@ PLURAL_RULES = {
     "ms": ("other", {"other"}),
     "lv": ("latvian", {"zero", "one", "other"}),
     "fil": ("filipino", {"one", "other"}),
+    "bn": ("hindi", {"one", "other"}), "ur": ("one-other", {"one", "other"}),
+    "ta": ("one-number", {"one", "other"}), "te": ("one-number", {"one", "other"}),
+    "fa": ("hindi", {"one", "other"}), "mr": ("one-number", {"one", "other"}),
+    "gu": ("hindi", {"one", "other"}), "kn": ("hindi", {"one", "other"}),
+    "ml": ("one-number", {"one", "other"}), "pa-Guru": ("punjabi", {"one", "other"}),
 }
 
 
@@ -254,6 +282,9 @@ def plural_category(language, count):
             return "one"
     elif rule == "hindi" and (i == 0 or n == 1):
         return "one"
+    elif rule == "punjabi" and n in (0, 1):
+        # CLDR n = 0..1: integer-valued 0/1 (including 1.0), never 0.5.
+        return "one"
     elif rule == "one-number" and n == 1:
         return "one"
     elif rule == "one-other" and (n == 1 if language == "es" else i == 1 and v == 0):
@@ -286,7 +317,7 @@ def validate_catalog(catalog, english=None, *, complete=False, language=None):
         label = "one-other"
     if rules is None or label != rules[0]:
         raise ValueError("Catalog needs an implemented and tested plural-rule family")
-    if catalog.get("direction") != ("rtl" if language in ("ar", "he") else "ltr"):
+    if catalog.get("direction") != ("rtl" if language in RTL_LANGUAGES else "ltr"):
         raise ValueError("Catalog direction must match its language")
     for key, entry in catalog["messages"].items():
         if not isinstance(key, str) or not isinstance(entry, dict) or not isinstance(entry.get("context"), str) or not entry["context"].strip():
@@ -333,7 +364,7 @@ class Catalog:
                 self.messages = {**self.messages, **translated["messages"]}
             except (OSError, ValueError, TypeError):
                 self.language = "en"
-        self.direction = "rtl" if self.language in ("ar", "he") else "ltr"
+        self.direction = "rtl" if self.language in RTL_LANGUAGES else "ltr"
 
     def text(self, key, *, count=None, **values):
         entry = self.messages.get(key, {"text": key})

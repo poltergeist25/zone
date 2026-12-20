@@ -228,7 +228,6 @@
 "Your previous height and levels are restored." = "Je vorige hoogte en niveaus zijn hersteld.";
 "Your saved setup is kept. Turn Camera on to finish setting your height." = "Je bewaarde instellingen blijven behouden. Zet Camera aan om je hoogte verder in te stellen.";
 "Your settings changed after the update was prepared." = "Je instellingen zijn gewijzigd nadat de update was voorbereid.";
-"Your video stays on this Mac." = "Je video blijft op deze Mac.";
 "Your zones are saved. Start the camera to resume with this setup." = "Je zones zijn bewaard. Start de camera om met deze instellingen verder te gaan.";
 "Your zones are set. Monitoring continues while you use other apps." = "Je zones zijn ingesteld. De monitoring gaat door terwijl je andere apps gebruikt.";
 "You’re in green" = "Je zit in het groen";
@@ -257,3 +256,7 @@
 "{0}m {1}s" = "{0} min {1} s";
 "{0}s" = "{0} s";
 "© {0} Gramercy Systems Inc" = "© {0} Gramercy Systems Inc";
+"More reminders around {0}." = "Meer herinneringen rond {0}.";
+"{0} tracked · {1} of camera time untracked" = "{0} gevolgd · {1} van de cameratijd niet gevolgd";
+"Zone never records or broadcasts." = "Zone neemt nooit op en zendt nooit uit.";
+"As you work, Zone learns when your posture tends to slip, so you can notice habits worth changing. No logging, ratings or setup. Only small summaries stay on this computer: no footage, recordings or uploads." = "Terwijl je werkt, leert Zone wanneer je houding meestal wegzakt, zodat je gewoontes opmerkt die het veranderen waard zijn. Geen bijhouden, beoordelen of instellen. Alleen kleine samenvattingen blijven op deze computer: geen beelden, opnames of uploads.";

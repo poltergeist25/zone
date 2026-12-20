@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="kn" dir="ltr">
+<head>
+  <meta charset="utf-8">
+<script data-zone-language-routing>
+// Inlined before page content by build_c1_live.py; no request, cookie or translation service.
+// Browser language only (no picker, no saved choice): a root visit follows navigator.languages,
+// explicit locale URLs keep their language, and an auto-detected page follows a languagechange.
+(() => {
+  const supported = ["en", "es", "fr", "de", "pt-BR", "ja", "ko", "zh-Hans", "ar", "he", "it", "zh-Hant", "pl", "id", "tr", "ru", "nl", "vi", "hi", "sv", "uk", "cs", "th", "ro", "fi", "da", "nb", "hu", "el", "pt-PT", "bg", "sk", "hr", "lt", "sr-Latn", "sr-Cyrl", "sl", "et", "ms", "lv", "fil", "bn", "ur", "ta", "te", "fa", "mr", "gu", "kn", "ml", "pa-Guru"];
+  const autoKey = 'zone.website.auto';
+  const url = new URL(window.location.href);
+  const pageLanguage = document.documentElement.lang;
+  const selected = url.searchParams.get('lang');
+  const isRoot = url.pathname === '/' || url.pathname === '/index.html';
+  const readAuto = () => { try { return sessionStorage.getItem(autoKey); } catch { return null; } };
+  const markAuto = value => { try { sessionStorage.setItem(autoKey, value); } catch { /* Storage may be unavailable. */ } };
+  const route = tag => tag === 'en' ? '/' : '/' + tag + '/';
+
+  const match = candidate => {
+    if (typeof candidate !== 'string') return null;
+    const tag = candidate.replaceAll('_', '-').toLowerCase();
+    const exact = supported.find(value => value.toLowerCase() === tag);
+    if (exact) return exact;
+    const parts = tag.split('-');
+    if (parts[0] === 'sr' || parts[0] === 'sh') {
+      // An explicit Serbian script wins over region and Unicode extensions.
+      const extension = parts.findIndex((part, index) => index > 0 && /^[a-z0-9]$/.test(part));
+      const core = extension < 0 ? parts : parts.slice(0, extension);
+      const script = core.slice(1).find(part => /^[a-z]{4}$/.test(part));
+      const wanted = script === 'latn' || (!script && parts[0] === 'sh') ? 'sr-Latn'
+        : script === 'cyrl' || !script ? 'sr-Cyrl' : null;
+      return supported.includes(wanted) ? wanted : null;
+    }
+    if (parts[0] === 'pa' || parts[0] === 'ur') {
+      // Explicit script wins: Gurmukhi Punjabi only (not Shahmukhi pa-Arab/pa-PK); Urdu in Arabic/Nastaliq script only.
+      const extension = parts.findIndex((part, index) => index > 0 && /^[a-z0-9]$/.test(part));
+      const core = extension < 0 ? parts : parts.slice(0, extension);
+      const script = core.slice(1).find(part => /^[a-z]{4}$/.test(part));
+      const wanted = parts[0] === 'pa' ? (script === 'guru' || (!script && !core.includes('pk')) ? 'pa-Guru' : null)
+        : !script || script === 'arab' || script === 'aran' ? 'ur' : null;
+      return supported.includes(wanted) ? wanted : null;
+    }
+    if (parts[0] === 'tl') return supported.includes('fil') ? 'fil' : null;
+    if (parts[0] === 'zh') {
+      const script = parts.find(part => part === 'hans' || part === 'hant');
+      const wanted = script === 'hant' || (!script && parts.some(part => ['tw','hk','mo'].includes(part))) ? 'zh-Hant'
+        : script === 'hans' || tag === 'zh' || parts.some(part => ['cn','sg'].includes(part)) ? 'zh-Hans' : null;
+      return supported.includes(wanted) ? wanted : null;
+    }
+    const alias = ({pt: 'pt-BR', iw: 'he', in: 'id', no: 'nb', 'no-no': 'nb'})[tag];
+    if (alias && supported.includes(alias)) return alias;
+    const base = tag.split('-')[0];
+    if (tag.startsWith('pt-pt-') && supported.includes('pt-PT')) return 'pt-PT';
+    if (base === 'no' && supported.includes('nb')) return 'nb';
+    if (base === 'pt' && supported.includes('pt-BR')) return 'pt-BR';
+    if (base === 'iw' && supported.includes('he')) return 'he';
+    if (base === 'in' && supported.includes('id')) return 'id';
+    return supported.includes(base) ? base : null;
+  };
+  const browserChoice = () => {
+    const preferences = navigator.languages?.length ? navigator.languages : [navigator.language];
+    return preferences.map(match).find(Boolean) || 'en';
+  };
+  const go = tag => {
+    const next = new URL(window.location.href);
+    next.pathname = route(tag);
+    next.searchParams.delete('lang');
+    markAuto(tag);
+    // Preserve campaign parameters and anchors.
+    window.location.replace(next.href);
+  };
+
+  // Older shared links may still carry ?lang=; they keep that language once, then the parameter is removed.
+  if (supported.includes(selected)) {
+    if (selected !== pageLanguage) { go(selected); return; }
+    url.searchParams.delete('lang');
+    try { history.replaceState(null, '', url.pathname + url.search + url.hash); } catch { /* Keep the usable URL. */ }
+    return;
+  }
+  const followsBrowser = isRoot || readAuto() === pageLanguage;
+  if (isRoot) {
+    const chosen = browserChoice();
+    if (chosen !== 'en') { go(chosen); return; }
+    markAuto('en');
+  }
+  if (followsBrowser) {
+    window.addEventListener('languagechange', () => {
+      const chosen = browserChoice();
+      if (chosen !== document.documentElement.lang) go(chosen);
+    });
+  }
+})();
+</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1f4033">
+  <title>ಪುಟ ಕಂಡುಬಂದಿಲ್ಲ · Zone</title>
+  <link rel="stylesheet" href="/styles.css?v=20261101-languages40">
+  <style>
+    .not-found{min-height:100svh;display:flex;flex-direction:column}
+    .not-found header{padding-block:2rem;border-bottom:1px solid #55715b}
+    .not-found main{flex:1;display:flex;flex-direction:column;justify-content:center;padding-block:clamp(4rem,12vh,9rem)}
+    .not-found h1{max-width:14ch;font-size:clamp(2.7rem,7vw,5.1rem)}
+    .not-found main p{max-width:42ch;margin-top:1.6rem;color:#e1e8d5}
+    .not-found .action{align-self:flex-start;min-height:48px}
+    .not-found footer{padding-block:1.5rem;border-top:1px solid #55715b;font-size:.9rem;color:#d4dfca}
+  </style>
+  <link rel="canonical" href="https://zoneatwork.com/kn/404.html">
+  <link rel="alternate" hreflang="en" href="https://zoneatwork.com/404.html">
+  <link rel="alternate" hreflang="es" href="https://zoneatwork.com/es/404.html">
+  <link rel="alternate" hreflang="fr" href="https://zoneatwork.com/fr/404.html">
+  <link rel="alternate" hreflang="de" href="https://zoneatwork.com/de/404.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://zoneatwork.com/pt-BR/404.html">
+  <link rel="alternate" hreflang="ja" href="https://zoneatwork.com/ja/404.html">
+  <link rel="alternate" hreflang="ko" href="https://zoneatwork.com/ko/404.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://zoneatwork.com/zh-Hans/404.html">
+  <link rel="alternate" hreflang="ar" href="https://zoneatwork.com/ar/404.html">
+  <link rel="alternate" hreflang="he" href="https://zoneatwork.com/he/404.html">
+  <link rel="alternate" hreflang="it" href="https://zoneatwork.com/it/404.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://zoneatwork.com/zh-Hant/404.html">
+  <link rel="alternate" hreflang="pl" href="https://zoneatwork.com/pl/404.html">
+  <link rel="alternate" hreflang="id" href="https://zoneatwork.com/id/404.html">
+  <link rel="alternate" hreflang="tr" href="https://zoneatwork.com/tr/404.html">
+  <link rel="alternate" hreflang="ru" href="https://zoneatwork.com/ru/404.html">
+  <link rel="alternate" hreflang="nl" href="https://zoneatwork.com/nl/404.html">
+  <link rel="alternate" hreflang="vi" href="https://zoneatwork.com/vi/404.html">
+  <link rel="alternate" hreflang="hi" href="https://zoneatwork.com/hi/404.html">
+  <link rel="alternate" hreflang="sv" href="https://zoneatwork.com/sv/404.html">
+  <link rel="alternate" hreflang="uk" href="https://zoneatwork.com/uk/404.html">
+  <link rel="alternate" hreflang="cs" href="https://zoneatwork.com/cs/404.html">
+  <link rel="alternate" hreflang="th" href="https://zoneatwork.com/th/404.html">
+  <link rel="alternate" hreflang="ro" href="https://zoneatwork.com/ro/404.html">
+  <link rel="alternate" hreflang="fi" href="https://zoneatwork.com/fi/404.html">
+  <link rel="alternate" hreflang="da" href="https://zoneatwork.com/da/404.html">
+  <link rel="alternate" hreflang="nb" href="https://zoneatwork.com/nb/404.html">
+  <link rel="alternate" hreflang="hu" href="https://zoneatwork.com/hu/404.html">
+  <link rel="alternate" hreflang="el" href="https://zoneatwork.com/el/404.html">
+  <link rel="alternate" hreflang="pt-PT" href="https://zoneatwork.com/pt-PT/404.html">
+  <link rel="alternate" hreflang="bg" href="https://zoneatwork.com/bg/404.html">
+  <link rel="alternate" hreflang="sk" href="https://zoneatwork.com/sk/404.html">
+  <link rel="alternate" hreflang="hr" href="https://zoneatwork.com/hr/404.html">
+  <link rel="alternate" hreflang="lt" href="https://zoneatwork.com/lt/404.html">
+  <link rel="alternate" hreflang="sr-Latn" href="https://zoneatwork.com/sr-Latn/404.html">
+  <link rel="alternate" hreflang="sr-Cyrl" href="https://zoneatwork.com/sr-Cyrl/404.html">
+  <link rel="alternate" hreflang="sl" href="https://zoneatwork.com/sl/404.html">
+  <link rel="alternate" hreflang="et" href="https://zoneatwork.com/et/404.html">
+  <link rel="alternate" hreflang="ms" href="https://zoneatwork.com/ms/404.html">
+  <link rel="alternate" hreflang="lv" href="https://zoneatwork.com/lv/404.html">
+  <link rel="alternate" hreflang="fil" href="https://zoneatwork.com/fil/404.html">
+  <link rel="alternate" hreflang="bn" href="https://zoneatwork.com/bn/404.html">
+  <link rel="alternate" hreflang="ur" href="https://zoneatwork.com/ur/404.html">
+  <link rel="alternate" hreflang="ta" href="https://zoneatwork.com/ta/404.html">
+  <link rel="alternate" hreflang="te" href="https://zoneatwork.com/te/404.html">
+  <link rel="alternate" hreflang="fa" href="https://zoneatwork.com/fa/404.html">
+  <link rel="alternate" hreflang="mr" href="https://zoneatwork.com/mr/404.html">
+  <link rel="alternate" hreflang="gu" href="https://zoneatwork.com/gu/404.html">
+  <link rel="alternate" hreflang="kn" href="https://zoneatwork.com/kn/404.html">
+  <link rel="alternate" hreflang="ml" href="https://zoneatwork.com/ml/404.html">
+  <link rel="alternate" hreflang="pa-Guru" href="https://zoneatwork.com/pa-Guru/404.html">
+  <link rel="alternate" hreflang="x-default" href="https://zoneatwork.com/404.html">
+</head>
+<body class="forest not-found">
+  <a class="skip-link" href="#main">ವಿಷಯಕ್ಕೆ ಹೋಗಿ</a>
+  <header class="wrap"><a class="brand" href="/kn/" aria-label="Zone ಮುಖಪುಟ">zone</a></header>
+  <main class="wrap" id="main">
+    <h1>ಪುಟ ಕಂಡುಬಂದಿಲ್ಲ.</h1>
+    <p>ಈ ವಿಳಾಸವು ಯಾವುದೇ ಪುಟಕ್ಕೆ ಕರೆದೊಯ್ಯುವುದಿಲ್ಲ. ನೀವು Zone ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಬಹುದು.</p>
+    <a class="action" href="/kn/">Zone ಮುಖಪುಟಕ್ಕೆ ಹೋಗಿ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+  </main>
+  <footer class="wrap">Zone · ಖಾಸಗಿ ಪ್ರಿವ್ಯೂ</footer>
+</body>
+</html>

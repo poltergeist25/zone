@@ -3,6 +3,7 @@
     "Your height and levels are saved.": "Your height and levels are saved.",
     "No tracked time yet": "No tracked time yet",
     "Layered, softly moving mist around every edge.": "Layered, softly moving mist around every edge.",
+    "Zone never records or broadcasts.": "Zone never records or broadcasts.",
     "Current height": "Current height",
     "Floating glass": "Floating glass",
     "A small glass capsule above your work. Color, words and a little reassurance.": "A small glass capsule above your work. Color, words and a little reassurance.",
@@ -100,7 +101,7 @@
     "Next week": "Next week",
     "Three ways to feel your green, yellow and red. Try them over your actual desktop.": "Three ways to feel your green, yellow and red. Try them over your actual desktop.",
     "Tracking measures how far your face drops below your comfortable height.": "Tracking measures how far your face drops below your comfortable height.",
-    "Your video stays on this Mac.": "Your video stays on this Mac.",
+    "{0} tracked · {1} of camera time untracked": "{0} tracked · {1} of camera time untracked",
     "Update installed. Your saved camera setup could not be restored. Choose your camera and set your height.": "Update installed. Your saved camera setup could not be restored. Choose your camera and set your height.",
     "Stop the camera and quit Zone (⌘Q)": "Stop the camera and quit Zone (⌘Q)",
     "A little lower. Come back toward your line.": "A little lower. Come back toward your line.",
@@ -129,6 +130,7 @@
     "The previous Zone instance is still closing. Turn Camera on when ready.": "The previous Zone instance is still closing. Turn Camera on when ready.",
     "Today": "Today",
     "Visual previews only. Try each appearance on your desktop from the app’s gallery.": "Visual previews only. Try each appearance on your desktop from the app’s gallery.",
+    "System default": "System default",
     "Could not open this camera. Close other camera apps and try again.": "Could not open this camera. Close other camera apps and try again.",
     "{0} total tracked time": "{0} total tracked time",
     "{0} tracked": "{0} tracked",
@@ -193,6 +195,7 @@
     "Setup: red boundary": "Setup: red boundary",
     "Tracking unavailable": "Tracking unavailable",
     "Yellow": "Yellow",
+    "As you work, Zone learns when your posture tends to slip, so you can notice habits worth changing. No logging, ratings or setup. Only small summaries stay on this computer: no footage, recordings or uploads.": "As you work, Zone learns when your posture tends to slip, so you can notice habits worth changing. No logging, ratings or setup. Only small summaries stay on this computer: no footage, recordings or uploads.",
     "Starting camera": "Starting camera",
     "Camera on": "Camera on",
     "{0}h {1}m": "{0}h {1}m",
@@ -204,6 +207,7 @@
     "Camera": "Camera",
     "Yellow: near your edge": "Yellow: near your edge",
     "TIME IN ZONE": "TIME IN ZONE",
+    "More reminders around {0}.": "More reminders around {0}.",
     "The whole top menu bar shifts from green through yellow to red. The color grows stronger and pulses before the focus card appears.": "The whole top menu bar shifts from green through yellow to red. The color grows stronger and pulses before the focus card appears.",
     "Camera paused": "Camera paused",
     "Previous week": "Previous week",
@@ -231,6 +235,7 @@
     "Green earns full credit, yellow half credit. Only valid tracked time counts.": "Green earns full credit, yellow half credit. Only valid tracked time counts.",
     "ZONE · NATIVE MAC POSSIBILITIES": "ZONE · NATIVE MAC POSSIBILITIES",
     "Finishing your height setup…": "Finishing your height setup…",
+    "Language": "Language",
     "Live score: 100 at your chosen height, 85 at yellow and 50 at red. Dotted links span untracked time between measured readings; they do not count toward your score. Your daily score separately measures time in each zone.": "Live score: 100 at your chosen height, 85 at yellow and 50 at red. Dotted links span untracked time between measured readings; they do not count toward your score. Your daily score separately measures time in each zone.",
     "Live score chart, last five minutes": "Live score chart, last five minutes",
     "Drag the levels ↕": "Drag the levels ↕",
@@ -258,580 +263,604 @@
     "COMFORTABLE": "COMFORTABLE"
   },
   "windows": {
-    "language": "en",
-    "plural_rule": "one-other",
-    "direction": "ltr",
-    "messages": {
-      " · Windows preview": {
-        "text": " · Windows preview",
-        "context": "ui.py:313. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "0×": {
-        "text": "0×",
-        "context": "ui.py:467. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "1 second": {
-        "text": "1 second",
-        "context": "ui.py:466. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "10×": {
-        "text": "10×",
-        "context": "ui.py:467. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "5 seconds": {
-        "text": "5 seconds",
-        "context": "ui.py:466. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "<1s": {
-        "text": "<1s",
-        "context": "zone/progress_view.py:19. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Camera": {
-        "text": "Camera",
-        "context": "ui.py:440. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Camera access for this target is Windows-only.": {
-        "text": "Camera access for this target is Windows-only.",
-        "context": "sensor.py:64. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Camera devices changed while opening. Camera off; select your camera again.": {
-        "text": "Camera devices changed while opening. Camera off; select your camera again.",
-        "context": "sensor.py:99. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Camera disconnected. Turn Camera on to retry.": {
-        "text": "Camera disconnected. Turn Camera on to retry.",
-        "context": "sensor.py:111. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Camera interrupted": {
-        "text": "Camera interrupted",
-        "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Camera off": {
-        "text": "Camera off",
-        "context": "ui.py:344. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Camera on": {
-        "text": "Camera on",
-        "context": "ui.py:734. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Camera on or off": {
-        "text": "Camera on or off",
-        "context": "ui.py:345. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Choose a camera.": {
-        "text": "Choose a camera.",
-        "context": "ui.py:591. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Choose camera": {
-        "text": "Choose camera",
-        "context": "ui.py:441. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Choose your camera, then turn Camera on.": {
-        "text": "Choose your camera, then turn Camera on.",
-        "context": "ui.py:621. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Chosen height": {
-        "text": "Chosen height",
-        "context": "ui.py:178. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Chosen height and yellow and red levels": {
-        "text": "Chosen height and yellow and red levels",
-        "context": "ui.py:145. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Colored readings are measured. Neutral dotted links span untracked time between readings.": {
-        "text": "Colored readings are measured. Neutral dotted links span untracked time between readings.",
-        "context": "ui.py:48. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Come back to your zone.": {
-        "text": "Come back to your zone.",
-        "context": "ui.py:246. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Could not observe Windows session changes": {
-        "text": "Could not observe Windows session changes",
-        "context": "lifecycle.py:231. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Could not save daily progress: {error}": {
-        "text": "Could not save daily progress: {error}",
-        "context": "zone/progress.py:191. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Couldn’t open this camera. Check Windows camera privacy settings and try again.": {
-        "text": "Couldn’t open this camera. Check Windows camera privacy settings and try again.",
-        "context": "sensor.py:96. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Couldn’t save height. Try again.": {
-        "text": "Couldn’t save height. Try again.",
-        "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Couldn’t save progress": {
-        "text": "Couldn’t save progress",
-        "context": "ui.py:797. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Couldn’t save settings: {error}": {
-        "text": "Couldn’t save settings: {error}",
-        "context": "zone/ui.py:577. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Couldn’t switch camera: {error}": {
-        "text": "Couldn’t switch camera: {error}",
-        "context": "zone/ui.py:603. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Current score {value} out of 100. ": {
-        "text": "Current score {value} out of 100. ",
-        "context": "zone/ui.py:729. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Custom": {
-        "text": "Custom",
-        "context": "ui.py:529. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Daily progress could not be read and will not be overwritten: {error}": {
-        "text": "Daily progress could not be read and will not be overwritten: {error}",
-        "context": "zone/progress.py:223. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Daily score": {
-        "text": "Daily score",
-        "context": "progress_view.py:85. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Daily score {score}": {
-        "text": "Daily score {score}",
-        "context": "zone/progress_view.py:159. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Default": {
-        "text": "Default",
-        "context": "ui.py:529. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Default · 2 seconds": {
-        "text": "Default · 2 seconds",
-        "context": "ui.py:466. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Default · 8×": {
-        "text": "Default · 8×",
-        "context": "ui.py:467. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Effect strength": {
-        "text": "Effect strength",
-        "context": "ui.py:467. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Face model is missing or changed. Run bootstrap again.": {
-        "text": "Face model is missing or changed. Run bootstrap again.",
-        "context": "sensor.py:19. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Find cameras": {
-        "text": "Find cameras",
-        "context": "ui.py:444. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Finding you": {
-        "text": "Finding you",
-        "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Forgiveness": {
-        "text": "Forgiveness",
-        "context": "ui.py:465. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Forgiving": {
-        "text": "Forgiving",
-        "context": "ui.py:465. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Go back": {
-        "text": "Go back",
-        "context": "ui.py:730. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Green": {
-        "text": "Green",
-        "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Height saved": {
-        "text": "Height saved",
-        "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Hold still · {percent}%": {
-        "text": "Hold still · {percent}%",
-        "context": "zone/ui.py:727. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Hold your comfortable height": {
-        "text": "Hold your comfortable height",
-        "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Invalid camera height": {
-        "text": "Invalid camera height",
-        "context": "core.py:128. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Invalid camera heights": {
-        "text": "Invalid camera heights",
-        "context": "core.py:125. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Invalid camera or alert preference": {
-        "text": "Invalid camera or alert preference",
-        "context": "core.py:114. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Invalid daily totals": {
-        "text": "Invalid daily totals",
-        "context": "progress.py:209. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Invalid history date": {
-        "text": "Invalid history date",
-        "context": "progress.py:120. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Invalid preference range": {
-        "text": "Invalid preference range",
-        "context": "core.py:118. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Invalid saved height": {
-        "text": "Invalid saved height",
-        "context": "core.py:120. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Invalid update state": {
-        "text": "Invalid update state",
-        "context": "update.py:35. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Invalid update target": {
-        "text": "Invalid update target",
-        "context": "update.py:33. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Invalid yellow or red boundary": {
-        "text": "Invalid yellow or red boundary",
-        "context": "core.py:123. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Last 5 minutes": {
-        "text": "Last 5 minutes",
-        "context": "ui.py:91. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Level {value} on a scale from 0 to 3": {
-        "text": "Level {value} on a scale from 0 to 3",
-        "context": "zone/ui.py:159. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Lift back to your chosen height.": {
-        "text": "Lift back to your chosen height.",
-        "context": "ui.py:250. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Live score": {
-        "text": "Live score",
-        "context": "ui.py:407. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Live score over the last five minutes": {
-        "text": "Live score over the last five minutes",
-        "context": "ui.py:47. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "MMM dd": {
-        "text": "MMM dd",
-        "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "MMM dd, yyyy": {
-        "text": "MMM dd, yyyy",
-        "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Next week": {
-        "text": "Next week",
-        "context": "progress_view.py:124. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "No camera found. Check Windows camera permissions.": {
-        "text": "No camera found. Check Windows camera permissions.",
-        "context": "ui.py:591. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "No current measured score. ": {
-        "text": "No current measured score. ",
-        "context": "zone/ui.py:729. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "No tracked time": {
-        "text": "No tracked time",
-        "context": "progress_view.py:177. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "No tracked time yet": {
-        "text": "No tracked time yet",
-        "context": "progress_view.py:161. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Now": {
-        "text": "Now",
-        "context": "zone/ui.py:92. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "On": {
-        "text": "On",
-        "context": "ui.py:475. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "On this PC. Always private.": {
-        "text": "On this PC. Always private.",
-        "context": "ui.py:363. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "One person at a time": {
-        "text": "One person at a time",
-        "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Open Zone": {
-        "text": "Open Zone",
-        "context": "ui.py:377. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Pause": {
-        "text": "Pause",
-        "context": "ui.py:432. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Paused": {
-        "text": "Paused",
-        "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Posture": {
-        "text": "Posture",
-        "context": "ui.py:336. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Previous week": {
-        "text": "Previous week",
-        "context": "progress_view.py:119. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Progress": {
-        "text": "Progress",
-        "context": "ui.py:336. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Quit app": {
-        "text": "Quit app",
-        "context": "ui.py:502. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Red": {
-        "text": "Red",
-        "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Red alert delay": {
-        "text": "Red alert delay",
-        "context": "ui.py:466. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Red alert enabled": {
-        "text": "Red alert enabled",
-        "context": "ui.py:476. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Red starts here": {
-        "text": "Red starts here",
-        "context": "ui.py:147. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Reset height": {
-        "text": "Reset height",
-        "context": "ui.py:730. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Resume": {
-        "text": "Resume",
-        "context": "ui.py:732. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Saved settings couldn’t be read. Camera remains off.": {
-        "text": "Saved settings couldn’t be read. Camera remains off.",
-        "context": "ui.py:323. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Saved settings must contain an object": {
-        "text": "Saved settings must contain an object",
-        "context": "core.py:153. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Score uses tracked time only. Pauses and time away are excluded.": {
-        "text": "Score uses tracked time only. Pauses and time away are excluded.",
-        "context": "progress_view.py:147. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Session locked": {
-        "text": "Session locked",
-        "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Set my height": {
-        "text": "Set my height",
-        "context": "ui.py:435. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Set your height": {
-        "text": "Set your height",
-        "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Settings": {
-        "text": "Settings",
-        "context": "ui.py:454. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Signing out": {
-        "text": "Signing out",
-        "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Sleep": {
-        "text": "Sleep",
-        "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Strict": {
-        "text": "Strict",
-        "context": "ui.py:465. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "The running Zone session could not be reached for updating.": {
-        "text": "The running Zone session could not be reached for updating.",
-        "context": "lifecycle.py:106. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "This camera target runs on Windows only.": {
-        "text": "This camera target runs on Windows only.",
-        "context": "sensor.py:84. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Today": {
-        "text": "Today",
-        "context": "progress_view.py:76. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Try again": {
-        "text": "Try again",
-        "context": "ui.py:730. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Unreadable daily progress was preserved as {file}. Starting a new history.": {
-        "text": "Unreadable daily progress was preserved as {file}. Starting a new history.",
-        "context": "zone/progress.py:220. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Unreadable settings were preserved and cannot be overwritten": {
-        "text": "Unreadable settings were preserved and cannot be overwritten",
-        "context": "core.py:164. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Unsupported or unreadable history": {
-        "text": "Unsupported or unreadable history",
-        "context": "progress.py:202. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Unsupported settings version": {
-        "text": "Unsupported settings version",
-        "context": "core.py:155. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Update handoff is too large": {
-        "text": "Update handoff is too large",
-        "context": "update.py:92. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Update intent could not be verified. Camera remains off.": {
-        "text": "Update intent could not be verified. Camera remains off.",
-        "context": "update.py:105. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Update stopped: {error}": {
-        "text": "Update stopped: {error}",
-        "context": "zone/ui.py:801. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Update target must be a lowercase SHA-256 digest": {
-        "text": "Update target must be a lowercase SHA-256 digest",
-        "context": "lifecycle.py:97. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Yellow": {
-        "text": "Yellow",
-        "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Yellow starts here": {
-        "text": "Yellow starts here",
-        "context": "ui.py:147. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Your selected camera is unavailable. Choose it again; no other camera was opened.": {
-        "text": "Your selected camera is unavailable. Choose it again; no other camera was opened.",
-        "context": "sensor.py:92. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Zone": {
-        "text": "Zone",
-        "context": "ui.py:313. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Zone Windows runs on Windows. Use tests/render_ui.py for a camera-free UI preview.": {
-        "text": "Zone Windows runs on Windows. Use tests/render_ui.py for a camera-free UI preview.",
-        "context": "Platform restriction shown on unsupported engineering host. Preserve code filename."
-      },
-      "Zone could not acquire its session. Close the existing Zone process and try again.": {
-        "text": "Zone could not acquire its session. Close the existing Zone process and try again.",
-        "context": "lifecycle.py:86. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Zone could not receive the update request.": {
-        "text": "Zone could not receive the update request.",
-        "context": "lifecycle.py:109. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Zone did not confirm update cleanup. Its files were not safe to replace.": {
-        "text": "Zone did not confirm update cleanup. Its files were not safe to replace.",
-        "context": "lifecycle.py:115. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Zone is already running but could not receive the open request.": {
-        "text": "Zone is already running but could not receive the open request.",
-        "context": "lifecycle.py:50. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Zone is already running but did not confirm opening its controls.": {
-        "text": "Zone is already running but did not confirm opening its controls.",
-        "context": "lifecycle.py:54. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "Zone · {state}": {
-        "text": "Zone · {state}",
-        "context": "zone/ui.py:723. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "ddd": {
-        "text": "ddd",
-        "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "dddd, MMM dd": {
-        "text": "dddd, MMM dd",
-        "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "tracked": {
-        "text": "tracked",
-        "context": "progress_view.py:59. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "{count} seconds": {
-        "forms": {
-          "one": "{count} second",
-          "other": "{count} seconds"
-        },
-        "context": "Full spoken/accessibility duration; named count is numeric. Add tested plural families before approving languages."
-      },
-      "{date}, score {score}": {
-        "text": "{date}, score {score}",
-        "context": "zone/progress_view.py:176. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "{duration} total tracked time": {
-        "text": "{duration} total tracked time",
-        "context": "zone/progress_view.py:161. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "{duration} tracked": {
-        "text": "{duration} tracked",
-        "context": "zone/progress_view.py:177. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "{first} – {last}": {
-        "text": "{first} – {last}",
-        "context": "zone/progress_view.py:168. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "{hours}h {minutes}m": {
-        "text": "{hours}h {minutes}m",
-        "context": "Complete compact tracked-duration display. Units and field order may change; preserve named fields and translate the whole format."
-      },
-      "{level} level. Use arrow keys or drag.": {
-        "text": "{level} level. Use arrow keys or drag.",
-        "context": "zone/ui.py:102. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "{minutes}m {seconds}s": {
-        "text": "{minutes}m {seconds}s",
-        "context": "Complete compact tracked-duration display. Units and field order may change; preserve named fields and translate the whole format."
-      },
-      "{reason}. Camera off; turn Camera on when you’re ready.": {
-        "text": "{reason}. Camera off; turn Camera on when you’re ready.",
-        "context": "zone/ui.py:776. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "{score} / 100": {
-        "text": "{score} / 100",
-        "context": "zone/progress_view.py:158. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "{state}. {score}Neutral dotted links span untracked time between readings.": {
-        "text": "{state}. {score}Neutral dotted links span untracked time between readings.",
-        "context": "zone/ui.py:729. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "{value} seconds": {
-        "text": "{value} seconds",
-        "context": "zone/ui.py:530. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "{value}%": {
-        "text": "{value}%",
-        "context": "zone/progress_view.py:165. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "{value}h": {
-        "text": "{value}h",
-        "context": "zone/progress_view.py:27. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "{value}m": {
-        "text": "{value}m",
-        "context": "zone/progress_view.py:25. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "{value}s": {
-        "text": "{value}s",
-        "context": "zone/progress_view.py:22. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "{value}×": {
-        "text": "{value}×",
-        "context": "zone/ui.py:531. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "© 2026 Gramercy Systems Inc": {
-        "text": "© 2026 Gramercy Systems Inc",
-        "context": "ui.py:359. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      },
-      "— / 100": {
-        "text": "— / 100",
-        "context": "progress_view.py:81. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-      }
+    " · Windows preview": {
+      "text": " · Windows preview",
+      "context": "ui.py:313. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "0×": {
+      "text": "0×",
+      "context": "ui.py:467. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "1 second": {
+      "text": "1 second",
+      "context": "ui.py:466. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "10×": {
+      "text": "10×",
+      "context": "ui.py:467. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "5 seconds": {
+      "text": "5 seconds",
+      "context": "ui.py:466. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "<1s": {
+      "text": "<1s",
+      "context": "zone/progress_view.py:19. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera": {
+      "text": "Camera",
+      "context": "ui.py:440. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera access for this target is Windows-only.": {
+      "text": "Camera access for this target is Windows-only.",
+      "context": "sensor.py:64. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera devices changed while opening. Camera off; select your camera again.": {
+      "text": "Camera devices changed while opening. Camera off; select your camera again.",
+      "context": "sensor.py:99. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera disconnected. Turn Camera on to retry.": {
+      "text": "Camera disconnected. Turn Camera on to retry.",
+      "context": "sensor.py:111. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera interrupted": {
+      "text": "Camera interrupted",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera off": {
+      "text": "Camera off",
+      "context": "ui.py:344. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera on": {
+      "text": "Camera on",
+      "context": "ui.py:734. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Camera on or off": {
+      "text": "Camera on or off",
+      "context": "ui.py:345. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Choose a camera.": {
+      "text": "Choose a camera.",
+      "context": "ui.py:591. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Choose camera": {
+      "text": "Choose camera",
+      "context": "ui.py:441. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Choose your camera, then turn Camera on.": {
+      "text": "Choose your camera, then turn Camera on.",
+      "context": "ui.py:621. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Chosen height": {
+      "text": "Chosen height",
+      "context": "ui.py:178. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Chosen height and yellow and red levels": {
+      "text": "Chosen height and yellow and red levels",
+      "context": "ui.py:145. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Colored readings are measured. Neutral dotted links span untracked time between readings.": {
+      "text": "Colored readings are measured. Neutral dotted links span untracked time between readings.",
+      "context": "ui.py:48. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Come back to your zone.": {
+      "text": "Come back to your zone.",
+      "context": "ui.py:246. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Could not observe Windows session changes": {
+      "text": "Could not observe Windows session changes",
+      "context": "lifecycle.py:231. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Could not save daily progress: {error}": {
+      "text": "Could not save daily progress: {error}",
+      "context": "zone/progress.py:191. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Couldn’t open this camera. Check Windows camera privacy settings and try again.": {
+      "text": "Couldn’t open this camera. Check Windows camera privacy settings and try again.",
+      "context": "sensor.py:96. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Couldn’t save height. Try again.": {
+      "text": "Couldn’t save height. Try again.",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Couldn’t save progress": {
+      "text": "Couldn’t save progress",
+      "context": "ui.py:797. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Couldn’t save settings: {error}": {
+      "text": "Couldn’t save settings: {error}",
+      "context": "zone/ui.py:577. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Couldn’t switch camera: {error}": {
+      "text": "Couldn’t switch camera: {error}",
+      "context": "zone/ui.py:603. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Current score {value} out of 100. ": {
+      "text": "Current score {value} out of 100. ",
+      "context": "zone/ui.py:729. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Custom": {
+      "text": "Custom",
+      "context": "ui.py:529. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Daily progress could not be read and will not be overwritten: {error}": {
+      "text": "Daily progress could not be read and will not be overwritten: {error}",
+      "context": "zone/progress.py:223. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Daily score": {
+      "text": "Daily score",
+      "context": "progress_view.py:85. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Daily score {score}": {
+      "text": "Daily score {score}",
+      "context": "zone/progress_view.py:159. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Default": {
+      "text": "Default",
+      "context": "ui.py:529. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Default · 2 seconds": {
+      "text": "Default · 2 seconds",
+      "context": "ui.py:466. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Default · 8×": {
+      "text": "Default · 8×",
+      "context": "ui.py:467. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Effect strength": {
+      "text": "Effect strength",
+      "context": "ui.py:467. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Face model is missing or changed. Run bootstrap again.": {
+      "text": "Face model is missing or changed. Run bootstrap again.",
+      "context": "sensor.py:19. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Find cameras": {
+      "text": "Find cameras",
+      "context": "ui.py:444. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Finding you": {
+      "text": "Finding you",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Forgiveness": {
+      "text": "Forgiveness",
+      "context": "ui.py:465. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Forgiving": {
+      "text": "Forgiving",
+      "context": "ui.py:465. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Go back": {
+      "text": "Go back",
+      "context": "ui.py:730. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Green": {
+      "text": "Green",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Height saved": {
+      "text": "Height saved",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Hold still · {percent}%": {
+      "text": "Hold still · {percent}%",
+      "context": "zone/ui.py:727. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Hold your comfortable height": {
+      "text": "Hold your comfortable height",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid camera height": {
+      "text": "Invalid camera height",
+      "context": "core.py:128. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid camera heights": {
+      "text": "Invalid camera heights",
+      "context": "core.py:125. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid camera or alert preference": {
+      "text": "Invalid camera or alert preference",
+      "context": "core.py:114. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid daily totals": {
+      "text": "Invalid daily totals",
+      "context": "progress.py:209. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid history date": {
+      "text": "Invalid history date",
+      "context": "progress.py:120. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid preference range": {
+      "text": "Invalid preference range",
+      "context": "core.py:118. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid saved height": {
+      "text": "Invalid saved height",
+      "context": "core.py:120. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid update state": {
+      "text": "Invalid update state",
+      "context": "update.py:35. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid update target": {
+      "text": "Invalid update target",
+      "context": "update.py:33. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Invalid yellow or red boundary": {
+      "text": "Invalid yellow or red boundary",
+      "context": "core.py:123. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Language": {
+      "text": "Language",
+      "context": "Settings: label and accessible name of the native UI-language picker. Choices are language autonyms, independent of catalog release approval."
+    },
+    "Last 5 minutes": {
+      "text": "Last 5 minutes",
+      "context": "ui.py:91. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Level {value} on a scale from 0 to 3": {
+      "text": "Level {value} on a scale from 0 to 3",
+      "context": "zone/ui.py:159. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Lift back to your chosen height.": {
+      "text": "Lift back to your chosen height.",
+      "context": "ui.py:250. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Live score": {
+      "text": "Live score",
+      "context": "ui.py:407. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Live score over the last five minutes": {
+      "text": "Live score over the last five minutes",
+      "context": "ui.py:47. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "MMM dd": {
+      "text": "MMM dd",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "MMM dd, yyyy": {
+      "text": "MMM dd, yyyy",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "More reminders around {hour}.": {
+      "text": "More reminders around {hour}.",
+      "context": "progress_view.py: automatic Progress reminder-pattern summary. Descriptive only; preserve named placeholders. {hour} is a localized clock hour."
+    },
+    "Next week": {
+      "text": "Next week",
+      "context": "progress_view.py:124. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "No camera found. Check Windows camera permissions.": {
+      "text": "No camera found. Check Windows camera permissions.",
+      "context": "ui.py:591. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "No current measured score. ": {
+      "text": "No current measured score. ",
+      "context": "zone/ui.py:729. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "No tracked time": {
+      "text": "No tracked time",
+      "context": "progress_view.py:177. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "No tracked time yet": {
+      "text": "No tracked time yet",
+      "context": "progress_view.py:161. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Now": {
+      "text": "Now",
+      "context": "zone/ui.py:92. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "On": {
+      "text": "On",
+      "context": "ui.py:475. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "One person at a time": {
+      "text": "One person at a time",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Open Zone": {
+      "text": "Open Zone",
+      "context": "ui.py:377. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Pause": {
+      "text": "Pause",
+      "context": "ui.py:432. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Paused": {
+      "text": "Paused",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Posture": {
+      "text": "Posture",
+      "context": "ui.py:336. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Previous week": {
+      "text": "Previous week",
+      "context": "progress_view.py:119. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Progress": {
+      "text": "Progress",
+      "context": "ui.py:336. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Quit app": {
+      "text": "Quit app",
+      "context": "ui.py:502. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Red": {
+      "text": "Red",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Red alert delay": {
+      "text": "Red alert delay",
+      "context": "ui.py:466. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Red alert enabled": {
+      "text": "Red alert enabled",
+      "context": "ui.py:476. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Red starts here": {
+      "text": "Red starts here",
+      "context": "ui.py:147. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Reset height": {
+      "text": "Reset height",
+      "context": "ui.py:730. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Restart Zone to apply the language.": {
+      "text": "Restart Zone to apply the language.",
+      "context": "Settings notice after persisting a changed language preference. Zone does not restart automatically; the change takes effect at the next start."
+    },
+    "Resume": {
+      "text": "Resume",
+      "context": "ui.py:732. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Saved settings couldn’t be read. Camera remains off.": {
+      "text": "Saved settings couldn’t be read. Camera remains off.",
+      "context": "ui.py:323. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Saved settings must contain an object": {
+      "text": "Saved settings must contain an object",
+      "context": "core.py:153. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Score uses tracked time only. Pauses and time away are excluded.": {
+      "text": "Score uses tracked time only. Pauses and time away are excluded.",
+      "context": "progress_view.py:147. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Session locked": {
+      "text": "Session locked",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Set my height": {
+      "text": "Set my height",
+      "context": "ui.py:435. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Set your height": {
+      "text": "Set your height",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Settings": {
+      "text": "Settings",
+      "context": "ui.py:454. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Signing out": {
+      "text": "Signing out",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Sleep": {
+      "text": "Sleep",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Strict": {
+      "text": "Strict",
+      "context": "ui.py:465. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "System default": {
+      "text": "System default",
+      "context": "Language picker: follow the Windows user's language on each startup; use English if no approved complete matching catalog exists."
+    },
+    "The running Zone session could not be reached for updating.": {
+      "text": "The running Zone session could not be reached for updating.",
+      "context": "lifecycle.py:106. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "This camera target runs on Windows only.": {
+      "text": "This camera target runs on Windows only.",
+      "context": "sensor.py:84. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Today": {
+      "text": "Today",
+      "context": "progress_view.py:76. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Try again": {
+      "text": "Try again",
+      "context": "ui.py:730. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Unreadable daily progress was preserved as {file}. Starting a new history.": {
+      "text": "Unreadable daily progress was preserved as {file}. Starting a new history.",
+      "context": "zone/progress.py:220. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Unreadable settings were preserved and cannot be overwritten": {
+      "text": "Unreadable settings were preserved and cannot be overwritten",
+      "context": "core.py:164. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Unsupported or unreadable history": {
+      "text": "Unsupported or unreadable history",
+      "context": "progress.py:202. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Unsupported settings version": {
+      "text": "Unsupported settings version",
+      "context": "core.py:155. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Update handoff is too large": {
+      "text": "Update handoff is too large",
+      "context": "update.py:92. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Update intent could not be verified. Camera remains off.": {
+      "text": "Update intent could not be verified. Camera remains off.",
+      "context": "update.py:105. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Update stopped: {error}": {
+      "text": "Update stopped: {error}",
+      "context": "zone/ui.py:801. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Update target must be a lowercase SHA-256 digest": {
+      "text": "Update target must be a lowercase SHA-256 digest",
+      "context": "lifecycle.py:97. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Yellow": {
+      "text": "Yellow",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Yellow starts here": {
+      "text": "Yellow starts here",
+      "context": "ui.py:147. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Your selected camera is unavailable. Choose it again; no other camera was opened.": {
+      "text": "Your selected camera is unavailable. Choose it again; no other camera was opened.",
+      "context": "sensor.py:92. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone": {
+      "text": "Zone",
+      "context": "ui.py:313. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone Windows runs on Windows. Use tests/render_ui.py for a camera-free UI preview.": {
+      "text": "Zone Windows runs on Windows. Use tests/render_ui.py for a camera-free UI preview.",
+      "context": "Platform restriction shown on unsupported engineering host. Preserve code filename."
+    },
+    "Zone could not acquire its session. Close the existing Zone process and try again.": {
+      "text": "Zone could not acquire its session. Close the existing Zone process and try again.",
+      "context": "lifecycle.py:86. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone could not receive the update request.": {
+      "text": "Zone could not receive the update request.",
+      "context": "lifecycle.py:109. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone did not confirm update cleanup. Its files were not safe to replace.": {
+      "text": "Zone did not confirm update cleanup. Its files were not safe to replace.",
+      "context": "lifecycle.py:115. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone is already running but could not receive the open request.": {
+      "text": "Zone is already running but could not receive the open request.",
+      "context": "lifecycle.py:50. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone is already running but did not confirm opening its controls.": {
+      "text": "Zone is already running but did not confirm opening its controls.",
+      "context": "lifecycle.py:54. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone · {state}": {
+      "text": "Zone · {state}",
+      "context": "zone/ui.py:723. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "ddd": {
+      "text": "ddd",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "dddd, MMM dd": {
+      "text": "dddd, MMM dd",
+      "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "tracked": {
+      "text": "tracked",
+      "context": "progress_view.py:59. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{count} seconds": {
+      "forms": {
+        "one": "{count} second",
+        "other": "{count} seconds"
+      },
+      "context": "Full spoken/accessibility duration; named count is numeric. Add tested plural families before approving languages."
+    },
+    "{date}, score {score}": {
+      "text": "{date}, score {score}",
+      "context": "zone/progress_view.py:176. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{duration} total tracked time": {
+      "text": "{duration} total tracked time",
+      "context": "zone/progress_view.py:161. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{duration} tracked": {
+      "text": "{duration} tracked",
+      "context": "zone/progress_view.py:177. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{first} – {last}": {
+      "text": "{first} – {last}",
+      "context": "zone/progress_view.py:168. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{hours}h {minutes}m": {
+      "text": "{hours}h {minutes}m",
+      "context": "Complete compact tracked-duration display. Units and field order may change; preserve named fields and translate the whole format."
+    },
+    "{level} level. Use arrow keys or drag.": {
+      "text": "{level} level. Use arrow keys or drag.",
+      "context": "zone/ui.py:102. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{minutes}m {seconds}s": {
+      "text": "{minutes}m {seconds}s",
+      "context": "Complete compact tracked-duration display. Units and field order may change; preserve named fields and translate the whole format."
+    },
+    "{reason}. Camera off; turn Camera on when you’re ready.": {
+      "text": "{reason}. Camera off; turn Camera on when you’re ready.",
+      "context": "zone/ui.py:776. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{score} / 100": {
+      "text": "{score} / 100",
+      "context": "zone/progress_view.py:158. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{state}. {score}Neutral dotted links span untracked time between readings.": {
+      "text": "{state}. {score}Neutral dotted links span untracked time between readings.",
+      "context": "zone/ui.py:729. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{tracked} tracked · {untracked} of camera time untracked": {
+      "text": "{tracked} tracked · {untracked} of camera time untracked",
+      "context": "progress_view.py: automatic Progress reminder-pattern summary. Descriptive only; preserve named placeholders. {tracked} is a localized duration of eligible tracking; {untracked} a localized percent of camera-on time without an eligible face."
+    },
+    "{value} seconds": {
+      "text": "{value} seconds",
+      "context": "zone/ui.py:530. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{value}%": {
+      "text": "{value}%",
+      "context": "zone/progress_view.py:165. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{value}h": {
+      "text": "{value}h",
+      "context": "zone/progress_view.py:27. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{value}m": {
+      "text": "{value}m",
+      "context": "zone/progress_view.py:25. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{value}s": {
+      "text": "{value}s",
+      "context": "zone/progress_view.py:22. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "{value}×": {
+      "text": "{value}×",
+      "context": "zone/ui.py:531. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "© 2026 Gramercy Systems Inc": {
+      "text": "© 2026 Gramercy Systems Inc",
+      "context": "ui.py:359. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "— / 100": {
+      "text": "— / 100",
+      "context": "progress_view.py:81. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone never records or broadcasts.": {
+      "text": "Zone never records or broadcasts.",
+      "context": "ui.py:378. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "As you work, Zone learns when your posture tends to slip, so you can notice habits worth changing. No logging, ratings or setup. Only small summaries stay on this computer: no footage, recordings or uploads.": {
+      "text": "As you work, Zone learns when your posture tends to slip, so you can notice habits worth changing. No logging, ratings or setup. Only small summaries stay on this computer: no footage, recordings or uploads.",
+      "context": "progress_view.py:179. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context. Explains existing automatic learning before the reminder-timing insight qualifies; do not promise changed reminders, faster results or medical benefit."
     }
   },
   "web": {
+    "viewer.title": "Zone dashboard",
+    "viewer.expand": "Expand dashboard",
+    "viewer.close": "Close",
+    "viewer.zoom_in": "Zoom in",
+    "viewer.fit": "Fit to screen",
     "demo.basic_functionality_only": "Basic functionality only.",
     "demo.live_demo_unavailable_in_this_browser": "Live demo unavailable in this browser.",
     "demo.camera_off": "Camera off",
@@ -1081,10 +1110,10 @@
     "index.span.021": "Download for Windows",
     "index.p.022": "Free to download.",
     "index.p.023": "Mac beta · Apple silicon · macOS 14+",
-    "index.p.024": "Apple signing is pending.",
+    "index.p.024": "Mac: signed by REM Solutions and notarized by Apple.",
     "index.a.025": "Installation help",
     "index.p.026": "Windows beta · Windows 11 · x64",
-    "index.p.027": "Unsigned beta.",
+    "index.p.027": "Gramercy Systems 212 Inc signed the Windows installer and app.",
     "index.a.028": "Installation help",
     "index.aria_label.029": "Zone dashboard: Mateo gradually slouches from an upright position, holds just into red for about two seconds, then smoothly sits upright again. The tracking points, score, graph and height indicator follow the same measured movement.",
     "index.video.030": "Your browser cannot play this demo.",
@@ -1169,8 +1198,8 @@
     "downloads_beta.p.013": "Windows: x64 PC, Windows 11 or later",
     "downloads_beta.p.014": "Camera required. No payment, account or subscription.",
     "downloads_beta.h2.015": "Before you download",
-    "downloads_beta.p.016": "Apple Developer ID signing and notarization are pending. This beta has a development signature, so macOS may block its first launch.",
-    "downloads_beta.p.017": "The Windows beta is unsigned, so Windows may show an unknown publisher or block the installer. Keep your system protections enabled.",
+    "downloads_beta.p.016": "Mac: signed by REM Solutions and notarized by Apple.",
+    "downloads_beta.p.017": "Gramercy Systems 212 Inc signed the Windows installer and app.",
     "downloads_beta.a.018": "Mac installation",
     "downloads_beta.a.019": "Windows installation",
     "downloads_beta.aria_label.020": "Zone reminders",
@@ -1179,10 +1208,8 @@
     "downloads_beta.span.023": "Red: a reminder to reset",
     "downloads_beta.h2.024": "Install on Mac",
     "downloads_beta.strong.025": "Drag Zone into Applications.",
-    "downloads_beta.p.026": "Open the disk image. With the ZIP, extract the folder first, then drag Zone.app into Applications.",
+    "downloads_beta.p.026": "Open the DMG and drag Zone into the Applications folder.",
     "downloads_beta.strong.027": "Try opening Zone.",
-    "downloads_beta.p.028": "If macOS cannot verify the developer and you choose to proceed, go to System Settings → Privacy",
-    "downloads_beta.p.029": "Security → Open Anyway. This is a per-app exception.",
     "downloads_beta.strong.030": "Keep system protections on.",
     "downloads_beta.p.031": "If macOS reports malware or a damaged app, stop and",
     "downloads_beta.a.032": "contact us",
@@ -1197,9 +1224,9 @@
     "downloads_beta.strong.041": "Close the controls and get on with your day.",
     "downloads_beta.p.042": "Zone keeps tracking in the menu bar. Click its icon to return, or choose Quit app to stop.",
     "downloads_beta.h2.043": "Install on Windows",
-    "downloads_beta.p.044": "Beta 1 · Version 1.0.0 · Windows 11 x64. This is an early beta; real webcam compatibility and performance are still being tested.",
+    "downloads_beta.p.044": "Beta 11 · Version 1.0.0 · Windows 11 x64. This is an early beta; real webcam compatibility and performance are still being tested.",
     "downloads_beta.strong.045": "Download the Windows installer.",
-    "downloads_beta.p.046": "Check that it came from downloads.zoneatwork.com. Signing is pending, so an unknown-publisher warning is expected. If Windows blocks installation, keep security protections enabled and",
+    "downloads_beta.p.046": "Download only from downloads.zoneatwork.com. Check that Windows shows Gramercy Systems 212 Inc as the publisher. If Windows blocks installation, keep security protections enabled and",
     "downloads_beta.a.047": "contact us",
     "downloads_beta.strong.048": "Install for your Windows account.",
     "downloads_beta.p.049": "The installer includes the runtime libraries and shows their license terms. It does not need administrator access, start Zone automatically or enable your camera.",
@@ -1210,18 +1237,49 @@
     "downloads_beta.a.054": "Matching library sources",
     "downloads_beta.h2.055": "Camera processing stays on your computer.",
     "downloads_beta.p.056": "Zone does not record camera video, use the microphone, upload face data or send app analytics. Your settings and progress stay local. Turn Camera off or quit Zone to release the camera.",
-    "downloads_beta.p.057": "These betas follow camera-relative facial height; they do not measure your spine or provide a medical assessment. Daily Progress currently uses New York time. Updates are manual. Intel Macs and Windows ARM are not included.",
+    "downloads_beta.p.057": "These betas follow camera-relative facial height; they do not measure your spine or provide a medical assessment. Updates are manual. Intel Macs and Windows ARM are not included.",
     "downloads_beta.a.058": "Privacy details",
     "downloads_beta.a.059": "Installation guide",
     "downloads_beta.a.060": "File checksums",
     "downloads_beta.a.061": "Send beta feedback",
     "downloads_beta.span.062": "© 2026 Gramercy Systems 212 Inc",
-    "downloads_beta.span.063": "Free Mac and Windows betas · Signing pending"
+    "downloads_beta.span.063": "Free beta · Mac and Windows",
+    "c1.title": "Zone · Stand tall.",
+    "c1.h1": "Stand tall.",
+    "c1.skip": "Skip to content",
+    "c1.dl_mac": "Download for Mac",
+    "c1.dl_win": "Download for Windows",
+    "c1.github": "View the code on GitHub",
+    "c1.pause_demo": "Pause demo",
+    "c1.free_beta": "Free beta · Mac and Windows",
+    "c1.free_note": "The Mac and Windows betas are free to download and use. No payment, account or subscription.",
+    "c1.lede": "A quiet reminder to sit tall. Zone learns how you move for a steadier reading and finds when your posture tends to slip. What it learns stays yours.",
+    "c1.annot": "good at pixels. bad at posture.",
+    "c1.learn_h2": "Learns how you move. Finds your patterns.",
+    "c1.learn_p1": "Zone learns quietly while you work. No training, logging or feedback needed.",
+    "c1.learn_p2": "What it learns stays yours: small numerical summaries on your computer. No footage, no uploads.",
+    "c1.privacy": "Zone never records or broadcasts.",
+    "c1.privacy_local": "Camera processing stays on your computer.",
+    "c1.nav_learn": "How it learns",
+    "c1.nav_download": "Download",
+    "c1.video_label": "Zone dashboard demonstration",
+    "c1.g_alt": "Illustration: reminders across five workdays, clustering in the mid-afternoon.",
+    "c1.g_morning": "Morning",
+    "c1.g_midday": "Midday",
+    "c1.g_evening": "Evening",
+    "c1.move_h": "A steadier reading",
+    "c1.move_p": "Zone learns the brief head movements you make every day, so your live posture reading stays steadier through them.",
+    "c1.pat_h": "Your patterns in Progress",
+    "c1.pat_p": "Over the days, Zone notices when reminders tend to come, so you can see the time of day your posture most often slips.",
+    "c1.g_move": "Familiar movement",
+    "c1.g_move_alt": "Illustration: the live posture reading stays steadier through a brief, familiar head movement.",
+    "c1.learn_demo": "Learning happens in the Mac and Windows apps. The browser demo doesn’t learn.",
+    "c1.try": "Browser demo",
+    "c1.open_source": "Zone is open source."
   },
   "extra_ui": [
     "Language",
-    "System default",
-    "Restart Zone to apply the language."
+    "System default"
   ],
   "camera_prompt": {
     "NSCameraUsageDescription": "Zone uses your selected camera to calibrate your posture zones and remind you when you leave them. Video is processed on this Mac and is not recorded or uploaded."

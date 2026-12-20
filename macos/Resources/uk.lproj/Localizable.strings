@@ -228,7 +228,6 @@
 "Your previous height and levels are restored." = "Попередню висоту та рівні відновлено.";
 "Your saved setup is kept. Turn Camera on to finish setting your height." = "Збережені налаштування залишено. Увімкніть камеру, щоб завершити налаштування висоти.";
 "Your settings changed after the update was prepared." = "Налаштування змінилися після підготовки оновлення.";
-"Your video stays on this Mac." = "Ваше відео залишається на цьому Mac.";
 "Your zones are saved. Start the camera to resume with this setup." = "Ваші зони збережено. Запустіть камеру, щоб продовжити з цими налаштуваннями.";
 "Your zones are set. Monitoring continues while you use other apps." = "Ваші зони налаштовано. Відстеження триває під час роботи в інших програмах.";
 "You’re in green" = "Ви в зеленій зоні";
@@ -257,3 +256,7 @@
 "{0}m {1}s" = "{0}хв {1}с";
 "{0}s" = "{0}с";
 "© {0} Gramercy Systems Inc" = "© {0} Gramercy Systems Inc";
+"More reminders around {0}." = "Більше нагадувань близько {0}.";
+"{0} tracked · {1} of camera time untracked" = "Відстежено: {0} · {1} часу камери без відстеження";
+"Zone never records or broadcasts." = "Zone ніколи не записує й не транслює.";
+"As you work, Zone learns when your posture tends to slip, so you can notice habits worth changing. No logging, ratings or setup. Only small summaries stay on this computer: no footage, recordings or uploads." = "Поки ви працюєте, Zone дізнається, коли ваша постава зазвичай погіршується, щоб ви могли помітити звички, які варто змінити. Без записів уручну, оцінок і налаштування. На цьому комп’ютері залишаються лише короткі підсумки: без відео, записів і завантажень.";

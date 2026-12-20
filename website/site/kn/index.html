@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="kn" dir="ltr">
+<head>
+<meta charset="utf-8">
+<script data-zone-language-routing>
+// Inlined before page content by build_c1_live.py; no request, cookie or translation service.
+// Browser language only (no picker, no saved choice): a root visit follows navigator.languages,
+// explicit locale URLs keep their language, and an auto-detected page follows a languagechange.
+(() => {
+  const supported = ["en", "es", "fr", "de", "pt-BR", "ja", "ko", "zh-Hans", "ar", "he", "it", "zh-Hant", "pl", "id", "tr", "ru", "nl", "vi", "hi", "sv", "uk", "cs", "th", "ro", "fi", "da", "nb", "hu", "el", "pt-PT", "bg", "sk", "hr", "lt", "sr-Latn", "sr-Cyrl", "sl", "et", "ms", "lv", "fil", "bn", "ur", "ta", "te", "fa", "mr", "gu", "kn", "ml", "pa-Guru"];
+  const autoKey = 'zone.website.auto';
+  const url = new URL(window.location.href);
+  const pageLanguage = document.documentElement.lang;
+  const selected = url.searchParams.get('lang');
+  const isRoot = url.pathname === '/' || url.pathname === '/index.html';
+  const readAuto = () => { try { return sessionStorage.getItem(autoKey); } catch { return null; } };
+  const markAuto = value => { try { sessionStorage.setItem(autoKey, value); } catch { /* Storage may be unavailable. */ } };
+  const route = tag => tag === 'en' ? '/' : '/' + tag + '/';
+
+  const match = candidate => {
+    if (typeof candidate !== 'string') return null;
+    const tag = candidate.replaceAll('_', '-').toLowerCase();
+    const exact = supported.find(value => value.toLowerCase() === tag);
+    if (exact) return exact;
+    const parts = tag.split('-');
+    if (parts[0] === 'sr' || parts[0] === 'sh') {
+      // An explicit Serbian script wins over region and Unicode extensions.
+      const extension = parts.findIndex((part, index) => index > 0 && /^[a-z0-9]$/.test(part));
+      const core = extension < 0 ? parts : parts.slice(0, extension);
+      const script = core.slice(1).find(part => /^[a-z]{4}$/.test(part));
+      const wanted = script === 'latn' || (!script && parts[0] === 'sh') ? 'sr-Latn'
+        : script === 'cyrl' || !script ? 'sr-Cyrl' : null;
+      return supported.includes(wanted) ? wanted : null;
+    }
+    if (parts[0] === 'pa' || parts[0] === 'ur') {
+      // Explicit script wins: Gurmukhi Punjabi only (not Shahmukhi pa-Arab/pa-PK); Urdu in Arabic/Nastaliq script only.
+      const extension = parts.findIndex((part, index) => index > 0 && /^[a-z0-9]$/.test(part));
+      const core = extension < 0 ? parts : parts.slice(0, extension);
+      const script = core.slice(1).find(part => /^[a-z]{4}$/.test(part));
+      const wanted = parts[0] === 'pa' ? (script === 'guru' || (!script && !core.includes('pk')) ? 'pa-Guru' : null)
+        : !script || script === 'arab' || script === 'aran' ? 'ur' : null;
+      return supported.includes(wanted) ? wanted : null;
+    }
+    if (parts[0] === 'tl') return supported.includes('fil') ? 'fil' : null;
+    if (parts[0] === 'zh') {
+      const script = parts.find(part => part === 'hans' || part === 'hant');
+      const wanted = script === 'hant' || (!script && parts.some(part => ['tw','hk','mo'].includes(part))) ? 'zh-Hant'
+        : script === 'hans' || tag === 'zh' || parts.some(part => ['cn','sg'].includes(part)) ? 'zh-Hans' : null;
+      return supported.includes(wanted) ? wanted : null;
+    }
+    const alias = ({pt: 'pt-BR', iw: 'he', in: 'id', no: 'nb', 'no-no': 'nb'})[tag];
+    if (alias && supported.includes(alias)) return alias;
+    const base = tag.split('-')[0];
+    if (tag.startsWith('pt-pt-') && supported.includes('pt-PT')) return 'pt-PT';
+    if (base === 'no' && supported.includes('nb')) return 'nb';
+    if (base === 'pt' && supported.includes('pt-BR')) return 'pt-BR';
+    if (base === 'iw' && supported.includes('he')) return 'he';
+    if (base === 'in' && supported.includes('id')) return 'id';
+    return supported.includes(base) ? base : null;
+  };
+  const browserChoice = () => {
+    const preferences = navigator.languages?.length ? navigator.languages : [navigator.language];
+    return preferences.map(match).find(Boolean) || 'en';
+  };
+  const go = tag => {
+    const next = new URL(window.location.href);
+    next.pathname = route(tag);
+    next.searchParams.delete('lang');
+    markAuto(tag);
+    // Preserve campaign parameters and anchors.
+    window.location.replace(next.href);
+  };
+
+  // Older shared links may still carry ?lang=; they keep that language once, then the parameter is removed.
+  if (supported.includes(selected)) {
+    if (selected !== pageLanguage) { go(selected); return; }
+    url.searchParams.delete('lang');
+    try { history.replaceState(null, '', url.pathname + url.search + url.hash); } catch { /* Keep the usable URL. */ }
+    return;
+  }
+  const followsBrowser = isRoot || readAuto() === pageLanguage;
+  if (isRoot) {
+    const chosen = browserChoice();
+    if (chosen !== 'en') { go(chosen); return; }
+    markAuto('en');
+  }
+  if (followsBrowser) {
+    window.addEventListener('languagechange', () => {
+      const chosen = browserChoice();
+      if (chosen !== document.documentElement.lang) go(chosen);
+    });
+  }
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ನೇರವಾಗಿರಿ. ಮೇಜಿನ ಬಳಿ ನೀವು ಬಾಗಿ ಕುಳಿತಾಗ ಒಂದು ಶಾಂತ ಸಂಕೇತ. Mac ಮತ್ತು Windowsಗಾಗಿ Zone. ಡೌನ್‌ಲೋಡ್ ಉಚಿತ.">
+  <meta name="theme-color" content="#1f1029">
+  <title>Zone · ನೇರವಾಗಿರಿ.</title>
+  <link rel="canonical" href="https://zoneatwork.com/kn/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Zone">
+  <meta property="og:title" content="Zone · ನೇರವಾಗಿರಿ.">
+  <meta property="og:description" content="ಮೇಜಿನ ಬಳಿ ನೀವು ಬಾಗಿ ಕುಳಿತಾಗ ಒಂದು ಶಾಂತ ಸಂಕೇತ. Mac ಮತ್ತು Windowsಗಾಗಿ Zone. ಡೌನ್‌ಲೋಡ್ ಉಚಿತ.">
+  <meta property="og:url" content="https://zoneatwork.com/kn/">
+  <meta property="og:image" content="https://zoneatwork.com/assets/mateo-morning-good-pixels.webp">
+  <meta property="og:image:width" content="1536">
+  <meta property="og:image:height" content="1024">
+  <meta property="og:image:alt" content="ಲ್ಯಾಪ್‌ಟಾಪ್ ಮುಂದೆ ಕುಳಿತ ಮಾತೆಯೊನ ಒಂದು ಕಾಲ್ಪನಿಕ ದೃಶ್ಯ, ಅದರ ಮೇಲೆ ಬರೆಯಲಾಗಿದೆ: ಪಿಕ್ಸೆಲ್‌ಗಳಲ್ಲಿ ಜಾಣ. ಭಂಗಿಯಲ್ಲಿ ಕಳಪೆ.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Zone · ನೇರವಾಗಿರಿ.">
+  <meta name="twitter:description" content="ಮೇಜಿನ ಬಳಿ ನೀವು ಬಾಗಿ ಕುಳಿತಾಗ ಒಂದು ಶಾಂತ ಸಂಕೇತ. Mac ಮತ್ತು Windowsಗಾಗಿ Zone. ಡೌನ್‌ಲೋಡ್ ಉಚಿತ.">
+  <meta name="twitter:image" content="https://zoneatwork.com/assets/mateo-morning-good-pixels.webp">
+  <meta name="twitter:image:alt" content="ಲ್ಯಾಪ್‌ಟಾಪ್ ಮುಂದೆ ಕುಳಿತ ಮಾತೆಯೊನ ಒಂದು ಕಾಲ್ಪನಿಕ ದೃಶ್ಯ, ಅದರ ಮೇಲೆ ಬರೆಯಲಾಗಿದೆ: ಪಿಕ್ಸೆಲ್‌ಗಳಲ್ಲಿ ಜಾಣ. ಭಂಗಿಯಲ್ಲಿ ಕಳಪೆ.">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://zoneatwork.com/#software",
+  "name": "Zone",
+  "url": "https://zoneatwork.com/",
+  "description": "Mac ಮತ್ತು Windowsಗಾಗಿ ಕ್ಯಾಮರಾ-ಸಾಪೇಕ್ಷ ಭಂಗಿ ಜ್ಞಾಪನೆ. Zone ನಿಮ್ಮ ಮುಖದ ಎತ್ತರವನ್ನು ನೀವು ಆಯ್ಕೆ ಮಾಡುವ ಉಲ್ಲೇಖದೊಂದಿಗೆ ಹೋಲಿಸುತ್ತದೆ ಮತ್ತು ದೃಶ್ಯ ಸಂಕೇತ ನೀಡುತ್ತದೆ. ಕ್ಯಾಮರಾ ಸಂಸ್ಕರಣೆ ನಿಮ್ಮ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲೇ ನಡೆಯುತ್ತದೆ.",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": [
+    "Apple silicon ಮೇಲೆ macOS 14 ಅಥವಾ ನಂತರದ್ದು",
+    "x64 ಮೇಲೆ Windows 11"
+  ],
+  "image": "https://zoneatwork.com/assets/mateo-morning-good-pixels.webp",
+  "sameAs": "https://github.com/poltergeist25/zone"
+}
+  </script>
+<link rel="stylesheet" href="/c1/shared.css?v=4aa625a024b8">
+<link rel="stylesheet" href="/c1/c1-selected.css?v=537cf69f6ad2">
+<link rel="stylesheet" href="/demo/demo.css?v=5fba8eb06f05">
+<link rel="stylesheet" href="/c1/c1-live.css?v=1a4734533e2d">
+<script type="module" src="/app.js?v=20261101-languages40"></script>
+<script type="module" src="/demo/demo.js?v=5081690a892e"></script>
+<link rel="alternate" hreflang="en" href="https://zoneatwork.com/">
+<link rel="alternate" hreflang="es" href="https://zoneatwork.com/es/">
+<link rel="alternate" hreflang="fr" href="https://zoneatwork.com/fr/">
+<link rel="alternate" hreflang="de" href="https://zoneatwork.com/de/">
+<link rel="alternate" hreflang="pt-BR" href="https://zoneatwork.com/pt-BR/">
+<link rel="alternate" hreflang="ja" href="https://zoneatwork.com/ja/">
+<link rel="alternate" hreflang="ko" href="https://zoneatwork.com/ko/">
+<link rel="alternate" hreflang="zh-Hans" href="https://zoneatwork.com/zh-Hans/">
+<link rel="alternate" hreflang="ar" href="https://zoneatwork.com/ar/">
+<link rel="alternate" hreflang="he" href="https://zoneatwork.com/he/">
+<link rel="alternate" hreflang="it" href="https://zoneatwork.com/it/">
+<link rel="alternate" hreflang="zh-Hant" href="https://zoneatwork.com/zh-Hant/">
+<link rel="alternate" hreflang="pl" href="https://zoneatwork.com/pl/">
+<link rel="alternate" hreflang="id" href="https://zoneatwork.com/id/">
+<link rel="alternate" hreflang="tr" href="https://zoneatwork.com/tr/">
+<link rel="alternate" hreflang="ru" href="https://zoneatwork.com/ru/">
+<link rel="alternate" hreflang="nl" href="https://zoneatwork.com/nl/">
+<link rel="alternate" hreflang="vi" href="https://zoneatwork.com/vi/">
+<link rel="alternate" hreflang="hi" href="https://zoneatwork.com/hi/">
+<link rel="alternate" hreflang="sv" href="https://zoneatwork.com/sv/">
+<link rel="alternate" hreflang="uk" href="https://zoneatwork.com/uk/">
+<link rel="alternate" hreflang="cs" href="https://zoneatwork.com/cs/">
+<link rel="alternate" hreflang="th" href="https://zoneatwork.com/th/">
+<link rel="alternate" hreflang="ro" href="https://zoneatwork.com/ro/">
+<link rel="alternate" hreflang="fi" href="https://zoneatwork.com/fi/">
+<link rel="alternate" hreflang="da" href="https://zoneatwork.com/da/">
+<link rel="alternate" hreflang="nb" href="https://zoneatwork.com/nb/">
+<link rel="alternate" hreflang="hu" href="https://zoneatwork.com/hu/">
+<link rel="alternate" hreflang="el" href="https://zoneatwork.com/el/">
+<link rel="alternate" hreflang="pt-PT" href="https://zoneatwork.com/pt-PT/">
+<link rel="alternate" hreflang="bg" href="https://zoneatwork.com/bg/">
+<link rel="alternate" hreflang="sk" href="https://zoneatwork.com/sk/">
+<link rel="alternate" hreflang="hr" href="https://zoneatwork.com/hr/">
+<link rel="alternate" hreflang="lt" href="https://zoneatwork.com/lt/">
+<link rel="alternate" hreflang="sr-Latn" href="https://zoneatwork.com/sr-Latn/">
+<link rel="alternate" hreflang="sr-Cyrl" href="https://zoneatwork.com/sr-Cyrl/">
+<link rel="alternate" hreflang="sl" href="https://zoneatwork.com/sl/">
+<link rel="alternate" hreflang="et" href="https://zoneatwork.com/et/">
+<link rel="alternate" hreflang="ms" href="https://zoneatwork.com/ms/">
+<link rel="alternate" hreflang="lv" href="https://zoneatwork.com/lv/">
+<link rel="alternate" hreflang="fil" href="https://zoneatwork.com/fil/">
+<link rel="alternate" hreflang="bn" href="https://zoneatwork.com/bn/">
+<link rel="alternate" hreflang="ur" href="https://zoneatwork.com/ur/">
+<link rel="alternate" hreflang="ta" href="https://zoneatwork.com/ta/">
+<link rel="alternate" hreflang="te" href="https://zoneatwork.com/te/">
+<link rel="alternate" hreflang="fa" href="https://zoneatwork.com/fa/">
+<link rel="alternate" hreflang="mr" href="https://zoneatwork.com/mr/">
+<link rel="alternate" hreflang="gu" href="https://zoneatwork.com/gu/">
+<link rel="alternate" hreflang="kn" href="https://zoneatwork.com/kn/">
+<link rel="alternate" hreflang="ml" href="https://zoneatwork.com/ml/">
+<link rel="alternate" hreflang="pa-Guru" href="https://zoneatwork.com/pa-Guru/">
+<link rel="alternate" hreflang="x-default" href="https://zoneatwork.com/">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="zone-mark" viewBox="0 0 1024 1024"><g transform="translate(512 512)" fill="currentColor"><rect x="244.5" y="-40" width="151" height="80" rx="14.4"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(30)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(60)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(90)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(120)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(150)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(180)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(210)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(240)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(270)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(300)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(330)"/></g></symbol></svg>
+<a class="skip" href="#main">ವಿಷಯಕ್ಕೆ ಹೋಗಿ</a>
+<header class="hero" id="top">
+  <picture class="hero-photo">
+    <img src="/assets/mateo-morning.webp" srcset="/assets/mateo-morning.webp 1536w, /c1/assets/hero-c1-3504.webp 3504w" sizes="100vw" width="1536" height="1024" alt="" fetchpriority="high">
+  </picture>
+  <div class="annot" aria-hidden="true">
+    <p class="annot-text">ಪಿಕ್ಸೆಲ್‌ಗಳಲ್ಲಿ ಜಾಣ. ಭಂಗಿಯಲ್ಲಿ ಕಳಪೆ.</p>
+    <svg class="arrow-d" viewBox="0 0 190 140"><path d="M10 4 C 6 30, 12 58, 34 80 C 58 104, 102 117, 150 118 C 160 118.5, 168 118, 176 117"/><path d="M157 104 C 164 109, 171 113, 178 117 C 170 121, 162 126, 155 132"/></svg>
+    <svg class="arrow-m" viewBox="0 0 72 64"><path d="M4 6 C 20 3, 36 10, 46 24 C 51 31, 54 40, 55 50"/><path d="M45 42 C 49 46, 52 49, 55 52 C 58 48, 61 44, 64 40"/></svg>
+  </div>
+  <div class="wrap top">
+    <a class="brand" href="#top" aria-label="Zone"><svg class="mark" aria-hidden="true"><use href="#zone-mark"/></svg>zone</a>
+    <nav aria-label="Zone">
+      <a href="#habits">ಅದು ಹೇಗೆ ಕಲಿಯುತ್ತದೆ</a>
+      <a href="#download">ಡೌನ್‌ಲೋಡ್</a>
+    </nav>
+  </div>
+  <section class="wrap hero-body" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <h1 id="hero-title">ನೇರವಾಗಿರಿ.</h1>
+      <p class="lede">ನೇರವಾಗಿ ಕುಳಿತುಕೊಳ್ಳಲು ಒಂದು ಶಾಂತ ಜ್ಞಾಪನೆ. ಹೆಚ್ಚು ಸ್ಥಿರವಾದ ರೀಡಿಂಗ್‌ಗಾಗಿ ನೀವು ಹೇಗೆ ಚಲಿಸುತ್ತೀರಿ ಎಂದು Zone ಕಲಿಯುತ್ತದೆ, ಮತ್ತು ನಿಮ್ಮ ಭಂಗಿ ಸಾಮಾನ್ಯವಾಗಿ ಯಾವಾಗ ಕುಸಿಯುತ್ತದೆ ಎಂದು ಕಂಡುಕೊಳ್ಳುತ್ತದೆ. ಅದು ಕಲಿತದ್ದು ನಿಮ್ಮದಾಗಿಯೇ ಇರುತ್ತದೆ.</p>
+      <div class="cta">
+        <div class="actions">
+          <a class="btn" href="https://downloads.zoneatwork.com/releases/1.0-b95/Zone-1.0-b95-macOS-arm64.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span>Macಗಾಗಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ</span></a>
+          <a class="btn" href="https://downloads.zoneatwork.com/beta/windows-1.0.0-beta.11/Zone-1.0.0-beta.11-Windows-x64-Setup.exe"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg><span>Windowsಗಾಗಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ</span></a>
+        </div>
+        <button id="demo-start" class="btn try" type="button" aria-controls="camera-demo" data-idle-label="ಬ್ರೌಸರ್ ಡೆಮೊ" hidden><span data-demo-label>ಬ್ರೌಸರ್ ಡೆಮೊ</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+      </div>
+      <p class="hero-source"><span>Zone ಒಂದು ಮುಕ್ತ ತಂತ್ರಾಂಶ.</span> <a href="https://github.com/poltergeist25/zone">GitHubನಲ್ಲಿ ಕೋಡ್ ನೋಡಿ</a></p>
+    </div>
+  </section>
+</header>
+<main id="main">
+  <section class="product" aria-label="Zone">
+    <figure class="shot">
+      <div class="stage" id="hero-demo-frame">
+        <video id="zone-dashboard-demo" data-media-name="demo" muted loop playsinline preload="metadata" width="1280" height="960" poster="/sprint-20261026/mateo/slouch-demo-v1/mateo-measured-dashboard-loop-v5-poster.jpg" aria-label="Zone ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ಪ್ರಾತ್ಯಕ್ಷಿಕೆ"><source src="/sprint-20261026/mateo/slouch-demo-v1/mateo-measured-dashboard-loop-v5.mp4" type="video/mp4"><track kind="captions" src="/captions/kn/dashboard.vtt" srclang="kn" label="ಕನ್ನಡ" default></video>
+        <section class="camera-demo" id="camera-demo" aria-label="ನಿಮ್ಮ ಲೈವ್ Zone ಡೆಮೊ" hidden>
+              <div class="demo-chart-panel"><div class="demo-top"><h2>ಲೈವ್ ಸ್ಕೋರ್</h2><div class="demo-score"><span id="demo-score">—</span><small>/ 100</small></div></div>
+                <div class="demo-plot"><svg id="demo-chart" viewBox="0 0 520 240" preserveAspectRatio="none" role="img" aria-label="ಕಳೆದ ಒಂದು ನಿಮಿಷದ ನಿಮ್ಮ ಮುಖ-ಎತ್ತರದ ಸ್ಕೋರ್"><path class="demo-grid" d="M0 24H520 M0 120H520 M0 216H520"/><path id="demo-line" d=""/><circle id="demo-dot" r="4" cx="0" cy="0" visibility="hidden"/></svg><div class="demo-axis"><span>ಕಳೆದ ಒಂದು ನಿಮಿಷ</span><span>ಈಗ</span></div><div id="demo-red-card" class="demo-red-card" hidden><strong>ಮರುಹೊಂದಿಸಿಕೊಳ್ಳಲು ಸ್ವಲ್ಪ ಅವಕಾಶ.</strong><span>ನೀವು ಆಯ್ಕೆ ಮಾಡಿದ ಎತ್ತರಕ್ಕೆ ಹಿಂತಿರುಗಿ.</span></div></div>
+              </div>
+              <div class="demo-meter-panel"><div class="demo-meter" aria-label="ನೀವು ಆಯ್ಕೆ ಮಾಡಿದ ಸ್ಥಾನಕ್ಕೆ ಸಾಪೇಕ್ಷವಾದ ಎತ್ತರ"><span class="demo-reference">ಆಯ್ಕೆ ಮಾಡಿದ ಎತ್ತರ</span><div class="demo-track"><span id="demo-height-dot"></span></div><span class="demo-meter-yellow">ಹಳದಿ</span><span class="demo-meter-red">ಕೆಂಪು</span></div><p class="demo-state" id="demo-zone">ಕ್ಯಾಮರಾ ಆಫ್</p></div>
+              <div class="demo-bottom"><div class="demo-camera"><video id="demo-camera" muted playsinline aria-label="ನಿಮ್ಮ ಕ್ಯಾಮರಾ ಪ್ರಿವ್ಯೂ"></video></div><div class="demo-guidance"><p id="demo-status" role="status">ನಿಮ್ಮ ಕ್ಯಾಮರಾ ಪ್ರಾರಂಭವಾಗುತ್ತಿದೆ…</p></div><button id="demo-calibrate" type="button" hidden>ನನ್ನ ಎತ್ತರ ಹೊಂದಿಸಿ</button></div>
+            </section>
+            <p id="demo-notice" class="demo-notice" role="status" hidden></p>
+      </div>
+      <button class="play film-toggle" type="button" aria-controls="zone-dashboard-demo" aria-label="ಡೆಮೊ ಪ್ಲೇ ಮಾಡಿ" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g class="i-pause"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></g><path class="i-play" d="M8.5 5.8v12.4a1 1 0 0 0 1.5.86l10.2-6.2a1 1 0 0 0 0-1.72L10 4.94a1 1 0 0 0-1.5.86z"/></svg></button>
+      <p class="demo-limit" role="status"></p>
+      <p class="video-status" role="status" hidden></p>
+    </figure>
+  </section>
+  <section class="learn" id="habits" aria-labelledby="habits-title">
+    <h2 id="habits-title">ನೀವು ಹೇಗೆ ಚಲಿಸುತ್ತೀರಿ ಎಂದು ಕಲಿಯುತ್ತದೆ. ನಿಮ್ಮ ಮಾದರಿಗಳನ್ನು ಕಂಡುಕೊಳ್ಳುತ್ತದೆ.</h2>
+    <p>ನೀವು ಕೆಲಸ ಮಾಡುವಾಗ Zone ಮೌನವಾಗಿ ಕಲಿಯುತ್ತದೆ. ಯಾವುದೇ ತರಬೇತಿ, ದಾಖಲಾತಿ ಅಥವಾ ಪ್ರತಿಕ್ರಿಯೆ ಅಗತ್ಯವಿಲ್ಲ.</p>
+    <div class="kinds">
+      <figure class="kind">
+        <div class="trace" role="img" aria-label="ಚಿತ್ರಣ: ಕ್ಷಣಿಕ, ಪರಿಚಿತ ತಲೆಯ ಚಲನೆಯ ನಡುವೆಯೂ ಲೈವ್ ಭಂಗಿ ರೀಡಿಂಗ್ ಹೆಚ್ಚು ಸ್ಥಿರವಾಗಿರುತ್ತದೆ.">
+          <span class="move">ಪರಿಚಿತ ಚಲನೆ</span>
+          <svg viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><rect class="span" x="150" y="0" width="100" height="120" rx="12"/><path d="M0 84 C40 82 80 87 120 84 C150 82 170 76 200 75 C230 74 250 82 280 84 C320 86 360 82 400 84"/></svg>
+        </div>
+        <h3>ಹೆಚ್ಚು ಸ್ಥಿರವಾದ ರೀಡಿಂಗ್</h3>
+        <p>ನೀವು ಪ್ರತಿದಿನ ಮಾಡುವ ಕ್ಷಣಿಕ ತಲೆಯ ಚಲನೆಗಳನ್ನು Zone ಕಲಿಯುತ್ತದೆ, ಆದ್ದರಿಂದ ಅವುಗಳ ನಡುವೆಯೂ ನಿಮ್ಮ ಲೈವ್ ಭಂಗಿ ರೀಡಿಂಗ್ ಹೆಚ್ಚು ಸ್ಥಿರವಾಗಿರುತ್ತದೆ.</p>
+      </figure>
+      <figure class="kind">
+        <div class="days" role="img" aria-label="ಚಿತ್ರಣ: ಐದು ಕೆಲಸದ ದಿನಗಳ ಜ್ಞಾಪನೆಗಳು, ಮಧ್ಯಾಹ್ನದ ನಡುವಿನ ಸಮಯದಲ್ಲಿ ಗುಂಪುಗೂಡಿವೆ.">
+          <span class="band"></span>
+          <div class="day"><i style="--x:9%"></i><i style="--x:64%"></i><i style="--x:69%"></i></div>
+          <div class="day"><i style="--x:30%"></i><i style="--x:62%"></i><i style="--x:71%"></i></div>
+          <div class="day"><i style="--x:66%"></i><i style="--x:88%"></i></div>
+          <div class="day"><i style="--x:18%"></i><i style="--x:63%"></i><i style="--x:68%"></i></div>
+          <div class="day"><i style="--x:42%"></i><i style="--x:65%"></i><i style="--x:70%"></i></div>
+        </div>
+        <div class="axis" aria-hidden="true"><span>ಬೆಳಿಗ್ಗೆ</span><span>ಮಧ್ಯಾಹ್ನ</span><span>ಸಂಜೆ</span></div>
+        <h3>“ಪ್ರಗತಿ”ಯಲ್ಲಿ ನಿಮ್ಮ ಮಾದರಿಗಳು</h3>
+        <p>ದಿನಗಳು ಕಳೆದಂತೆ, ಜ್ಞಾಪನೆಗಳು ಸಾಮಾನ್ಯವಾಗಿ ಯಾವಾಗ ಬರುತ್ತವೆ ಎಂದು Zone ಗಮನಿಸುತ್ತದೆ, ಆದ್ದರಿಂದ ದಿನದ ಯಾವ ಸಮಯದಲ್ಲಿ ನಿಮ್ಮ ಭಂಗಿ ಹೆಚ್ಚಾಗಿ ಕುಸಿಯುತ್ತದೆ ಎಂದು ನೀವು ನೋಡಬಹುದು.</p>
+      </figure>
+    </div>
+    <p class="private"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg><span>ಅದು ಕಲಿತದ್ದು ನಿಮ್ಮದಾಗಿಯೇ ಇರುತ್ತದೆ: ನಿಮ್ಮ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿನ ಸಣ್ಣ ಸಂಖ್ಯಾತ್ಮಕ ಸಾರಾಂಶಗಳು. ದೃಶ್ಯಾವಳಿ ಇಲ್ಲ, ಅಪ್‌ಲೋಡ್ ಇಲ್ಲ.</span></p>
+    <p class="demo-note">ಕಲಿಕೆ Mac ಮತ್ತು Windows ಆ್ಯಪ್‌ಗಳಲ್ಲಿ ನಡೆಯುತ್ತದೆ. ಬ್ರೌಸರ್ ಡೆಮೊ ಕಲಿಯುವುದಿಲ್ಲ.</p>
+  </section>
+  <section class="mateo-story wrap" id="mateo" aria-labelledby="mateo-title">
+    <div class="mateo-copy">
+      <h2 id="mateo-title">ನಾನು ಮಾತೆಯೊ,<br>ನಾನೊಬ್ಬ ವಿನ್ಯಾಸಕ.</h2>
+      <p>ಮಧ್ಯಾಹ್ನವಿಡೀ ಲ್ಯಾಪ್‌ಟಾಪ್ ಮೇಲೆ ಬಾಗಿ ಕುಳಿತಿದ್ದೇನೆ ಎಂದು ಗಮನಿಸುವ ಮೊದಲೇ ನನಗೆ ಎರಡು ಪಿಕ್ಸೆಲ್‌ನ ತಪ್ಪು ಜೋಡಣೆ ಕಾಣುತ್ತದೆ.</p>
+      <p>ನನಗೆ ವಸ್ತುಗಳನ್ನು ರಚಿಸುವುದು ಇಷ್ಟ. ಕೆಟ್ಟ ಭಂಗಿಯಿಂದ ನನಗೆ ಬೇಸರವಾಗಿದೆ.</p>
+      <p>ಬನ್ನಿ, ನೇರವಾಗಿರೋಣ.</p>
+    </div>
+    <figure class="mateo-film">
+      <video id="stand-tall-film" data-media-name="film" muted loop playsinline preload="metadata" width="1080" height="1920" poster="/sprint-20261026/stand-tall-site-v4/stand-tall-site-v4-poster.jpg" aria-label="ನೇರವಾಗಿರಿ. Zone ಬ್ರ್ಯಾಂಡ್ ಚಿತ್ರ"><source src="/sprint-20261026/stand-tall-site-v4/stand-tall-site-v4.mp4" type="video/mp4"><track kind="captions" src="/captions/kn/film.vtt" srclang="kn" label="kn">ನಿಮ್ಮ ಬ್ರೌಸರ್ ಈ ವೀಡಿಯೊವನ್ನು ಪ್ಲೇ ಮಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ.</video>
+      <button class="play film-toggle" type="button" aria-controls="stand-tall-film" aria-label="ಚಿತ್ರ ಪ್ಲೇ ಮಾಡಿ" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g class="i-pause"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></g><path class="i-play" d="M8.5 5.8v12.4a1 1 0 0 0 1.5.86l10.2-6.2a1 1 0 0 0 0-1.72L10 4.94a1 1 0 0 0-1.5.86z"/></svg></button>
+      <p class="video-status" role="status" hidden></p>
+    </figure>
+  </section>
+</main>
+<footer class="foot" id="download">
+  <div class="wrap">
+    <div class="foot-main">
+      <div><h2>ಉಚಿತ ಬೀಟಾ · Mac ಮತ್ತು Windows</h2><p>Mac ಮತ್ತು Windows ಬೀಟಾಗಳನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಲು ಮತ್ತು ಬಳಸಲು ಉಚಿತ. ಯಾವುದೇ ಪಾವತಿ, ಖಾತೆ ಅಥವಾ ಚಂದಾದಾರಿಕೆ ಇಲ್ಲ.</p></div>
+      <div class="actions">
+          <a class="btn" href="https://downloads.zoneatwork.com/releases/1.0-b95/Zone-1.0-b95-macOS-arm64.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span>Macಗಾಗಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ</span></a>
+          <a class="btn" href="https://downloads.zoneatwork.com/beta/windows-1.0.0-beta.11/Zone-1.0.0-beta.11-Windows-x64-Setup.exe"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg><span>Windowsಗಾಗಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ</span></a>
+        </div>
+    </div>
+    <div class="foot-links"><span><strong>Zone ಎಂದಿಗೂ ರೆಕಾರ್ಡ್ ಅಥವಾ ಪ್ರಸಾರ ಮಾಡುವುದಿಲ್ಲ.</strong> <span>ಕ್ಯಾಮರಾ ಸಂಸ್ಕರಣೆ ನಿಮ್ಮ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲೇ ಉಳಿಯುತ್ತದೆ.</span> <a href="https://github.com/poltergeist25/zone">GitHubನಲ್ಲಿ ಕೋಡ್ ನೋಡಿ</a></span><span><a href="https://downloads.zoneatwork.com/kn/#install">ಸ್ಥಾಪನೆ ಸಹಾಯ</a> · <a href="mailto:help@zoneatwork.com">help@zoneatwork.com</a> · © 2026 Gramercy Systems Inc</span></div>
+  </div>
+</footer>
+<script src="/c1/c1-live.js?v=7825adc44f37" defer></script>
+</body>
+</html>

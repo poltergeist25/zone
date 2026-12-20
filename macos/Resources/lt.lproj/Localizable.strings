@@ -228,7 +228,6 @@
 "Your previous height and levels are restored." = "Ankstesnis aukštis ir lygiai atkurti.";
 "Your saved setup is kept. Turn Camera on to finish setting your height." = "Išsaugota sąranka išlaikoma. Įjunkite kamerą, kad baigtumėte nustatyti aukštį.";
 "Your settings changed after the update was prepared." = "Jūsų nustatymai pasikeitė paruošus naujinį.";
-"Your video stays on this Mac." = "Jūsų vaizdas lieka šiame Mac.";
 "Your zones are saved. Start the camera to resume with this setup." = "Jūsų zonos išsaugotos. Įjunkite kamerą, kad tęstumėte su šia sąranka.";
 "Your zones are set. Monitoring continues while you use other apps." = "Jūsų zonos nustatytos. Stebėjimas tęsiamas naudojant kitas programas.";
 "You’re in green" = "Esate žalioje zonoje";
@@ -257,3 +256,7 @@
 "{0}m {1}s" = "{0}min {1}s";
 "{0}s" = "{0}s";
 "© {0} Gramercy Systems Inc" = "© {0} Gramercy Systems Inc";
+"More reminders around {0}." = "Daugiau priminimų apie {0}.";
+"{0} tracked · {1} of camera time untracked" = "Stebėta: {0} · {1} kameros laiko nestebėta";
+"Zone never records or broadcasts." = "Zone niekada neįrašinėja ir netransliuoja.";
+"As you work, Zone learns when your posture tends to slip, so you can notice habits worth changing. No logging, ratings or setup. Only small summaries stay on this computer: no footage, recordings or uploads." = "Kol dirbate, Zone mokosi, kada jūsų laikysena dažniausiai suprastėja, kad pastebėtumėte vertus keisti įpročius. Jokio žymėjimo, vertinimų ar sąrankos. Šiame kompiuteryje lieka tik nedidelės santraukos: jokių vaizdų, įrašų ar įkėlimų.";

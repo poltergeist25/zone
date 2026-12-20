@@ -192,9 +192,14 @@ class InstanceGuard:
 WM_POWERBROADCAST = 0x0218
 WM_WTSSESSION_CHANGE = 0x02B1
 WM_ENDSESSION = 0x0016
+WM_TIMECHANGE = 0x001E
+WM_SETTINGCHANGE = 0x001A
 PBT_APMSUSPEND = 4
+PBT_APMRESUMESUSPEND = 7
+PBT_APMRESUMEAUTOMATIC = 18
 WTS_SESSION_LOGOFF = 6
 WTS_SESSION_LOCK = 7
+WTS_SESSION_UNLOCK = 8
 
 
 def interruption_reason(message, wparam):
@@ -208,6 +213,16 @@ def interruption_reason(message, wparam):
     return None
 
 
+def refreshes_time_zone(message, wparam):
+    """Pure classifier: wake, unlock and clock/zone/setting changes re-read the
+    local zone (never restart a camera). The one-minute timer remains the backstop."""
+    if message == WM_POWERBROADCAST:
+        return wparam in (PBT_APMRESUMESUSPEND, PBT_APMRESUMEAUTOMATIC)
+    if message == WM_WTSSESSION_CHANGE:
+        return wparam == WTS_SESSION_UNLOCK
+    return message in (WM_TIMECHANGE, WM_SETTINGCHANGE)
+
+
 class _Message(ctypes.Structure):
     # Only the leading MSG fields are read. Pointer-sized WPARAM/LPARAM retain
     # their Windows x64 sizes; message remains the Windows 32-bit UINT.
@@ -216,9 +231,9 @@ class _Message(ctypes.Structure):
 
 
 class WindowsSessionEvents(QAbstractNativeEventFilter):
-    def __init__(self, app, hwnd, interrupted):
+    def __init__(self, app, hwnd, interrupted, resumed=None):
         super().__init__()
-        self.app, self.hwnd, self.interrupted = app, int(hwnd), interrupted
+        self.app, self.hwnd, self.interrupted, self.resumed = app, int(hwnd), interrupted, resumed
         self.registered = False
         self.installed = False
         self.wts = None
@@ -243,6 +258,8 @@ class WindowsSessionEvents(QAbstractNativeEventFilter):
             reason = interruption_reason(native.message, native.wparam)
             if reason:
                 self.interrupted(reason)
+            elif self.resumed is not None and refreshes_time_zone(native.message, native.wparam):
+                self.resumed()
         # Observing a notification must not consume Windows' normal handling.
         return False, 0
 

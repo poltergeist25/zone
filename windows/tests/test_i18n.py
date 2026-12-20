@@ -57,14 +57,19 @@ class LocalizationTests(unittest.TestCase):
         families = {"bg": "one-number", "sk": "czech", "hr": "serbo-croatian",
                     "sr-Latn": "serbo-croatian", "sr-Cyrl": "serbo-croatian",
                     "lt": "lithuanian", "sl": "slovenian", "et": "one-other",
-                    "ms": "other", "lv": "latvian", "fil": "filipino"}
+                    "ms": "other", "lv": "latvian", "fil": "filipino",
+                    "bn": "hindi", "ur": "one-other", "ta": "one-number", "te": "one-number",
+                    "fa": "hindi", "mr": "one-number", "gu": "hindi", "kn": "hindi",
+                    "ml": "one-number", "pa-Guru": "punjabi"}
+        self.assertEqual(contract["new"], list(families)[-10:])
+        self.assertEqual(set(families), set(contract["existing"][30:] + contract["new"]))
         # Exhaust all small integers and fractions, plus operand-sensitive samples.
         samples = [str(i) for i in range(205)]
         samples += [f"{i}.{f:02d}" for i in (0, 1, 2, 11, 21) for f in range(100)]
         samples += ["1.0", "1.00", "1.1", "1.11", "1.21", "2.10", "0.4", "0.6", "0.9",
                     "0.001", "1.011", "2.121", "11.1", "19.9", "2.0", "1E+2", "1.0E-2"]
-        for tag in contract["new"]:
-            rules = frozen["sr" if tag.startswith("sr-") else tag]
+        for tag in families:
+            rules = frozen[tag.split("-")[0]]
             self.assertEqual(PLURAL_RULES[tag], (families[tag], {key.removeprefix("pluralRule-count-") for key in rules}))
             for raw in samples:
                 expected = frozen_category(rules, raw)
@@ -84,16 +89,92 @@ class LocalizationTests(unittest.TestCase):
             "et": [("1", "one"), ("1.0", "other")],
             "lv": [("1.0", "one"), ("1.11", "zero"), ("1.21", "one"), ("1.011", "one"), ("11.1", "one"), ("2.10", "other")],
             "fil": [("0", "one"), ("4", "other"), ("1.0", "one"), ("0.4", "other"), ("0.6", "other"), ("0.9", "other")],
+            "bn": [("0", "one"), ("0.5", "one"), ("1", "one"), ("1.0", "one"), ("1.5", "other"), ("2", "other")],
+            "ur": [("1", "one"), ("1.0", "other"), ("0", "other"), ("0.5", "other"), ("21", "other")],
+            "ta": [("1", "one"), ("1.0", "one"), ("1.00", "one"), ("0", "other"), ("0.5", "other"), ("1.1", "other")],
+            "pa-Guru": [("0", "one"), ("0.0", "one"), ("1", "one"), ("1.0", "one"), ("0.5", "other"),
+                        ("0.1", "other"), ("1.1", "other"), ("2", "other")],
         }
+        cases["fa"] = cases["gu"] = cases["kn"] = cases["bn"]
+        cases["te"] = cases["mr"] = cases["ml"] = cases["ta"]
         cases["sr-Latn"] = cases["sr-Cyrl"] = cases["hr"]
         for tag, values in cases.items():
             for raw, expected in values:
                 with self.subTest(tag=tag, count=raw):
                     self.assertEqual(plural_category(tag, Decimal(raw)), expected)
         for alias, tag in [("sr", "sr-Cyrl"), ("sr-Latn-RS-u-nu-latn", "sr-Latn"),
-                           ("sh-BA", "sr-Latn"), ("tl-PH", "fil"), ("ms-SG", "ms")]:
+                           ("sh-BA", "sr-Latn"), ("tl-PH", "fil"), ("ms-SG", "ms"),
+                           ("pa", "pa-Guru"), ("pa-IN", "pa-Guru"), ("pa-Guru-IN", "pa-Guru"),
+                           ("bn-BD", "bn"), ("ur-IN", "ur"), ("fa-AF", "fa"), ("ta-LK", "ta")]:
             for raw in ("1", "1.0", "1.1", "1.11", "2.10", "0.4"):
                 self.assertEqual(plural_category(alias, Decimal(raw)), plural_category(tag, Decimal(raw)))
+
+    def test_fifty_language_script_region_and_unsupported_script_negotiation(self):
+        tags = [tag for tag, _ in LANGUAGE_CHOICES]
+        for requested, expected in [
+                ("pa", "pa-Guru"), ("pa-IN", "pa-Guru"), ("pa_IN.UTF-8", "pa-Guru"), ("pa-Guru", "pa-Guru"),
+                ("pa-Guru-IN", "pa-Guru"), ("pa-Guru-PK", "pa-Guru"), ("PA-guru-in-u-nu-latn", "pa-Guru"),
+                ("pa-Arab", "en"), ("pa-Arab-PK", "en"), ("pa-PK", "en"), ("pa_PK", "en"), ("pa-Latn", "en"),
+                ("pa-Arab-u-nu-arab", "en"), ("pnb", "en"), ("pa-Guru-Arab", "en"),
+                ("bn-BD", "bn"), ("bn-IN", "bn"), ("bn-Beng-BD", "bn"), ("bn-Latn", "en"),
+                ("ur-PK", "ur"), ("ur-IN", "ur"), ("ur-Arab-PK", "ur"), ("ur-Latn", "en"),
+                ("ur-Aran", "ur"), ("ur-Aran-PK", "ur"), ("ur_Aran_PK", "ur"), ("ur-Aran-IN-u-nu-latn", "ur"),
+                ("ur-Latn-PK", "en"), ("ur-Arab-Aran", "en"), ("ur-Deva", "en"), ("fa-Aran", "en"),
+                ("fa-IR", "fa"), ("fa-AF", "fa"), ("fa-Arab-IR", "fa"), ("fa-Latn", "en"), ("fa-Cyrl", "en"),
+                ("ta-IN", "ta"), ("ta-LK", "ta"), ("ta-SG", "ta"), ("ta-Latn", "en"),
+                ("te-IN", "te"), ("mr-IN", "mr"), ("mr-Deva-IN", "mr"), ("mr-Latn", "en"),
+                ("gu-IN", "gu"), ("kn-IN", "kn"), ("ml-IN", "ml"), ("ml-Mlym-IN-u-nu-latn", "ml"),
+                ("hi-IN", "hi"), ("hi-Latn", "hi")]:
+            with self.subTest(requested=requested):
+                self.assertEqual(resolve_language([requested], tags), expected)
+                self.assertEqual(resolve_language([requested], ["en"]), "en")
+        # An unsupported Shahmukhi preference falls through to the next choice.
+        self.assertEqual(resolve_language(["pa-Arab-PK", "ur-PK"], tags), "ur")
+        self.assertEqual(resolve_language(["pa-PK", "pa-IN"], tags), "pa-Guru")
+        # Apple maximizes Urdu to Nastaliq (ur-Aran-PK); Windows must agree.
+        self.assertEqual(resolve_language(["ur-Aran-PK"], ["en", "ur"]), "ur")
+        self.assertEqual(resolve_language(["ur-Latn-PK", "fr"], tags), "fr")
+        self.assertEqual(Catalog("ur-Aran-PK").language, "ur")
+        self.assertEqual(Catalog("ur-Aran-PK").direction, "rtl")
+        self.assertEqual(resolve_language(["pa"], ["en", "hi"]), "en")
+        self.assertEqual(Catalog("pa").language, "pa-Guru")
+        self.assertEqual(Catalog("pa-Arab-PK").language, "en")
+        self.assertEqual(Catalog("ur-PK").direction, "rtl")
+        self.assertEqual(Catalog("fa-IR").direction, "rtl")
+        self.assertEqual(Catalog("bn-BD").direction, "ltr")
+        for alias in ["pa", "pa-IN", "pa-guru", "bn-BD", "ur-PK", "fa-IR"]:
+            self.assertEqual(language_preference(alias), "system")
+        for tag in ["bn", "ur", "ta", "te", "fa", "mr", "gu", "kn", "ml", "pa-Guru"]:
+            self.assertEqual(language_preference(tag), tag)
+
+    def test_fifty_language_plural_boundaries_and_numeric_operands(self):
+        counts = ["0", "1", "1.0", "0.5", "1.5", "2", "11", "21", "101", "1000000", "0.0", "1.00"]
+        expected = {
+            "bn": "one one one one other other other other other other one one",
+            "ur": "other one other other other other other other other other other other",
+            "ta": "other one one other other other other other other other other one",
+            "pa-Guru": "one one one other other other other other other other one one",
+        }
+        for tag in ("fa", "gu", "kn"):
+            expected[tag] = expected["bn"]
+        for tag in ("te", "mr", "ml"):
+            expected[tag] = expected["ta"]
+        for tag, categories in expected.items():
+            self.assertEqual(len(categories.split()), len(counts))
+            for raw, category in zip(counts, categories.split()):
+                for signed in (raw, "-" + raw):
+                    with self.subTest(tag=tag, count=signed):
+                        self.assertEqual(plural_category(tag, Decimal(signed)), category)
+            # Python numbers carry no written precision: float 1.0 is numeric one.
+            self.assertEqual(plural_category(tag, 1), plural_category(tag, Decimal("1")))
+            self.assertEqual(plural_category(tag, 0.5), plural_category(tag, Decimal("0.5")))
+            for value in [None, "invalid", Decimal("NaN"), Decimal("Infinity")]:
+                self.assertEqual(plural_category(tag, value), "other")
+        self.assertEqual(plural_category("ur", 1.0), "other")
+        self.assertEqual(plural_category("ta", 1.0), "one")
+        self.assertEqual(plural_category("pa", Decimal("0.5")), "other")
+        catalog = Catalog("pa-Guru")
+        self.assertEqual(catalog.text("{count} seconds", count=0), catalog.messages["{count} seconds"]["forms"]["one"].format(count=0))
 
     def test_normalized_os_language_matches_only_approved_catalogs(self):
         self.assertEqual(normalize_language("pt_BR.UTF-8"), "pt-br")
@@ -102,20 +183,22 @@ class LocalizationTests(unittest.TestCase):
         self.assertEqual(resolve_language(["de-DE"], ["en"]), "en")
         self.assertEqual(resolve_language(["zz", "es"], ["en", "es"]), "es")
 
-    def test_all_forty_one_locales_are_released(self):
+    def test_all_fifty_one_locales_are_released(self):
         languages = ["en", "es", "fr", "de", "pt-BR", "ja", "ko", "zh-Hans", "ar", "he",
-                     "it", "zh-Hant", "pl", "id", "tr", "ru", "nl", "vi", "hi", "sv", "uk", "cs", "th", "ro", "fi", "da", "nb", "hu", "el", "pt-PT", "bg", "sk", "hr", "lt", "sr-Latn", "sr-Cyrl", "sl", "et", "ms", "lv", "fil"]
+                     "it", "zh-Hant", "pl", "id", "tr", "ru", "nl", "vi", "hi", "sv", "uk", "cs", "th", "ro", "fi", "da", "nb", "hu", "el", "pt-PT", "bg", "sk", "hr", "lt", "sr-Latn", "sr-Cyrl", "sl", "et", "ms", "lv", "fil",
+                     "bn", "ur", "ta", "te", "fa", "mr", "gu", "kn", "ml", "pa-Guru"]
         self.assertEqual(json.loads((ROOT/"languages.json").read_text())["approved"], languages)
         self.assertEqual(Catalog("es-MX").language, "es")
-        self.assertEqual(check_released_catalogs(), (41, len(Catalog().messages)))
+        self.assertEqual(check_released_catalogs(), (51, len(Catalog().messages)))
         for tag in languages:
             with self.subTest(tag=tag):
                 self.assertEqual(Catalog(tag).language, tag)
 
     def test_new_locale_negotiation_and_exact_preferences(self):
         tags = [tag for tag, _ in LANGUAGE_CHOICES]
-        self.assertEqual(len(tags), 41)
-        self.assertEqual(tags[20:], ["uk", "cs", "th", "ro", "fi", "da", "nb", "hu", "el", "pt-PT", "bg", "sk", "hr", "lt", "sr-Latn", "sr-Cyrl", "sl", "et", "ms", "lv", "fil"])
+        self.assertEqual(len(tags), 51)
+        self.assertEqual(tags[20:], ["uk", "cs", "th", "ro", "fi", "da", "nb", "hu", "el", "pt-PT", "bg", "sk", "hr", "lt", "sr-Latn", "sr-Cyrl", "sl", "et", "ms", "lv", "fil",
+                                     "bn", "ur", "ta", "te", "fa", "mr", "gu", "kn", "ml", "pa-Guru"])
         self.assertEqual(set(PLURAL_RULES), set(tags))
         for requested, expected in [("pt", "pt-BR"), ("pt_PT", "pt-PT"), ("pt-PT", "pt-PT"),
                                     ("nb", "nb"), ("nb-NO", "nb"), ("no", "nb"), ("no-NO", "nb"),
@@ -177,7 +260,7 @@ class LocalizationTests(unittest.TestCase):
             for tag in tags:
                 family, categories = PLURAL_RULES[tag]
                 fixture = deepcopy(english)
-                fixture.update(language=tag, plural_rule=family, direction="ltr")
+                fixture.update(language=tag, plural_rule=family, direction="rtl" if tag in ("ur", "fa") else "ltr")
                 fixture["messages"]["Camera off"]["text"] = "QA " + tag
                 for key, entry in fixture["messages"].items():
                     if "forms" in entry:
@@ -203,7 +286,7 @@ class LocalizationTests(unittest.TestCase):
                     path.write_text(json.dumps(broken))
                     self.assertEqual(Catalog(tag, root).language, "en")
                     path.write_text(json.dumps(fixture))
-            self.assertEqual(check_released_catalogs(root), (22, len(english["messages"])))
+            self.assertEqual(check_released_catalogs(root), (32, len(english["messages"])))
 
     def test_release_gate_rejects_incomplete_wrong_language_and_plural_catalogs(self):
         english = json.loads((ROOT/"en.json").read_text())
@@ -307,6 +390,20 @@ class LocalizationTests(unittest.TestCase):
                 value = node.args[0]
                 if func in functions and isinstance(value, ast.Constant) and isinstance(value.value, str):
                     self.assertIn(value.value, ["", "—"], f"Untranslated display string {name}:{node.lineno}")
+
+    def test_privacy_and_learning_copy_is_consumed_and_translated_everywhere(self):
+        root = Path(__file__).resolve().parents[1]/"zone"
+        privacy = "Zone never records or broadcasts."
+        learning = next(key for key in Catalog().messages if key.startswith("As you work, Zone learns"))
+        self.assertIn('bind_text(QLabel(), "'+privacy+'")', (root/"ui.py").read_text())
+        self.assertIn('bind_text(QLabel(), "'+learning+'")', (root/"progress_view.py").read_text())
+        for tag in json.loads((root/"locales/languages.json").read_text())["approved"]:
+            messages = json.loads((root/"locales"/(tag+".json")).read_text())["messages"]
+            self.assertNotIn("On this PC. Always private.", messages, tag)
+            for key in (privacy, learning):
+                self.assertIn("Zone", messages[key]["text"], tag)
+                if tag != "en":
+                    self.assertNotEqual(messages[key]["text"], key, tag+" leaks English")
 
     def test_frozen_packaging_includes_catalogs_and_installer_messages_are_external(self):
         root = Path(__file__).resolve().parents[1]

@@ -87,4 +87,54 @@ check(raisedResult.state=="inside" && !raisedResult.alert && raisedResult.score=
 let lateralCalibration=PostureEngine();lateralCalibration.calibrate()
 for t in 0...30 {var p=neutral;p.centerX=t%2==0 ? 0.3:0.7;p.slope=t%2==0 ? -0.5:0.5;p.headX=Double(t%3);_=lateralCalibration.update(p,at:Double(t)/10)}
 check(lateralCalibration.baseline != nil,"Calibration ignores horizontal and roll changes")
+// Movement-aware learning must never change when the next measurement happens.
+// A brief nod right after quiet green lowers the learned live estimate below the
+// deep-green cadence line while the uncorrected score sits above it; the
+// production decision (AnalysisCadence.monitoringInterval, as CameraModel calls it)
+// must keep the original one-third-second cadence on exactly that frame.
+func nodLandmarks(p:Double,d:Double=0)->FaceHeightLandmarks {
+    let eyes=0.42+d+0.25*p
+    return FaceHeightLandmarks(eyesY:eyes,noseY:eyes+0.07*(1-p),chinY:eyes+0.16*(1-0.6*p))
+}
+func landmarkPose(_ landmarks:FaceHeightLandmarks)->PoseFeatures {
+    var pose=PoseFeatures([0,0,0,0.2,0.5,(landmarks.eyesY+landmarks.chinY)/2]);pose.heightLandmarks=landmarks;return pose
+}
+let nodCalibration=LandmarkHeightCalibration.capture(nodLandmarks(p:0))!
+var nodBaseline=PoseFeatures([0,0,0,0.2,0.5,0.5]);nodBaseline.landmarkHeight=nodCalibration
+let nodYellow=PostureEngine.defaultYellow,nodRed=PostureEngine.defaultRed
+let nodModel=MovementCorrection(calibration:nodCalibration,betaU:MovementLearning.maxBetaU,betaV:0,meanU:0,meanV:0,sdU:0.1,sdV:0.1)
+func nodEngine(_ model:MovementCorrection?)->PostureEngine {
+    let engine=PostureEngine();check(engine.restoreValidated(baseline:nodBaseline,yellow:nodYellow,red:nodRed,delay:2),"Nod fixture restores");engine.movement=model;return engine
+}
+func cadence(_ result:ZoneResult)->Double {AnalysisCadence.monitoringInterval(state:result.state,rawScore:result.rawScore,yellow:nodYellow)}
+var divergent:ZoneResult?
+for step in 5...30 where divergent == nil {
+    let engine=nodEngine(nodModel)
+    _=engine.update(landmarkPose(nodLandmarks(p:0)),at:0)   // quiet green frame
+    let result=engine.update(landmarkPose(nodLandmarks(p:Double(step)/100)),at:1.0/3)
+    if result.state=="inside",let raw=result.rawScore,let estimate=result.score,raw>=nodYellow*0.65,estimate<nodYellow*0.65 {divergent=result}
+}
+check(divergent != nil,"Fixture: brief nod after quiet green lowers the learned estimate across the deep-green cadence line")
+check(cadence(divergent!)==1.0/3,"Learned estimate below the deep-green line never slows the next measurement")
+check(AnalysisCadence.monitoringInterval(state:"inside",rawScore:divergent!.score,yellow:nodYellow)==0.4,"Fixture: the pre-fix decision from the live estimate would have chosen0.4s")
+check(cadence(nodEngine(nil).update(landmarkPose(nodLandmarks(p:0)),at:0))==0.4,"Deep green without a model still relaxes to0.4s")
+check(cadence(nodEngine(nil).update(landmarkPose(nodLandmarks(p:0,d:0.08)),at:0))==1.0/3,"Yellow keeps the fast cadence")
+// Frame-exact parity: with and without the learned model, every monitoring frame of a
+// quiet/nod/drop/recovery sequence chooses the identical cadence and identical zone.
+var withModel:[Double]=[],without:[Double]=[],estimateChanged=false,zoneParity=true
+let modelEngine=nodEngine(nodModel),plainEngine=nodEngine(nil)
+for frame in 0..<90 {
+    let now=Double(frame)/3
+    let phase=frame%30
+    let landmarks=phase<10 ? nodLandmarks(p:0):phase<14 ? nodLandmarks(p:0.15):phase<22 ? nodLandmarks(p:0,d:0.02*Double(phase-13)):nodLandmarks(p:0)
+    let pose=landmarkPose(landmarks)
+    let a=modelEngine.update(pose,at:now),b=plainEngine.update(pose,at:now)
+    if a.state != b.state || a.rawScore != b.rawScore || a.alert != b.alert || a.alertProgress != b.alertProgress {zoneParity=false}
+    if a.score != b.score {estimateChanged=true}
+    withModel.append(cadence(a));without.append(cadence(b))
+}
+check(zoneParity,"Zone, red timer and alert ignore the learned model on every frame")
+check(estimateChanged,"Fixture: the learned model refines the live estimate on at least one frame")
+check(withModel==without,"Learned model never changes which frame is measured next")
+check(withModel.contains(0.4) && withModel.contains(1.0/3),"Parity sequence exercises both cadences")
 print("\(checks) checks passed")

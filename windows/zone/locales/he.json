@@ -231,6 +231,10 @@
       "text": "הסף הצהוב או האדום אינו תקין",
       "context": "core.py:123. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
     },
+    "Language": {
+      "text": "שפה",
+      "context": "Language preference picker and restart notice."
+    },
     "Last 5 minutes": {
       "text": "5 הדקות האחרונות",
       "context": "ui.py:91. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
@@ -259,6 +263,10 @@
       "text": "MMM dd, yyyy",
       "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
     },
+    "More reminders around {hour}.": {
+      "text": "יותר תזכורות בסביבות {hour}.",
+      "context": "progress_view.py: automatic Progress reminder-pattern summary. Descriptive only; preserve named placeholders. {hour} is a localized clock hour."
+    },
     "Next week": {
       "text": "השבוע הבא",
       "context": "progress_view.py:124. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
@@ -286,10 +294,6 @@
     "On": {
       "text": "פעיל",
       "context": "ui.py:475. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-    },
-    "On this PC. Always private.": {
-      "text": "במחשב הזה. תמיד פרטי.",
-      "context": "ui.py:363. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
     },
     "One person at a time": {
       "text": "אדם אחד בכל פעם",
@@ -343,6 +347,10 @@
       "text": "איפוס גובה",
       "context": "ui.py:730. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
     },
+    "Restart Zone to apply the language.": {
+      "text": "יש להפעיל מחדש את Zone כדי להחיל את השפה.",
+      "context": "Language preference picker and restart notice."
+    },
     "Resume": {
       "text": "המשך",
       "context": "ui.py:732. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
@@ -386,6 +394,10 @@
     "Strict": {
       "text": "קפדני",
       "context": "ui.py:465. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "System default": {
+      "text": "ברירת המחדל של המערכת",
+      "context": "Language preference picker and restart notice."
     },
     "The running Zone session could not be reached for updating.": {
       "text": "לא ניתן להתחבר להפעלת Zone הפעילה לצורך עדכון.",
@@ -539,6 +551,10 @@
       "text": "{state}. {score}קווים מנוקדים ניטרליים מגשרים על זמן ללא מעקב בין הקריאות.",
       "context": "zone/ui.py:729. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
     },
+    "{tracked} tracked · {untracked} of camera time untracked": {
+      "text": "{tracked} במעקב · {untracked} מזמן המצלמה ללא מעקב",
+      "context": "progress_view.py: automatic Progress reminder-pattern summary. Descriptive only; preserve named placeholders. {tracked} is a localized duration of eligible tracking; {untracked} a localized percent of camera-on time without an eligible face."
+    },
     "{value} seconds": {
       "text": "{value} שניות",
       "context": "zone/ui.py:530. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
@@ -571,17 +587,13 @@
       "text": "— / 100",
       "context": "progress_view.py:81. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
     },
-    "Language": {
-      "text": "שפה",
-      "context": "Language preference picker and restart notice."
+    "Zone never records or broadcasts.": {
+      "text": "Zone אף פעם לא מקליט ולא משדר.",
+      "context": "ui.py:378. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
     },
-    "System default": {
-      "text": "ברירת המחדל של המערכת",
-      "context": "Language preference picker and restart notice."
-    },
-    "Restart Zone to apply the language.": {
-      "text": "יש להפעיל מחדש את Zone כדי להחיל את השפה.",
-      "context": "Language preference picker and restart notice."
+    "As you work, Zone learns when your posture tends to slip, so you can notice habits worth changing. No logging, ratings or setup. Only small summaries stay on this computer: no footage, recordings or uploads.": {
+      "text": "בזמן העבודה, Zone לומד מתי היציבה שלך נוטה להתרופף, כדי שאפשר יהיה לזהות הרגלים שכדאי לשנות. בלי רישום, דירוגים או הגדרה. רק סיכומים קטנים נשמרים במחשב הזה: בלי צילומים, הקלטות או העלאות.",
+      "context": "progress_view.py:179. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context. Explains existing automatic learning before the reminder-timing insight qualifies; do not promise changed reminders, faster results or medical benefit."
     }
   }
 }

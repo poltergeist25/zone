@@ -6,7 +6,11 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from zone.progress import ProgressStore, DayProgress, EASTERN, date_id, week_dates
+from zone.local_zone import FixedZoneClock
+from zone.progress import ProgressStore, DayProgress, date_id, week_dates
+
+# Deterministic: never the host zone. These are the original New York cases.
+NY = FixedZoneClock("America/New_York")
 
 
 def instant(text):
@@ -19,7 +23,7 @@ class ProgressTests(unittest.TestCase):
         self.addCleanup(self.temporary.cleanup)
         self.path = Path(self.temporary.name)/"daily-progress.json"
         self.start = instant("2026-10-26T12:00:00-04:00")
-        self.store = ProgressStore(self.path, now=lambda: self.start)
+        self.store = ProgressStore(self.path, now=lambda: self.start, zone=NY)
 
     def test_empty_day_is_unscored_and_independent(self):
         day = self.store.day()
@@ -109,7 +113,7 @@ class ProgressTests(unittest.TestCase):
         self.store.record("Green", self.start+1)
         self.assertFalse(self.path.exists())
         self.assertTrue(self.store.flush())
-        loaded = ProgressStore(self.path, now=lambda: self.start)
+        loaded = ProgressStore(self.path, now=lambda: self.start, zone=NY)
         self.assertEqual(loaded.day().score, 100)
         loaded.record("Red", self.start+2)
         self.assertEqual(loaded.day().tracked_seconds, 1)
@@ -128,7 +132,7 @@ class ProgressTests(unittest.TestCase):
         for payload in ["not-json", '{"version": 8, "private": "retain"}',
                         '{"version": true, "days": [], "time_zone": "America/New_York"}']:
             self.path.write_text(payload)
-            loaded = ProgressStore(self.path)
+            loaded = ProgressStore(self.path, zone=NY)
             self.assertIsNotNone(loaded.error_message)
             retained = list(self.path.parent.glob("daily-progress.unreadable-*.json"))
             self.assertTrue(any(p.read_text() == payload for p in retained))
@@ -136,13 +140,13 @@ class ProgressTests(unittest.TestCase):
             loaded.record("Green", self.start)
             loaded.record("Green", self.start+1)
             self.assertTrue(loaded.flush())
-            self.assertEqual(json.loads(self.path.read_text())["version"], 1)
+            self.assertEqual(json.loads(self.path.read_text())["version"], 2)
 
     def test_failed_preservation_blocks_writes(self):
         payload = "keep these bytes"
         self.path.write_text(payload)
         with patch.object(Path, "rename", side_effect=OSError("denied")):
-            loaded = ProgressStore(self.path)
+            loaded = ProgressStore(self.path, zone=NY)
         loaded.record("Green", self.start)
         loaded.record("Green", self.start+1)
         self.assertFalse(loaded.flush())
@@ -161,21 +165,21 @@ class ProgressTests(unittest.TestCase):
         self.assertIn("Could not save", self.store.error_message)
         self.assertTrue(self.store.flush())
         self.assertIsNone(self.store.error_message)
-        self.assertEqual(ProgressStore(self.path, now=lambda: self.start).day().green_seconds, 2)
+        self.assertEqual(ProgressStore(self.path, now=lambda: self.start, zone=NY).day().green_seconds, 2)
 
     def test_invalid_totals_and_duplicate_days_preserved(self):
         day = DayProgress(date_id="2026-10-26")
         from dataclasses import asdict
         for days in [[{**asdict(day), "green_seconds": 30}], [asdict(day), asdict(day)]]:
             self.path.write_text(json.dumps({"version": 1, "time_zone": "America/New_York", "days": days}))
-            loaded = ProgressStore(self.path)
+            loaded = ProgressStore(self.path, zone=NY)
             self.assertEqual(loaded.days, [])
             self.assertIsNotNone(loaded.error_message)
 
     def test_calendar_helpers_and_validation(self):
-        self.assertEqual(date_id(instant("2026-10-27T01:00:00+00:00")), "2026-10-26")
-        self.assertEqual(week_dates(self.start), [f"2026-10-{n:02}" for n in range(26, 32)]+["2026-11-01"])
-        self.assertEqual(week_dates(self.start, -1)[0], "2026-10-19")
+        self.assertEqual(date_id(instant("2026-10-27T01:00:00+00:00"), NY), "2026-10-26")
+        self.assertEqual(week_dates(self.start, zone=NY), [f"2026-10-{n:02}" for n in range(26, 32)]+["2026-11-01"])
+        self.assertEqual(week_dates(self.start, -1, NY)[0], "2026-10-19")
         with self.assertRaises(ValueError):
             self.store.day("2026-02-30")
 

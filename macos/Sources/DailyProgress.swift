@@ -3,7 +3,7 @@ import Combine
 
 // Local daily posture statistics. Time is integrated only between two consecutive
 // eligible, timestamped samples; frames are never counted, so a fast camera cannot
-// weight the denominator. Days and hours follow America/New_York wall time.
+// weight the denominator. Days and hours follow the user's local time at capture.
 
 enum PostureBand:Int,Codable {
     case green,yellow,red
@@ -24,7 +24,7 @@ struct HourProgress:Codable,Equatable {
     mutating func add(_ seconds:Double,_ band:PostureBand) {
         switch band {case .green:greenSeconds += seconds;case .yellow:yellowSeconds += seconds;case .red:redSeconds += seconds}
     }
-    var valid:Bool {[greenSeconds,yellowSeconds,redSeconds].allSatisfy{$0.isFinite && $0 >= 0 && $0 <= 7200}}
+    var valid:Bool {[greenSeconds,yellowSeconds,redSeconds].allSatisfy{$0.isFinite && $0 >= 0} && trackedSeconds <= 72*3600}
 }
 
 struct DayProgress:Codable,Equatable,Identifiable {
@@ -32,8 +32,10 @@ struct DayProgress:Codable,Equatable,Identifiable {
     var greenSeconds:Double=0
     var yellowSeconds:Double=0
     var redSeconds:Double=0
-    // Index is the Eastern wall-clock hour (0...23). On fall-back days both 1 AM hours share index 1.
+    // Local wall-clock hour (0...23); repeated hours share a bucket.
     var hours:[HourProgress]=Array(repeating:HourProgress(),count:24)
+    // Old aggregates retain their original dates, hours and zone. No raw samples exist to re-bin.
+    var timeZones:[String]?
     var id:String {dateID}
     var trackedSeconds:Double {greenSeconds+yellowSeconds+redSeconds}
     // nil when nothing was tracked: missing time is never shown as green or as zero.
@@ -51,7 +53,8 @@ struct DayProgress:Codable,Equatable,Identifiable {
     }
     var valid:Bool {
         guard DailyProgressCalendar.isDateID(dateID),hours.count==24,hours.allSatisfy(\.valid),
-              [greenSeconds,yellowSeconds,redSeconds].allSatisfy({$0.isFinite && $0 >= 0}),trackedSeconds <= 25*3600 else{return false}
+              [greenSeconds,yellowSeconds,redSeconds].allSatisfy({$0.isFinite && $0 >= 0}),trackedSeconds <= 72*3600,
+              timeZones.map({!$0.isEmpty && $0.count <= 64 && Set($0).count==$0.count && $0.allSatisfy{!$0.isEmpty && $0.count <= 128}}) ?? true else{return false}
         // Day totals must agree with the hourly buckets they summarize.
         let tolerance=0.01
         return abs(hours.reduce(0){$0+$1.greenSeconds}-greenSeconds)<tolerance
@@ -60,32 +63,72 @@ struct DayProgress:Codable,Equatable,Identifiable {
     }
 }
 
+/// System-zone discovery stays out of the camera hot path: at most once a minute,
+/// plus explicit resume. A fixed-zone provider makes DST/travel tests deterministic.
+final class DailyProgressClock {
+    static let shared=DailyProgressClock()
+    private let provider:()->TimeZone
+    private var checkedAt:Date?
+    private(set) var calendar:Calendar
+    private(set) var generation=0
+    private(set) var nextTransition:Date?
+    init(timeZoneProvider:@escaping ()->TimeZone = {
+        NSTimeZone.resetSystemTimeZone()
+        return TimeZone.current
+    }) {
+        provider=timeZoneProvider
+        calendar=DailyProgressCalendar.calendar(in:timeZoneProvider())
+    }
+    @discardableResult func refresh(at date:Date=Date(),force:Bool=false)->Bool {
+        if !force,let checkedAt {
+            let elapsed=date.timeIntervalSince(checkedAt)
+            if elapsed>=0 && elapsed<60 {return false}
+        }
+        checkedAt=date
+        let zone=provider()
+        nextTransition=zone.nextDaylightSavingTimeTransition(after:date)
+        guard zone != calendar.timeZone else{return false}
+        calendar=DailyProgressCalendar.calendar(in:zone);generation += 1
+        return true
+    }
+}
+
 enum DailyProgressCalendar {
-    static let timeZoneID="America/New_York"
-    static let calendar:Calendar={
+    static var calendar:Calendar {DailyProgressClock.shared.refresh();return DailyProgressClock.shared.calendar}
+    static func calendar(in zone:TimeZone)->Calendar {
         var calendar=Calendar(identifier:.gregorian)
-        calendar.timeZone=TimeZone(identifier:timeZoneID)!
+        calendar.timeZone=zone
         calendar.locale=Locale(identifier:"en_US_POSIX")
         return calendar
-    }()
-    static func dateID(_ date:Date)->String {
+    }
+    static func dateID(_ date:Date)->String {dateID(date,in:calendar)}
+    static func dateID(_ date:Date,in calendar:Calendar)->String {
         let c=calendar.dateComponents([.year,.month,.day],from:date)
         return String(format:"%04d-%02d-%02d",c.year!,c.month!,c.day!)
     }
-    static func date(fromID id:String)->Date? {
+    static func date(fromID id:String)->Date? {date(fromID:id,in:calendar)}
+    static func date(fromID id:String,in calendar:Calendar)->Date? {
         let parts=id.split(separator:"-").compactMap{Int($0)}
         guard parts.count==3 else{return nil}
-        guard let date=calendar.date(from:DateComponents(year:parts[0],month:parts[1],day:parts[2],hour:12)),dateID(date)==id else{return nil}
+        guard let date=calendar.date(from:DateComponents(year:parts[0],month:parts[1],day:parts[2],hour:12)),dateID(date,in:calendar)==id else{return nil}
         return calendar.startOfDay(for:date)
     }
-    static func isDateID(_ id:String)->Bool {id.count==10 && date(fromID:id) != nil}
+    static func isDateID(_ id:String)->Bool {id.count==10 && date(fromID:id,in:calendar(in:TimeZone(secondsFromGMT:0)!)) != nil}
 }
 
 struct DailyProgressFile:Codable {
-    static let currentVersion=1
+    static let currentVersion=2
     var version=currentVersion
-    var timeZone=DailyProgressCalendar.timeZoneID
+    var timeZone="local-at-capture"
     var days:[DayProgress]
+    init(version:Int=currentVersion,timeZone:String="local-at-capture",days:[DayProgress]) {
+        self.version=version;self.timeZone=timeZone;self.days=days
+        if version==Self.currentVersion {
+            for index in self.days.indices where self.days[index].timeZones==nil {
+                self.days[index].timeZones=[DailyProgressCalendar.calendar.timeZone.identifier]
+            }
+        }
+    }
 }
 
 final class ProgressStore:ObservableObject {
@@ -102,6 +145,8 @@ final class ProgressStore:ObservableObject {
     let saveInterval:TimeInterval
     let publishInterval:TimeInterval
     private let now:()->Date
+    private let clock:DailyProgressClock
+    private var clockGeneration=0
     private var storage:[String:DayProgress]=[:]
     private var anchor:(date:Date,band:PostureBand)?
     private var dirty=false
@@ -110,22 +155,26 @@ final class ProgressStore:ObservableObject {
     private var writeBlocked=false
     private(set) var rejectedSamples=0
 
-    init(url:URL=ProgressStore.defaultURL,now:@escaping ()->Date=Date.init,maxSampleGap:TimeInterval=1.5,saveInterval:TimeInterval=30,publishInterval:TimeInterval=1) {
+    init(url:URL=ProgressStore.defaultURL,now:@escaping ()->Date=Date.init,maxSampleGap:TimeInterval=1.5,saveInterval:TimeInterval=30,publishInterval:TimeInterval=1,clock:DailyProgressClock = .shared) {
         self.url=url;self.now=now;self.maxSampleGap=maxSampleGap;self.saveInterval=saveInterval;self.publishInterval=publishInterval
+        self.clock=clock;clock.refresh(at:now(),force:true);clockGeneration=clock.generation
         load()
     }
 
     var currentDate:Date {now()}
     var today:DayProgress {day(for:now())}
     func day(for date:Date)->DayProgress {
-        let id=DailyProgressCalendar.dateID(date)
+        clock.refresh(at:now())
+        let id=DailyProgressCalendar.dateID(date,in:clock.calendar)
         return storage[id] ?? DayProgress(dateID:id)
     }
     func day(id:String)->DayProgress? {storage[id]}
     // Tracked share of the day's elapsed wall time (whole day for past days).
     func coverage(of day:DayProgress)->Double? {
-        guard let start=DailyProgressCalendar.date(fromID:day.dateID),
-              let end=DailyProgressCalendar.calendar.date(byAdding:.day,value:1,to:start)else{return nil}
+        clock.refresh(at:now())
+        let calendar=day.timeZones.flatMap{$0.count==1 ? TimeZone(identifier:$0[0]):nil}.map(DailyProgressCalendar.calendar(in:)) ?? clock.calendar
+        guard let start=DailyProgressCalendar.date(fromID:day.dateID,in:calendar),
+              let end=calendar.date(byAdding:.day,value:1,to:start)else{return nil}
         let elapsed=min(end,max(start,now())).timeIntervalSince(start)
         return elapsed>0 ? min(1,day.trackedSeconds/elapsed):nil
     }
@@ -134,6 +183,8 @@ final class ProgressStore:ObservableObject {
     // calibrating or in setup; such samples end the current interval and count nothing.
     func record(score:Double?,yellow:Double,red:Double,at date:Date=Date(),eligible:Bool) {
         guard date.timeIntervalSinceReferenceDate.isFinite else{rejectedSamples += 1;anchor=nil;return}
+        clock.refresh(at:date)
+        if clockGeneration != clock.generation {anchor=nil;clockGeneration=clock.generation}
         if let previous=anchor {
             if date<previous.date {rejectedSamples += 1;anchor=nil;return}
             if date==previous.date {
@@ -157,13 +208,18 @@ final class ProgressStore:ObservableObject {
     }
 
     private func integrate(from start:Date,to end:Date,band:PostureBand) {
-        let calendar=DailyProgressCalendar.calendar
+        let calendar=clock.calendar
         var cursor=start
         while cursor<end {
             guard let hour=calendar.dateInterval(of:.hour,for:cursor)else{return}
-            let stop=min(end,hour.end)
-            let id=DailyProgressCalendar.dateID(cursor)
+            var stop=min(end,hour.end)
+            if let transition=clock.nextTransition,transition>cursor {stop=min(stop,transition)}
+            guard stop>cursor else{return}
+            let id=DailyProgressCalendar.dateID(cursor,in:calendar)
             var day=storage[id] ?? DayProgress(dateID:id)
+            var zones=day.timeZones ?? []
+            if !zones.contains(calendar.timeZone.identifier) {zones.append(calendar.timeZone.identifier)}
+            day.timeZones=zones
             day.add(stop.timeIntervalSince(cursor),band,hour:calendar.component(.hour,from:cursor))
             storage[id]=day
             cursor=stop
@@ -202,11 +258,16 @@ final class ProgressStore:ObservableObject {
     private func load() {
         guard FileManager.default.fileExists(atPath:url.path)else{return}
         do {
-            let file=try JSONDecoder().decode(DailyProgressFile.self,from:Data(contentsOf:url))
-            guard file.version==DailyProgressFile.currentVersion,file.timeZone==DailyProgressCalendar.timeZoneID,
+            var file=try JSONDecoder().decode(DailyProgressFile.self,from:Data(contentsOf:url))
+            let legacy=file.version==1 && file.timeZone=="America/New_York"
+            guard (legacy || (file.version==DailyProgressFile.currentVersion && file.timeZone=="local-at-capture")),
                   file.days.allSatisfy(\.valid),Set(file.days.map(\.dateID)).count==file.days.count else{
                 throw CocoaError(.fileReadCorruptFile)
             }
+            if legacy {
+                for index in file.days.indices {file.days[index].timeZones=[file.timeZone]}
+                dirty=true
+            } else if file.days.contains(where:{$0.timeZones==nil}) {throw CocoaError(.fileReadCorruptFile)}
             storage=Dictionary(uniqueKeysWithValues:file.days.map{($0.dateID,$0)})
             days=file.days.sorted{$0.dateID<$1.dateID}
         } catch {

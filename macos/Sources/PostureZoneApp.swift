@@ -34,7 +34,7 @@ enum ControlsPage:String,CaseIterable {case posture="Posture",progress="Progress
 enum ZoneBranding {
     static func copyright(at date:Date)->String {
         var calendar=Calendar(identifier:.gregorian)
-        calendar.timeZone=TimeZone(identifier:"America/New_York")!
+        calendar.timeZone=DailyProgressCalendar.calendar.timeZone
         return L("© \(calendar.component(.year,from:date)) Gramercy Systems Inc")
     }
 }
@@ -98,7 +98,7 @@ struct MainView:View {
             Group {
                 switch model.controlsPage {
                 case .posture:posturePage
-                case .progress:ProgressViewPanel(store:model.progressStore).padding(.top,12)
+                case .progress:ProgressViewPanel(store:model.progressStore,learner:model.learner).padding(.top,12)
                 case .settings:settingsPage
                 }
             }.frame(maxWidth:.infinity,maxHeight:.infinity,alignment:.top)
@@ -130,7 +130,7 @@ struct MainView:View {
                     VStack(alignment:.leading,spacing:9) {
                         cameraToggle
                         cameraChooser
-                        Text(model.loading ? L("Opening your camera…"):model.paused ? L("Height saved."):!model.active ? L("Your video stays on this Mac."):model.state=="lost" ? L("Bring your face back into view."):L("The dotted line is your chosen height."))
+                        Text(model.loading ? L("Opening your camera…"):model.paused ? L("Height saved."):!model.active ? L("Zone never records or broadcasts."):model.state=="lost" ? L("Bring your face back into view."):L("The dotted line is your chosen height."))
                             .font(.system(size:11)).foregroundStyle(forest.opacity(0.7))
                             .fixedSize(horizontal:false,vertical:true)
                     }.frame(maxWidth:.infinity,alignment:.leading)
@@ -158,9 +158,11 @@ struct MainView:View {
                 FaceHeightGuide(points:model.landmarks,aspect:model.frameAspect,baseline:model.engine.baseline.map{$0.landmarkHeight?.referenceLineY ?? $0.centerY})
             }
             if model.capturing {
-                Text("\(max(1,Int(ceil(3.0*(1-model.progress)))))")
-                    .font(.system(size:40,design:.serif)).foregroundStyle(.white).shadow(radius:8)
-                    .allowsHitTesting(false)
+                // Wall-clock seconds; this timeline exists only while capturing.
+                TimelineView(.periodic(from:.now,by:0.1)) {_ in
+                    Text("\(model.captureCountdown(at:ProcessInfo.processInfo.systemUptime).seconds)")
+                        .font(.system(size:40,design:.serif)).foregroundStyle(.white).shadow(radius:8)
+                }.allowsHitTesting(false)
             }
         }.frame(width:180,height:102)
             // The landmark guide is drawn over mirrored video; its geometry never follows text direction.
@@ -203,7 +205,11 @@ struct MainView:View {
                 Label(problem,systemImage:"exclamationmark.circle").font(.system(size:11,weight:.medium))
                     .foregroundStyle(Color(red:0.65,green:0.18,blue:0.15)).fixedSize(horizontal:false,vertical:true)
             }
-            if model.capturing {ProgressView(value:model.progress).tint(forest)}
+            if model.capturing {
+                TimelineView(.periodic(from:.now,by:0.1)) {_ in
+                    ProgressView(value:model.captureCountdown(at:ProcessInfo.processInfo.systemUptime).progress).tint(forest)
+                }
+            }
             if model.stage=="review" || model.monitoring || (!model.active && model.hasSavedCalibration) {
                 HeightThermometer(score:model.active && !model.paused && model.hasPose ? model.score:nil,
                                   yellow:model.yellow,red:model.red,onChange:model.setHeightBoundary,travel:144,
@@ -333,7 +339,7 @@ struct MainView:View {
         }
     }
     private static func pauseTime(_ date:Date)->String {
-        let formatter=DateFormatter();formatter.timeZone=TimeZone(identifier:"America/New_York");formatter.locale=ZoneLocalization.locale
+        let formatter=DateFormatter();formatter.timeZone=DailyProgressCalendar.calendar.timeZone;formatter.locale=ZoneLocalization.locale
         if ZoneLocalization.catalog.language == "en" {formatter.dateFormat="h:mm a z"}
         else {formatter.setLocalizedDateFormatFromTemplate("jmz")}
         return formatter.string(from:date)

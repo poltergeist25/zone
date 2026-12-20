@@ -1,0 +1,21 @@
+{
+  "ui": {
+    "Language": "زبان",
+    "System default": "سسٹم کی طے شدہ زبان"
+  },
+  "web_ui": {
+    "language_label": "زبان",
+    "system_default": "سسٹم کی طے شدہ زبان",
+    "media_language_note": "ریکارڈ شدہ ویڈیوز انگریزی میں ہیں، ترجمہ شدہ کیپشن کے ساتھ۔",
+    "english_video_label": "انگریزی ویڈیو",
+    "captions_label": "کیپشن"
+  },
+  "film_caption": "تب بھی، جب آپ کام میں کھو جائیں۔",
+  "installer": {
+    "DesktopShortcut": "ڈیسک ٹاپ شارٹ کٹ بنائیں",
+    "ReleaseCameraFailed": "Zone سے اس کا کیمرا چھوڑنے کو نہیں کہا جا سکا۔ Zone بند کریں اور دوبارہ کوشش کریں۔",
+    "SafeUpdateFailed": "Zone نے محفوظ اپ ڈیٹ کی تصدیق نہیں کی۔ اس کی فائلیں تبدیل نہیں کی گئیں۔ Zone بند کریں اور دوبارہ کوشش کریں۔",
+    "OpenAfterUpdate": "Zone اپ ڈیٹ ہو گیا۔ جاری رکھنے کے لیے اسے Start سے کھولیں؛ آپ کی ترتیبات محفوظ ہیں۔",
+    "CloseBeforeUninstall": "ان انسٹال کرنے سے پہلے Zone بند کریں تاکہ اس کا کیمرا اور ہسٹری محفوظ طریقے سے چھوڑی جا سکیں۔"
+  }
+}

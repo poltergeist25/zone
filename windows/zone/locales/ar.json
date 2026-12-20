@@ -231,6 +231,10 @@
       "text": "حد الأصفر أو الأحمر غير صالح",
       "context": "core.py:123. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
     },
+    "Language": {
+      "text": "اللغة",
+      "context": "Language preference picker and restart notice."
+    },
     "Last 5 minutes": {
       "text": "آخر 5 دقائق",
       "context": "ui.py:91. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
@@ -259,6 +263,10 @@
       "text": "MMM dd, yyyy",
       "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
     },
+    "More reminders around {hour}.": {
+      "text": "تذكيرات أكثر نحو الساعة {hour}.",
+      "context": "progress_view.py: automatic Progress reminder-pattern summary. Descriptive only; preserve named placeholders. {hour} is a localized clock hour."
+    },
     "Next week": {
       "text": "الأسبوع المقبل",
       "context": "progress_view.py:124. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
@@ -286,10 +294,6 @@
     "On": {
       "text": "مفعّل",
       "context": "ui.py:475. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-    },
-    "On this PC. Always private.": {
-      "text": "على هذا الكمبيوتر. بخصوصية دائمًا.",
-      "context": "ui.py:363. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
     },
     "One person at a time": {
       "text": "شخص واحد في كل مرة",
@@ -343,6 +347,10 @@
       "text": "إعادة ضبط الارتفاع",
       "context": "ui.py:730. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
     },
+    "Restart Zone to apply the language.": {
+      "text": "أعد تشغيل Zone لتطبيق اللغة.",
+      "context": "Language preference picker and restart notice."
+    },
     "Resume": {
       "text": "استئناف",
       "context": "ui.py:732. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
@@ -386,6 +394,10 @@
     "Strict": {
       "text": "صارم",
       "context": "ui.py:465. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "System default": {
+      "text": "لغة النظام",
+      "context": "Language preference picker and restart notice."
     },
     "The running Zone session could not be reached for updating.": {
       "text": "تعذّر الاتصال بجلسة Zone الجارية لتحديثها.",
@@ -542,6 +554,10 @@
       "text": "{state}. {score}الخطوط المحايدة المنقّطة تصل عبر الوقت غير المتتبّع بين القراءات.",
       "context": "zone/ui.py:729. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
     },
+    "{tracked} tracked · {untracked} of camera time untracked": {
+      "text": "تتبّع {tracked} · {untracked} من وقت الكاميرا دون تتبّع",
+      "context": "progress_view.py: automatic Progress reminder-pattern summary. Descriptive only; preserve named placeholders. {tracked} is a localized duration of eligible tracking; {untracked} a localized percent of camera-on time without an eligible face."
+    },
     "{value} seconds": {
       "text": "{value} ثانية",
       "context": "zone/ui.py:530. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
@@ -574,17 +590,13 @@
       "text": "— / 100",
       "context": "progress_view.py:81. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
     },
-    "Language": {
-      "text": "اللغة",
-      "context": "Language preference picker and restart notice."
+    "Zone never records or broadcasts.": {
+      "text": "لا يسجّل Zone ولا يبثّ أبدًا.",
+      "context": "ui.py:378. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
     },
-    "System default": {
-      "text": "لغة النظام",
-      "context": "Language preference picker and restart notice."
-    },
-    "Restart Zone to apply the language.": {
-      "text": "أعد تشغيل Zone لتطبيق اللغة.",
-      "context": "Language preference picker and restart notice."
+    "As you work, Zone learns when your posture tends to slip, so you can notice habits worth changing. No logging, ratings or setup. Only small summaries stay on this computer: no footage, recordings or uploads.": {
+      "text": "أثناء عملك، يتعلّم Zone الأوقات التي تميل فيها وضعيتك إلى التراخي، لتلاحظ العادات التي تستحق التغيير. بلا تسجيل يدوي أو تقييمات أو إعداد. تبقى ملخصات صغيرة فقط على هذا الكمبيوتر: لا لقطات ولا تسجيلات ولا رفع.",
+      "context": "progress_view.py:179. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context. Explains existing automatic learning before the reminder-timing insight qualifies; do not promise changed reminders, faster results or medical benefit."
     }
   }
 }

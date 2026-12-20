@@ -228,7 +228,6 @@
 "Your previous height and levels are restored." = "Předchozí výška a úrovně byly obnoveny.";
 "Your saved setup is kept. Turn Camera on to finish setting your height." = "Uložené nastavení zůstává zachováno. Zapněte kameru a dokončete nastavení výšky.";
 "Your settings changed after the update was prepared." = "Po přípravě aktualizace se vaše nastavení změnilo.";
-"Your video stays on this Mac." = "Vaše video zůstává na tomto Macu.";
 "Your zones are saved. Start the camera to resume with this setup." = "Vaše zóny jsou uložené. Spusťte kameru a pokračujte s tímto nastavením.";
 "Your zones are set. Monitoring continues while you use other apps." = "Vaše zóny jsou nastavené. Sledování pokračuje při používání jiných aplikací.";
 "You’re in green" = "Jste v zelené";
@@ -257,3 +256,7 @@
 "{0}m {1}s" = "{0}min {1}s";
 "{0}s" = "{0}s";
 "© {0} Gramercy Systems Inc" = "© {0} Gramercy Systems Inc";
+"More reminders around {0}." = "Více připomenutí kolem {0}.";
+"{0} tracked · {1} of camera time untracked" = "Sledováno: {0} · {1} času kamery bez sledování";
+"Zone never records or broadcasts." = "Zone nikdy nenahrává ani nevysílá.";
+"As you work, Zone learns when your posture tends to slip, so you can notice habits worth changing. No logging, ratings or setup. Only small summaries stay on this computer: no footage, recordings or uploads." = "Zatímco pracujete, Zone se učí, kdy se vaše držení těla obvykle zhoršuje, abyste si všimli návyků, které stojí za změnu. Žádné zapisování, hodnocení ani nastavování. V tomto počítači zůstávají jen krátké souhrny: žádný obraz, záznamy ani nahrávání.";

@@ -3,18 +3,6 @@
   "plural_rule": "one-other",
   "direction": "ltr",
   "messages": {
-    "Language": {
-      "text": "Keel",
-      "context": "Settings: label and accessible name of the native UI-language picker. Choices are language autonyms, independent of catalog release approval."
-    },
-    "System default": {
-      "text": "Süsteemi vaikeseade",
-      "context": "Language picker: follow the Windows user's language on each startup; use English if no approved complete matching catalog exists."
-    },
-    "Restart Zone to apply the language.": {
-      "text": "Keele rakendamiseks taaskäivita Zone.",
-      "context": "Settings notice after persisting a changed language preference. Zone does not restart automatically; the change takes effect at the next start."
-    },
     " · Windows preview": {
       "text": " · Windowsi eelvaade",
       "context": "ui.py:313. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
@@ -243,6 +231,10 @@
       "text": "Vigane kollane või punane piir",
       "context": "core.py:123. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
     },
+    "Language": {
+      "text": "Keel",
+      "context": "Settings: label and accessible name of the native UI-language picker. Choices are language autonyms, independent of catalog release approval."
+    },
     "Last 5 minutes": {
       "text": "Viimased 5 minutit",
       "context": "ui.py:91. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
@@ -271,6 +263,10 @@
       "text": "MMM dd, yyyy",
       "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
     },
+    "More reminders around {hour}.": {
+      "text": "Rohkem meeldetuletusi umbes kell {hour}.",
+      "context": "progress_view.py: automatic Progress reminder-pattern summary. Descriptive only; preserve named placeholders. {hour} is a localized clock hour."
+    },
     "Next week": {
       "text": "Järgmine nädal",
       "context": "progress_view.py:124. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
@@ -298,10 +294,6 @@
     "On": {
       "text": "Sees",
       "context": "ui.py:475. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-    },
-    "On this PC. Always private.": {
-      "text": "Selles arvutis. Alati privaatne.",
-      "context": "ui.py:363. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
     },
     "One person at a time": {
       "text": "Üks inimene korraga",
@@ -355,6 +347,10 @@
       "text": "Määra kõrgus uuesti",
       "context": "ui.py:730. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
     },
+    "Restart Zone to apply the language.": {
+      "text": "Keele rakendamiseks taaskäivita Zone.",
+      "context": "Settings notice after persisting a changed language preference. Zone does not restart automatically; the change takes effect at the next start."
+    },
     "Resume": {
       "text": "Jätka",
       "context": "ui.py:732. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
@@ -398,6 +394,10 @@
     "Strict": {
       "text": "Range",
       "context": "ui.py:465. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "System default": {
+      "text": "Süsteemi vaikeseade",
+      "context": "Language picker: follow the Windows user's language on each startup; use English if no approved complete matching catalog exists."
     },
     "The running Zone session could not be reached for updating.": {
       "text": "Töötavat Zone’i seanssi ei saanud värskendamiseks kätte.",
@@ -550,6 +550,10 @@
       "text": "{state}. {score}Neutraalsed punktiirühendused tähistavad jälgimata aega näitude vahel.",
       "context": "zone/ui.py:729. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
     },
+    "{tracked} tracked · {untracked} of camera time untracked": {
+      "text": "Jälgitud {tracked} · {untracked} kaameraajast jälgimata",
+      "context": "progress_view.py: automatic Progress reminder-pattern summary. Descriptive only; preserve named placeholders. {tracked} is a localized duration of eligible tracking; {untracked} a localized percent of camera-on time without an eligible face."
+    },
     "{value} seconds": {
       "text": "{value} sekundit",
       "context": "zone/ui.py:530. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
@@ -581,6 +585,14 @@
     "— / 100": {
       "text": "— / 100",
       "context": "progress_view.py:81. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "Zone never records or broadcasts.": {
+      "text": "Zone ei salvesta ega edasta kunagi.",
+      "context": "ui.py:378. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "As you work, Zone learns when your posture tends to slip, so you can notice habits worth changing. No logging, ratings or setup. Only small summaries stay on this computer: no footage, recordings or uploads.": {
+      "text": "Sel ajal kui töötad, õpib Zone, millal su rüht tavaliselt vajub, et märkaksid harjumusi, mida tasub muuta. Pole vaja midagi kirja panna, hinnata ega seadistada. Selles arvutis säilivad ainult väikesed kokkuvõtted: pilti ei salvestata, midagi ei lindistata ega laadita üles.",
+      "context": "progress_view.py:179. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context. Explains existing automatic learning before the reminder-timing insight qualifies; do not promise changed reminders, faster results or medical benefit."
     }
   }
 }

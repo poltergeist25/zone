@@ -1030,8 +1030,8 @@
     "kind": "text"
   },
   "index.p.027": {
-    "raw": "Unsigned beta.",
-    "english": "Unsigned beta.",
+    "raw": "Gramercy Systems 212 Inc signed the Windows installer and app.",
+    "english": "Gramercy Systems 212 Inc signed the Windows installer and app.",
     "kind": "text"
   },
   "index.a.028": {
@@ -1455,8 +1455,8 @@
     "kind": "text"
   },
   "downloads_beta.p.017": {
-    "raw": "The Windows beta is unsigned, so Windows may show an unknown publisher or block the installer. Keep your system protections enabled.",
-    "english": "The Windows beta is unsigned, so Windows may show an unknown publisher or block the installer. Keep your system protections enabled.",
+    "raw": "Gramercy Systems 212 Inc signed the Windows installer and app.",
+    "english": "Gramercy Systems 212 Inc signed the Windows installer and app.",
     "kind": "text"
   },
   "downloads_beta.a.018": {
@@ -1507,16 +1507,6 @@
   "downloads_beta.strong.027": {
     "raw": "Try opening Zone.",
     "english": "Try opening Zone.",
-    "kind": "text"
-  },
-  "downloads_beta.p.028": {
-    "raw": "If macOS cannot verify the developer and you choose to proceed, go to System Settings → Privacy",
-    "english": "If macOS cannot verify the developer and you choose to proceed, go to System Settings → Privacy",
-    "kind": "text"
-  },
-  "downloads_beta.p.029": {
-    "raw": "Security → Open Anyway. This is a per-app exception.",
-    "english": "Security → Open Anyway. This is a per-app exception.",
     "kind": "text"
   },
   "downloads_beta.strong.030": {
@@ -1590,8 +1580,8 @@
     "kind": "text"
   },
   "downloads_beta.p.044": {
-    "raw": "Beta 1 · Version 1.0.0 · Windows 11 x64. This is an early beta; real webcam compatibility and performance are still being tested.",
-    "english": "Beta 1 · Version 1.0.0 · Windows 11 x64. This is an early beta; real webcam compatibility and performance are still being tested.",
+    "raw": "Beta 11 · Version 1.0.0 · Windows 11 x64. This is an early beta; real webcam compatibility and performance are still being tested.",
+    "english": "Beta 11 · Version 1.0.0 · Windows 11 x64. This is an early beta; real webcam compatibility and performance are still being tested.",
     "kind": "text"
   },
   "downloads_beta.strong.045": {
@@ -1600,8 +1590,8 @@
     "kind": "text"
   },
   "downloads_beta.p.046": {
-    "raw": "Check that it came from downloads.zoneatwork.com. Signing is pending, so an unknown-publisher warning is expected. If Windows blocks installation, keep security protections enabled and",
-    "english": "Check that it came from downloads.zoneatwork.com. Signing is pending, so an unknown-publisher warning is expected. If Windows blocks installation, keep security protections enabled and",
+    "raw": "Download only from downloads.zoneatwork.com. Check that Windows shows Gramercy Systems 212 Inc as the publisher. If Windows blocks installation, keep security protections enabled and",
+    "english": "Download only from downloads.zoneatwork.com. Check that Windows shows Gramercy Systems 212 Inc as the publisher. If Windows blocks installation, keep security protections enabled and",
     "kind": "text"
   },
   "downloads_beta.a.047": {

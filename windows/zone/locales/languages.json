@@ -40,7 +40,17 @@
     "et",
     "ms",
     "lv",
-    "fil"
+    "fil",
+    "bn",
+    "ur",
+    "ta",
+    "te",
+    "fa",
+    "mr",
+    "gu",
+    "kn",
+    "ml",
+    "pa-Guru"
   ],
   "options": [
     {
@@ -450,6 +460,103 @@
         "tl-PH"
       ],
       "plural": "filipino"
+    },
+    {
+      "tag": "bn",
+      "name": "বাংলা",
+      "direction": "ltr",
+      "aliases": [
+        "bn-BD",
+        "bn-IN"
+      ],
+      "plural": "hindi"
+    },
+    {
+      "tag": "ur",
+      "name": "اردو",
+      "direction": "rtl",
+      "aliases": [
+        "ur-PK",
+        "ur-IN"
+      ],
+      "plural": "english"
+    },
+    {
+      "tag": "ta",
+      "name": "தமிழ்",
+      "direction": "ltr",
+      "aliases": [
+        "ta-IN",
+        "ta-LK",
+        "ta-SG"
+      ],
+      "plural": "one-number"
+    },
+    {
+      "tag": "te",
+      "name": "తెలుగు",
+      "direction": "ltr",
+      "aliases": [
+        "te-IN"
+      ],
+      "plural": "one-number"
+    },
+    {
+      "tag": "fa",
+      "name": "فارسی",
+      "direction": "rtl",
+      "aliases": [
+        "fa-IR",
+        "fa-AF"
+      ],
+      "plural": "hindi"
+    },
+    {
+      "tag": "mr",
+      "name": "मराठी",
+      "direction": "ltr",
+      "aliases": [
+        "mr-IN"
+      ],
+      "plural": "one-number"
+    },
+    {
+      "tag": "gu",
+      "name": "ગુજરાતી",
+      "direction": "ltr",
+      "aliases": [
+        "gu-IN"
+      ],
+      "plural": "hindi"
+    },
+    {
+      "tag": "kn",
+      "name": "ಕನ್ನಡ",
+      "direction": "ltr",
+      "aliases": [
+        "kn-IN"
+      ],
+      "plural": "hindi"
+    },
+    {
+      "tag": "ml",
+      "name": "മലയാളം",
+      "direction": "ltr",
+      "aliases": [
+        "ml-IN"
+      ],
+      "plural": "one-number"
+    },
+    {
+      "tag": "pa-Guru",
+      "name": "ਪੰਜਾਬੀ",
+      "direction": "ltr",
+      "aliases": [
+        "pa",
+        "pa-IN",
+        "pa-Guru-IN"
+      ],
+      "plural": "punjabi"
     }
   ],
   "note": "Enabled after complete catalogs and synthetic localization checks. Hardware qualification is recorded separately."

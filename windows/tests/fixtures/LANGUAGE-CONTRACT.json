@@ -29,9 +29,7 @@
     "nb",
     "hu",
     "el",
-    "pt-PT"
-  ],
-  "new": [
+    "pt-PT",
     "bg",
     "sk",
     "hr",
@@ -44,7 +42,21 @@
     "lv",
     "fil"
   ],
-  "language_count": 40,
-  "locale_count": 41,
-  "serbian_scripts": "Both Latin and Cyrillic; bare sr defaults Cyrillic; explicit scripts win; region never overrides explicit script"
+  "new": [
+    "bn",
+    "ur",
+    "ta",
+    "te",
+    "fa",
+    "mr",
+    "gu",
+    "kn",
+    "ml",
+    "pa-Guru"
+  ],
+  "language_count": 50,
+  "locale_count": 51,
+  "serbian_scripts": "Both Latin and Cyrillic; bare sr defaults Cyrillic; explicit scripts win; region never overrides explicit script",
+  "punjabi_script": "Gurmukhi only: bare pa, pa-IN and pa-Guru-* select pa-Guru; pa-Arab and unscripted pa-PK (Shahmukhi) are unsupported and never select Gurmukhi",
+  "catalog_scripts": "bn Beng, ur Arab, ta Taml, te Telu, fa Arab, mr Deva, gu Gujr, kn Knda, ml Mlym; a different explicit script falls through"
 }

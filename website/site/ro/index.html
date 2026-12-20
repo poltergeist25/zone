@@ -1,27 +1,21 @@
 <!doctype html>
 <html lang="ro" dir="ltr">
 <head>
-  <meta charset="utf-8">
+<meta charset="utf-8">
 <script data-zone-language-routing>
-// Inlined before page content by build.py; no request, cookie or translation service.
+// Inlined before page content by build_c1_live.py; no request, cookie or translation service.
+// Browser language only (no picker, no saved choice): a root visit follows navigator.languages,
+// explicit locale URLs keep their language, and an auto-detected page follows a languagechange.
 (() => {
-  const supported = ["en", "es", "fr", "de", "pt-BR", "ja", "ko", "zh-Hans", "ar", "he", "it", "zh-Hant", "pl", "id", "tr", "ru", "nl", "vi", "hi", "sv", "uk", "cs", "th", "ro", "fi", "da", "nb", "hu", "el", "pt-PT", "bg", "sk", "hr", "lt", "sr-Latn", "sr-Cyrl", "sl", "et", "ms", "lv", "fil"];
-  const key = 'zone.website.language';
+  const supported = ["en", "es", "fr", "de", "pt-BR", "ja", "ko", "zh-Hans", "ar", "he", "it", "zh-Hant", "pl", "id", "tr", "ru", "nl", "vi", "hi", "sv", "uk", "cs", "th", "ro", "fi", "da", "nb", "hu", "el", "pt-PT", "bg", "sk", "hr", "lt", "sr-Latn", "sr-Cyrl", "sl", "et", "ms", "lv", "fil", "bn", "ur", "ta", "te", "fa", "mr", "gu", "kn", "ml", "pa-Guru"];
+  const autoKey = 'zone.website.auto';
   const url = new URL(window.location.href);
   const pageLanguage = document.documentElement.lang;
   const selected = url.searchParams.get('lang');
-  const read = () => { try { return localStorage.getItem(key); } catch { return null; } };
-  const save = value => { try { localStorage.setItem(key, value); } catch { /* Private storage may be unavailable. */ } };
-
-  // Picker links carry their choice even when opened in another tab or when
-  // storage is blocked. Direct locale links otherwise keep their own language.
-  if (supported.includes(selected) && selected === pageLanguage) {
-    save(selected);
-    url.searchParams.delete('lang');
-    try { history.replaceState(null, '', url.pathname + url.search + url.hash); } catch { /* Keep the usable URL. */ }
-    return;
-  }
-  if (url.pathname !== '/' && url.pathname !== '/index.html') return;
+  const isRoot = url.pathname === '/' || url.pathname === '/index.html';
+  const readAuto = () => { try { return sessionStorage.getItem(autoKey); } catch { return null; } };
+  const markAuto = value => { try { sessionStorage.setItem(autoKey, value); } catch { /* Storage may be unavailable. */ } };
+  const route = tag => tag === 'en' ? '/' : '/' + tag + '/';
 
   const match = candidate => {
     if (typeof candidate !== 'string') return null;
@@ -36,6 +30,15 @@
       const script = core.slice(1).find(part => /^[a-z]{4}$/.test(part));
       const wanted = script === 'latn' || (!script && parts[0] === 'sh') ? 'sr-Latn'
         : script === 'cyrl' || !script ? 'sr-Cyrl' : null;
+      return supported.includes(wanted) ? wanted : null;
+    }
+    if (parts[0] === 'pa' || parts[0] === 'ur') {
+      // Explicit script wins: Gurmukhi Punjabi only (not Shahmukhi pa-Arab/pa-PK); Urdu in Arabic/Nastaliq script only.
+      const extension = parts.findIndex((part, index) => index > 0 && /^[a-z0-9]$/.test(part));
+      const core = extension < 0 ? parts : parts.slice(0, extension);
+      const script = core.slice(1).find(part => /^[a-z]{4}$/.test(part));
+      const wanted = parts[0] === 'pa' ? (script === 'guru' || (!script && !core.includes('pk')) ? 'pa-Guru' : null)
+        : !script || script === 'arab' || script === 'aran' ? 'ur' : null;
       return supported.includes(wanted) ? wanted : null;
     }
     if (parts[0] === 'tl') return supported.includes('fil') ? 'fil' : null;
@@ -55,20 +58,43 @@
     if (base === 'in' && supported.includes('id')) return 'id';
     return supported.includes(base) ? base : null;
   };
-  const saved = read();
-  const preferences = navigator.languages?.length ? navigator.languages : [navigator.language];
-  const chosen = supported.includes(selected) ? selected
-    : supported.includes(saved) ? saved : preferences.map(match).find(Boolean) || 'en';
-  if (supported.includes(selected)) save(selected);
-  if (chosen === 'en') return;
-  url.pathname = '/' + chosen + '/';
-  // Preserve campaign parameters, anchors and an explicit choice if storage fails.
-  window.location.replace(url.href);
+  const browserChoice = () => {
+    const preferences = navigator.languages?.length ? navigator.languages : [navigator.language];
+    return preferences.map(match).find(Boolean) || 'en';
+  };
+  const go = tag => {
+    const next = new URL(window.location.href);
+    next.pathname = route(tag);
+    next.searchParams.delete('lang');
+    markAuto(tag);
+    // Preserve campaign parameters and anchors.
+    window.location.replace(next.href);
+  };
+
+  // Older shared links may still carry ?lang=; they keep that language once, then the parameter is removed.
+  if (supported.includes(selected)) {
+    if (selected !== pageLanguage) { go(selected); return; }
+    url.searchParams.delete('lang');
+    try { history.replaceState(null, '', url.pathname + url.search + url.hash); } catch { /* Keep the usable URL. */ }
+    return;
+  }
+  const followsBrowser = isRoot || readAuto() === pageLanguage;
+  if (isRoot) {
+    const chosen = browserChoice();
+    if (chosen !== 'en') { go(chosen); return; }
+    markAuto('en');
+  }
+  if (followsBrowser) {
+    window.addEventListener('languagechange', () => {
+      const chosen = browserChoice();
+      if (chosen !== document.documentElement.lang) go(chosen);
+    });
+  }
 })();
 </script>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Stai drept. Un semnal discret când te apleci la birou. Zone pentru Mac și Windows. Descărcare gratuită.">
-  <meta name="theme-color" content="#1f4033">
+  <meta name="theme-color" content="#1f1029">
   <title>Zone · Stai drept.</title>
   <link rel="canonical" href="https://zoneatwork.com/ro/">
   <meta property="og:type" content="website">
@@ -102,83 +128,105 @@
   "sameAs": "https://github.com/poltergeist25/zone"
 }
   </script>
-  <link rel="stylesheet" href="/styles.css?v=20261101-languages40">
-  <link rel="stylesheet" href="/demo/demo.css?v=20261101-languages40-fit1">
-  <link rel="stylesheet" href="/dashboard-viewer.css?v=20261030-expand1">
-  <script type="module" src="/app.js?v=20261101-languages40"></script>
-  <script type="module" src="/demo/demo.js?v=20261101-languages40"></script>
-  <script type="module" src="/dashboard-viewer.js?v=20261101-languages40"></script>
-  <link rel="alternate" hreflang="en" href="https://zoneatwork.com/">
-  <link rel="alternate" hreflang="es" href="https://zoneatwork.com/es/">
-  <link rel="alternate" hreflang="fr" href="https://zoneatwork.com/fr/">
-  <link rel="alternate" hreflang="de" href="https://zoneatwork.com/de/">
-  <link rel="alternate" hreflang="pt-BR" href="https://zoneatwork.com/pt-BR/">
-  <link rel="alternate" hreflang="ja" href="https://zoneatwork.com/ja/">
-  <link rel="alternate" hreflang="ko" href="https://zoneatwork.com/ko/">
-  <link rel="alternate" hreflang="zh-Hans" href="https://zoneatwork.com/zh-Hans/">
-  <link rel="alternate" hreflang="ar" href="https://zoneatwork.com/ar/">
-  <link rel="alternate" hreflang="he" href="https://zoneatwork.com/he/">
-  <link rel="alternate" hreflang="it" href="https://zoneatwork.com/it/">
-  <link rel="alternate" hreflang="zh-Hant" href="https://zoneatwork.com/zh-Hant/">
-  <link rel="alternate" hreflang="pl" href="https://zoneatwork.com/pl/">
-  <link rel="alternate" hreflang="id" href="https://zoneatwork.com/id/">
-  <link rel="alternate" hreflang="tr" href="https://zoneatwork.com/tr/">
-  <link rel="alternate" hreflang="ru" href="https://zoneatwork.com/ru/">
-  <link rel="alternate" hreflang="nl" href="https://zoneatwork.com/nl/">
-  <link rel="alternate" hreflang="vi" href="https://zoneatwork.com/vi/">
-  <link rel="alternate" hreflang="hi" href="https://zoneatwork.com/hi/">
-  <link rel="alternate" hreflang="sv" href="https://zoneatwork.com/sv/">
-  <link rel="alternate" hreflang="uk" href="https://zoneatwork.com/uk/">
-  <link rel="alternate" hreflang="cs" href="https://zoneatwork.com/cs/">
-  <link rel="alternate" hreflang="th" href="https://zoneatwork.com/th/">
-  <link rel="alternate" hreflang="ro" href="https://zoneatwork.com/ro/">
-  <link rel="alternate" hreflang="fi" href="https://zoneatwork.com/fi/">
-  <link rel="alternate" hreflang="da" href="https://zoneatwork.com/da/">
-  <link rel="alternate" hreflang="nb" href="https://zoneatwork.com/nb/">
-  <link rel="alternate" hreflang="hu" href="https://zoneatwork.com/hu/">
-  <link rel="alternate" hreflang="el" href="https://zoneatwork.com/el/">
-  <link rel="alternate" hreflang="pt-PT" href="https://zoneatwork.com/pt-PT/">
-  <link rel="alternate" hreflang="bg" href="https://zoneatwork.com/bg/">
-  <link rel="alternate" hreflang="sk" href="https://zoneatwork.com/sk/">
-  <link rel="alternate" hreflang="hr" href="https://zoneatwork.com/hr/">
-  <link rel="alternate" hreflang="lt" href="https://zoneatwork.com/lt/">
-  <link rel="alternate" hreflang="sr-Latn" href="https://zoneatwork.com/sr-Latn/">
-  <link rel="alternate" hreflang="sr-Cyrl" href="https://zoneatwork.com/sr-Cyrl/">
-  <link rel="alternate" hreflang="sl" href="https://zoneatwork.com/sl/">
-  <link rel="alternate" hreflang="et" href="https://zoneatwork.com/et/">
-  <link rel="alternate" hreflang="ms" href="https://zoneatwork.com/ms/">
-  <link rel="alternate" hreflang="lv" href="https://zoneatwork.com/lv/">
-  <link rel="alternate" hreflang="fil" href="https://zoneatwork.com/fil/">
-  <link rel="alternate" hreflang="x-default" href="https://zoneatwork.com/">
+<link rel="stylesheet" href="/c1/shared.css?v=4aa625a024b8">
+<link rel="stylesheet" href="/c1/c1-selected.css?v=537cf69f6ad2">
+<link rel="stylesheet" href="/demo/demo.css?v=5fba8eb06f05">
+<link rel="stylesheet" href="/c1/c1-live.css?v=1a4734533e2d">
+<script type="module" src="/app.js?v=20261101-languages40"></script>
+<script type="module" src="/demo/demo.js?v=5081690a892e"></script>
+<link rel="alternate" hreflang="en" href="https://zoneatwork.com/">
+<link rel="alternate" hreflang="es" href="https://zoneatwork.com/es/">
+<link rel="alternate" hreflang="fr" href="https://zoneatwork.com/fr/">
+<link rel="alternate" hreflang="de" href="https://zoneatwork.com/de/">
+<link rel="alternate" hreflang="pt-BR" href="https://zoneatwork.com/pt-BR/">
+<link rel="alternate" hreflang="ja" href="https://zoneatwork.com/ja/">
+<link rel="alternate" hreflang="ko" href="https://zoneatwork.com/ko/">
+<link rel="alternate" hreflang="zh-Hans" href="https://zoneatwork.com/zh-Hans/">
+<link rel="alternate" hreflang="ar" href="https://zoneatwork.com/ar/">
+<link rel="alternate" hreflang="he" href="https://zoneatwork.com/he/">
+<link rel="alternate" hreflang="it" href="https://zoneatwork.com/it/">
+<link rel="alternate" hreflang="zh-Hant" href="https://zoneatwork.com/zh-Hant/">
+<link rel="alternate" hreflang="pl" href="https://zoneatwork.com/pl/">
+<link rel="alternate" hreflang="id" href="https://zoneatwork.com/id/">
+<link rel="alternate" hreflang="tr" href="https://zoneatwork.com/tr/">
+<link rel="alternate" hreflang="ru" href="https://zoneatwork.com/ru/">
+<link rel="alternate" hreflang="nl" href="https://zoneatwork.com/nl/">
+<link rel="alternate" hreflang="vi" href="https://zoneatwork.com/vi/">
+<link rel="alternate" hreflang="hi" href="https://zoneatwork.com/hi/">
+<link rel="alternate" hreflang="sv" href="https://zoneatwork.com/sv/">
+<link rel="alternate" hreflang="uk" href="https://zoneatwork.com/uk/">
+<link rel="alternate" hreflang="cs" href="https://zoneatwork.com/cs/">
+<link rel="alternate" hreflang="th" href="https://zoneatwork.com/th/">
+<link rel="alternate" hreflang="ro" href="https://zoneatwork.com/ro/">
+<link rel="alternate" hreflang="fi" href="https://zoneatwork.com/fi/">
+<link rel="alternate" hreflang="da" href="https://zoneatwork.com/da/">
+<link rel="alternate" hreflang="nb" href="https://zoneatwork.com/nb/">
+<link rel="alternate" hreflang="hu" href="https://zoneatwork.com/hu/">
+<link rel="alternate" hreflang="el" href="https://zoneatwork.com/el/">
+<link rel="alternate" hreflang="pt-PT" href="https://zoneatwork.com/pt-PT/">
+<link rel="alternate" hreflang="bg" href="https://zoneatwork.com/bg/">
+<link rel="alternate" hreflang="sk" href="https://zoneatwork.com/sk/">
+<link rel="alternate" hreflang="hr" href="https://zoneatwork.com/hr/">
+<link rel="alternate" hreflang="lt" href="https://zoneatwork.com/lt/">
+<link rel="alternate" hreflang="sr-Latn" href="https://zoneatwork.com/sr-Latn/">
+<link rel="alternate" hreflang="sr-Cyrl" href="https://zoneatwork.com/sr-Cyrl/">
+<link rel="alternate" hreflang="sl" href="https://zoneatwork.com/sl/">
+<link rel="alternate" hreflang="et" href="https://zoneatwork.com/et/">
+<link rel="alternate" hreflang="ms" href="https://zoneatwork.com/ms/">
+<link rel="alternate" hreflang="lv" href="https://zoneatwork.com/lv/">
+<link rel="alternate" hreflang="fil" href="https://zoneatwork.com/fil/">
+<link rel="alternate" hreflang="bn" href="https://zoneatwork.com/bn/">
+<link rel="alternate" hreflang="ur" href="https://zoneatwork.com/ur/">
+<link rel="alternate" hreflang="ta" href="https://zoneatwork.com/ta/">
+<link rel="alternate" hreflang="te" href="https://zoneatwork.com/te/">
+<link rel="alternate" hreflang="fa" href="https://zoneatwork.com/fa/">
+<link rel="alternate" hreflang="mr" href="https://zoneatwork.com/mr/">
+<link rel="alternate" hreflang="gu" href="https://zoneatwork.com/gu/">
+<link rel="alternate" hreflang="kn" href="https://zoneatwork.com/kn/">
+<link rel="alternate" hreflang="ml" href="https://zoneatwork.com/ml/">
+<link rel="alternate" hreflang="pa-Guru" href="https://zoneatwork.com/pa-Guru/">
+<link rel="alternate" hreflang="x-default" href="https://zoneatwork.com/">
 </head>
-<body class="landing-page download-page restored-page">
-  <a class="skip-link" href="#main">Sari la conținut</a>
-  <svg class="symbol-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><symbol id="zone-mark" viewBox="0 0 1024 1024"><g transform="translate(512 512)" fill="currentColor"><rect x="244.5" y="-40" width="151" height="80" rx="14.4"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(30)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(60)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(90)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(120)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(150)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(180)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(210)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(240)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(270)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(300)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(330)"/></g></symbol></defs></svg>
-  <div class="forest" id="top">
-    <header class="site-header wrap">
-      <a class="brand" href="#top" aria-label="Zone, înapoi sus"><svg class="brand-mark" aria-hidden="true"><use href="#zone-mark"/></svg><span>zone</span></a>
-      <nav aria-label="Navigare principală"><a href="#how-it-works">Cum funcționează</a><a href="#privacy">Confidențialitate</a></nav>
-    </header>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="zone-mark" viewBox="0 0 1024 1024"><g transform="translate(512 512)" fill="currentColor"><rect x="244.5" y="-40" width="151" height="80" rx="14.4"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(30)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(60)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(90)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(120)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(150)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(180)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(210)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(240)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(270)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(300)"/><rect x="244.5" y="-40" width="151" height="80" rx="14.4" transform="rotate(330)"/></g></symbol></svg>
+<a class="skip" href="#main">Sari la conținut</a>
+<header class="hero" id="top">
+  <picture class="hero-photo">
+    <img src="/assets/mateo-morning.webp" srcset="/assets/mateo-morning.webp 1536w, /c1/assets/hero-c1-3504.webp 3504w" sizes="100vw" width="1536" height="1024" alt="" fetchpriority="high">
+  </picture>
+  <div class="annot" aria-hidden="true">
+    <p class="annot-text">bun la pixeli. slab la postură.</p>
+    <svg class="arrow-d" viewBox="0 0 190 140"><path d="M10 4 C 6 30, 12 58, 34 80 C 58 104, 102 117, 150 118 C 160 118.5, 168 118, 176 117"/><path d="M157 104 C 164 109, 171 113, 178 117 C 170 121, 162 126, 155 132"/></svg>
+    <svg class="arrow-m" viewBox="0 0 72 64"><path d="M4 6 C 20 3, 36 10, 46 24 C 51 31, 54 40, 55 50"/><path d="M45 42 C 49 46, 52 49, 55 52 C 58 48, 61 44, 64 40"/></svg>
   </div>
-  <main id="main">
-    <section class="forest download-hero" aria-labelledby="hero-title">
-      <div class="wrap download-layout">
-        <div class="download-copy">
-          <h1 id="hero-title">Stai drept.</h1>
-          <p class="download-intro">Un semnal discret când te apleci la birou.</p>
-          <div class="download-choices" role="group" aria-label="Descarcă Zone" aria-describedby="download-note download-help">
-            <a class="download-button" href="https://downloads.zoneatwork.com/beta/1.0-b88/Zone-1.0-beta.6-b88-macOS-arm64.dmg" aria-describedby="download-help"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span>Descarcă pentru Mac</span></a>
-            <a class="download-button" href="https://downloads.zoneatwork.com/beta/windows-1.0.0-beta.6/Zone-1.0.0-beta.6-Windows-x64-Setup.exe" aria-describedby="windows-download-note"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg><span>Descarcă pentru Windows</span></a>
-          </div>
-          <p id="download-note" class="download-note">Descărcare gratuită.</p>
-          <p id="download-help" class="download-help">Beta pentru Mac · Apple silicon · macOS 14+<br>Semnarea Apple este în așteptare. <a href="https://downloads.zoneatwork.com/ro/#install">Ajutor pentru instalare</a></p>
-          <p id="windows-download-note" class="download-help">Beta pentru Windows · Windows 11 · x64<br>Versiune beta nesemnată. <a href="https://downloads.zoneatwork.com/ro/#windows">Ajutor pentru instalare</a></p>
+  <div class="wrap top">
+    <a class="brand" href="#top" aria-label="Zone"><svg class="mark" aria-hidden="true"><use href="#zone-mark"/></svg>zone</a>
+    <nav aria-label="Zone">
+      <a href="#habits">Cum învață</a>
+      <a href="#download">Descarcă</a>
+    </nav>
+  </div>
+  <section class="wrap hero-body" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <h1 id="hero-title">Stai drept.</h1>
+      <p class="lede">Un memento discret să stai drept. Zone învață cum te miști pentru o măsurare mai stabilă și descoperă când postura ta tinde să cedeze. Ce învață rămâne al tău.</p>
+      <div class="cta">
+        <div class="actions">
+          <a class="btn" href="https://downloads.zoneatwork.com/releases/1.0-b95/Zone-1.0-b95-macOS-arm64.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span>Descarcă pentru Mac</span></a>
+          <a class="btn" href="https://downloads.zoneatwork.com/beta/windows-1.0.0-beta.11/Zone-1.0.0-beta.11-Windows-x64-Setup.exe"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg><span>Descarcă pentru Windows</span></a>
         </div>
-        <figure class="app-preview">
-          <div class="app-frame" id="hero-demo-frame">
-            <div class="demo-window-bar"><span class="demo-window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="demo-window-title">Zone</span></div>
-            <video id="zone-dashboard-demo" data-media-name="demo" muted loop playsinline preload="metadata" width="1280" height="960" poster="/sprint-20261026/mateo/slouch-demo-v1/mateo-measured-dashboard-loop-v5-poster.jpg" aria-label="Panoul Zone: Mateo se apleacă treptat din poziția dreaptă, rămâne puțin în roșu cam două secunde, apoi se îndreaptă lin. Punctele de monitorizare, scorul, graficul și indicatorul de nivel urmăresc aceeași mișcare măsurată."><source src="/sprint-20261026/mateo/slouch-demo-v1/mateo-measured-dashboard-loop-v5.mp4" type="video/mp4">Browserul tău nu poate reda această demonstrație. <a href="/sprint-20261026/mateo/slouch-demo-v1/mateo-measured-dashboard-loop-v5.mp4">Deschide demonstrația Zone.</a><track kind="captions" src="/captions/ro/dashboard.vtt" srclang="ro" label="Română" default></video>
-            <section class="camera-demo" id="camera-demo" aria-label="Demonstrația ta live Zone" hidden>
+        <button id="demo-start" class="btn try" type="button" aria-controls="camera-demo" data-idle-label="Demo în browser" hidden><span data-demo-label>Demo în browser</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+      </div>
+      <p class="hero-source"><span>Zone are codul sursă deschis.</span> <a href="https://github.com/poltergeist25/zone">Vezi codul pe GitHub</a></p>
+    </div>
+  </section>
+</header>
+<main id="main">
+  <section class="product" aria-label="Zone">
+    <figure class="shot">
+      <div class="stage" id="hero-demo-frame">
+        <video id="zone-dashboard-demo" data-media-name="demo" muted loop playsinline preload="metadata" width="1280" height="960" poster="/sprint-20261026/mateo/slouch-demo-v1/mateo-measured-dashboard-loop-v5-poster.jpg" aria-label="Demonstrație a panoului Zone"><source src="/sprint-20261026/mateo/slouch-demo-v1/mateo-measured-dashboard-loop-v5.mp4" type="video/mp4"><track kind="captions" src="/captions/ro/dashboard.vtt" srclang="ro" label="Română" default></video>
+        <section class="camera-demo" id="camera-demo" aria-label="Demonstrația ta live Zone" hidden>
               <div class="demo-chart-panel"><div class="demo-top"><h2>Scor curent</h2><div class="demo-score"><span id="demo-score">—</span><small>/ 100</small></div></div>
                 <div class="demo-plot"><svg id="demo-chart" viewBox="0 0 520 240" preserveAspectRatio="none" role="img" aria-label="Scorul nivelului feței în ultimul minut"><path class="demo-grid" d="M0 24H520 M0 120H520 M0 216H520"/><path id="demo-line" d=""/><circle id="demo-dot" r="4" cx="0" cy="0" visibility="hidden"/></svg><div class="demo-axis"><span>Ultimul minut</span><span>Acum</span></div><div id="demo-red-card" class="demo-red-card" hidden><strong>Puțin loc să revii.</strong><span>Revino la nivelul ales.</span></div></div>
               </div>
@@ -186,53 +234,67 @@
               <div class="demo-bottom"><div class="demo-camera"><video id="demo-camera" muted playsinline aria-label="Previzualizarea camerei tale"></video></div><div class="demo-guidance"><p id="demo-status" role="status">Se pornește camera ta…</p></div><button id="demo-calibrate" type="button" hidden>Setează-mi nivelul</button></div>
             </section>
             <p id="demo-notice" class="demo-notice" role="status" hidden></p>
-          </div>
-          <figcaption class="demo-controls"><button id="demo-start" class="demo-start" type="button" aria-controls="camera-demo" hidden>Încearcă în browser</button><p class="demo-limit">Demonstrația live este disponibilă pe desktop.</p><div class="demo-caption"><button class="film-toggle" type="button" aria-controls="zone-dashboard-demo" aria-label="Redă demonstrația" hidden><svg class="film-play" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 9 6-9 6Z"/></svg><svg class="film-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6v12M16 6v12"/></svg></button></div></figcaption>
-          <p class="media-language-note">Videoclipurile înregistrate sunt în engleză, cu subtitrări traduse.</p><p class="video-status" role="status" hidden></p>
-        </figure>
       </div>
-    </section>
-    <section class="intro wrap section" id="how-it-works" aria-labelledby="intro-title">
-      <h2 id="intro-title">Nu te mai ghemui spre ecran.</h2>
-      <div class="intro-copy"><p>Încă o linie de cod. Încă un detaliu de design. Pe parcurs, ai coborât puțin în scaun.</p></div>
-    </section>
-    <section class="section wrap landing-film-section mateo-section" id="mateo" aria-labelledby="film-title">
-      <div class="landing-film-copy">
-        <h2 id="film-title">Sunt Mateo,<br> sunt designer.</h2>
-        <p>Observ o nealiniere de doi pixeli înainte să observ că am petrecut după-amiaza aplecat peste laptop.</p>
-        <p>Îmi place să creez lucruri. M-am săturat de postura proastă. Hai să stăm drepți.</p>
-        <figure class="mateo-scene"><img src="/assets/mateo-morning-good-pixels.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="O scenă fictivă cu Mateo la laptop într-o bucătărie obișnuită, adnotată cu scris de mână alb: bun la pixeli. slab la postură. O săgeată indică umerii săi aduși în față."></figure>
-      </div>
-      <figure class="landing-film">
-        <video id="stand-tall-film" muted loop playsinline preload="metadata" width="1080" height="1920" poster="/sprint-20261026/stand-tall-site-v4/stand-tall-site-v4-poster.jpg" aria-label="Stai drept. Film de brand Zone"><source src="/sprint-20261026/stand-tall-site-v4/stand-tall-site-v4.mp4" type="video/mp4">Browserul tău nu poate reda acest video. <a href="/sprint-20261026/stand-tall-site-v4/stand-tall-site-v4.mp4">Deschide filmul Stai drept.</a><track kind="captions" src="/captions/ro/film.vtt" srclang="ro" label="Română" default></video>
-        <button class="film-toggle" type="button" aria-controls="stand-tall-film" aria-label="Redă filmul" hidden><svg class="film-play" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 9 6-9 6Z"/></svg><svg class="film-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6v12M16 6v12"/></svg></button>
-        <p class="video-status" role="status" hidden></p>
+      <button class="play film-toggle" type="button" aria-controls="zone-dashboard-demo" aria-label="Redă demonstrația" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g class="i-pause"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></g><path class="i-play" d="M8.5 5.8v12.4a1 1 0 0 0 1.5.86l10.2-6.2a1 1 0 0 0 0-1.72L10 4.94a1 1 0 0 0-1.5.86z"/></svg></button>
+      <p class="demo-limit" role="status"></p>
+      <p class="video-status" role="status" hidden></p>
+    </figure>
+  </section>
+  <section class="learn" id="habits" aria-labelledby="habits-title">
+    <h2 id="habits-title">Învață cum te miști. Îți descoperă tiparele.</h2>
+    <p>Zone învață discret în timp ce lucrezi. Fără antrenament, jurnal sau feedback.</p>
+    <div class="kinds">
+      <figure class="kind">
+        <div class="trace" role="img" aria-label="Ilustrație: măsurarea posturii în timp real rămâne mai stabilă în timpul unei mișcări scurte și familiare a capului.">
+          <span class="move">Mișcare familiară</span>
+          <svg viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><rect class="span" x="150" y="0" width="100" height="120" rx="12"/><path d="M0 84 C40 82 80 87 120 84 C150 82 170 76 200 75 C230 74 250 82 280 84 C320 86 360 82 400 84"/></svg>
+        </div>
+        <h3>O măsurare mai stabilă</h3>
+        <p>Zone învață mișcările scurte ale capului pe care le faci în fiecare zi, ca măsurarea posturii în timp real să rămână mai stabilă în timpul lor.</p>
       </figure>
-    </section>
-    <section class="forest section privacy" id="privacy" aria-labelledby="privacy-title">
-      <div class="wrap privacy-layout">
-        <div><h2 id="privacy-title">Camera web este pornită, dar Zone nu înregistrează și nu transmite.</h2><p class="privacy-intro">Toată procesarea camerei se face pe computerul tău.</p><p class="privacy-intro"><a href="https://github.com/poltergeist25/zone"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" style="display:inline-block;vertical-align:-.12em;margin-right:.45em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 15v2"/></svg>Vezi codul pe GitHub</a></p></div>
-      </div>
-    </section>
-    <section class="faq section wrap restored-faq" id="questions" aria-labelledby="faq-title">
-      <div class="section-lead"><h2 id="faq-title">Detalii practice.</h2></div>
-      <div class="questions">
-        <details><summary>Ce măsoară Zone?</summary><div><p>Nivelul feței în cadrul camerei față de un reper ales de tine. Ține camera fixă și fața vizibilă. Privitul în jos poate declanșa și el un semnal; Zone nu îți măsoară coloana sau umerii.</p></div></details>
-        <details><summary>Cum funcționează semnalul?</summary><div><p>Zone observă când fața ta este mai jos în cadrul camerei și îți oferă un semnal. Este un memento să verifici cum stai, nu o măsurare a coloanei sau umerilor.</p></div></details>
-        <details><summary>De ce am nevoie?</summary><div><p>O cameră care îți vede clar fața și un birou unde poate rămâne fixă. Mac necesită Apple Silicon și macOS 14 sau ulterior. Windows necesită Windows 11 pe un PC x64.</p></div></details>
-        <details><summary>Pot schimba mementourile?</summary><div><p>Da. Ajustează cât de mult poți coborî, schimbă intensitatea culorii de la margini sau oprește cardul de memento și păstrează doar culoarea de la margini.</p></div></details>
-        <details><summary>Ce se întâmplă dacă privesc în altă parte sau plec de la birou?</summary><div><p>Timpul în afara cadrului nu contribuie la scor. Întoarce-te spre cameră pentru a relua monitorizarea. Dacă ieși din cadru când ești deja în roșu, mementoul roșu poate rămâne până revii.</p></div></details>
-        <details><summary>Ce se întâmplă dacă mut camera?</summary><div><p>Setează din nou nivelul după ce muți camera sau schimbi scaunul ori biroul. Zone are nevoie de un cadru fix pentru a compara cu reperul ales.</p></div></details>
-        <details><summary>Pot folosi Zone în timpul unui apel video?</summary><div><p>Depinde de cameră și de driverul ei. Unele camere nu pot fi partajate între aplicații. Dacă apelul are nevoie de cameră, oprește camera în Zone sau alege alta.</p></div></details>
-        <details><summary>Închiderea ferestrei oprește Zone?</summary><div><p>Nu. Zone rămâne în bara de meniu a Macului sau în zona de notificare Windows. Folosește Pauză, Camera oprită sau Închide când vrei să se oprească.</p></div></details>
-        <details><summary>Timpul petrecut departe îmi afectează statisticile?</summary><div><p>Nu. Statisticile folosesc doar timpul monitorizat. Pauzele, timpul cu camera oprită și timpul în care Zone nu îți vede fața sunt excluse.</p></div></details>
-        <details><summary>Imaginile camerei sunt salvate sau trimise undeva?</summary><div><p>Nu. Toată procesarea se face pe computerul tău. Zone nu înregistrează și nu salvează imagini sau video de la cameră, nu captează sunetul microfonului și nu încarcă date despre față. Setările și istoricul statisticilor rămân tot pe computerul tău.</p></div></details>
-        <details><summary>Cât costă Zone?</summary><div><p>Versiunile beta pentru Mac și Windows pot fi descărcate și folosite gratuit. Fără plată, cont sau abonament.</p></div></details>
-      </div>
-    </section>
-  </main>
-  <footer class="forest site-footer">
-    <div class="wrap footer-inner"><p>© 2026 Gramercy Systems Inc.</p><div class="footer-details"><details class="language-picker"><summary aria-label="Limbă"><bdi>Română</bdi><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></summary><nav aria-label="Limbă"><a href="/?lang=en" lang="en" hreflang="en"><bdi>English</bdi></a><a href="/es/?lang=es" lang="es" hreflang="es"><bdi>Español</bdi></a><a href="/fr/?lang=fr" lang="fr" hreflang="fr"><bdi>Français</bdi></a><a href="/de/?lang=de" lang="de" hreflang="de"><bdi>Deutsch</bdi></a><a href="/pt-BR/?lang=pt-BR" lang="pt-BR" hreflang="pt-BR"><bdi>Português (Brasil)</bdi></a><a href="/ja/?lang=ja" lang="ja" hreflang="ja"><bdi>日本語</bdi></a><a href="/ko/?lang=ko" lang="ko" hreflang="ko"><bdi>한국어</bdi></a><a href="/zh-Hans/?lang=zh-Hans" lang="zh-Hans" hreflang="zh-Hans"><bdi>简体中文</bdi></a><a href="/ar/?lang=ar" lang="ar" hreflang="ar"><bdi>العربية</bdi></a><a href="/he/?lang=he" lang="he" hreflang="he"><bdi>עברית</bdi></a><a href="/it/?lang=it" lang="it" hreflang="it"><bdi>Italiano</bdi></a><a href="/zh-Hant/?lang=zh-Hant" lang="zh-Hant" hreflang="zh-Hant"><bdi>繁體中文</bdi></a><a href="/pl/?lang=pl" lang="pl" hreflang="pl"><bdi>Polski</bdi></a><a href="/id/?lang=id" lang="id" hreflang="id"><bdi>Bahasa Indonesia</bdi></a><a href="/tr/?lang=tr" lang="tr" hreflang="tr"><bdi>Türkçe</bdi></a><a href="/ru/?lang=ru" lang="ru" hreflang="ru"><bdi>Русский</bdi></a><a href="/nl/?lang=nl" lang="nl" hreflang="nl"><bdi>Nederlands</bdi></a><a href="/vi/?lang=vi" lang="vi" hreflang="vi"><bdi>Tiếng Việt</bdi></a><a href="/hi/?lang=hi" lang="hi" hreflang="hi"><bdi>हिन्दी</bdi></a><a href="/sv/?lang=sv" lang="sv" hreflang="sv"><bdi>Svenska</bdi></a><a href="/uk/?lang=uk" lang="uk" hreflang="uk"><bdi>Українська</bdi></a><a href="/cs/?lang=cs" lang="cs" hreflang="cs"><bdi>Čeština</bdi></a><a href="/th/?lang=th" lang="th" hreflang="th"><bdi>ไทย</bdi></a><a href="/ro/?lang=ro" lang="ro" hreflang="ro" aria-current="page"><bdi>Română</bdi></a><a href="/fi/?lang=fi" lang="fi" hreflang="fi"><bdi>Suomi</bdi></a><a href="/da/?lang=da" lang="da" hreflang="da"><bdi>Dansk</bdi></a><a href="/nb/?lang=nb" lang="nb" hreflang="nb"><bdi>Norsk bokmål</bdi></a><a href="/hu/?lang=hu" lang="hu" hreflang="hu"><bdi>Magyar</bdi></a><a href="/el/?lang=el" lang="el" hreflang="el"><bdi>Ελληνικά</bdi></a><a href="/pt-PT/?lang=pt-PT" lang="pt-PT" hreflang="pt-PT"><bdi>Português (Portugal)</bdi></a><a href="/bg/?lang=bg" lang="bg" hreflang="bg"><bdi>Български</bdi></a><a href="/sk/?lang=sk" lang="sk" hreflang="sk"><bdi>Slovenčina</bdi></a><a href="/hr/?lang=hr" lang="hr" hreflang="hr"><bdi>Hrvatski</bdi></a><a href="/lt/?lang=lt" lang="lt" hreflang="lt"><bdi>Lietuvių</bdi></a><a href="/sr-Latn/?lang=sr-Latn" lang="sr-Latn" hreflang="sr-Latn"><bdi>Srpski (latinica)</bdi></a><a href="/sr-Cyrl/?lang=sr-Cyrl" lang="sr-Cyrl" hreflang="sr-Cyrl"><bdi>Српски (ћирилица)</bdi></a><a href="/sl/?lang=sl" lang="sl" hreflang="sl"><bdi>Slovenščina</bdi></a><a href="/et/?lang=et" lang="et" hreflang="et"><bdi>Eesti</bdi></a><a href="/ms/?lang=ms" lang="ms" hreflang="ms"><bdi>Bahasa Melayu</bdi></a><a href="/lv/?lang=lv" lang="lv" hreflang="lv"><bdi>Latviešu</bdi></a><a href="/fil/?lang=fil" lang="fil" hreflang="fil"><bdi>Filipino</bdi></a></nav></details><a href="mailto:help@zoneatwork.com">help@zoneatwork.com</a><a href="#top">Înapoi sus</a></div></div>
-  </footer>
+      <figure class="kind">
+        <div class="days" role="img" aria-label="Ilustrație: mementouri pe parcursul a cinci zile de lucru, adunate la mijlocul după-amiezii.">
+          <span class="band"></span>
+          <div class="day"><i style="--x:9%"></i><i style="--x:64%"></i><i style="--x:69%"></i></div>
+          <div class="day"><i style="--x:30%"></i><i style="--x:62%"></i><i style="--x:71%"></i></div>
+          <div class="day"><i style="--x:66%"></i><i style="--x:88%"></i></div>
+          <div class="day"><i style="--x:18%"></i><i style="--x:63%"></i><i style="--x:68%"></i></div>
+          <div class="day"><i style="--x:42%"></i><i style="--x:65%"></i><i style="--x:70%"></i></div>
+        </div>
+        <div class="axis" aria-hidden="true"><span>Dimineață</span><span>Prânz</span><span>Seară</span></div>
+        <h3>Tiparele tale în Progres</h3>
+        <p>Cu trecerea zilelor, Zone observă când vin de obicei mementourile, ca să vezi în ce moment al zilei postura ta cedează cel mai des.</p>
+      </figure>
+    </div>
+    <p class="private"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg><span>Ce învață rămâne al tău: mici rezumate numerice pe computerul tău. Fără înregistrări, fără încărcări.</span></p>
+    <p class="demo-note">Învățarea are loc în aplicațiile pentru Mac și Windows. Demo-ul din browser nu învață.</p>
+  </section>
+  <section class="mateo-story wrap" id="mateo" aria-labelledby="mateo-title">
+    <div class="mateo-copy">
+      <h2 id="mateo-title">Sunt Mateo,<br>sunt designer.</h2>
+      <p>Observ o nealiniere de doi pixeli înainte să observ că am petrecut după-amiaza aplecat peste laptop.</p>
+      <p>Îmi place să creez lucruri. M-am săturat de postura proastă.</p>
+      <p>Hai să stăm drepți.</p>
+    </div>
+    <figure class="mateo-film">
+      <video id="stand-tall-film" data-media-name="film" muted loop playsinline preload="metadata" width="1080" height="1920" poster="/sprint-20261026/stand-tall-site-v4/stand-tall-site-v4-poster.jpg" aria-label="Stai drept. Film de brand Zone"><source src="/sprint-20261026/stand-tall-site-v4/stand-tall-site-v4.mp4" type="video/mp4"><track kind="captions" src="/captions/ro/film.vtt" srclang="ro" label="ro">Browserul tău nu poate reda acest video.</video>
+      <button class="play film-toggle" type="button" aria-controls="stand-tall-film" aria-label="Redă filmul" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g class="i-pause"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></g><path class="i-play" d="M8.5 5.8v12.4a1 1 0 0 0 1.5.86l10.2-6.2a1 1 0 0 0 0-1.72L10 4.94a1 1 0 0 0-1.5.86z"/></svg></button>
+      <p class="video-status" role="status" hidden></p>
+    </figure>
+  </section>
+</main>
+<footer class="foot" id="download">
+  <div class="wrap">
+    <div class="foot-main">
+      <div><h2>Beta gratuită · Mac și Windows</h2><p>Versiunile beta pentru Mac și Windows pot fi descărcate și folosite gratuit. Fără plată, cont sau abonament.</p></div>
+      <div class="actions">
+          <a class="btn" href="https://downloads.zoneatwork.com/releases/1.0-b95/Zone-1.0-b95-macOS-arm64.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span>Descarcă pentru Mac</span></a>
+          <a class="btn" href="https://downloads.zoneatwork.com/beta/windows-1.0.0-beta.11/Zone-1.0.0-beta.11-Windows-x64-Setup.exe"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg><span>Descarcă pentru Windows</span></a>
+        </div>
+    </div>
+    <div class="foot-links"><span><strong>Zone nu înregistrează și nu transmite niciodată.</strong> <span>Procesarea camerei rămâne pe computerul tău.</span> <a href="https://github.com/poltergeist25/zone">Vezi codul pe GitHub</a></span><span><a href="https://downloads.zoneatwork.com/ro/#install">Ajutor pentru instalare</a> · <a href="mailto:help@zoneatwork.com">help@zoneatwork.com</a> · © 2026 Gramercy Systems Inc</span></div>
+  </div>
+</footer>
+<script src="/c1/c1-live.js?v=7825adc44f37" defer></script>
 </body>
 </html>

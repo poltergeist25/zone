@@ -279,7 +279,7 @@ class RedCard(QWidget):
 
 STYLE = f"""
 QWidget {{ color: {FOREST}; font-family: 'Segoe UI'; font-size: 14px; }}
-QMainWindow, QWidget#root {{ background: {CREAM}; }}
+QMainWindow, QWidget#root, QWidget#progressPage {{ background: {CREAM}; }}
 QFrame#chartPanel {{ background: #fdfcf8; border-radius: 16px; }}
 QFrame#heightPanel {{ background: #e1ecd9; border-radius: 16px; }}
 QFrame#settingsPanel {{ background: #e1ecd9; border-radius: 16px; }}
@@ -333,7 +333,8 @@ class MainWindow(QMainWindow):
             settings = Settings()
             store.preserve_unreadable()
             self.error_text = t("Saved settings couldn’t be read. Camera remains off.")
-        self.session = Session(settings, store.save)
+        from .learning import Learner, LearningStore
+        self.session = Session(settings, store.save, Learner(LearningStore(store.path.with_name("learning.json"))))
         self.progress_store = ProgressStore(store.path.with_name("daily-progress.json"))
         self.setStyleSheet(STYLE)
         self.root = QWidget()
@@ -361,8 +362,14 @@ class MainWindow(QMainWindow):
         self.pages = QStackedWidget()
         outer.addWidget(self.pages, 1)
         self.make_posture()
-        self.progress_page = ProgressPage(self.progress_store)
-        self.pages.addWidget(self.progress_page)
+        self.progress_page = ProgressPage(self.progress_store, self.session.learner)
+        self.progress_page.setObjectName("progressPage")
+        progress_scroll = QScrollArea()
+        progress_scroll.setStyleSheet(f"QScrollArea, QScrollArea > QWidget {{ background: {CREAM}; }}")
+        progress_scroll.setWidgetResizable(True)
+        progress_scroll.setFrameShape(QFrame.Shape.NoFrame)
+        progress_scroll.setWidget(self.progress_page)
+        self.pages.addWidget(progress_scroll)
         self.make_settings()
         self.notice = QLabel(self.error_text)
         if self.error_text:
@@ -374,7 +381,7 @@ class MainWindow(QMainWindow):
         copyright.setObjectName("footer")
         footer.addWidget(copyright)
         footer.addStretch()
-        privacy = bind_text(QLabel(), "On this PC. Always private.")
+        privacy = bind_text(QLabel(), "Zone never records or broadcasts.")
         privacy.setObjectName("footer")
         footer.addWidget(privacy)
         outer.addLayout(footer)
@@ -405,6 +412,15 @@ class MainWindow(QMainWindow):
         self.visible_timer.setInterval(333)
         self.visible_timer.timeout.connect(self.refresh_visible)
         self.last_progress_refresh = 0
+        # Re-read the system zone at most once a minute (and on wake/unlock/time
+        # change and camera start); frames only read the cached value.
+        from . import local_zone
+        self.local_zone = local_zone.SYSTEM
+        self.zone_key = self.local_zone.current().key
+        self.zone_timer = QTimer(self)
+        self.zone_timer.setInterval(int(local_zone.REFRESH_SECONDS*1000))
+        self.zone_timer.timeout.connect(self.refresh_time_zone)
+        self.zone_timer.start()
         self.navigate(0)
         self.update_result()
 
@@ -712,6 +728,7 @@ class MainWindow(QMainWindow):
             self.choose_camera(index+1)
             if info.path != self.session.settings.camera:
                 return
+        self.refresh_time_zone(force=True)
         self.session.start()
         self.worker = CameraWorker(info.path, self.model_path)
         worker = self.worker
@@ -858,6 +875,15 @@ class MainWindow(QMainWindow):
         self.activateWindow()
         self.update_result()
 
+    def refresh_time_zone(self, force=False):
+        key = self.local_zone.refresh(force=force).key
+        if key != self.zone_key:
+            self.zone_key = key
+            # A new local date/week is shown immediately; stored dates are unchanged.
+            self.progress_page.offset, self.progress_page.selected = 0, None
+            if self.pages.currentIndex() == 1:
+                self.progress_page.refresh()
+
     def system_interrupted(self, reason):
         self.stop_camera()
         self.set_notice("{reason}. Camera off; turn Camera on when you’re ready.", reason=reason)
@@ -919,6 +945,7 @@ class MainWindow(QMainWindow):
         self.commit_settings()
         self.progress_store.flush()
         self.stop_camera()
+        self.session.close()
         self.hide()
         if self.tray:
             self.tray.hide()

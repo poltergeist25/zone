@@ -1,0 +1,17 @@
+# Public search and link-preview access; unlisted crawlers remain disallowed.
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: OAI-SearchBot
+User-agent: PerplexityBot
+User-agent: ChatGPT-User
+User-agent: Twitterbot
+User-agent: facebookexternalhit
+User-agent: LinkedInBot
+User-agent: Slackbot
+User-agent: Discordbot
+Allow: /
+
+User-agent: *
+Disallow: /
+
+Sitemap: https://zoneatwork.com/sitemap.xml

@@ -228,7 +228,6 @@
 "Your previous height and levels are restored." = "Sinu varasem kõrgus ja tasemed on taastatud.";
 "Your saved setup is kept. Turn Camera on to finish setting your height." = "Salvestatud seadistus säilib. Lülita kaamera sisse, et kõrguse määramine lõpetada.";
 "Your settings changed after the update was prepared." = "Sinu seaded muutusid pärast värskenduse ettevalmistamist.";
-"Your video stays on this Mac." = "Sinu video jääb sellesse Maci.";
 "Your zones are saved. Start the camera to resume with this setup." = "Sinu tsoonid on salvestatud. Käivita kaamera, et selle seadistusega jätkata.";
 "Your zones are set. Monitoring continues while you use other apps." = "Sinu tsoonid on määratud. Jälgimine jätkub teiste rakenduste kasutamise ajal.";
 "You’re in green" = "Oled rohelises";
@@ -257,3 +256,7 @@
 "{0}m {1}s" = "{0}min {1}s";
 "{0}s" = "{0}s";
 "© {0} Gramercy Systems Inc" = "© {0} Gramercy Systems Inc";
+"More reminders around {0}." = "Rohkem meeldetuletusi umbes kell {0}.";
+"{0} tracked · {1} of camera time untracked" = "Jälgitud {0} · {1} kaameraajast jälgimata";
+"Zone never records or broadcasts." = "Zone ei salvesta ega edasta kunagi.";
+"As you work, Zone learns when your posture tends to slip, so you can notice habits worth changing. No logging, ratings or setup. Only small summaries stay on this computer: no footage, recordings or uploads." = "Sel ajal kui töötad, õpib Zone, millal su rüht tavaliselt vajub, et märkaksid harjumusi, mida tasub muuta. Pole vaja midagi kirja panna, hinnata ega seadistada. Selles arvutis säilivad ainult väikesed kokkuvõtted: pilti ei salvestata, midagi ei lindistata ega laadita üles.";

@@ -93,12 +93,14 @@ def check_widgets(output):
         app.processEvents()
         assert window.pages.currentIndex() == 2
         window.grab().save(str(Path(output)/"packaged-settings.png"))
-        # Stable Eastern noon keeps the UI fixture inside one day, even if
-        # the runner happens to execute just after local midnight.
+        # A stable injected New York noon keeps the UI fixture inside one day,
+        # independent of the runner's own zone or local midnight.
         from datetime import datetime
-        from .progress import EASTERN
-        clock = datetime(2026, 10, 26, 12, tzinfo=EASTERN).timestamp()
+        from .local_zone import FixedZoneClock
+        fixture_zone = FixedZoneClock("America/New_York")
+        clock = datetime(2026, 10, 26, 12, tzinfo=fixture_zone().tz).timestamp()
         window.progress_store.now = lambda: clock
+        window.progress_store.zone = fixture_zone
         stamp = clock-3600
         for index in range(3601):
             window.progress_store.record("Green" if index<2800 else "Yellow" if index<3300 else "Red", stamp+index)
@@ -123,9 +125,10 @@ def check_widgets(output):
         window.grab().save(str(Path(output)/"packaged-posture.png"))
         window.progress_store.flush()
         from .progress import ProgressStore
-        assert ProgressStore(window.progress_store.path, now=lambda: clock).day().tracked_seconds > 3599
+        assert ProgressStore(window.progress_store.path, now=lambda: clock, zone=fixture_zone).day().tracked_seconds > 3599
         window.save_timer.stop()
         window.timer.stop()
+        window.zone_timer.stop()
         window.card.hide()
         window.hide()
         window.deleteLater()

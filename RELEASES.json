@@ -1,0 +1,38 @@
+{
+  "as_of": "2026-12-19",
+  "source_tree_algorithm": "SHA-256 of sorted UTF-8 lines by relative path, each lowercase SHA-256, two spaces, slash-separated path from the platform directory and LF. Mac includes Sources/ and Resources/ with Store overrides applied for 96. Windows includes zone/.",
+  "mac_direct": {
+    "version": "1.0",
+    "build": 95,
+    "source_tree_sha256": "046381b5bf7db24e2d77dc6830e73cc2399ca4da189b56b08f5fc50fcae19f9c",
+    "url": "https://downloads.zoneatwork.com/releases/1.0-b95/Zone-1.0-b95-macOS-arm64.dmg",
+    "dmg_sha256": "09b9f95c6434b9546f0fd8d0d79356ea26e6a220e0cb002208730e1cdc904b8a",
+    "publisher": "REM Solutions"
+  },
+  "mac_app_store": {
+    "version": "1.0",
+    "submitted_build": 96,
+    "source_tree_sha256": "2b4974e83ec52400248299a336383241e08b1e1d7f64331260ff9f63989cfeb1",
+    "url": "https://apps.apple.com/us/app/zone-stand-tall/id6834601487",
+    "submitted_package_sha256": "3270b3af283a97a8ba173fb28e93f9663e826978f3b415676e17ce85fc8209e1",
+    "listing": "GramercyOS",
+    "note": "The submitted package digest identifies the upload before Apple processing."
+  },
+  "windows_direct": {
+    "version": "1.0.0-beta.11",
+    "source_tree_sha256": "959bb613ec90f19c9741139ac8d096fdf08fce7aae5bc649e23c338bdcabc02a",
+    "app_revision": "5d1ffbf62c88b08b16aa274cb8173e652be93cd8",
+    "app_source_zip_sha256": "077e308e745cd0415e2bbdda537d263dc5d45507ed72c34c14e04c550106055e",
+    "installer_revision": "6e8c9e5b3c4e5a00d2b61f9ae6dc5a587e0fbebe",
+    "verification_revision": "a6c08847c688dd4a57a71c3b82732e9c65114d71",
+    "ci_runs": [
+      43294698997,
+      50579056973,
+      50579288327
+    ],
+    "url": "https://downloads.zoneatwork.com/beta/windows-1.0.0-beta.11/Zone-1.0.0-beta.11-Windows-x64-Setup.exe",
+    "setup_sha256": "632dcd8f6d61a812d53bf6039f42d15f2cd3936df46f4e49e68b2e0096ab7920",
+    "zone_exe_sha256": "3892e5291754e5901865a5d302a59747d9c941f6485d031482b798fb0f2347d6",
+    "publisher": "Gramercy Systems 212 Inc"
+  }
+}

@@ -1,0 +1,58 @@
+/* Production integration of the approved C1 stylesheet (c1-selected.css stays byte-exact).
+   Only the live browser demo's existing markup is fitted into the C1 dashboard stage. */
+:root { --font: var(--body); }
+/* The live demo replaces the recorded video inside the same 4:3 stage: no layout shift. */
+.shot .stage { position: relative; border-radius: 12px; overflow: hidden; background: #f4f3ec; }
+.shot .stage video#zone-dashboard-demo { border-radius: 0; }
+.shot .camera-demo { inset: 0; border-radius: 12px; }
+.shot .demo-notice { z-index: 3; }
+/* C1's .shot video rule is for the recorded dashboard only, not the small live camera preview. */
+.shot .demo-camera video { aspect-ratio: auto; border-radius: 0; background: none; }
+/* The icon toggle controls only the recorded preview. demo.js sets .demo-active exactly while #camera-demo is shown,
+   so the toggle is hidden for the whole live demo (#demo-start is its Stop control). The demo's inner padding is
+   unchanged; the stage keeps its size, so the page does not move. */
+.shot.demo-active .play { display: none; }
+.shot.demo-active .camera-demo { padding-bottom: 76px; }
+@media (max-width: 640px) { .shot.demo-active .camera-demo { padding-bottom: 60px; } }
+/* Set-height control: readable text and a 44px target at every width, filling its right column; labels wrap. */
+.shot .camera-demo #demo-calibrate, .shot .camera-demo.has-height #demo-calibrate { min-height: 44px; font-size: 12px; line-height: 1.25; white-space: normal; overflow-wrap: break-word; hyphens: auto; }
+/* app.js / demo.js drive the toggle with .is-playing; the icon swap follows it. */
+.play.film-toggle .i-play { display: none; }
+.play.film-toggle:not(.is-playing) .i-pause { display: none; }
+.play.film-toggle:not(.is-playing) .i-play { display: inline; }
+.play.film-toggle:disabled { opacity: .5; cursor: wait; }
+.shot .play { z-index: 4; }
+/* "Basic functionality only." stays available to assistive tech; the unsupported-browser line is shown. */
+.shot .demo-limit { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.shot.demo-recorded-only .demo-limit { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; margin: 12px 4px 0; color: var(--plum-soft); font-size: 15px; line-height: 1.45; }
+.btn.try { border: 0; font-family: inherit; cursor: pointer; }
+.btn.try:disabled { opacity: .6; cursor: wait; }
+.foot-links a:hover { text-decoration-thickness: 2px; }
+::selection { background: var(--orange); color: var(--orange-ink); }
+
+/* The original Mateo story, restored within the selected C1 palette. */
+.mateo-story{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,.7fr);gap:clamp(40px,7vw,104px);align-items:center;padding-block:clamp(64px,8vw,112px);border-top:1px solid rgba(227,203,216,.24)}
+.mateo-copy h2{font-family:var(--display);font-size:clamp(36px,4vw,56px);line-height:1.12;letter-spacing:-.025em;color:var(--apricot);margin:0 0 28px;text-wrap:balance}
+.mateo-copy p{font-size:clamp(18px,1.5vw,21px);line-height:1.65;color:var(--plum-soft);max-width:42ch;margin:0 0 20px}
+.mateo-film{position:relative;width:100%;max-width:340px;margin:0;justify-self:center;overflow:hidden;border-radius:16px;background:var(--plum)}
+.mateo-film video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover}
+.mateo-film .play{right:16px;bottom:16px;width:48px;height:48px}
+@media(max-width:700px){.mateo-story{grid-template-columns:1fr;gap:32px}.mateo-film{max-width:300px}.mateo-copy p{max-width:100%}}
+
+/* South Asian and Persian scripts: Fraunces/Manrope have no glyphs for them, so use the platform faces that do
+   (as c1-selected.css already does for hi/th/ar), and give stacked vowel signs and conjuncts room to breathe. */
+:root:is(:lang(bn), :lang(ta), :lang(te), :lang(mr), :lang(gu), :lang(kn), :lang(ml), :lang(pa), :lang(ur), :lang(fa)) {
+  --hand: var(--body);
+  --display: system-ui, -apple-system, "Segoe UI", "Nirmala UI", "Kohinoor Bangla", "Tamil Sangam MN", "Kohinoor Telugu", "Kohinoor Devanagari", "Kohinoor Gujarati", "Kannada Sangam MN", "Malayalam Sangam MN", "Gurmukhi Sangam MN", "Geeza Pro", "Noto Sans", sans-serif;
+  --body: var(--display);
+}
+:root:is(:lang(bn), :lang(ta), :lang(te), :lang(mr), :lang(gu), :lang(kn), :lang(ml), :lang(pa), :lang(ur), :lang(fa)) :is(h1, .learn h2, .foot h2, .mateo-copy h2) { line-height: 1.3; letter-spacing: 0; }
+:root:is(:lang(bn), :lang(ta), :lang(te), :lang(mr), :lang(gu), :lang(kn), :lang(ml), :lang(pa), :lang(ur), :lang(fa)) :is(.lede, .learn p, .kind p, .mateo-copy p, .foot p) { line-height: 1.75; }
+:root:is(:lang(ta), :lang(ml)) h1 { font-size: clamp(44px, 6.4vw, 88px); }
+/* Stacked phone download pair: equal row heights when one translated label wraps (content-sized, nothing shortened). */
+@media (max-width: 640px) { .actions { grid-auto-rows: 1fr; } }
+
+.hero-source {display:flex;flex-wrap:wrap;align-items:center;gap:0 .5em;margin:10px 0 0;max-width:100%;font-size:15px;line-height:1.45;color:#fff}
+.hero-source a {display:inline-flex;align-items:center;min-height:44px;max-width:100%;font-weight:650;color:inherit;text-decoration:underline;text-underline-offset:.22em;overflow-wrap:anywhere}
+.hero-source a:hover {color:#ffb47b}
+.hero-source a:focus-visible {outline:2px solid currentColor;outline-offset:3px}

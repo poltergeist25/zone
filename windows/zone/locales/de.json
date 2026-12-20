@@ -231,6 +231,10 @@
       "text": "Ungültige gelbe oder rote Grenze",
       "context": "core.py:123. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
     },
+    "Language": {
+      "text": "Sprache",
+      "context": "Language settings; user-selected override, applied on next start."
+    },
     "Last 5 minutes": {
       "text": "Letzte 5 Minuten",
       "context": "ui.py:91. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
@@ -259,6 +263,10 @@
       "text": "dd. MMM yyyy",
       "context": "state/display date format:0. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
     },
+    "More reminders around {hour}.": {
+      "text": "Mehr Erinnerungen gegen {hour}.",
+      "context": "progress_view.py: automatic Progress reminder-pattern summary. Descriptive only; preserve named placeholders. {hour} is a localized clock hour."
+    },
     "Next week": {
       "text": "Nächste Woche",
       "context": "progress_view.py:124. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
@@ -286,10 +294,6 @@
     "On": {
       "text": "An",
       "context": "ui.py:475. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
-    },
-    "On this PC. Always private.": {
-      "text": "Auf diesem PC. Immer privat.",
-      "context": "ui.py:363. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
     },
     "One person at a time": {
       "text": "Eine Person nach der anderen",
@@ -343,6 +347,10 @@
       "text": "Höhe neu festlegen",
       "context": "ui.py:730. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
     },
+    "Restart Zone to apply the language.": {
+      "text": "Starte Zone neu, um die Sprache anzuwenden.",
+      "context": "Language settings; user-selected override, applied on next start."
+    },
     "Resume": {
       "text": "Fortsetzen",
       "context": "ui.py:732. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
@@ -386,6 +394,10 @@
     "Strict": {
       "text": "Streng",
       "context": "ui.py:465. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
+    },
+    "System default": {
+      "text": "Systemstandard",
+      "context": "Language settings; user-selected override, applied on next start."
     },
     "The running Zone session could not be reached for updating.": {
       "text": "Die laufende Zone-Sitzung konnte für das Update nicht erreicht werden.",
@@ -538,6 +550,10 @@
       "text": "{state}. {score}Neutrale gepunktete Linien überbrücken nicht erfasste Zeit zwischen Messwerten.",
       "context": "zone/ui.py:729. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
     },
+    "{tracked} tracked · {untracked} of camera time untracked": {
+      "text": "{tracked} erfasst · {untracked} der Kamerazeit nicht erfasst",
+      "context": "progress_view.py: automatic Progress reminder-pattern summary. Descriptive only; preserve named placeholders. {tracked} is a localized duration of eligible tracking; {untracked} a localized percent of camera-on time without an eligible face."
+    },
     "{value} seconds": {
       "text": "{value} Sekunden",
       "context": "zone/ui.py:530. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
@@ -570,17 +586,13 @@
       "text": "— / 100",
       "context": "progress_view.py:81. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
     },
-    "Language": {
-      "text": "Sprache",
-      "context": "Language settings; user-selected override, applied on next start."
+    "Zone never records or broadcasts.": {
+      "text": "Zone zeichnet nie auf und überträgt nie.",
+      "context": "ui.py:378. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context."
     },
-    "System default": {
-      "text": "Systemstandard",
-      "context": "Language settings; user-selected override, applied on next start."
-    },
-    "Restart Zone to apply the language.": {
-      "text": "Starte Zone neu, um die Sprache anzuwenden.",
-      "context": "Language settings; user-selected override, applied on next start."
+    "As you work, Zone learns when your posture tends to slip, so you can notice habits worth changing. No logging, ratings or setup. Only small summaries stay on this computer: no footage, recordings or uploads.": {
+      "text": "Während du arbeitest, lernt Zone, wann deine Haltung meist nachlässt, damit du Gewohnheiten erkennst, die sich zu ändern lohnen. Kein Protokollieren, keine Bewertungen, keine Einrichtung. Nur kleine Zusammenfassungen bleiben auf diesem Computer: keine Videobilder, Aufnahmen oder Uploads.",
+      "context": "progress_view.py:179. Display text only; preserve named placeholders, Zone/Windows/Gramercy brand names and units context. Explains existing automatic learning before the reminder-timing insight qualifies; do not promise changed reminders, faster results or medical benefit."
     }
   }
 }

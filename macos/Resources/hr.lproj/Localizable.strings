@@ -228,7 +228,6 @@
 "Your previous height and levels are restored." = "Prethodna visina i razine su vraćene.";
 "Your saved setup is kept. Turn Camera on to finish setting your height." = "Spremljene postavke ostaju sačuvane. Uključite kameru kako biste dovršili postavljanje visine lica.";
 "Your settings changed after the update was prepared." = "Vaše postavke promijenile su se nakon pripreme ažuriranja.";
-"Your video stays on this Mac." = "Video ostaje na ovom Macu.";
 "Your zones are saved. Start the camera to resume with this setup." = "Vaše zone su spremljene. Pokrenite kameru za nastavak s ovim postavkama.";
 "Your zones are set. Monitoring continues while you use other apps." = "Vaše zone su postavljene. Praćenje se nastavlja dok koristite druge aplikacije.";
 "You’re in green" = "U zelenom ste";
@@ -257,3 +256,7 @@
 "{0}m {1}s" = "{0} min {1} s";
 "{0}s" = "{0} s";
 "© {0} Gramercy Systems Inc" = "© {0} Gramercy Systems Inc";
+"More reminders around {0}." = "Više podsjetnika oko {0}.";
+"{0} tracked · {1} of camera time untracked" = "Praćeno: {0} · {1} vremena kamere bez praćenja";
+"Zone never records or broadcasts." = "Zone nikad ne snima niti emitira.";
+"As you work, Zone learns when your posture tends to slip, so you can notice habits worth changing. No logging, ratings or setup. Only small summaries stay on this computer: no footage, recordings or uploads." = "Dok radite, Zone uči kada vam se držanje obično pogoršava, kako biste uočili navike koje vrijedi promijeniti. Bez bilježenja, ocjenjivanja ili postavljanja. Na ovom računalu ostaju samo kratki sažeci: bez snimki, snimanja ili prijenosa.";

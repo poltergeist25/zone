@@ -37,8 +37,19 @@ INSTALLER_LANGUAGES = {
     "sl": ("slovenian", "Slovenian.isl"), "et": ("estonian", "Estonian.isl"),
     "ms": ("malay", "Malaysian.isl"), "lv": ("latvian", "Latvian.isl"),
     "fil": ("filipino", "Filipino.isl"),
+    "bn": ("bengali", "Bengali.islu"), "ur": ("urdu", "Urdu.isl"),
+    "ta": ("tamil", "Tamil.isl"), "te": ("telugu", "Telugu.isl"),
+    "fa": ("farsi", "Farsi.isl"), "mr": ("marathi", "Marathi.islu"),
+    "gu": ("gujarati", "Gujarati.isl"), "kn": ("kannada", "Kannada.isl"),
+    "ml": ("malayalam", "Malayalam.isl"), "pa-Guru": ("punjabi", "Punjabi.isl"),
 }
-VENDOR_UNOFFICIAL = {"Indonesian.isl", "Vietnamese.isl", "Hindi.islu", "Greek.isl", "Romanian.isl"}
+# No upstream file exists for these; each is a complete Zone-authored
+# 281-message resource in product-languages/, never a vendor file.
+PRODUCT_OWNED = {"fil", "te", "gu", "kn", "ml", "pa-Guru"}
+# Separately authored modern-message overlays for unchanged upstream files.
+COMPAT_OVERLAYS = {"et", "ms", "lv", "bn", "mr", "ur"}
+VENDOR_UNOFFICIAL = {"Indonesian.isl", "Vietnamese.isl", "Hindi.islu", "Greek.isl", "Romanian.isl",
+                     "Bengali.islu", "Urdu.isl", "Farsi.isl", "Marathi.islu"}
 # Upstream classification of the new candidates belongs to the parent's pinned
 # manifest lookup. Either upstream directory is accepted only behind that exact
 # manifest hash; existing languages keep their previously verified source path.
@@ -48,7 +59,7 @@ VENDOR_SOURCE_LOOKUP = {"Bulgarian.isl", "Slovak.isl", "Croatian.isl", "Lithuani
 INSTALLER_MESSAGES = {"DesktopShortcut", "ReleaseCameraFailed", "SafeUpdateFailed",
                       "OpenAfterUpdate", "CloseBeforeUninstall"}
 VENDOR_LANGUAGE_COMMIT = "2527da77ff7983514f535d19391a748c5d898336"
-VENDOR_LANGUAGE_MANIFEST_SHA256 = '5d99998b5838ea6dad5944e0b0179b652e3f448112d5974e4efe63449e1a0223'
+VENDOR_LANGUAGE_MANIFEST_SHA256 = '9d3c6416eba51c566dbb462d31ee9fca0173a30c8a75f91ed1dfc5018703324a'
 HINDI_INSTALLER_BASELINE_SHA256 = "3b09d04f44064198f91483d8bc16f69d97d1351de42abaf6c83608512887dd8b"
 ROMANIAN_INSTALLER_BASELINE_SHA256 = '09cc3048922e40026a402305075d3e45a08bc1cdc675be183e5b6d4ee41f6fe3'
 
@@ -114,8 +125,8 @@ def verified_vendor_languages(directory):
     if manifest.is_symlink() or not manifest.is_file() or digest(manifest) != VENDOR_LANGUAGE_MANIFEST_SHA256:
         raise ValueError("Vendor language manifest does not match the pinned official snapshot")
     provenance = json.loads(manifest.read_text(encoding="utf-8"))
-    # Filipino is a separately validated Zone-authored resource, not upstream.
-    expected = {filename for tag, (_, filename) in INSTALLER_LANGUAGES.items() if tag != "fil"}
+    # Product-owned resources are separately validated Zone files, not upstream.
+    expected = {filename for tag, (_, filename) in INSTALLER_LANGUAGES.items() if tag not in PRODUCT_OWNED}
     if (provenance.get("schema") != 1 or provenance.get("source_commit") != VENDOR_LANGUAGE_COMMIT or
             provenance.get("source_repository") != "https://github.com/jrsoftware/issrc" or
             {entry.get("file") for entry in provenance.get("files", [])} != expected or
@@ -156,8 +167,8 @@ def installer_languages(compiler, translations, requested, output, vendor_langua
         if tag not in INSTALLER_LANGUAGES:
             raise ValueError("Unsupported installer language: " + str(tag))
         name, filename = INSTALLER_LANGUAGES[tag]
-        if tag == "fil":
-            source, _ = installer_compat.filipino_language()
+        if tag in PRODUCT_OWNED:
+            source, _ = installer_compat.product_language(tag)
             origin, messages_file = "product-owned", str(source.resolve())
         else:
             source = compiler.parent / "Languages" / filename
@@ -183,6 +194,10 @@ def installer_languages(compiler, translations, requested, output, vendor_langua
                 raise ValueError("CustomMessages must be nonempty single-line strings")
         lines.extend(["[Languages]", f'Name: "{name}"; MessagesFile: "{messages_file}"', "[CustomMessages]"])
         lines.extend(f"{name}.{key}={messages[key]}" for key in sorted(messages))
+        options = installer_compat.lang_options(tag)
+        if options:
+            lines.append("[LangOptions]")
+            lines.extend(f"{name}.{key}={options[key]}" for key in sorted(options))
         compatibility = None
         if tag == "hi":
             overrides, compatibility = hindi_installer_overrides()
@@ -192,12 +207,14 @@ def installer_languages(compiler, translations, requested, output, vendor_langua
             overrides, compatibility = romanian_installer_overrides()
             lines.append("[Messages]")
             lines.extend(f"{name}.{key}={overrides[key]}" for key in sorted(overrides))
-        elif tag in ("et", "ms", "lv"):
+        elif tag in COMPAT_OVERLAYS:
             overrides, compatibility = installer_compat.messages(tag)
             lines.append("[Messages]")
             lines.extend(f"{name}.{key}={overrides[key]}" for key in sorted(overrides))
-        elif tag == "fil":
-            _, compatibility = installer_compat.filipino_language()
+        elif tag in PRODUCT_OWNED:
+            _, compatibility = installer_compat.product_language(tag)
+        if options:
+            compatibility = {**(compatibility or {}), "lang_options": options}
         evidence.append({"tag": tag, "inno_name": name, "file": str(source), "sha256": digest(source),
                          "origin": origin, "source_commit": VENDOR_LANGUAGE_COMMIT if origin == "pinned-vendor" else None,
                          "compatibility_overrides": compatibility})

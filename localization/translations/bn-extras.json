@@ -1,0 +1,21 @@
+{
+  "ui": {
+    "Language": "ভাষা",
+    "System default": "সিস্টেমের ডিফল্ট"
+  },
+  "web_ui": {
+    "language_label": "ভাষা",
+    "system_default": "সিস্টেমের ডিফল্ট",
+    "media_language_note": "রেকর্ড করা ভিডিওগুলো ইংরেজিতে; অনূদিত ক্যাপশন রয়েছে।",
+    "english_video_label": "ইংরেজি ভিডিও",
+    "captions_label": "ক্যাপশন"
+  },
+  "film_caption": "কাজে ডুবে গেলেও।",
+  "installer": {
+    "DesktopShortcut": "ডেস্কটপ শর্টকাট তৈরি করুন",
+    "ReleaseCameraFailed": "Zone-কে তার ক্যামেরা ছেড়ে দিতে বলা যায়নি। Zone বন্ধ করে আবার চেষ্টা করুন।",
+    "SafeUpdateFailed": "Zone নিরাপদ আপডেট নিশ্চিত করেনি। এর ফাইলগুলো প্রতিস্থাপন করা হয়নি। Zone বন্ধ করে আবার চেষ্টা করুন।",
+    "OpenAfterUpdate": "Zone আপডেট হয়েছে। চালিয়ে যেতে Start থেকে এটি খুলুন; আপনার সেটিংস সংরক্ষিত আছে।",
+    "CloseBeforeUninstall": "আনইনস্টল করার আগে Zone বন্ধ করুন, যাতে এর ক্যামেরা ও ইতিহাস নিরাপদে ছেড়ে দেওয়া যায়।"
+  }
+}

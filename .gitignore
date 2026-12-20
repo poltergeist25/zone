@@ -29,3 +29,5 @@ website/site/demo/vendor/
 website/site/assets/
 website/site/sprint-20261026/
 node_modules/
+website/site/c1/assets/*.ttf
+website/site/c1/assets/*.webp

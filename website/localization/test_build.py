@@ -11,11 +11,12 @@ build = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(build)
 
 class LocalizationBuildChecks(unittest.TestCase):
-    def test_english_pages_preserve_all_bytes(self):
-        english = build.load(HERE/'en.json')
-        slots = build.load(HERE/'slots.json')
-        for template in (HERE/'templates').glob('*.html'):
-            self.assertEqual(build.render(template.read_text(), english, slots), (HERE/'english-baseline'/template.name).read_text(), template.name)
+    def test_every_generated_file_matches_public_tree(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            build.build(tmp)
+            for path in Path(tmp).rglob('*'):
+                if path.is_file():
+                    self.assertEqual(path.read_bytes(), (build.SOURCE/path.relative_to(tmp)).read_bytes(), str(path))
 
     def test_missing_and_extra_keys_rejected(self):
         with self.assertRaises(ValueError):build.validate({}, {'a':'Text'})
@@ -71,7 +72,7 @@ class LocalizationBuildChecks(unittest.TestCase):
     def test_build_has_exactly_the_released_locales_and_native_language_links(self):
         with tempfile.TemporaryDirectory() as tmp:
             result=build.build(tmp)
-            self.assertEqual(result['locales'],['en','es','fr','de','pt-BR','ja','ko','zh-Hans','ar','he','it','zh-Hant','pl','id','tr','ru','nl','vi','hi','sv','uk','cs','th','ro','fi','da','nb','hu','el','pt-PT','bg','sk','hr','lt','sr-Latn','sr-Cyrl','sl','et','ms','lv','fil'])
+            self.assertEqual(result['locales'],['en','es','fr','de','pt-BR','ja','ko','zh-Hans','ar','he','it','zh-Hant','pl','id','tr','ru','nl','vi','hi','sv','uk','cs','th','ro','fi','da','nb','hu','el','pt-PT','bg','sk','hr','lt','sr-Latn','sr-Cyrl','sl','et','ms','lv','fil','bn','ur','ta','te','fa','mr','gu','kn','ml','pa-Guru'])
             output=Path(tmp)
             self.assertTrue((output/'es/index.html').exists())
             self.assertIn('hreflang="es"',(output/'index.html').read_text())
@@ -80,31 +81,31 @@ class LocalizationBuildChecks(unittest.TestCase):
                 page=output/'index.html' if tag=='en' else output/tag/'index.html'
                 document=page.read_text()
                 self.assertIn('lang="'+tag+'"',document)
-                self.assertIn('dir="'+('rtl' if tag in ('ar','he') else 'ltr')+'"',document)
-                self.assertEqual(document.count('hreflang="es"'),2)
-                self.assertIn('class="language-picker"',document)
+                self.assertIn('dir="'+('rtl' if tag in ('ar','he','ur','fa') else 'ltr')+'"',document)
+                self.assertEqual(document.count('hreflang="es"'),1)
+                self.assertIn('class="hero-source"',document)
                 self.assertEqual(document.count('data-zone-language-routing'),1)
                 self.assertLess(document.index('<meta charset='), document.index('data-zone-language-routing'))
                 self.assertLess(document.index('data-zone-language-routing'), document.index('</head>'))
-                self.assertIn('href="/?lang=en"',document)
-                self.assertIn('href="/es/?lang=es"',document)
+                self.assertEqual(document.count('href="https://github.com/poltergeist25/zone"'),2)
+                self.assertIn(build.load(HERE/'downloads.json')['windows'],document)
                 self.assertNotIn('__ZONE_RELEASED_LOCALES__',document)
                 if tag!='en':self.assertTrue((output/'captions'/tag/'dashboard.vtt').is_file())
-            self.assertEqual((output/'sitemap.xml').read_text().count('<url>'),41)
+            self.assertEqual((output/'sitemap.xml').read_text().count('<url>'),51)
 
     def test_no_static_copy_is_outside_catalog(self):
         slots=build.load(HERE/'slots.json');english=build.load(HERE/'en.json')
         self.assertTrue(set(slots).issubset(english))
         self.assertGreaterEqual(len(slots),268)
 
-    def test_download_host_preserves_english_help_and_unsigned_qualifications(self):
+    def test_download_host_provides_signed_windows_help(self):
         with tempfile.TemporaryDirectory() as tmp:
             result=build.build_host(tmp)
-            self.assertEqual(result['host_locales'],['en','es','fr','de','pt-BR','ja','ko','zh-Hans','ar','he','it','zh-Hant','pl','id','tr','ru','nl','vi','hi','sv','uk','cs','th','ro','fi','da','nb','hu','el','pt-PT','bg','sk','hr','lt','sr-Latn','sr-Cyrl','sl','et','ms','lv','fil'])
+            self.assertEqual(result['host_locales'],['en','es','fr','de','pt-BR','ja','ko','zh-Hans','ar','he','it','zh-Hant','pl','id','tr','ru','nl','vi','hi','sv','uk','cs','th','ro','fi','da','nb','hu','el','pt-PT','bg','sk','hr','lt','sr-Latn','sr-Cyrl','sl','et','ms','lv','fil','bn','ur','ta','te','fa','mr','gu','kn','ml','pa-Guru'])
             output=Path(tmp)
             self.assertIn('class="language-picker"',(output/'beta.html').read_text())
             self.assertIn('localizedBetaPages',(output/'beta-page.mjs').read_text())
-            self.assertIn('unsigned',(output/'beta.html').read_text())
-            self.assertIn('Keep your system protections enabled.',(output/'beta.html').read_text())
+            self.assertNotIn('unsigned',(output/'beta.html').read_text())
+            self.assertIn('signed the Windows installer and app',(output/'beta.html').read_text())
 
 if __name__=='__main__':unittest.main()

@@ -25,6 +25,6 @@ Zone follows the vertical position of visible facial landmarks relative to a hei
 | Last 5 minutes | Native live graph's rolling window | Preserve duration; browser demo may say Last minute and must retain its actual window |
 | Private on this Mac | Native on-device camera processing | Match platform wording; do not turn into a blanket claim about every network/data path |
 | Basic functionality only | Browser demo qualification | Do not imply background/native desktop capabilities in the browser |
-| Free beta / Unsigned beta | Current public distribution qualification | Translate exactly; no new pricing, signature approval or trial promise |
+| Free beta / Signed installer | Current public distribution qualification | Translate exactly; no new pricing, signature approval or trial promise |
 
 Keep **Gramercy Systems Inc**, URLs, email addresses, model/camera names and version numbers as provided. Do not translate internal values such as `green`, `red`, `lost`, page IDs or JSON history keys. Keep factual metadata, privacy qualifications and accessibility descriptions aligned with the same approved product behavior.
